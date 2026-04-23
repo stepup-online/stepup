@@ -16,6 +16,7 @@ import {
   updateSiteSchema
 } from "./sites.schema";
 import { sitesService } from "./sites.service";
+import { siteDomainVerificationSchema } from "./sites.schema";
 
 export async function sitesRouter(server: FastifyInstance) {
   server.get("/api/v1/sites/ops-queue", async (request, reply) => {
@@ -204,6 +205,34 @@ export async function sitesRouter(server: FastifyInstance) {
       );
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unable to update site runtime config.";
+      return reply.code(message === "Site not found." ? 404 : 409).send({ message });
+    }
+  });
+
+  server.post("/api/v1/sites/:id/domain/verify", async (request, reply) => {
+    if (!requireSession(request, reply)) {
+      return;
+    }
+
+    const parsed = siteDomainVerificationSchema.safeParse(request.body ?? {});
+
+    if (!parsed.success) {
+      return reply.code(400).send({
+        message: "Invalid domain payload.",
+        errors: parsed.error.flatten().fieldErrors
+      });
+    }
+
+    try {
+      return reply.send(
+        await sitesService.verifyDomain(
+          request.session!,
+          String((request.params as { id: string }).id),
+          parsed.data.domain
+        )
+      );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unable to verify domain.";
       return reply.code(message === "Site not found." ? 404 : 409).send({ message });
     }
   });
