@@ -30,7 +30,6 @@ const workerDefinitions: WorkerEntry[] = [
 
 export async function startWorkerRuntime() {
   if (!isRedisConfigured()) {
-    console.log("StepUp worker idle: REDIS_URL not configured, BullMQ workers are disabled.");
     return;
   }
 
