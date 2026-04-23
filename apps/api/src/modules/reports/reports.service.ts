@@ -1480,17 +1480,18 @@ export const reportsService = {
     const queued = [];
     const queuedReportIds: string[] = [];
 
-    for (const report of dueReports as any[]) {
-      const existingActiveRun = await db.reportRun.findFirst({
-        where: {
-          tenantId: input.tenantId,
-          reportId: report.id,
-          status: { in: ["QUEUED", "RUNNING"] }
-        },
-        select: { id: true }
-      });
+    const activeRuns = await db.reportRun.findMany({
+      where: {
+        tenantId: input.tenantId,
+        reportId: { in: dueReports.map((r: any) => r.id) },
+        status: { in: ["QUEUED", "RUNNING"] }
+      },
+      select: { reportId: true }
+    });
+    const activeReportIds = new Set(activeRuns.map((r: any) => r.reportId));
 
-      if (existingActiveRun) {
+    for (const report of dueReports as any[]) {
+      if (activeReportIds.has(report.id)) {
         continue;
       }
 
@@ -1554,17 +1555,18 @@ export const reportsService = {
     let queued = 0;
 
     for (const [tenantId, tenantReports] of grouped.entries()) {
-      for (const report of tenantReports) {
-        const existingActiveRun = await db.reportRun.findFirst({
-          where: {
-            tenantId,
-            reportId: report.id,
-            status: { in: ["QUEUED", "RUNNING"] }
-          },
-          select: { id: true }
-        });
+      const activeRuns = await db.reportRun.findMany({
+        where: {
+          tenantId,
+          reportId: { in: tenantReports.map((r: any) => r.id) },
+          status: { in: ["QUEUED", "RUNNING"] }
+        },
+        select: { reportId: true }
+      });
+      const activeReportIds = new Set(activeRuns.map((r: any) => r.reportId));
 
-        if (existingActiveRun) {
+      for (const report of tenantReports) {
+        if (activeReportIds.has(report.id)) {
           continue;
         }
 
