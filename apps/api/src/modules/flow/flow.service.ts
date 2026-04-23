@@ -36,46 +36,55 @@ function getActionConfig(connection: { config?: unknown }) {
   return config.actionConfig ?? {};
 }
 
+interface ReadinessContext {
+  connection: any;
+  actionConfig: any;
+  actionType: string;
+  queuedOrRunning: any[];
+  failed: any[];
+  latestExecution: any;
+}
+
+type CheckRule = (ctx: ReadinessContext) => string | null;
+
+const BLOCKER_CHECKS: CheckRule[] = [
+  (ctx) => (!ctx.connection.trigger?.trim() ? "Connection is missing a trigger." : null),
+  (ctx) => (!ctx.connection.action?.trim() ? "Connection is missing an action." : null),
+  (ctx) =>
+    ctx.connection.status === "ACTIVE" && ctx.actionType.includes("http") && !String(ctx.actionConfig.url ?? "").trim()
+      ? "HTTP flow actions need a target URL before the connection can run."
+      : null,
+  (ctx) =>
+    ctx.connection.status === "ACTIVE" && ctx.actionType.includes("task") && !String(ctx.actionConfig.listName ?? "Flow Tasks").trim()
+      ? "Task-based flow actions need a list name."
+      : null,
+  (ctx) => (ctx.connection.status === "ARCHIVED" && ctx.queuedOrRunning.length ? "Archived connections cannot have queued or running executions." : null),
+];
+
+const WARNING_CHECKS: CheckRule[] = [
+  (ctx) => (ctx.latestExecution?.status === "FAILED" ? "The latest execution failed and may need retry or repair." : null),
+  (ctx) => (ctx.failed.length >= 3 ? "Multiple recent flow failures suggest this connection needs attention." : null),
+  (ctx) => (ctx.connection.status === "PAUSED" && ctx.queuedOrRunning.length ? "This connection is paused while queued or running executions still exist." : null),
+];
+
 function buildConnectionReadiness(connection: any, executions: any[]) {
-  const blockers: string[] = [];
-  const warnings: string[] = [];
   const actionConfig = getActionConfig(connection);
   const actionType = String(actionConfig.actionType ?? connection.action ?? "").toLowerCase();
   const queuedOrRunning = executions.filter((execution: any) => execution.status === "QUEUED" || execution.status === "RUNNING");
   const failed = executions.filter((execution: any) => execution.status === "FAILED");
   const latestExecution = executions[0] ?? null;
 
-  if (!connection.trigger?.trim()) {
-    blockers.push("Connection is missing a trigger.");
-  }
+  const ctx: ReadinessContext = {
+    connection,
+    actionConfig,
+    actionType,
+    queuedOrRunning,
+    failed,
+    latestExecution,
+  };
 
-  if (!connection.action?.trim()) {
-    blockers.push("Connection is missing an action.");
-  }
-
-  if (connection.status === "ACTIVE" && actionType.includes("http") && !String(actionConfig.url ?? "").trim()) {
-    blockers.push("HTTP flow actions need a target URL before the connection can run.");
-  }
-
-  if (connection.status === "ACTIVE" && actionType.includes("task") && !String(actionConfig.listName ?? "Flow Tasks").trim()) {
-    blockers.push("Task-based flow actions need a list name.");
-  }
-
-  if (connection.status === "ARCHIVED" && queuedOrRunning.length) {
-    blockers.push("Archived connections cannot have queued or running executions.");
-  }
-
-  if (latestExecution?.status === "FAILED") {
-    warnings.push("The latest execution failed and may need retry or repair.");
-  }
-
-  if (failed.length >= 3) {
-    warnings.push("Multiple recent flow failures suggest this connection needs attention.");
-  }
-
-  if (connection.status === "PAUSED" && queuedOrRunning.length) {
-    warnings.push("This connection is paused while queued or running executions still exist.");
-  }
+  const blockers = BLOCKER_CHECKS.map(check => check(ctx)).filter((msg): msg is string => msg !== null);
+  const warnings = WARNING_CHECKS.map(check => check(ctx)).filter((msg): msg is string => msg !== null);
 
   return {
     connection: {
