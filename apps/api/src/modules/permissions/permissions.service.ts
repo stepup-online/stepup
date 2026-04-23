@@ -238,50 +238,64 @@ export const permissionsService = {
 
     const permissionIdByKey = new Map(permissions.map((item: any) => [item.key, item.id]));
 
-    for (const role of defaultTenantRoles) {
-      const tenantRole = await db.tenantRole.upsert({
-        where: {
-          tenantId_key: {
-            tenantId,
-            key: role.key
-          }
-        },
-        update: {
-          name: role.name,
-          description: role.description,
-          isSystem: true
-        },
-        create: {
-          tenantId,
-          key: role.key,
-          name: role.name,
-          description: role.description,
-          isSystem: true,
-          createdBy: actorId
-        }
-      });
-
-      for (const permissionKey of role.permissionKeys) {
-        const permissionId = permissionIdByKey.get(permissionKey);
-        if (!permissionId) {
-          continue;
-        }
-
-        await db.tenantRolePermission.upsert({
-          where: {
-            tenantRoleId_permissionId: {
-              tenantRoleId: tenantRole.id,
-              permissionId
+    await db.$transaction(async (tx: any) => {
+      const tenantRoles = await Promise.all(
+        defaultTenantRoles.map((role) =>
+          tx.tenantRole.upsert({
+            where: {
+              tenantId_key: {
+                tenantId,
+                key: role.key
+              }
+            },
+            update: {
+              name: role.name,
+              description: role.description,
+              isSystem: true
+            },
+            create: {
+              tenantId,
+              key: role.key,
+              name: role.name,
+              description: role.description,
+              isSystem: true,
+              createdBy: actorId
             }
-          },
-          update: {},
-          create: {
-            tenantRoleId: tenantRole.id,
-            permissionId
+          })
+        )
+      );
+
+      const permissionUpserts = [];
+      for (let i = 0; i < defaultTenantRoles.length; i++) {
+        const role = defaultTenantRoles[i];
+        const tenantRole = tenantRoles[i];
+
+        for (const permissionKey of role.permissionKeys) {
+          const permissionId = permissionIdByKey.get(permissionKey);
+          if (!permissionId) {
+            continue;
           }
-        });
+
+          permissionUpserts.push(
+            tx.tenantRolePermission.upsert({
+              where: {
+                tenantRoleId_permissionId: {
+                  tenantRoleId: tenantRole.id,
+                  permissionId
+                }
+              },
+              update: {},
+              create: {
+                tenantRoleId: tenantRole.id,
+                permissionId
+              }
+            })
+          );
+        }
       }
-    }
+
+      await Promise.all(permissionUpserts);
+    });
   },
 
   async listPermissionCatalog() {
