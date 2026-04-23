@@ -171,17 +171,29 @@ function normalizeFormField(value: unknown): SiteFormField | null {
   };
 }
 
+function normalizeFormFieldsArray(fields: unknown): SiteFormField[] {
+  return Array.isArray(fields)
+    ? fields.map(normalizeFormField).filter((item): item is SiteFormField => Boolean(item))
+    : [];
+}
+
+function normalizeFormSubmitLabel(label: unknown): string {
+  return asTrimmedString(label) ?? "Submit";
+}
+
+function normalizeFormSuccessMessage(message: unknown): string {
+  return asTrimmedString(message) ?? "Submitted successfully.";
+}
+
 function normalizeForm(value: unknown): SiteFormConfig | null {
   const object = asObject(value);
-  const fields = Array.isArray(object.fields)
-    ? object.fields.map(normalizeFormField).filter((item): item is SiteFormField => Boolean(item))
-    : [];
+  const fields = normalizeFormFieldsArray(object.fields);
   if (!fields.length) {
     return null;
   }
   return {
-    submitLabel: asTrimmedString(object.submitLabel) ?? "Submit",
-    successMessage: asTrimmedString(object.successMessage) ?? "Submitted successfully.",
+    submitLabel: normalizeFormSubmitLabel(object.submitLabel),
+    successMessage: normalizeFormSuccessMessage(object.successMessage),
     notifyEmail: asTrimmedString(object.notifyEmail),
     fields
   };
