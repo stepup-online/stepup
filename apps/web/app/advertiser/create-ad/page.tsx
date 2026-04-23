@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { SiteFrame } from "../../../components/site-frame";
@@ -359,8 +360,7 @@ export default function AdvertiserCreateAdPage() {
               </div>
             </div>
             {draft.imagePreview ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className="uploaded-preview" src={draft.imagePreview} alt="Ad preview upload" />
+              <Image className="uploaded-preview" src={draft.imagePreview} alt="Ad preview upload" width={728} height={90} unoptimized />
             ) : (
               <p className="muted">Upload a banner image to preview the creative that will be stored in MinIO/local storage.</p>
             )}
