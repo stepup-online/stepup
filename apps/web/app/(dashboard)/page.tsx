@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AdBanner } from "../../components/ad-banner";
 import { SiteFrame } from "../../components/site-frame";
 import { SponsorBanner } from "../../components/sponsor-banner";
 import { hsnDirectory } from "../../lib/hsn-data";
+
+export const metadata: Metadata = {
+  title: "StepUp | Business OS, ERP, HRMS, CRM, Invoicing",
+  description: "StepUp is the complete Business OS with 78 interconnected apps for communication, finance, HR, support, and operations. Run your entire business from one place.",
+  keywords: ["StepUp", "Business OS", "ERP", "CRM", "HRMS", "Invoicing", "GST Invoice Generator", "Free Tools"],
+};
+
 
 const launchMetrics = [
   { label: "Apps live locally", value: "55+", note: "real workspace surfaces already wired" },
