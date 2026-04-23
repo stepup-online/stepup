@@ -62,7 +62,6 @@ export async function startWorkerRuntime() {
       console.error(`[worker:${definition.queueName}] runtime error`, error);
     });
 
-    console.log(`[worker:${definition.queueName}] listening for ${definition.description}`);
     return worker;
   });
 
