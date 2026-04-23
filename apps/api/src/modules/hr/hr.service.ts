@@ -37,13 +37,37 @@ export function buildEmployeeWorkflow(employee: any) {
   };
 }
 
-async function recordLifecycleEvent(session: RequestSession, employeeId: string, action: string, note?: string | null) {
+type LifecycleEvent =
+  | { type: "CREATED"; note?: string | null }
+  | { type: "STATUS_CHANGED"; status: string; note?: string | null }
+  | { type: "PROFILE_UPDATED"; note?: string | null }
+  | { type: "DELETED"; note?: string | null };
+
+async function recordLifecycleEvent(session: RequestSession, employeeId: string, event: LifecycleEvent) {
+  let action = "";
+  let note = event.note?.trim() || null;
+
+  switch (event.type) {
+    case "CREATED":
+      action = "CREATED";
+      break;
+    case "STATUS_CHANGED":
+      action = `STATUS_${event.status}`;
+      break;
+    case "PROFILE_UPDATED":
+      action = "PROFILE_UPDATED";
+      break;
+    case "DELETED":
+      action = "DELETED";
+      break;
+  }
+
   await prisma.hrEmployeeLifecycleEvent.create({
     data: {
       tenantId: session.tenant.id,
       employeeId,
       action,
-      note: note?.trim() || null,
+      note,
       actorId: session.user.id
     }
   });
@@ -116,7 +140,7 @@ export const hrService = {
         createdBy: session.user.id
       }
     });
-    await recordLifecycleEvent(session, created.id, "CREATED", input.lifecycleNote);
+    await recordLifecycleEvent(session, created.id, { type: "CREATED", note: input.lifecycleNote });
 
     await prisma.auditLog.create({
       data: {
@@ -191,9 +215,9 @@ export const hrService = {
       }
     });
     if (input.status && input.status !== existing.status) {
-      await recordLifecycleEvent(session, updated.id, `STATUS_${input.status}`, input.lifecycleNote);
+      await recordLifecycleEvent(session, updated.id, { type: "STATUS_CHANGED", status: input.status, note: input.lifecycleNote });
     } else if (input.lifecycleNote?.trim()) {
-      await recordLifecycleEvent(session, updated.id, "PROFILE_UPDATED", input.lifecycleNote);
+      await recordLifecycleEvent(session, updated.id, { type: "PROFILE_UPDATED", note: input.lifecycleNote });
     }
 
     await prisma.auditLog.create({
@@ -467,7 +491,7 @@ export const hrService = {
     await db.hrEmployee.delete({
       where: { id: existing.id }
     });
-    await recordLifecycleEvent(session, existing.id, "DELETED", `Deleted employee ${existing.fullName}.`);
+    await recordLifecycleEvent(session, existing.id, { type: "DELETED", note: `Deleted employee ${existing.fullName}.` });
 
     await prisma.auditLog.create({
       data: {
