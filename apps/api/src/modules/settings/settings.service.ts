@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { prisma } from "../../lib/prisma";
 import { getStorageStatus } from "../../lib/storage";
 import type { RequestSession } from "../../types/fastify";
@@ -264,7 +265,7 @@ export const settingsService = {
       data: {
         tenantId: session.tenant.id,
         name: input.name,
-        keyPreview: `stepup_${Math.random().toString(36).slice(2, 10)}`,
+        keyPreview: `stepup_${crypto.randomBytes(4).toString("hex")}`,
         scopesJson: input.scopes,
         expiresAt: input.expiresAt ? new Date(input.expiresAt) : null,
         createdBy: session.user.id
