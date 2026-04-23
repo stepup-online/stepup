@@ -47,150 +47,170 @@ function toCsv(rows: Array<Record<string, unknown>>) {
   return [headers.join(","), ...rows.map((row) => headers.map((header) => escape(row[header])).join(","))].join("\n");
 }
 
+
+async function fetchOverviewData(tenantId: string) {
+  return Promise.all([
+    prisma.tenant.findUnique({
+      where: { id: tenantId },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        createdAt: true,
+        updatedAt: true
+      }
+    }),
+    prisma.user.findMany({
+      where: { tenantId },
+      orderBy: { createdAt: "desc" },
+      take: 8,
+      select: {
+        id: true,
+        fullName: true,
+        email: true,
+        role: true,
+        isActive: true,
+        lastLoginAt: true,
+        createdAt: true
+      }
+    }),
+    prisma.session.findMany({
+      where: { tenantId },
+      orderBy: { createdAt: "desc" },
+      take: 8,
+      select: {
+        id: true,
+        userId: true,
+        tokenId: true,
+        userAgent: true,
+        ipAddress: true,
+        expiresAt: true,
+        createdAt: true,
+        revokedAt: true,
+        user: {
+          select: {
+            fullName: true,
+            email: true
+          }
+        }
+      }
+    }),
+    prisma.tenantRole.findMany({
+      where: { tenantId },
+      orderBy: { createdAt: "desc" },
+      take: 8,
+      select: {
+        id: true,
+        key: true,
+        name: true,
+        isSystem: true,
+        createdAt: true,
+        _count: {
+          select: {
+            assignments: true,
+            permissions: true
+          }
+        }
+      }
+    }),
+    prisma.auditLog.findMany({
+      where: { tenantId },
+      orderBy: { createdAt: "desc" },
+      take: 8,
+      select: {
+        id: true,
+        action: true,
+        entityType: true,
+        entityId: true,
+        createdAt: true,
+        actor: {
+          select: {
+            fullName: true,
+            email: true
+          }
+        }
+      }
+    }),
+    db.tenantPolicy?.findMany ? db.tenantPolicy.findMany({
+      where: { tenantId },
+      orderBy: { updatedAt: "desc" },
+      take: 8
+    }) : Promise.resolve([])
+  ]);
+}
+
+type OverviewData = Awaited<ReturnType<typeof fetchOverviewData>>;
+
+function calculateMetrics(
+  users: OverviewData[1],
+  sessions: OverviewData[2],
+  tenantRoles: OverviewData[3],
+  auditLogs: OverviewData[4],
+  policies: OverviewData[5]
+) {
+  return {
+    users: {
+      total: users.length,
+      active: users.filter((user) => user.isActive).length,
+      owners: users.filter((user) => user.role === "OWNER").length,
+      admins: users.filter((user) => user.role === "ADMIN").length
+    },
+    sessions: {
+      total: sessions.length,
+      active: sessions.filter((item) => !item.revokedAt && new Date(item.expiresAt) > new Date()).length,
+      revoked: sessions.filter((item) => Boolean(item.revokedAt)).length
+    },
+    roles: {
+      total: tenantRoles.length,
+      system: tenantRoles.filter((role) => role.isSystem).length,
+      custom: tenantRoles.filter((role) => !role.isSystem).length
+    },
+    auditEvents: {
+      total: auditLogs.length
+    },
+    policies: {
+      total: policies.length,
+      active: policies.filter((p: any) => p.isActive).length
+    },
+    apps: {
+      total: appRegistry.length,
+      foundation: appRegistry.filter((app) => app.status === "foundation").length,
+      inProgress: appRegistry.filter((app) => app.status === "in-progress").length,
+      ready: appRegistry.filter((app) => app.status === "ready").length,
+      planned: appRegistry.filter((app) => app.status === "planned").length
+    },
+    timestamps: {
+      latestUserLoginAt: users
+        .map((user) => user.lastLoginAt)
+        .filter(Boolean)
+        .sort((left, right) => new Date(String(right)).getTime() - new Date(String(left)).getTime())[0] ?? null,
+      latestAuditAt: auditLogs[0]?.createdAt ?? null,
+      latestSessionExpiryAt: sessions
+        .map((session) => session.expiresAt)
+        .sort((left, right) => new Date(String(right)).getTime() - new Date(String(left)).getTime())[0] ?? null
+    }
+  };
+}
+
+function buildAppRollout() {
+  return appRegistry.map((app) => ({
+    id: app.id,
+    slug: app.slug,
+    name: app.name,
+    category: appCategories.find((category) => category.id === app.categoryId)?.name ?? app.categoryId,
+    status: app.status
+  }));
+}
+
 export const adminConsoleService = {
   async getOverview(session: RequestSession) {
     const tenantId = session.tenant.id;
-
-    const [tenant, users, sessions, tenantRoles, auditLogs, policies] = await Promise.all([
-      prisma.tenant.findUnique({
-        where: { id: tenantId },
-        select: {
-          id: true,
-          name: true,
-          slug: true,
-          createdAt: true,
-          updatedAt: true
-        }
-      }),
-      prisma.user.findMany({
-        where: { tenantId },
-        orderBy: { createdAt: "desc" },
-        take: 8,
-        select: {
-          id: true,
-          fullName: true,
-          email: true,
-          role: true,
-          isActive: true,
-          lastLoginAt: true,
-          createdAt: true
-        }
-      }),
-      prisma.session.findMany({
-        where: { tenantId },
-        orderBy: { createdAt: "desc" },
-        take: 8,
-        select: {
-          id: true,
-          userId: true,
-          tokenId: true,
-          userAgent: true,
-          ipAddress: true,
-          expiresAt: true,
-          createdAt: true,
-          revokedAt: true,
-          user: {
-            select: {
-              fullName: true,
-              email: true
-            }
-          }
-        }
-      }),
-      prisma.tenantRole.findMany({
-        where: { tenantId },
-        orderBy: { createdAt: "desc" },
-        take: 8,
-        select: {
-          id: true,
-          key: true,
-          name: true,
-          isSystem: true,
-          createdAt: true,
-          _count: {
-            select: {
-              assignments: true,
-              permissions: true
-            }
-          }
-        }
-      }),
-      prisma.auditLog.findMany({
-        where: { tenantId },
-        orderBy: { createdAt: "desc" },
-        take: 8,
-        select: {
-          id: true,
-          action: true,
-          entityType: true,
-          entityId: true,
-          createdAt: true,
-          actor: {
-            select: {
-              fullName: true,
-              email: true
-            }
-          }
-        }
-      }),
-      db.tenantPolicy?.findMany ? db.tenantPolicy.findMany({
-        where: { tenantId },
-        orderBy: { updatedAt: "desc" },
-        take: 8
-      }) : Promise.resolve([])
-    ]);
+    const [tenant, users, sessions, tenantRoles, auditLogs, policies] = await fetchOverviewData(tenantId);
 
     return {
       tenant,
-      metrics: {
-        users: {
-          total: users.length,
-          active: users.filter((user) => user.isActive).length,
-          owners: users.filter((user) => user.role === "OWNER").length,
-          admins: users.filter((user) => user.role === "ADMIN").length
-        },
-        sessions: {
-          total: sessions.length,
-          active: sessions.filter((item) => !item.revokedAt && new Date(item.expiresAt) > new Date()).length,
-          revoked: sessions.filter((item) => Boolean(item.revokedAt)).length
-        },
-        roles: {
-          total: tenantRoles.length,
-          system: tenantRoles.filter((role) => role.isSystem).length,
-          custom: tenantRoles.filter((role) => !role.isSystem).length
-        },
-        auditEvents: {
-          total: auditLogs.length
-        },
-        policies: {
-          total: policies.length,
-          active: policies.filter((p: any) => p.isActive).length
-        },
-        apps: {
-          total: appRegistry.length,
-          foundation: appRegistry.filter((app) => app.status === "foundation").length,
-          inProgress: appRegistry.filter((app) => app.status === "in-progress").length,
-          ready: appRegistry.filter((app) => app.status === "ready").length,
-          planned: appRegistry.filter((app) => app.status === "planned").length
-        },
-        timestamps: {
-          latestUserLoginAt: users
-            .map((user) => user.lastLoginAt)
-            .filter(Boolean)
-            .sort((left, right) => new Date(String(right)).getTime() - new Date(String(left)).getTime())[0] ?? null,
-          latestAuditAt: auditLogs[0]?.createdAt ?? null,
-          latestSessionExpiryAt: sessions
-            .map((session) => session.expiresAt)
-            .sort((left, right) => new Date(String(right)).getTime() - new Date(String(left)).getTime())[0] ?? null
-        }
-      },
-      appRollout: appRegistry.map((app) => ({
-        id: app.id,
-        slug: app.slug,
-        name: app.name,
-        category: appCategories.find((category) => category.id === app.categoryId)?.name ?? app.categoryId,
-        status: app.status
-      })),
+      metrics: calculateMetrics(users, sessions, tenantRoles, auditLogs, policies),
+      appRollout: buildAppRollout(),
       users,
       sessions,
       roles: tenantRoles,
