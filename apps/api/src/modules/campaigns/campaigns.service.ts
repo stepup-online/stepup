@@ -528,8 +528,8 @@ export const campaignsService = {
       });
     }
 
-    for (const user of users) {
-      await db.campaignAudienceMember.upsert({
+    const upsertPromises = users.map(user =>
+      db.campaignAudienceMember.upsert({
         where: {
           campaignId_email: {
             campaignId: campaign.id,
@@ -552,8 +552,10 @@ export const campaignsService = {
           source: input.mode === "USERS" ? "USERS" : "AUTO",
           status: "READY"
         }
-      });
-    }
+      })
+    );
+
+    await db.$transaction(upsertPromises);
 
     await prisma.auditLog.create({
       data: {
