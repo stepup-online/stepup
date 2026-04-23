@@ -176,7 +176,7 @@ async function postReimbursementSettlement(session: RequestSession, request: any
   });
 }
 
-function assertValidTransition(fromStatus: string, toStatus: string) {
+export function assertValidTransition(fromStatus: string, toStatus: string) {
   const allowedTransitions: Record<string, string[]> = {
     PENDING: ["APPROVED", "FLAGGED"],
     FLAGGED: ["PENDING", "APPROVED"],
