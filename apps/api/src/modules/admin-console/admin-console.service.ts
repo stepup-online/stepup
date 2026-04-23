@@ -1,4 +1,5 @@
 import { appCategories, appRegistry } from "@stepup/app-registry";
+import { Prisma } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
 import type { RequestSession } from "../../types/fastify";
 import type {
@@ -428,7 +429,7 @@ export const adminConsoleService = {
 
   // Audit tooling
   async searchAudit(session: RequestSession, query: AuditSearchQueryInput) {
-    const where: any = { tenantId: session.tenant.id };
+    const where: Prisma.AuditLogWhereInput = { tenantId: session.tenant.id };
     if (query.action) where.action = { contains: query.action };
     if (query.entityType) where.entityType = { contains: query.entityType };
     if (query.actorId) where.actorId = query.actorId;
