@@ -2896,30 +2896,25 @@ export const deskService = {
     });
     const queue = queueResult.items;
     const targets = input.ids?.length ? queue.filter((item: any) => input.ids!.includes(item.id)).slice(0, input.limit) : queue;
-    const results: Array<{
-      ticketId: string;
-      mode?: string;
-      recipient?: string;
-      error?: string;
-    }> = [];
-
-    for (const item of targets) {
-      try {
-        const executed = await this.executeFollowUpAction(session, item.id, {
-          claimIfUnassigned: input.claimIfUnassigned
-        });
-        results.push({
-          ticketId: item.id,
-          mode: executed.mode,
-          recipient: executed.recipient
-        });
-      } catch (error) {
-        results.push({
-          ticketId: item.id,
-          error: error instanceof Error ? error.message : "Unable to execute follow-up action."
-        });
-      }
-    }
+    const results = await Promise.all(
+      targets.map(async (item: any) => {
+        try {
+          const executed = await this.executeFollowUpAction(session, item.id, {
+            claimIfUnassigned: input.claimIfUnassigned
+          });
+          return {
+            ticketId: item.id,
+            mode: executed.mode,
+            recipient: executed.recipient
+          };
+        } catch (error) {
+          return {
+            ticketId: item.id,
+            error: error instanceof Error ? error.message : "Unable to execute follow-up action."
+          };
+        }
+      })
+    );
 
     return {
       total: targets.length,
