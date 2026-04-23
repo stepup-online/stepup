@@ -36,7 +36,6 @@ export async function startWorkerRuntime() {
 
   const connection = getRedisConnection();
   if (!connection) {
-    console.log("StepUp worker idle: queue connection unavailable.");
     return;
   }
 
