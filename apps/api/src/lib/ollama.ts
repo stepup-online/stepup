@@ -155,25 +155,40 @@ export async function chatForJson<T>(
   }
 }
 
-export async function generateEmbeddings(texts: string[], options: { model?: string } = {}): Promise<number[][]> {
+export async function generateEmbeddings(texts: string[], options: { model?: string; concurrency?: number } = {}): Promise<number[][]> {
   const model = options.model ?? "nomic-embed-text";
-  const embeddings: number[][] = [];
+  const concurrency = options.concurrency ?? 10;
+  const embeddings: number[][] = new Array(texts.length);
 
-  for (const text of texts) {
-    const res = await fetch(`${getBaseUrl()}/api/embeddings`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ model, prompt: text })
-    });
+  let index = 0;
 
-    if (!res.ok) {
-      const body = await res.text().catch(() => "");
-      throw new Error(`Ollama embeddings failed (${res.status}). ${body}`);
+  const worker = async () => {
+    while (index < texts.length) {
+      const currentIndex = index++;
+      const text = texts[currentIndex];
+
+      const res = await fetch(`${getBaseUrl()}/api/embeddings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ model, prompt: text })
+      });
+
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        throw new Error(`Ollama embeddings failed (${res.status}). ${body}`);
+      }
+
+      const payload = (await res.json()) as EmbeddingResult;
+      embeddings[currentIndex] = payload.embedding;
     }
+  };
 
-    const payload = (await res.json()) as EmbeddingResult;
-    embeddings.push(payload.embedding);
-  }
+  const workers = Array.from(
+    { length: Math.min(concurrency, texts.length) },
+    () => worker()
+  );
+
+  await Promise.all(workers);
 
   return embeddings;
 }
