@@ -492,38 +492,46 @@ async function findAutoMatchTarget(
     }
   }
 
-  for (const token of searchableTokens) {
-    const invoice = isCredit
-      ? await db.invoice.findFirst({
-          where: { tenantId, invoiceNumber: token }
+  if (searchableTokens.length > 0) {
+    const invoices = isCredit
+      ? await db.invoice.findMany({
+          where: { tenantId, invoiceNumber: { in: searchableTokens } }
         })
-      : null;
-    if (invoice) {
-      return { entityType: "INVOICE", entityId: invoice.id, notes: `Auto-matched from narration token ${token}.`, confidence: 0.8 };
-    }
+      : [];
 
-    const purchaseBill = isDebit
-      ? await db.purchaseBill.findFirst({
+    const purchaseBills = isDebit
+      ? await db.purchaseBill.findMany({
           where: {
             tenantId,
-            invoiceNumber: token,
+            invoiceNumber: { in: searchableTokens },
             status: "VERIFIED",
             settledAt: null
           },
           orderBy: { createdAt: "desc" }
         })
-      : null;
-    if (purchaseBill) {
-      return { entityType: "PURCHASE_BILL", entityId: purchaseBill.id, notes: `Auto-matched from bill token ${token}.`, confidence: 0.8 };
-    }
+      : [];
 
-    const order = isDebit
-      ? await db.purchaseOrder.findFirst({
-          where: { tenantId, poNumber: token }
+    const orders = isDebit
+      ? await db.purchaseOrder.findMany({
+          where: { tenantId, poNumber: { in: searchableTokens } }
         })
-      : null;
-    if (order) {
-      return { entityType: "PURCHASE_ORDER", entityId: order.id, notes: `Auto-matched from narration token ${token}.`, confidence: 0.75 };
+      : [];
+
+    for (const token of searchableTokens) {
+      const invoice = invoices.find((i: any) => i.invoiceNumber === token);
+      if (invoice) {
+        return { entityType: "INVOICE", entityId: invoice.id, notes: `Auto-matched from narration token ${token}.`, confidence: 0.8 };
+      }
+
+      const purchaseBill = purchaseBills.find((pb: any) => pb.invoiceNumber === token);
+      if (purchaseBill) {
+        return { entityType: "PURCHASE_BILL", entityId: purchaseBill.id, notes: `Auto-matched from bill token ${token}.`, confidence: 0.8 };
+      }
+
+      const order = orders.find((o: any) => o.poNumber === token);
+      if (order) {
+        return { entityType: "PURCHASE_ORDER", entityId: order.id, notes: `Auto-matched from narration token ${token}.`, confidence: 0.75 };
+      }
     }
   }
 
