@@ -1,4 +1,5 @@
 import { z } from "zod";
+import * as crypto from "node:crypto";
 import { ollamaChat, ollamaIsAvailable } from "../../lib/ollama";
 
 type SkillDefinition = {
@@ -21,7 +22,7 @@ type ExecutionRecord = {
 const executionHistory: ExecutionRecord[] = [];
 
 function generateId() {
-  return `exec_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+  return `exec_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
 }
 
 async function generateWithSkillFallback(prompt: string): Promise<string> {
