@@ -19,6 +19,8 @@ model Tenant {
   auditLogs     AuditLog[]
   tenantRoles   TenantRole[]
   integrations  TenantIntegration[]
+  storeProducts StoreProduct[]
+  storeOrders   StoreOrder[]
 }
 
 model User {
@@ -4171,4 +4173,52 @@ model AdPayment {
   @@index([advertiserId, createdAt])
   @@index([adId, createdAt])
   @@index([status, createdAt])
+}
+
+// --- STORE APP MODULE ---
+
+model StoreProduct {
+  id          String   @id @default(cuid())
+  tenantId    String
+  name        String
+  description String?
+  price       Float
+  sku         String?
+  status      String   @default("DRAFT")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  items       StoreOrderItem[]
+
+  @@index([tenantId, status])
+}
+
+model StoreOrder {
+  id            String   @id @default(cuid())
+  tenantId      String
+  customerEmail String?
+  totalAmount   Float
+  status        String   @default("PENDING")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  tenant        Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  items         StoreOrderItem[]
+
+  @@index([tenantId, status])
+}
+
+model StoreOrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  productId   String
+  quantity    Int
+  unitPrice   Float
+
+  order       StoreOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     StoreProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([productId])
 }

@@ -1,3 +1,5 @@
+import { storeRouter } from "./modules/store/store.router";
+import { storeRouter } from "./modules/store/store.router";
 import Fastify from "fastify";
 import { env } from "./config/env";
 import { atmaRouter } from "./modules/atma/atma.router";
@@ -247,9 +249,10 @@ async function startServer() {
   await server.register(usersRouter);
   await server.register(verticalPacksRouter);
   await server.register(vaultRouter);
-  await server.register(voiceRouter);
+  await server.register(voiceRouter); await server.register(storeRouter);
   await server.register(writerRouter);
   await server.register(notebookRouter);
+  await server.register(storeRouter);
 
   try {
     await server.listen({ port: env.PORT, host: env.HOST });
