@@ -71,6 +71,14 @@ export async function surveyRouter(server: FastifyInstance) {
     return reply.send(await surveyService.listSurveys(request.session!));
   });
 
+  server.get("/api/v1/survey/templates", async (request, reply) => {
+    if (!requireSession(request, reply)) {
+      return;
+    }
+
+    return reply.send(surveyService.getSurveyTemplates());
+  });
+
   server.post("/api/v1/survey", async (request, reply) => {
     if (!requireRole(request, reply, [UserRole.OWNER, UserRole.ADMIN])) {
       return;

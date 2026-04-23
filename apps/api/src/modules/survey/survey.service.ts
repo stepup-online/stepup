@@ -292,6 +292,8 @@ function buildQuestionInsights(
 }
 
 export const surveyService = {
+  getSurveyTemplates,
+
   async listSurveys(session: RequestSession) {
     const items = await db.survey.findMany({
       where: { tenantId: session.tenant.id },
