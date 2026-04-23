@@ -48,7 +48,7 @@ export function isMinioEnabled(target?: Pick<StorageTarget, "endpoint" | "access
 async function getTenantStorageTarget(tenantId?: string): Promise<StorageTarget> {
   const integration =
     tenantId
-      ? await (prisma as any).tenantIntegration.findFirst({
+      ? await prisma.tenantIntegration.findFirst({
           where: {
             tenantId,
             provider: "MINIO",
