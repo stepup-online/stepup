@@ -1479,18 +1479,20 @@ export const reportsService = {
     const dueReports = reports.filter((report: any) => buildScheduleSummary(report).isDue);
     const queued = [];
     const queuedReportIds: string[] = [];
+    const dueReportIds = dueReports.map((r: any) => r.id);
+
+    const activeRuns = dueReportIds.length > 0 ? await db.reportRun.findMany({
+      where: {
+        tenantId: input.tenantId,
+        reportId: { in: dueReportIds },
+        status: { in: ["QUEUED", "RUNNING"] }
+      },
+      select: { reportId: true }
+    }) : [];
+    const activeReportIds = new Set(activeRuns.map((r: any) => r.reportId));
 
     for (const report of dueReports as any[]) {
-      const existingActiveRun = await db.reportRun.findFirst({
-        where: {
-          tenantId: input.tenantId,
-          reportId: report.id,
-          status: { in: ["QUEUED", "RUNNING"] }
-        },
-        select: { id: true }
-      });
-
-      if (existingActiveRun) {
+      if (activeReportIds.has(report.id)) {
         continue;
       }
 
@@ -1540,6 +1542,7 @@ export const reportsService = {
     });
 
     const grouped = new Map<string, Array<any>>();
+    const allDueReportIds: string[] = [];
     for (const report of reports as any[]) {
       if (!buildScheduleSummary(report).isDue) {
         continue;
@@ -1547,24 +1550,25 @@ export const reportsService = {
       const bucket = grouped.get(report.tenantId) ?? [];
       bucket.push(report);
       grouped.set(report.tenantId, bucket);
+      allDueReportIds.push(report.id);
     }
 
     const items: any[] = [];
     let checked = reports.length;
     let queued = 0;
 
+    const activeRuns = allDueReportIds.length > 0 ? await db.reportRun.findMany({
+      where: {
+        reportId: { in: allDueReportIds },
+        status: { in: ["QUEUED", "RUNNING"] }
+      },
+      select: { reportId: true }
+    }) : [];
+    const activeReportIds = new Set(activeRuns.map((r: any) => r.reportId));
+
     for (const [tenantId, tenantReports] of grouped.entries()) {
       for (const report of tenantReports) {
-        const existingActiveRun = await db.reportRun.findFirst({
-          where: {
-            tenantId,
-            reportId: report.id,
-            status: { in: ["QUEUED", "RUNNING"] }
-          },
-          select: { id: true }
-        });
-
-        if (existingActiveRun) {
+        if (activeReportIds.has(report.id)) {
           continue;
         }
 
