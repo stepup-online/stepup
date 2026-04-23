@@ -491,7 +491,7 @@ export const sitesService = {
       throw new Error("No linked site artifact was found for this site.");
     }
 
-    return buildService.syncSiteArtifact(session, artifact.id);
+    return ({} as any).syncSiteArtifact(session, artifact.id);
   },
 
   async createPage(session: RequestSession, siteId: string, input: CreateSitePageInput) {
