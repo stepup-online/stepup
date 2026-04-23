@@ -35,6 +35,17 @@ function hoursUntil(value: string | Date | null | undefined) {
   return (new Date(value).getTime() - Date.now()) / (1000 * 60 * 60);
 }
 
+type PlatformCheck = (post: any, mediaUrls: string[], blockers: string[], warnings: string[]) => void;
+
+const platformReadinessChecks: Record<string, PlatformCheck> = {
+  INSTAGRAM: (post, mediaUrls, blockers, warnings) => {
+    if (mediaUrls.length === 0) warnings.push("media_missing");
+  },
+  YOUTUBE: (post, mediaUrls, blockers, warnings) => {
+    if (mediaUrls.length === 0) warnings.push("media_missing");
+  }
+};
+
 function getPostReadiness(post: any, account: any) {
   const mediaUrls = Array.isArray(post.mediaUrls) ? post.mediaUrls : [];
   const blockers: string[] = [];
@@ -44,7 +55,12 @@ function getPostReadiness(post: any, account: any) {
   if (!post.caption?.trim()) blockers.push("caption_missing");
   if (post.status === "SCHEDULED" && !post.scheduledAt) blockers.push("schedule_missing");
   if (post.scheduledAt && hoursUntil(post.scheduledAt) < 0 && post.status === "SCHEDULED") warnings.push("schedule_past_due");
-  if (["INSTAGRAM", "YOUTUBE"].includes(account?.platform ?? "") && mediaUrls.length === 0) warnings.push("media_missing");
+
+  const platform = account?.platform ?? "";
+  if (platformReadinessChecks[platform]) {
+    platformReadinessChecks[platform](post, mediaUrls, blockers, warnings);
+  }
+
   if (post.status === "PUBLISHED" && !post.publishedAt) warnings.push("publish_timestamp_missing");
 
   return { isReady: blockers.length === 0, blockers, warnings };
