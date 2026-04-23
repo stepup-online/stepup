@@ -235,11 +235,16 @@ async function buildPageMetrics(page: any) {
   };
 }
 
-async function syncCheckoutControlState(
-  page: any,
-  input: { providerLastSyncedAt?: Date | null; lastCollectionFollowUpAt?: Date | null } = {}
-) {
+async function fetchCheckoutControlState(page: any) {
   const metrics = await buildPageMetrics(page);
+  return { page, metrics };
+}
+
+function diffCheckoutControlState(
+  state: { page: any; metrics: any },
+  input: { providerLastSyncedAt?: Date | null; lastCollectionFollowUpAt?: Date | null }
+) {
+  const { page, metrics } = state;
   const reconciliation = buildCheckoutReconciliationAssessment({
     status: metrics.status,
     paymentProvider: metrics.paymentProvider,
@@ -259,16 +264,29 @@ async function syncCheckoutControlState(
     lastCollectionFollowUpAt: input.lastCollectionFollowUpAt ?? page.lastCollectionFollowUpAt
   });
 
+  return {
+    reconciliationStatus: reconciliation.status,
+    collectionFollowUpStage: followUp.stage,
+    nextCollectionFollowUpAt: followUp.nextFollowUpAt,
+    ...(input.providerLastSyncedAt !== undefined ? { providerLastSyncedAt: input.providerLastSyncedAt } : {}),
+    ...(input.lastCollectionFollowUpAt !== undefined ? { lastCollectionFollowUpAt: input.lastCollectionFollowUpAt } : {})
+  };
+}
+
+async function updateCheckoutControlState(pageId: string, diff: any) {
   return db.checkoutPage.update({
-    where: { id: page.id },
-    data: {
-      reconciliationStatus: reconciliation.status,
-      collectionFollowUpStage: followUp.stage,
-      nextCollectionFollowUpAt: followUp.nextFollowUpAt,
-      ...(input.providerLastSyncedAt !== undefined ? { providerLastSyncedAt: input.providerLastSyncedAt } : {}),
-      ...(input.lastCollectionFollowUpAt !== undefined ? { lastCollectionFollowUpAt: input.lastCollectionFollowUpAt } : {})
-    }
+    where: { id: pageId },
+    data: diff
   });
+}
+
+async function syncCheckoutControlState(
+  page: any,
+  input: { providerLastSyncedAt?: Date | null; lastCollectionFollowUpAt?: Date | null } = {}
+) {
+  const state = await fetchCheckoutControlState(page);
+  const diff = diffCheckoutControlState(state, input);
+  return updateCheckoutControlState(page.id, diff);
 }
 
 type CheckoutReadiness = {
