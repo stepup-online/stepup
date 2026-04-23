@@ -38,7 +38,7 @@ function requireAdminPassword(request: FastifyRequest, reply: FastifyReply) {
   return true;
 }
 
-export async function advertiserRouter(server: FastifyInstance) {
+async function advertiserAuthRoutes(server: FastifyInstance) {
   server.post("/api/v1/advertiser/register", async (request, reply) => {
     const parsed = advertiserRegisterSchema.safeParse(request.body);
 
@@ -86,7 +86,9 @@ export async function advertiserRouter(server: FastifyInstance) {
       });
     }
   });
+}
 
+async function advertiserAdRoutes(server: FastifyInstance) {
   server.post("/api/v1/advertiser/ads", async (request, reply) => {
     const advertiser = await requireAdvertiser(request, reply);
 
@@ -240,44 +242,6 @@ export async function advertiserRouter(server: FastifyInstance) {
     }
   });
 
-  server.get("/api/v1/ads/active", async (_request, reply) => {
-    return reply.send(await advertiserService.getActiveAd());
-  });
-
-  server.post("/api/v1/ads/:id/impression", async (request, reply) => {
-    const parsed = trackAdEventSchema.safeParse(request.body ?? {});
-
-    if (!parsed.success) {
-      return invalidPayload(reply, "Invalid impression payload.", parsed.error.flatten().fieldErrors);
-    }
-
-    try {
-      return reply.send(
-        await advertiserService.trackImpression(String((request.params as { id: string }).id), parsed.data)
-      );
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Unable to track impression.";
-      return reply.code(message === "Ad not found." ? 404 : 409).send({ message });
-    }
-  });
-
-  server.post("/api/v1/ads/:id/click", async (request, reply) => {
-    const parsed = trackAdEventSchema.safeParse(request.body ?? {});
-
-    if (!parsed.success) {
-      return invalidPayload(reply, "Invalid click payload.", parsed.error.flatten().fieldErrors);
-    }
-
-    try {
-      return reply.send(
-        await advertiserService.trackClick(String((request.params as { id: string }).id), parsed.data)
-      );
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Unable to track click.";
-      return reply.code(message === "Ad not found." ? 404 : 409).send({ message });
-    }
-  });
-
   server.get("/api/v1/advertiser/analytics", async (request, reply) => {
     const advertiser = await requireAdvertiser(request, reply);
     if (!advertiser) return;
@@ -323,7 +287,49 @@ export async function advertiserRouter(server: FastifyInstance) {
       return reply.code(message === "Ad not found." ? 404 : 409).send({ message });
     }
   });
+}
 
+async function publicAdRoutes(server: FastifyInstance) {
+  server.get("/api/v1/ads/active", async (_request, reply) => {
+    return reply.send(await advertiserService.getActiveAd());
+  });
+
+  server.post("/api/v1/ads/:id/impression", async (request, reply) => {
+    const parsed = trackAdEventSchema.safeParse(request.body ?? {});
+
+    if (!parsed.success) {
+      return invalidPayload(reply, "Invalid impression payload.", parsed.error.flatten().fieldErrors);
+    }
+
+    try {
+      return reply.send(
+        await advertiserService.trackImpression(String((request.params as { id: string }).id), parsed.data)
+      );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unable to track impression.";
+      return reply.code(message === "Ad not found." ? 404 : 409).send({ message });
+    }
+  });
+
+  server.post("/api/v1/ads/:id/click", async (request, reply) => {
+    const parsed = trackAdEventSchema.safeParse(request.body ?? {});
+
+    if (!parsed.success) {
+      return invalidPayload(reply, "Invalid click payload.", parsed.error.flatten().fieldErrors);
+    }
+
+    try {
+      return reply.send(
+        await advertiserService.trackClick(String((request.params as { id: string }).id), parsed.data)
+      );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unable to track click.";
+      return reply.code(message === "Ad not found." ? 404 : 409).send({ message });
+    }
+  });
+}
+
+async function adminAdRoutes(server: FastifyInstance) {
   server.get("/api/v1/admin/ads", async (request, reply) => {
     if (!requireAdminPassword(request, reply)) {
       return;
@@ -355,4 +361,11 @@ export async function advertiserRouter(server: FastifyInstance) {
       return reply.code(message === "Ad not found." ? 404 : 409).send({ message });
     }
   });
+}
+
+export async function advertiserRouter(server: FastifyInstance) {
+  await server.register(advertiserAuthRoutes);
+  await server.register(advertiserAdRoutes);
+  await server.register(publicAdRoutes);
+  await server.register(adminAdRoutes);
 }
