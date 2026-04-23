@@ -207,8 +207,8 @@ export const permissionsService = {
   },
 
   async ensurePermissionCatalog() {
-    for (const permission of systemPermissions) {
-      await db.permissionDefinition.upsert({
+    const operations = systemPermissions.map((permission) =>
+      db.permissionDefinition.upsert({
         where: { key: permission.key },
         update: {
           name: permission.name,
@@ -221,8 +221,9 @@ export const permissionsService = {
           description: permission.description,
           isSystem: true
         }
-      });
-    }
+      })
+    );
+    await db.$transaction(operations);
   },
 
   async ensureTenantRoles(tenantId: string, actorId: string) {
