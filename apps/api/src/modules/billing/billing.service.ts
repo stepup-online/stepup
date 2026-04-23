@@ -1159,13 +1159,23 @@ export const billingService = {
       this.listDunningQueue(session)
     ]);
 
+    const planIds = plans.items.map((plan: any) => plan.id);
+    const allSubscriptions = await db.billingSubscription.findMany({
+      where: {
+        tenantId: session.tenant.id,
+        billingPlanId: { in: planIds }
+      },
+      orderBy: { updatedAt: "desc" }
+    });
+
     const subscriptionsByPlanId = new Map<string, any[]>();
-    await Promise.all(
-      plans.items.map(async (plan: any) => {
-        const subscriptions = await this.listSubscriptions(session, plan.id);
-        subscriptionsByPlanId.set(plan.id, subscriptions);
-      })
-    );
+    for (const id of planIds) {
+      subscriptionsByPlanId.set(id, []);
+    }
+    for (const sub of allSubscriptions) {
+      const planId = sub.billingPlanId;
+      subscriptionsByPlanId.get(planId)!.push(sub);
+    }
 
     if (query.format === "json") {
       return {
