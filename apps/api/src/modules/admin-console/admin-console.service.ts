@@ -1,4 +1,5 @@
 import { appCategories, appRegistry } from "@stepup/app-registry";
+import { Prisma } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
 import type { RequestSession } from "../../types/fastify";
 import type {
@@ -9,24 +10,8 @@ import type {
   UpdatePolicyInput
 } from "./admin-console.schema";
 
-const db = prisma as any;
 
-/* Missing Prisma models — add to schema.prisma before running migrations:
-model TenantPolicy {
-  id          String   @id @default(cuid())
-  tenantId    String
-  key         String
-  name        String
-  type        String
-  configJson  Json?
-  isActive    Boolean  @default(true)
-  createdBy   String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  @@unique([tenantId, key])
-  @@index([tenantId, type])
-}
-*/
+
 
 function stringifyExportValue(value: unknown) {
   if (value === null || value === undefined) return "";
@@ -133,11 +118,11 @@ export const adminConsoleService = {
           }
         }
       }),
-      db.tenantPolicy?.findMany ? db.tenantPolicy.findMany({
+      prisma.tenantPolicy.findMany({
         where: { tenantId },
         orderBy: { updatedAt: "desc" },
         take: 8
-      }) : Promise.resolve([])
+      })
     ]);
 
     return {
@@ -164,7 +149,7 @@ export const adminConsoleService = {
         },
         policies: {
           total: policies.length,
-          active: policies.filter((p: any) => p.isActive).length
+          active: policies.filter((p) => p.isActive).length
         },
         apps: {
           total: appRegistry.length,
@@ -231,7 +216,7 @@ export const adminConsoleService = {
     }
 
     const rows = [
-      ...report.users.map((user: any) => ({
+      ...report.users.map((user) => ({
         section: "user",
         name: user.fullName,
         email: user.email,
@@ -239,7 +224,7 @@ export const adminConsoleService = {
         active: user.isActive,
         lastLoginAt: user.lastLoginAt ?? ""
       })),
-      ...report.sessions.map((sessionItem: any) => ({
+      ...report.sessions.map((sessionItem) => ({
         section: "session",
         name: sessionItem.user.fullName,
         email: sessionItem.user.email,
@@ -251,7 +236,7 @@ export const adminConsoleService = {
         expiresAt: sessionItem.expiresAt,
         revokedAt: sessionItem.revokedAt ?? ""
       })),
-      ...report.appRollout.map((app: any) => ({
+      ...report.appRollout.map((app) => ({
         section: "app",
         name: app.name,
         email: "",
@@ -336,25 +321,25 @@ export const adminConsoleService = {
 
   // Policies
   async listPolicies(session: RequestSession) {
-    return db.tenantPolicy.findMany({
+    return prisma.tenantPolicy.findMany({
       where: { tenantId: session.tenant.id },
       orderBy: [{ isActive: "desc" }, { updatedAt: "desc" }]
     });
   },
 
   async createPolicy(session: RequestSession, input: CreatePolicyInput) {
-    const existing = await db.tenantPolicy.findFirst({
+    const existing = await prisma.tenantPolicy.findFirst({
       where: { tenantId: session.tenant.id, key: input.key }
     });
     if (existing) throw new Error("A policy with this key already exists.");
 
-    const created = await db.tenantPolicy.create({
+    const created = await prisma.tenantPolicy.create({
       data: {
         tenantId: session.tenant.id,
         key: input.key,
         name: input.name,
         type: input.type,
-        configJson: input.configJson ?? {},
+        configJson: input.configJson ? input.configJson as Prisma.InputJsonValue : Prisma.JsonNull,
         isActive: input.isActive,
         createdBy: session.user.id
       }
@@ -375,17 +360,17 @@ export const adminConsoleService = {
   },
 
   async updatePolicy(session: RequestSession, policyId: string, input: UpdatePolicyInput) {
-    const existing = await db.tenantPolicy.findFirst({
+    const existing = await prisma.tenantPolicy.findFirst({
       where: { id: policyId, tenantId: session.tenant.id }
     });
     if (!existing) throw new Error("Policy not found.");
 
-    const updated = await db.tenantPolicy.update({
+    const updated = await prisma.tenantPolicy.update({
       where: { id: existing.id },
       data: {
         name: input.name ?? existing.name,
         type: input.type ?? existing.type,
-        configJson: input.configJson ?? existing.configJson,
+        configJson: input.configJson ? input.configJson as Prisma.InputJsonValue : existing.configJson ? existing.configJson as Prisma.InputJsonValue : Prisma.JsonNull,
         isActive: input.isActive ?? existing.isActive
       }
     });
@@ -405,12 +390,12 @@ export const adminConsoleService = {
   },
 
   async deletePolicy(session: RequestSession, policyId: string) {
-    const existing = await db.tenantPolicy.findFirst({
+    const existing = await prisma.tenantPolicy.findFirst({
       where: { id: policyId, tenantId: session.tenant.id }
     });
     if (!existing) throw new Error("Policy not found.");
 
-    await db.tenantPolicy.delete({ where: { id: existing.id } });
+    await prisma.tenantPolicy.delete({ where: { id: existing.id } });
 
     await prisma.auditLog.create({
       data: {
@@ -428,7 +413,7 @@ export const adminConsoleService = {
 
   // Audit tooling
   async searchAudit(session: RequestSession, query: AuditSearchQueryInput) {
-    const where: any = { tenantId: session.tenant.id };
+    const where: Prisma.AuditLogWhereInput = { tenantId: session.tenant.id };
     if (query.action) where.action = { contains: query.action };
     if (query.entityType) where.entityType = { contains: query.entityType };
     if (query.actorId) where.actorId = query.actorId;
@@ -471,7 +456,7 @@ export const adminConsoleService = {
       prisma.session.count({ where: { tenantId, revokedAt: null, expiresAt: { gt: now } } }),
       prisma.auditLog.count({ where: { tenantId, createdAt: { gte: new Date(Date.now() - 24 * 60 * 60 * 1000) } } }),
       prisma.tenantRole.count({ where: { tenantId } }),
-      db.tenantIntegration?.count ? db.tenantIntegration.count({ where: { tenantId } }) : Promise.resolve(0)
+      prisma.tenantIntegration.count({ where: { tenantId } })
     ]);
 
     const checks = [

@@ -18,6 +18,7 @@ model Tenant {
   sessions      Session[]
   auditLogs     AuditLog[]
   tenantRoles   TenantRole[]
+  policies      TenantPolicy[]
   integrations  TenantIntegration[]
 }
 
@@ -4171,4 +4172,22 @@ model AdPayment {
   @@index([advertiserId, createdAt])
   @@index([adId, createdAt])
   @@index([status, createdAt])
+}
+
+model TenantPolicy {
+  id          String   @id @default(cuid())
+  tenantId    String
+  key         String
+  name        String
+  type        String
+  configJson  Json?
+  isActive    Boolean  @default(true)
+  createdBy   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, key])
+  @@index([tenantId, type])
 }
