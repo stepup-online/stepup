@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { DeskChannel, DeskPriority, DeskTicketStatus } from "@prisma/client";
 import nodemailer from "nodemailer";
+import escapeHtml from "escape-html";
 import { prisma } from "../../lib/prisma";
 import { env } from "../../config/env";
 import { emitTenantSocketEvent } from "../../lib/socket";
@@ -4486,7 +4487,7 @@ export const deskService = {
         toAddresses: [{ email: recipientEmail }],
         ccAddresses: ccEmails.length ? ccEmails.map((email) => ({ email })) : null,
         bodyText,
-        bodyHtml: `<pre>${bodyText.replace(/[&<>]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[character] ?? character))}</pre>`,
+        bodyHtml: `<pre>${escapeHtml(bodyText)}</pre>`,
         folder: input.sendNow ? "SENT" : "DRAFT",
         sendStatus: input.sendNow ? "QUEUED" : "DRAFT",
         queuedAt: input.sendNow ? new Date() : null,
