@@ -759,6 +759,65 @@ export async function handleFlowJob(job: Job<RecordLike>) {
   }
 }
 
+export async function handleCampaignDelivery(job: Job<RecordLike>) {
+  const data = asRecord(job.data);
+  const deliveryId = pickString(data, ["deliveryId"]);
+  const tenantId = pickString(data, ["tenantId"]);
+  const db = prisma as any;
+
+  if (!deliveryId || !tenantId) {
+    throw new Error("Invalid campaign delivery job payload.");
+  }
+
+  const delivery = await db.campaignDelivery.findFirst({
+    where: { id: deliveryId, tenantId },
+    include: { message: true, audienceMember: true }
+  });
+
+  if (!delivery) {
+    throw new Error("Campaign delivery record not found.");
+  }
+
+  try {
+    let childQueue;
+    let childJobId;
+    if (delivery.channel === "EMAIL") {
+      const subject = pickString(delivery.metadataJson, ["previewSubject"], delivery.message?.subject || "");
+      childJobId = await queueChildJob(queueNames.email, "campaign.email", {
+        to: delivery.audienceMember.email,
+        subject,
+        body: delivery.message?.body || ""
+      });
+      childQueue = queueNames.email;
+    } else if (delivery.channel === "SMS" || delivery.channel === "WHATSAPP") {
+      childJobId = await queueChildJob(queueNames.sms, "campaign.sms", {
+        to: pickString(delivery.audienceMember, ["phone", "phoneNumber", "mobile"], delivery.audienceMember.email),
+        message: delivery.message?.body || ""
+      });
+      childQueue = queueNames.sms;
+    }
+
+    await db.campaignDelivery.update({
+      where: { id: delivery.id },
+      data: {
+        status: "DELIVERED",
+        deliveredAt: new Date()
+      }
+    });
+
+    return { status: "delivered", deliveryId, childQueue, childJobId };
+  } catch (error) {
+    await db.campaignDelivery.update({
+      where: { id: delivery.id },
+      data: {
+        status: "FAILED",
+        error: error instanceof Error ? error.message : "Unknown delivery error"
+      }
+    });
+    throw error;
+  }
+}
+
 export async function shutdownWorkerHandlers() {
   await closeChildQueues();
   await prisma.$disconnect();

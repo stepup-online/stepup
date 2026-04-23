@@ -1,3 +1,5 @@
+
+import { enqueueJob, queueNames } from "../../lib/queue";
 import { randomUUID } from "node:crypto";
 import { prisma } from "../../lib/prisma";
 import type { RequestSession } from "../../types/fastify";
@@ -597,7 +599,7 @@ export const campaignsService = {
 
     for (const audienceMember of campaign.audienceMembers) {
       for (const message of campaign.messages) {
-        await db.campaignDelivery.upsert({
+        const delivery = await db.campaignDelivery.upsert({
           where: {
             campaignMessageId_audienceMemberId: {
               campaignMessageId: message.id,
@@ -629,6 +631,17 @@ export const campaignsService = {
             }
           }
         });
+
+        if (!input.markSent) {
+          await enqueueJob(queueNames.campaigns, "campaign.deliver", {
+            tenantId: session.tenant.id,
+            campaignId: campaign.id,
+            deliveryId: delivery.id,
+            messageId: message.id,
+            audienceMemberId: audienceMember.id,
+            channel: message.channel
+          });
+        }
       }
     }
 

@@ -12,7 +12,8 @@ export const queueNames = {
   flow: "flow",
   agentTasks: "agent-tasks",
   skillsExecution: "skills-execution",
-  workflows: "workflows"
+  workflows: "workflows",
+  campaigns: "campaigns"
 } as const;
 
 type QueueName = (typeof queueNames)[keyof typeof queueNames];
