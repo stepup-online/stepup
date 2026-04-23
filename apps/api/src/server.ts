@@ -100,7 +100,7 @@ const server = Fastify({
   requestIdHeader: "x-request-id"
 });
 
-async function startServer() {
+function configureMiddleware() {
   server.removeContentTypeParser("application/json");
   server.addContentTypeParser(
     "application/json",
@@ -117,10 +117,9 @@ async function startServer() {
       }
     }
   );
+}
 
-  await registerSecurity(server);
-  await registerOpenApi(server);
-  await registerAuth(server);
+function registerHandlers() {
   server.setErrorHandler((error, request, reply) => {
     request.log.error(
       {
@@ -154,15 +153,20 @@ async function startServer() {
       requestId: request.id
     });
   });
+
   server.setNotFoundHandler((request, reply) =>
     reply.code(404).send({
       message: `Route not found: ${request.method} ${request.url}`,
       requestId: request.id
     })
   );
+
   server.addHook("onClose", async () => {
     await closeQueueResources();
   });
+}
+
+async function registerRoutes() {
   await server.register(agentsRouter);
   await server.register(skillsRouter);
   await server.register(adminConsoleRouter);
@@ -250,6 +254,17 @@ async function startServer() {
   await server.register(voiceRouter);
   await server.register(writerRouter);
   await server.register(notebookRouter);
+}
+
+async function startServer() {
+  configureMiddleware();
+  registerHandlers();
+
+  await registerSecurity(server);
+  await registerOpenApi(server);
+  await registerAuth(server);
+
+  await registerRoutes();
 
   try {
     await server.listen({ port: env.PORT, host: env.HOST });
