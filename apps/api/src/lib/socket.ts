@@ -3,8 +3,6 @@ import { Server as SocketIOServer } from "socket.io";
 import { authService } from "../modules/auth/auth.service";
 import { prisma } from "./prisma";
 
-const db = prisma as any;
-
 let io: SocketIOServer | null = null;
 const onlineUsers = new Map<string, Set<string>>();
 
@@ -77,7 +75,7 @@ export function initializeSocket(server: HttpServer, origins: string[]) {
         return;
       }
 
-      const room = await db.chatRoomEntity.findFirst({
+      const room = await prisma.chatRoomEntity.findFirst({
         where: {
           id: roomId,
           tenantId: session.tenant.id
