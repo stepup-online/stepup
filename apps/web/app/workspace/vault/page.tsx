@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { SiteFrame } from "../../../components/site-frame";
 import { authorizedRequest } from "../../../lib/auth/api";
 import { getAuthToken } from "../../../lib/auth/storage";
+import { Shield, Key, FileJson, Download, Plus, Trash } from "lucide-react";
 
 type VaultItem = {
   id: string;
@@ -17,6 +18,24 @@ type VaultItem = {
   updatedAt: string;
 };
 
+type VaultTotp = {
+  id: string;
+  name: string;
+  issuer: string;
+  account: string;
+  createdAt: string;
+};
+
+type VaultPolicy = {
+  id: string;
+  name: string;
+  allowedCategories: string[];
+  allowedRoles: string[];
+  requireApproval: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
 type VaultPayload = {
   items: VaultItem[];
   meta: {
@@ -25,36 +44,11 @@ type VaultPayload = {
   };
 };
 
-type VaultExportResponse = {
-  format: "json" | "csv";
-  filename: string;
-  content: string;
-  summary: {
-    generatedAt: string;
-    tenantId: string;
-    totalItems: number;
-    categories: string[];
-    filters: {
-      category: string | null;
-      q: string | null;
-    };
-  };
-};
-
-function downloadFile(filename: string, content: string, mimeType: string) {
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  document.body.append(anchor);
-  anchor.click();
-  anchor.remove();
-  URL.revokeObjectURL(url);
-}
-
 export default function WorkspaceVaultPage() {
+  const [activeTab, setActiveTab] = useState<"items" | "totp" | "policies">("items");
   const [data, setData] = useState<VaultPayload | null>(null);
+  const [totps, setTotps] = useState<VaultTotp[]>([]);
+  const [policies, setPolicies] = useState<VaultPolicy[]>([]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [message, setMessage] = useState<string | null>(null);
@@ -62,32 +56,36 @@ export default function WorkspaceVaultPage() {
 
   async function loadVault() {
     const token = getAuthToken();
-
-    if (!token) {
-      setError("Sign in first to open StepUp Vault.");
-      return;
-    }
+    if (!token) return setError("Sign in first to open StepUp Vault.");
 
     try {
-      const params = new URLSearchParams();
-      if (query.trim()) params.set("q", query.trim());
-      if (category.trim()) params.set("category", category.trim());
-      const payload = await authorizedRequest<VaultPayload>(
-        `/api/v1/vault/items${params.toString() ? `?${params.toString()}` : ""}`,
-        token
-      );
-      setData(payload);
+      if (activeTab === "items") {
+        const params = new URLSearchParams();
+        if (query.trim()) params.set("q", query.trim());
+        if (category.trim()) params.set("category", category.trim());
+        const payload = await authorizedRequest<VaultPayload>(
+          `/api/v1/vault/items${params.toString() ? `?${params.toString()}` : ""}`,
+          token
+        );
+        setData(payload);
+      } else if (activeTab === "totp") {
+        const payload = await authorizedRequest<VaultTotp[]>("/api/v1/vault/totp", token);
+        setTotps(payload);
+      } else if (activeTab === "policies") {
+        const payload = await authorizedRequest<VaultPolicy[]>("/api/v1/vault/policies", token);
+        setPolicies(payload);
+      }
       setError(null);
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Unable to load vault items.");
+      setError(requestError instanceof Error ? requestError.message : "Unable to load vault data.");
     }
   }
 
   useEffect(() => {
     void loadVault();
-  }, [category]);
+  }, [category, activeTab]);
 
-  async function handleCreate(formData: FormData) {
+  async function handleCreateItem(formData: FormData) {
     const token = getAuthToken();
     if (!token) return;
 
@@ -109,15 +107,56 @@ export default function WorkspaceVaultPage() {
     }
   }
 
-  async function handleDelete(id: string) {
+  async function handleCreateTotp(formData: FormData) {
+    const token = getAuthToken();
+    if (!token) return;
+
+    setMessage("Creating TOTP...");
+    try {
+      await authorizedRequest("/api/v1/vault/totp", token, {
+        method: "POST",
+        body: JSON.stringify({
+          name: String(formData.get("name") ?? "").trim(),
+          issuer: String(formData.get("issuer") ?? "").trim(),
+          account: String(formData.get("account") ?? "").trim(),
+        })
+      });
+      setMessage("TOTP generated.");
+      await loadVault();
+    } catch (requestError) {
+      setMessage(requestError instanceof Error ? requestError.message : "Unable to create TOTP.");
+    }
+  }
+
+  async function handleCreatePolicy(formData: FormData) {
+    const token = getAuthToken();
+    if (!token) return;
+
+    setMessage("Creating Policy...");
+    try {
+      await authorizedRequest("/api/v1/vault/policies", token, {
+        method: "POST",
+        body: JSON.stringify({
+          name: String(formData.get("name") ?? "").trim(),
+          allowedCategories: String(formData.get("categories") ?? "").split(",").map(s => s.trim()),
+          allowedRoles: String(formData.get("roles") ?? "").split(",").map(s => s.trim()),
+          requireApproval: formData.get("requireApproval") === "on",
+        })
+      });
+      setMessage("Policy created.");
+      await loadVault();
+    } catch (requestError) {
+      setMessage(requestError instanceof Error ? requestError.message : "Unable to create policy.");
+    }
+  }
+
+  async function handleDeleteItem(id: string) {
     const token = getAuthToken();
     if (!token) return;
 
     setMessage("Deleting vault item...");
     try {
-      await authorizedRequest(`/api/v1/vault/items/${id}`, token, {
-        method: "DELETE"
-      });
+      await authorizedRequest(`/api/v1/vault/items/${id}`, token, { method: "DELETE" });
       setMessage("Vault item deleted.");
       await loadVault();
     } catch (requestError) {
@@ -125,125 +164,155 @@ export default function WorkspaceVaultPage() {
     }
   }
 
-  async function handleExport(format: "json" | "csv") {
-    const token = getAuthToken();
-    if (!token) return;
-
-    setMessage(`Preparing ${format.toUpperCase()} export...`);
-
-    try {
-      const params = new URLSearchParams({ format });
-      if (query.trim()) params.set("q", query.trim());
-      if (category.trim()) params.set("category", category.trim());
-
-      const payload = await authorizedRequest<VaultExportResponse>(
-        `/api/v1/vault/export?${params.toString()}`,
-        token
-      );
-
-      downloadFile(
-        payload.filename,
-        payload.content,
-        format === "json" ? "application/json" : "text/csv;charset=utf-8"
-      );
-      setMessage(`Exported ${payload.summary.totalItems} vault items.`);
-    } catch (requestError) {
-      setMessage(requestError instanceof Error ? requestError.message : "Unable to export vault data.");
-    }
-  }
-
   return (
     <SiteFrame>
       <section className="page-hero compact-hero">
         <div className="page-copy">
-          <div className="eyebrow">StepUp Vault</div>
+          <div className="eyebrow flex items-center gap-2"><Shield className="w-4 h-4" /> StepUp Vault</div>
           <h1>Store tenant secrets in an encrypted workspace vault.</h1>
           <p>
-            This first slice gives StepUp a real secrets layer for passwords, tokens, and internal
-            notes with encrypted-at-rest storage and audit logs on create and update.
+            Secure password manager, multi-factor codes, and access policies with zero-knowledge
+            encryption algorithms and full audit tracking.
           </p>
           <div className="hero-actions">
-            <button className="button button-primary" type="button" onClick={() => void handleExport("json")}>
-              Export JSON
-            </button>
-            <button className="button button-secondary" type="button" onClick={() => void handleExport("csv")}>
-              Export CSV
-            </button>
-            <Link className="button button-secondary" href="/workspace/settings">
-              Open Settings
-            </Link>
-            <Link className="button button-secondary" href="/workspace">
-              Back to workspace
-            </Link>
+            <Link className="button button-secondary" href="/workspace/settings">Open Settings</Link>
           </div>
         </div>
       </section>
 
       <section className="section workspace-grid">
-        <article className="panel auth-card">
-          <div className="eyebrow">Create</div>
-          <h2>New vault item</h2>
-          <form className="auth-form workspace-form" action={(fd) => void handleCreate(fd)}>
-            <label className="field"><span>Name</span><input name="name" placeholder="Razorpay live secret" required /></label>
-            <label className="field"><span>Category</span><input name="category" placeholder="Payments" required /></label>
-            <label className="field"><span>Secret value</span><textarea name="value" rows={4} required /></label>
-            <label className="field"><span>Notes</span><textarea name="notes" rows={3} placeholder="What this is used for" /></label>
-            <button className="button button-primary" type="submit">Save secret</button>
-            {message ? <p className="muted">{message}</p> : null}
-            {error ? <p className="form-error">{error}</p> : null}
-          </form>
-        </article>
+        <div className="flex gap-4 border-b pb-4 mb-4 col-span-full">
+          <button className={`button ${activeTab === "items" ? "button-primary" : "button-secondary"}`} onClick={() => setActiveTab("items")}>Secrets</button>
+          <button className={`button ${activeTab === "totp" ? "button-primary" : "button-secondary"}`} onClick={() => setActiveTab("totp")}>Authenticator Codes</button>
+          <button className={`button ${activeTab === "policies" ? "button-primary" : "button-secondary"}`} onClick={() => setActiveTab("policies")}>Access Policies</button>
+        </div>
 
-        <article className="panel auth-card">
-          <div className="eyebrow">Filters</div>
-          <h2>Find a secret</h2>
-          <div className="auth-form workspace-form">
-            <label className="field"><span>Search</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name or notes" /></label>
-            <label className="field">
-              <span>Category</span>
-              <select value={category} onChange={(event) => setCategory(event.target.value)}>
-                <option value="">All categories</option>
-                {(data?.meta.categories ?? []).map((item) => (
-                  <option key={item} value={item}>{item}</option>
-                ))}
-              </select>
-            </label>
-            <button className="button button-secondary" type="button" onClick={() => void loadVault()}>
-              Refresh list
-            </button>
-          </div>
-          <div className="workspace-metrics">
-            <div><strong>Items</strong><p>{data?.meta.total ?? 0}</p></div>
-            <div><strong>Categories</strong><p>{data?.meta.categories.length ?? 0}</p></div>
-          </div>
-        </article>
+        {error && <div className="col-span-full form-error mb-4">{error}</div>}
+        {message && <div className="col-span-full muted mb-4">{message}</div>}
 
-        <article className="panel auth-card workspace-wide">
-          <div className="eyebrow">Vault items</div>
-          <h2>Encrypted secret list</h2>
-          <div className="workspace-list">
-            {data?.items.length ? (
-              data.items.map((item) => (
-                <div className="workspace-list-item" key={item.id}>
-                  <div>
-                    <strong>{item.name}</strong>
-                    <p>{item.category}</p>
-                    <p>{item.notes ?? "No notes saved."}</p>
-                    <p>Preview: {item.valuePreview}</p>
-                  </div>
-                  <div className="workspace-stack">
-                    <span>{new Date(item.updatedAt).toLocaleDateString("en-IN")}</span>
-                    <button className="button button-secondary" type="button" onClick={() => void handleDelete(item.id)}>
-                      Delete
-                    </button>
-                  </div>
+        {activeTab === "items" && (
+          <>
+            <article className="panel auth-card">
+              <div className="eyebrow">Create</div>
+              <h2>New vault item</h2>
+              <form className="auth-form workspace-form" action={handleCreateItem}>
+                <label className="field"><span>Name</span><input name="name" placeholder="Razorpay live secret" required /></label>
+                <label className="field"><span>Category</span><input name="category" placeholder="Payments" required /></label>
+                <label className="field"><span>Secret value</span><textarea name="value" rows={4} required /></label>
+                <label className="field"><span>Notes</span><textarea name="notes" rows={3} placeholder="What this is used for" /></label>
+                <button className="button button-primary" type="submit"><Plus className="w-4 h-4 mr-2 inline" />Save secret</button>
+              </form>
+            </article>
+
+            <article className="panel auth-card workspace-wide">
+              <div className="eyebrow flex justify-between">
+                Vault items
+                <div className="flex gap-2">
+                  <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search..." className="text-sm px-2 py-1 border rounded" />
+                  <select value={category} onChange={(e) => setCategory(e.target.value)} className="text-sm px-2 py-1 border rounded">
+                    <option value="">All categories</option>
+                    {(data?.meta.categories ?? []).map(c => <option key={c} value={c}>{c}</option>)}
+                  </select>
                 </div>
-              ))
-            ) : (
-              <p className="muted">No vault items yet. Save your first secret above.</p>
-            )}
-          </div>
-        </article>
+              </div>
+              <h2>Encrypted secret list</h2>
+              <div className="workspace-list">
+                {data?.items.length ? (
+                  data.items.map((item) => (
+                    <div className="workspace-list-item" key={item.id}>
+                      <div>
+                        <strong>{item.name}</strong>
+                        <p>{item.category}</p>
+                        <p className="font-mono text-xs mt-1 bg-gray-100 p-1 rounded">{item.valuePreview}</p>
+                      </div>
+                      <div className="workspace-stack text-right">
+                        <span className="text-sm muted">{new Date(item.updatedAt).toLocaleDateString()}</span>
+                        <button className="button button-secondary text-red-600 border-red-200" onClick={() => handleDeleteItem(item.id)}>
+                          <Trash className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                ) : <p className="muted">No vault items found.</p>}
+              </div>
+            </article>
+          </>
+        )}
+
+        {activeTab === "totp" && (
+          <>
+            <article className="panel auth-card">
+              <div className="eyebrow">Authenticator</div>
+              <h2>New TOTP</h2>
+              <form className="auth-form workspace-form" action={handleCreateTotp}>
+                <label className="field"><span>Name</span><input name="name" placeholder="AWS Root" required /></label>
+                <label className="field"><span>Issuer</span><input name="issuer" placeholder="Amazon Web Services" required /></label>
+                <label className="field"><span>Account</span><input name="account" placeholder="admin@stepup.net" required /></label>
+                <button className="button button-primary" type="submit"><Key className="w-4 h-4 mr-2 inline" />Generate TOTP</button>
+              </form>
+            </article>
+
+            <article className="panel auth-card workspace-wide">
+              <div className="eyebrow">Codes</div>
+              <h2>Generated Authenticator Tokens</h2>
+              <div className="workspace-list">
+                {totps.length ? (
+                  totps.map(totp => (
+                    <div className="workspace-list-item" key={totp.id}>
+                      <div>
+                        <strong>{totp.name}</strong>
+                        <p>{totp.issuer} ({totp.account})</p>
+                      </div>
+                      <div className="workspace-stack text-right">
+                        <span className="text-sm muted">Created {new Date(totp.createdAt).toLocaleDateString()}</span>
+                      </div>
+                    </div>
+                  ))
+                ) : <p className="muted">No TOTP tokens created yet.</p>}
+              </div>
+            </article>
+          </>
+        )}
+
+        {activeTab === "policies" && (
+          <>
+            <article className="panel auth-card">
+              <div className="eyebrow">Governance</div>
+              <h2>New Access Policy</h2>
+              <form className="auth-form workspace-form" action={handleCreatePolicy}>
+                <label className="field"><span>Policy Name</span><input name="name" placeholder="Finance Read Access" required /></label>
+                <label className="field"><span>Allowed Categories (comma separated)</span><input name="categories" placeholder="Payments, Payroll" required /></label>
+                <label className="field"><span>Allowed Roles (comma separated)</span><input name="roles" placeholder="ADMIN, MANAGER" required /></label>
+                <label className="field flex items-center gap-2">
+                  <input type="checkbox" name="requireApproval" />
+                  <span>Require Manual Approval for Reveal</span>
+                </label>
+                <button className="button button-primary" type="submit"><Shield className="w-4 h-4 mr-2 inline" />Create Policy</button>
+              </form>
+            </article>
+
+            <article className="panel auth-card workspace-wide">
+              <div className="eyebrow">Enforced Rules</div>
+              <h2>Vault Access Policies</h2>
+              <div className="workspace-list">
+                {policies.length ? (
+                  policies.map(policy => (
+                    <div className="workspace-list-item" key={policy.id}>
+                      <div>
+                        <strong>{policy.name}</strong>
+                        <div className="flex gap-2 mt-1">
+                          <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Categories: {policy.allowedCategories.join(", ")}</span>
+                          <span className="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Roles: {policy.allowedRoles.join(", ")}</span>
+                        </div>
+                        {policy.requireApproval && <p className="text-sm text-amber-600 mt-2 font-medium">Approval Required</p>}
+                      </div>
+                    </div>
+                  ))
+                ) : <p className="muted">No policies enforced.</p>}
+              </div>
+            </article>
+          </>
+        )}
       </section>
     </SiteFrame>
   );

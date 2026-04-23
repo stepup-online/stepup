@@ -43,6 +43,7 @@ model User {
   auditLogs        AuditLog[]       @relation("AuditActor")
   tenantRoleLinks  UserTenantRole[]
   passwordResets   PasswordResetToken[]
+  vaultShares      VaultItemShare[]
 
   @@unique([tenantId, email])
   @@index([tenantId, role])
@@ -4090,6 +4091,8 @@ model VaultItem {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
+  shares         VaultItemShare[]
+
   @@index([tenantId, category, updatedAt])
   @@index([tenantId, createdAt])
 }
@@ -4172,3 +4175,49 @@ model AdPayment {
   @@index([adId, createdAt])
   @@index([status, createdAt])
 }
+
+// BEGIN: vault models
+model VaultItemShare {
+  id          String   @id @default(cuid())
+  tenantId    String
+  vaultItemId String
+  userId      String
+  accessLevel String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  vaultItem   VaultItem @relation(fields: [vaultItemId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([vaultItemId, userId])
+  @@index([tenantId])
+}
+
+model VaultTotp {
+  id              String   @id @default(cuid())
+  tenantId        String
+  name            String
+  issuer          String
+  account         String
+  encryptedSecret String
+  createdBy       String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model VaultAccessPolicy {
+  id                String   @id @default(cuid())
+  tenantId          String
+  name              String
+  allowedCategories String
+  allowedRoles      String
+  requireApproval   Boolean  @default(false)
+  createdBy         String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([tenantId])
+}
+// END: vault models
