@@ -47,13 +47,6 @@ export async function startWorkerRuntime() {
       concurrency: env.WORKER_CONCURRENCY
     });
 
-    worker.on("completed", (job, result) => {
-      console.log(
-        `[worker:${definition.queueName}] completed ${job.name}:${job.id}`,
-        result
-      );
-    });
-
     worker.on("failed", (job, error: Error) => {
       console.error(`[worker:${definition.queueName}] failed ${job?.name}:${job?.id}`, error);
     });
