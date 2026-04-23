@@ -1,3 +1,4 @@
+import { contractsRouter } from "./modules/contracts/contracts.router";
 import Fastify from "fastify";
 import { env } from "./config/env";
 import { atmaRouter } from "./modules/atma/atma.router";
@@ -175,6 +176,7 @@ async function startServer() {
   await server.register(platformWorkflowRouter);
   await server.register(atmaRouter);
   await server.register(authRouter);
+  await server.register(contractsRouter);
   await server.register(automateRouter);
   await server.register(bankReconRouter);
   await server.register(billingRouter);

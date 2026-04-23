@@ -187,7 +187,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ### Legal
 
-- [ ] StepUp Contracts
+- [x] StepUp Contracts
 
 ### Unique differentiators
 
