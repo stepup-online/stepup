@@ -1,4 +1,5 @@
 import { appCategories, appRegistry } from "@stepup/app-registry";
+import type { Prisma } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
 import type { RequestSession } from "../../types/fastify";
 import type {
@@ -27,6 +28,19 @@ model TenantPolicy {
   @@index([tenantId, type])
 }
 */
+
+export interface TenantPolicy {
+  id: string;
+  tenantId: string;
+  key: string;
+  name: string;
+  type: string;
+  configJson: unknown | null;
+  isActive: boolean;
+  createdBy: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
 
 function stringifyExportValue(value: unknown) {
   if (value === null || value === undefined) return "";
@@ -133,11 +147,11 @@ export const adminConsoleService = {
           }
         }
       }),
-      db.tenantPolicy?.findMany ? db.tenantPolicy.findMany({
+      db.tenantPolicy?.findMany ? (db.tenantPolicy.findMany({
         where: { tenantId },
         orderBy: { updatedAt: "desc" },
         take: 8
-      }) : Promise.resolve([])
+      }) as Promise<TenantPolicy[]>) : Promise.resolve([])
     ]);
 
     return {
@@ -164,7 +178,7 @@ export const adminConsoleService = {
         },
         policies: {
           total: policies.length,
-          active: policies.filter((p: any) => p.isActive).length
+          active: policies.filter((p) => p.isActive).length
         },
         apps: {
           total: appRegistry.length,
@@ -231,7 +245,7 @@ export const adminConsoleService = {
     }
 
     const rows = [
-      ...report.users.map((user: any) => ({
+      ...report.users.map((user) => ({
         section: "user",
         name: user.fullName,
         email: user.email,
@@ -239,7 +253,7 @@ export const adminConsoleService = {
         active: user.isActive,
         lastLoginAt: user.lastLoginAt ?? ""
       })),
-      ...report.sessions.map((sessionItem: any) => ({
+      ...report.sessions.map((sessionItem) => ({
         section: "session",
         name: sessionItem.user.fullName,
         email: sessionItem.user.email,
@@ -251,7 +265,7 @@ export const adminConsoleService = {
         expiresAt: sessionItem.expiresAt,
         revokedAt: sessionItem.revokedAt ?? ""
       })),
-      ...report.appRollout.map((app: any) => ({
+      ...report.appRollout.map((app) => ({
         section: "app",
         name: app.name,
         email: "",
@@ -428,14 +442,15 @@ export const adminConsoleService = {
 
   // Audit tooling
   async searchAudit(session: RequestSession, query: AuditSearchQueryInput) {
-    const where: any = { tenantId: session.tenant.id };
+    const where: Prisma.AuditLogWhereInput = { tenantId: session.tenant.id };
     if (query.action) where.action = { contains: query.action };
     if (query.entityType) where.entityType = { contains: query.entityType };
     if (query.actorId) where.actorId = query.actorId;
     if (query.from || query.to) {
-      where.createdAt = {};
-      if (query.from) where.createdAt.gte = new Date(query.from);
-      if (query.to) where.createdAt.lte = new Date(query.to);
+      const createdAtWhere: Prisma.DateTimeFilter = {};
+      if (query.from) createdAtWhere.gte = new Date(query.from);
+      if (query.to) createdAtWhere.lte = new Date(query.to);
+      where.createdAt = createdAtWhere;
     }
 
     const [items, total] = await Promise.all([
