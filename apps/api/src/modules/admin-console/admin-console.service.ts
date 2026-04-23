@@ -231,7 +231,7 @@ export const adminConsoleService = {
     }
 
     const rows = [
-      ...report.users.map((user: any) => ({
+      ...report.users.map((user) => ({
         section: "user",
         name: user.fullName,
         email: user.email,
@@ -239,7 +239,7 @@ export const adminConsoleService = {
         active: user.isActive,
         lastLoginAt: user.lastLoginAt ?? ""
       })),
-      ...report.sessions.map((sessionItem: any) => ({
+      ...report.sessions.map((sessionItem) => ({
         section: "session",
         name: sessionItem.user.fullName,
         email: sessionItem.user.email,
@@ -251,7 +251,7 @@ export const adminConsoleService = {
         expiresAt: sessionItem.expiresAt,
         revokedAt: sessionItem.revokedAt ?? ""
       })),
-      ...report.appRollout.map((app: any) => ({
+      ...report.appRollout.map((app) => ({
         section: "app",
         name: app.name,
         email: "",
