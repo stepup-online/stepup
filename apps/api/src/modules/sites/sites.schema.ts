@@ -126,3 +126,8 @@ export type SearchSitesInput = z.infer<typeof searchSitesSchema>;
 export type ExportSitesInput = z.infer<typeof exportSitesSchema>;
 export type SiteAnalyticsInput = z.infer<typeof siteAnalyticsSchema>;
 export type PublicSiteFormSubmitInput = z.infer<typeof publicSiteFormSubmitSchema>;
+
+export const siteDomainVerificationSchema = z.object({
+  domain: z.string().trim().max(160)
+});
+export type SiteDomainVerificationInput = z.infer<typeof siteDomainVerificationSchema>;

@@ -1,5 +1,6 @@
 import { prisma } from "../../lib/prisma";
 import type { RequestSession } from "../../types/fastify";
+import { attachCustomDomain } from "./sites.domain";
 import { buildService } from "../build/build.service";
 import type {
   CreateSiteInput,
@@ -379,6 +380,27 @@ export const sitesService = {
     });
 
     return updated;
+  },
+
+  async verifyDomain(session: RequestSession, siteId: string, domain: string) {
+    const site = await this.getSite(session, siteId);
+    if (!site) {
+      throw new Error("Site not found.");
+    }
+
+    const verification = await attachCustomDomain(site.id, domain);
+
+    const runtime = getSiteRuntimeConfig(site);
+    const nextDomainConfig = {
+      ...runtime.domain,
+      primaryDomain: domain,
+      dnsStatus: verification.dnsStatus as any,
+      sslStatus: verification.sslStatus as any
+    };
+
+    return this.updateRuntimeConfig(session, site.id, {
+      domain: nextDomainConfig
+    });
   },
 
   async updateRuntimeConfig(session: RequestSession, siteId: string, input: SiteRuntimeConfigInput) {
