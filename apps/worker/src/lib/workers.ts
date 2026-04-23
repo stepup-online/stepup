@@ -7,6 +7,7 @@ import {
   handleFlowJob,
   handleNotificationJob,
   handleReportsJob,
+  handleCampaignDelivery,
   handleSmsJob,
   shutdownWorkerHandlers
 } from "./handlers.js";
@@ -25,7 +26,8 @@ const workerDefinitions: WorkerEntry[] = [
   { queueName: queueNames.sms, description: "sms delivery", processor: handleSmsJob },
   { queueName: queueNames.reports, description: "report generation", processor: handleReportsJob },
   { queueName: queueNames.automate, description: "workflow execution", processor: handleAutomateJob },
-  { queueName: queueNames.flow, description: "flow execution", processor: handleFlowJob }
+  { queueName: queueNames.flow, description: "flow execution", processor: handleFlowJob },
+  { queueName: queueNames.campaigns, description: "campaign delivery", processor: handleCampaignDelivery }
 ];
 
 export async function startWorkerRuntime() {

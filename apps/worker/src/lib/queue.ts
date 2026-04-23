@@ -8,7 +8,8 @@ export const queueNames = {
   reports: "reports",
   automate: "automate",
   flow: "flow",
-  workflows: "workflows"
+  workflows: "workflows",
+  campaigns: "campaigns"
 } as const;
 
 export type WorkerQueueName = (typeof queueNames)[keyof typeof queueNames];
