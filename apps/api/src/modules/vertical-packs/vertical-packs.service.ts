@@ -1,3 +1,4 @@
+import { randomUUID } from "crypto";
 import { prisma } from "../../lib/prisma";
 
 const db = prisma as any;
@@ -129,17 +130,39 @@ async function ensureSeeded() {
   const count = await db.verticalPack.count();
   if (count > 0) return;
 
+  const packsData = [];
+  const modulesData = [];
+  const templatesData = [];
+
   for (const pack of defaultPacks) {
-    await db.verticalPack.create({
-      data: {
-        slug: pack.slug,
-        name: pack.name,
-        description: pack.description,
-        modules: { create: pack.modules },
-        templates: { create: pack.templates }
-      }
+    const packId = randomUUID();
+    packsData.push({
+      id: packId,
+      slug: pack.slug,
+      name: pack.name,
+      description: pack.description,
     });
+    for (const mod of pack.modules) {
+      modulesData.push({
+        id: randomUUID(),
+        packId,
+        ...mod
+      });
+    }
+    for (const tpl of pack.templates) {
+      templatesData.push({
+        id: randomUUID(),
+        packId,
+        ...tpl
+      });
+    }
   }
+
+  await db.$transaction([
+    db.verticalPack.createMany({ data: packsData }),
+    db.verticalPackModule.createMany({ data: modulesData }),
+    db.verticalPackTemplate.createMany({ data: templatesData }),
+  ]);
 }
 
 export const verticalPacksService = {
