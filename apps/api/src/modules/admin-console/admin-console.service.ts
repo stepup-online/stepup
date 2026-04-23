@@ -251,7 +251,7 @@ export const adminConsoleService = {
         expiresAt: sessionItem.expiresAt,
         revokedAt: sessionItem.revokedAt ?? ""
       })),
-      ...report.appRollout.map((app: any) => ({
+      ...report.appRollout.map((app) => ({
         section: "app",
         name: app.name,
         email: "",
