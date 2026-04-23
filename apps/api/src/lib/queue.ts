@@ -1,4 +1,4 @@
-import { Queue } from "bullmq";
+import { Queue, RepeatOptions } from "bullmq";
 import { env } from "../config/env";
 
 export const queueNames = {
@@ -60,15 +60,6 @@ function getQueue(name: QueueName) {
   queues.set(name, queue);
   return queue;
 }
-
-type RepeatJobOptions = {
-  every?: number;
-  pattern?: string;
-  tz?: string;
-  startDate?: Date | string;
-  endDate?: Date | string;
-  limit?: number;
-};
 
 export async function enqueueJob<TData extends Record<string, unknown>>(
   queueName: QueueName,
@@ -172,7 +163,7 @@ export async function scheduleRecurringJob<TData extends Record<string, unknown>
   queueName: QueueName,
   jobName: string,
   data: TData,
-  repeat: RepeatJobOptions,
+  repeat: RepeatOptions,
   options: {
     jobId: string;
   }
@@ -192,7 +183,7 @@ export async function scheduleRecurringJob<TData extends Record<string, unknown>
     repeat,
     removeOnComplete: 50,
     removeOnFail: 100
-  } as any);
+  });
 
   return {
     queued: true,
