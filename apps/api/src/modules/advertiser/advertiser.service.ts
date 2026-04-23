@@ -184,6 +184,34 @@ function mapAd(ad: any) {
   };
 }
 
+function getStartDateForPeriod(period: string) {
+  const now = new Date();
+  const startDate = new Date();
+  if (period === "day") startDate.setDate(now.getDate() - 1);
+  else if (period === "week") startDate.setDate(now.getDate() - 7);
+  else if (period === "month") startDate.setMonth(now.getMonth() - 1);
+  else if (period === "quarter") startDate.setMonth(now.getMonth() - 3);
+  return startDate;
+}
+
+function calculatePaidRevenue(payments: any[]) {
+  return payments.reduce((sum: number, p: any) => sum + (p.status === "PAID" ? p.amount : 0), 0);
+}
+
+function aggregateAdMetrics(ads: any[]) {
+  const totalImpressions = ads.reduce((sum: number, ad: any) => sum + ad.impressions, 0);
+  const totalClicks = ads.reduce((sum: number, ad: any) => sum + ad.clicks, 0);
+  const totalRevenue = ads.reduce((sum: number, ad: any) => sum + calculatePaidRevenue(ad.payments), 0);
+  const avgCtr = totalImpressions > 0 ? computeCtr(totalClicks, totalImpressions) : 0;
+
+  return {
+    totalImpressions,
+    totalClicks,
+    totalRevenue,
+    avgCtr
+  };
+}
+
 function getAdReadiness(ad: any) {
   const blockers: string[] = [];
   const warnings: string[] = [];
@@ -245,37 +273,26 @@ export const advertiserService = {
   plans: AD_PLANS,
 
   async getAnalytics(_advertiser: any, period: string) {
-    const now = new Date();
-    const startDate = new Date();
-    if (period === "day") startDate.setDate(now.getDate() - 1);
-    else if (period === "week") startDate.setDate(now.getDate() - 7);
-    else if (period === "month") startDate.setMonth(now.getMonth() - 1);
-    else if (period === "quarter") startDate.setMonth(now.getMonth() - 3);
+    const startDate = getStartDateForPeriod(period);
 
     const ads = await db.ad.findMany({
       where: { createdAt: { gte: startDate } },
       include: { payments: true }
     });
 
-    const totalImpressions = ads.reduce((sum: number, ad: any) => sum + ad.impressions, 0);
-    const totalClicks = ads.reduce((sum: number, ad: any) => sum + ad.clicks, 0);
-    const totalRevenue = ads.reduce((sum: number, ad: any) => sum + ad.payments.reduce((pSum: number, p: any) => pSum + (p.status === "PAID" ? p.amount : 0), 0), 0);
-    const avgCtr = totalImpressions > 0 ? Number(((totalClicks / totalImpressions) * 100).toFixed(2)) : 0;
+    const metrics = aggregateAdMetrics(ads);
 
     return {
       period,
       totalAds: ads.length,
-      totalImpressions,
-      totalClicks,
-      avgCtr,
-      totalRevenue,
+      ...metrics,
       dailyBreakdown: ads.map((ad: any) => ({
         adId: ad.id,
         title: ad.title,
         impressions: ad.impressions,
         clicks: ad.clicks,
         ctr: computeCtr(ad.clicks, ad.impressions),
-        revenue: ad.payments.reduce((sum: number, p: any) => sum + (p.status === "PAID" ? p.amount : 0), 0)
+        revenue: calculatePaidRevenue(ad.payments)
       }))
     };
   },
