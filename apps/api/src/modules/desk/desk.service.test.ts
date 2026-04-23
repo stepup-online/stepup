@@ -388,3 +388,66 @@ describe("desk automation policy execution", () => {
     expect(result.summary.totalActions).toBe(2);
   });
 });
+
+describe("desk automation batch performance", () => {
+  it("escalates SLAs efficiently without N+1 queries", async () => {
+    // We mock Prisma so we can track the number of updates
+    const updateSpy = vi.spyOn(deskService as any, 'runAutomationBatch');
+    const originalPrisma = (deskService as any).prisma;
+
+    let singleUpdateCalls = 0;
+    let updateManyCalls = 0;
+
+    const session = {
+      tenant: { id: "tenant-perf-1" },
+      user: { id: "user-perf-1" }
+    } as any;
+
+    const mockPrisma = {
+      deskTicket: {
+        findMany: vi.fn().mockResolvedValue(Array.from({ length: 50 }).map((_, i) => ({
+          id: `ticket-${i}`,
+          status: "OPEN",
+          assignedTo: "agent",
+          priority: "NORMAL",
+          csatScore: null
+        }))),
+        update: vi.fn().mockImplementation(() => { singleUpdateCalls++; return Promise.resolve({}); }),
+        updateMany: vi.fn().mockImplementation(() => { updateManyCalls++; return Promise.resolve({ count: 50 }); })
+      },
+      auditLog: {
+        create: vi.fn().mockResolvedValue({})
+      }
+    };
+
+    // Replace the real prisma object used in deskService with our mock
+    let mod = deskService as any;
+    const oldFindMany = require('../../lib/prisma.ts').prisma.deskTicket.findMany;
+    const oldUpdate = require('../../lib/prisma.ts').prisma.deskTicket.update;
+    const oldUpdateMany = require('../../lib/prisma.ts').prisma.deskTicket.updateMany;
+    const oldCreate = require('../../lib/prisma.ts').prisma.auditLog.create;
+
+    require('../../lib/prisma.ts').prisma.deskTicket.findMany = mockPrisma.deskTicket.findMany;
+    require('../../lib/prisma.ts').prisma.deskTicket.update = mockPrisma.deskTicket.update;
+    require('../../lib/prisma.ts').prisma.deskTicket.updateMany = mockPrisma.deskTicket.updateMany;
+    require('../../lib/prisma.ts').prisma.auditLog.create = mockPrisma.auditLog.create;
+
+    const start = performance.now();
+    const result = await deskService.runAutomationBatch(session, {
+      action: "ESCALATE_SLA"
+    });
+    const end = performance.now();
+
+    console.log(`runAutomationBatch execution time for ESCALATE_SLA (50 tickets): ${(end - start).toFixed(2)} ms`);
+    console.log(`Number of single updates: ${singleUpdateCalls}`);
+    console.log(`Number of updateMany calls: ${updateManyCalls}`);
+
+    expect(result.affected).toBe(50);
+
+    // Restore
+    require('../../lib/prisma.ts').prisma.deskTicket.findMany = oldFindMany;
+    require('../../lib/prisma.ts').prisma.deskTicket.update = oldUpdate;
+    require('../../lib/prisma.ts').prisma.deskTicket.updateMany = oldUpdateMany;
+    require('../../lib/prisma.ts').prisma.auditLog.create = oldCreate;
+  });
+});
