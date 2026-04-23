@@ -20,7 +20,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
   Search foundation now exists through `/api/v1/search` and `/workspace/search`, covering tenant-scoped keyword search plus blended ATMA knowledge/memory ranking across projects, docs, desk, invoicing, books, payroll, GST, billing, reports, automate, and ATMA records. Remaining work is true semantic embeddings/vector retrieval and broader indexing depth.
 - [ ] Add Swagger/OpenAPI generation for all routes.
 - [ ] Add realtime mutation events across modules.
-- [ ] Add app-level i18n coverage for `en` and `hi`.
+- [x] Add app-level i18n coverage for `en` and `hi`.
 - [ ] Finish local Prisma materialization and migration-safe workflow.
 - [ ] Add test coverage for API routes, UI flows, and core cross-app workflows.
   Root Vitest coverage now exists for GST calculation, locale fallback/interpolation, app-registry integrity, developer lane progress math, Purchase three-way matching, Budget alert-candidate selection, finance-search grouping/limit behavior, and report scheduling helpers. Remaining work is route, Prisma, queue, and UI-flow breadth.
