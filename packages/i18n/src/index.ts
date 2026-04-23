@@ -368,7 +368,28 @@ export const translations: Record<Locale, Messages> = {
     "purchase.line_fully_received": "This line is fully received.",
     "locale.label": "Language",
     "locale.en": "English",
-    "locale.hi": "Hindi"
+    "locale.hi": "Hindi",
+
+    "notifications.title": "Notifications",
+    "notifications.empty": "No new notifications",
+    "notifications.mark_all_read": "Mark all as read",
+    "files.upload": "Upload file",
+    "files.download": "Download",
+    "files.delete": "Delete",
+    "files.empty": "No files found",
+    "search.placeholder": "Search...",
+    "search.no_results": "No results found for \"{query}\"",
+    "search.results_for": "Results for \"{query}\"",
+    "automate.workflows": "Workflows",
+    "automate.runs": "Runs",
+    "automate.create_workflow": "Create workflow",
+    "flow.connectors": "Connectors",
+    "flow.triggers": "Triggers",
+    "flow.actions": "Actions",
+    "settings.general": "General",
+    "settings.security": "Security",
+    "settings.billing": "Billing",
+    "settings.save_changes": "Save changes"
   },
   hi: {
     "platform.brand": "StepUp",
@@ -733,7 +754,28 @@ export const translations: Record<Locale, Messages> = {
     "purchase.line_fully_received": "Yeh line poori tarah receive ho chuki hai.",
     "locale.label": "Bhasha",
     "locale.en": "English",
-    "locale.hi": "Hindi"
+    "locale.hi": "Hindi",
+
+    "notifications.title": "Suchnayein",
+    "notifications.empty": "Koi nayi suchna nahi",
+    "notifications.mark_all_read": "Sabhi ko padha hua mark karein",
+    "files.upload": "File upload karein",
+    "files.download": "Download karein",
+    "files.delete": "Hataayein",
+    "files.empty": "Koi file nahi mili",
+    "search.placeholder": "Khojein...",
+    "search.no_results": "\"{query}\" ke liye koi parinam nahi",
+    "search.results_for": "\"{query}\" ke liye parinam",
+    "automate.workflows": "Workflows",
+    "automate.runs": "Runs",
+    "automate.create_workflow": "Naya workflow banayein",
+    "flow.connectors": "Connectors",
+    "flow.triggers": "Triggers",
+    "flow.actions": "Actions",
+    "settings.general": "Samanya",
+    "settings.security": "Suraksha",
+    "settings.billing": "Billing",
+    "settings.save_changes": "Badlav save karein"
   }
 };
 
