@@ -129,8 +129,8 @@ async function ensureSeeded() {
   const count = await db.verticalPack.count();
   if (count > 0) return;
 
-  for (const pack of defaultPacks) {
-    await db.verticalPack.create({
+  const transactions = defaultPacks.map(pack =>
+    db.verticalPack.create({
       data: {
         slug: pack.slug,
         name: pack.name,
@@ -138,8 +138,10 @@ async function ensureSeeded() {
         modules: { create: pack.modules },
         templates: { create: pack.templates }
       }
-    });
-  }
+    })
+  );
+
+  await db.$transaction(transactions);
 }
 
 export const verticalPacksService = {
