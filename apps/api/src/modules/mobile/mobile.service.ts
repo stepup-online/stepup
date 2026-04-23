@@ -521,30 +521,56 @@ export const mobileService = {
   },
 
   async batchOperations(session: RequestSession, input: MobileBatchInput) {
-    const results: Array<{ id: string; ok: boolean }> = [];
+    const markReadIds: string[] = [];
+    const archiveIds: string[] = [];
+    const deleteDeviceIds: string[] = [];
 
     for (const op of input.operations) {
+      if (op.op === "mark_read") markReadIds.push(op.id);
+      else if (op.op === "archive") archiveIds.push(op.id);
+      else if (op.op === "delete_device") deleteDeviceIds.push(op.id);
+    }
+
+    const resultMap = new Map<string, boolean>();
+
+    if (markReadIds.length > 0) {
       try {
-        if (op.op === "mark_read") {
-          await prisma.notificationRecipient.updateMany({
-            where: { id: op.id, tenantId: session.tenant.id, userId: session.user.id },
-            data: { status: "READ", readAt: new Date() }
-          });
-        } else if (op.op === "archive") {
-          await prisma.notificationRecipient.updateMany({
-            where: { id: op.id, tenantId: session.tenant.id, userId: session.user.id },
-            data: { status: "ARCHIVED", archivedAt: new Date() }
-          });
-        } else if (op.op === "delete_device") {
-          const device = await prisma.mobileDevice.findFirst({
-            where: { id: op.id, tenantId: session.tenant.id, userId: session.user.id }
-          });
-          if (device) await prisma.mobileDevice.delete({ where: { id: device.id } });
-        }
-        results.push({ id: op.id, ok: true });
+        await prisma.notificationRecipient.updateMany({
+          where: { id: { in: markReadIds }, tenantId: session.tenant.id, userId: session.user.id },
+          data: { status: "READ", readAt: new Date() }
+        });
+        for (const id of markReadIds) resultMap.set(id, true);
       } catch {
-        results.push({ id: op.id, ok: false });
+        for (const id of markReadIds) resultMap.set(id, false);
       }
+    }
+
+    if (archiveIds.length > 0) {
+      try {
+        await prisma.notificationRecipient.updateMany({
+          where: { id: { in: archiveIds }, tenantId: session.tenant.id, userId: session.user.id },
+          data: { status: "ARCHIVED", archivedAt: new Date() }
+        });
+        for (const id of archiveIds) resultMap.set(id, true);
+      } catch {
+        for (const id of archiveIds) resultMap.set(id, false);
+      }
+    }
+
+    if (deleteDeviceIds.length > 0) {
+      try {
+        await prisma.mobileDevice.deleteMany({
+          where: { id: { in: deleteDeviceIds }, tenantId: session.tenant.id, userId: session.user.id }
+        });
+        for (const id of deleteDeviceIds) resultMap.set(id, true);
+      } catch {
+        for (const id of deleteDeviceIds) resultMap.set(id, false);
+      }
+    }
+
+    const results: Array<{ id: string; ok: boolean }> = [];
+    for (const op of input.operations) {
+      results.push({ id: op.id, ok: resultMap.get(op.id) ?? false });
     }
 
     return { processed: results.length, results };
