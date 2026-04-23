@@ -16,7 +16,7 @@ import type {
   VerifyAdPaymentInput
 } from "./advertiser.schema";
 
-const db = prisma as any;
+const db = prisma;
 const advertiserSecret = new TextEncoder().encode(env.ADVERTISER_JWT_SECRET);
 const ADVERTISER_SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 30;
 
@@ -552,7 +552,7 @@ export const advertiserService = {
 
     const uploaded = await uploadBannerAsset(advertiser.id, input);
     const nextPlan = input.plan ?? existing.plan;
-    const planConfig = getPlanConfig(nextPlan);
+    const planConfig = getPlanConfig(nextPlan as keyof typeof AD_PLANS);
     const ad = await db.ad.update({
       where: { id: existing.id },
       data: {
@@ -610,7 +610,7 @@ export const advertiserService = {
       throw new Error("Ad not found.");
     }
 
-    const planConfig = getPlanConfig(ad.plan);
+    const planConfig = getPlanConfig(ad.plan as keyof typeof AD_PLANS);
     const razorpay = getRazorpayClient();
     const receipt = `ad_${ad.id}_${Date.now()}`;
     let razorpayOrderId = `mock_${receipt}`;
