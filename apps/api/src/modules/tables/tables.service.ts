@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { prisma } from "../../lib/prisma";
 import type { RequestSession } from "../../types/fastify";
 import type {
@@ -106,7 +106,7 @@ export function normalizeTableConfig(value: unknown): NormalizedTableConfig {
 }
 
 function generateAccessToken(prefix: string) {
-  return `${prefix}-${randomUUID().replace(/-/g, "").slice(0, 24)}`;
+  return `${prefix}-${randomBytes(32).toString("hex")}`;
 }
 
 function parseBooleanValue(value: unknown) {
