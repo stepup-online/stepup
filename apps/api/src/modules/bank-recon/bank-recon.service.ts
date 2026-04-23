@@ -492,36 +492,42 @@ async function findAutoMatchTarget(
     }
   }
 
+  const preFetchedInvoices = isCredit && searchableTokens.length > 0
+    ? await db.invoice.findMany({
+        where: { tenantId, invoiceNumber: { in: searchableTokens } }
+      })
+    : [];
+
+  const preFetchedPurchaseBills = isDebit && searchableTokens.length > 0
+    ? await db.purchaseBill.findMany({
+        where: {
+          tenantId,
+          invoiceNumber: { in: searchableTokens },
+          status: "VERIFIED",
+          settledAt: null
+        },
+        orderBy: { createdAt: "desc" }
+      })
+    : [];
+
+  const preFetchedOrders = isDebit && searchableTokens.length > 0
+    ? await db.purchaseOrder.findMany({
+        where: { tenantId, poNumber: { in: searchableTokens } }
+      })
+    : [];
+
   for (const token of searchableTokens) {
-    const invoice = isCredit
-      ? await db.invoice.findFirst({
-          where: { tenantId, invoiceNumber: token }
-        })
-      : null;
+    const invoice = isCredit ? preFetchedInvoices.find((i: any) => i.invoiceNumber === token) : null;
     if (invoice) {
       return { entityType: "INVOICE", entityId: invoice.id, notes: `Auto-matched from narration token ${token}.`, confidence: 0.8 };
     }
 
-    const purchaseBill = isDebit
-      ? await db.purchaseBill.findFirst({
-          where: {
-            tenantId,
-            invoiceNumber: token,
-            status: "VERIFIED",
-            settledAt: null
-          },
-          orderBy: { createdAt: "desc" }
-        })
-      : null;
+    const purchaseBill = isDebit ? preFetchedPurchaseBills.find((pb: any) => pb.invoiceNumber === token) : null;
     if (purchaseBill) {
       return { entityType: "PURCHASE_BILL", entityId: purchaseBill.id, notes: `Auto-matched from bill token ${token}.`, confidence: 0.8 };
     }
 
-    const order = isDebit
-      ? await db.purchaseOrder.findFirst({
-          where: { tenantId, poNumber: token }
-        })
-      : null;
+    const order = isDebit ? preFetchedOrders.find((o: any) => o.poNumber === token) : null;
     if (order) {
       return { entityType: "PURCHASE_ORDER", entityId: order.id, notes: `Auto-matched from narration token ${token}.`, confidence: 0.75 };
     }
