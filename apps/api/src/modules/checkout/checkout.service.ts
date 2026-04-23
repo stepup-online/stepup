@@ -643,21 +643,20 @@ async function syncBillingSubscriptionCollection(page: any, receipt: any) {
   });
 }
 
-async function settleCheckoutReceiptForPage(
-  page: any,
-  input: {
-    payerName: string;
-    payerEmail?: string | null;
-    amount?: number;
-    currency?: string;
-    reference?: string | null;
-    notes?: string | null;
-    createdBy: string;
-    settlementKey?: string | null;
-    settlementEventKey?: string | null;
-    settlementPayload?: unknown;
-  }
-) {
+type SettleCheckoutReceiptInput = {
+  payerName: string;
+  payerEmail?: string | null;
+  amount?: number;
+  currency?: string;
+  reference?: string | null;
+  notes?: string | null;
+  createdBy: string;
+  settlementKey?: string | null;
+  settlementEventKey?: string | null;
+  settlementPayload?: unknown;
+};
+
+async function validateCheckoutReceiptCollection(page: any, input: SettleCheckoutReceiptInput) {
   if (page.status === "DRAFT" || page.status === "EXPIRED") {
     throw new Error("Only live checkout pages can collect receipts.");
   }
@@ -674,7 +673,11 @@ async function settleCheckoutReceiptForPage(
     throw new Error("Receipt amount exceeds outstanding collection amount.");
   }
 
-  const receiptResult = await prisma.$transaction(async (tx) => {
+  return { alreadyCollected, requestedAmount };
+}
+
+async function executeCheckoutReceiptTransaction(page: any, input: SettleCheckoutReceiptInput, requestedAmount: number) {
+  return prisma.$transaction(async (tx) => {
     const transaction = tx as any;
 
     if (input.reference) {
@@ -750,6 +753,15 @@ async function settleCheckoutReceiptForPage(
       isNew: true
     };
   });
+}
+
+async function settleCheckoutReceiptForPage(
+  page: any,
+  input: SettleCheckoutReceiptInput
+) {
+  const { alreadyCollected, requestedAmount } = await validateCheckoutReceiptCollection(page, input);
+
+  const receiptResult = await executeCheckoutReceiptTransaction(page, input, requestedAmount);
 
   if (!receiptResult.isNew) {
     return receiptResult.receipt;
