@@ -595,9 +595,10 @@ export const campaignsService = {
 
     const now = new Date();
 
+    const upserts = [];
     for (const audienceMember of campaign.audienceMembers) {
       for (const message of campaign.messages) {
-        await db.campaignDelivery.upsert({
+        upserts.push(db.campaignDelivery.upsert({
           where: {
             campaignMessageId_audienceMemberId: {
               campaignMessageId: message.id,
@@ -628,9 +629,10 @@ export const campaignsService = {
               recipient: audienceMember.email
             }
           }
-        });
+        }));
       }
     }
+    await db.$transaction(upserts);
 
     await db.campaign.update({
       where: { id: campaign.id },
