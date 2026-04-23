@@ -47,6 +47,20 @@ function mapRender(render: {
   };
 }
 
+
+async function logMusicAction(session: RequestSession, action: string, entityType: string, entityId: string, payload: any) {
+  await prisma.auditLog.create({
+    data: {
+      tenantId: session.tenant.id,
+      actorId: session.user.id,
+      action,
+      entityType,
+      entityId,
+      payload: JSON.stringify(payload)
+    }
+  });
+}
+
 const GENRE_MOOD_PRESETS: MusicPresetInput[] = [
   { genre: "cinematic-pop", mood: "uplifting", tempo: 118, energy: 72, description: "Launch-ready cinematic energy with memorable hooks." },
   { genre: "electronic", mood: "focused", tempo: 128, energy: 65, description: "Steady electronic drive for product demos and workflows." },
@@ -102,20 +116,11 @@ export const musicService = {
       }
     });
 
-    await prisma.auditLog.create({
-      data: {
-        tenantId: session.tenant.id,
-        actorId: session.user.id,
-        action: "music.project.create",
-        entityType: "music_project",
-        entityId: created.id,
-        payload: JSON.stringify({
-          title: created.title,
-          genre: created.genre,
-          mood: created.mood,
-          tempo: created.tempo
-        })
-      }
+    await logMusicAction(session, "music.project.create", "music_project", created.id, {
+      title: created.title,
+      genre: created.genre,
+      mood: created.mood,
+      tempo: created.tempo
     });
 
     await atmaIngestService.addPersonalMemory(session, {
@@ -165,19 +170,10 @@ export const musicService = {
       }
     });
 
-    await prisma.auditLog.create({
-      data: {
-        tenantId: session.tenant.id,
-        actorId: session.user.id,
-        action: "music.render.create",
-        entityType: "music_render",
-        entityId: created.id,
-        payload: JSON.stringify({
-          title: created.title,
-          style: input.style,
-          status: created.status
-        })
-      }
+    await logMusicAction(session, "music.render.create", "music_render", created.id, {
+      title: created.title,
+      style: input.style,
+      status: created.status
     });
 
     return mapRender(created);
@@ -202,19 +198,10 @@ export const musicService = {
       }
     });
 
-    await prisma.auditLog.create({
-      data: {
-        tenantId: session.tenant.id,
-        actorId: session.user.id,
-        action: "music.render.status",
-        entityType: "music_render",
-        entityId: updated.id,
-        payload: JSON.stringify({
-          status: updated.status,
-          durationSeconds: updated.durationSeconds,
-          audioUrl: updated.outputUrl
-        })
-      }
+    await logMusicAction(session, "music.render.status", "music_render", updated.id, {
+      status: updated.status,
+      durationSeconds: updated.durationSeconds,
+      audioUrl: updated.outputUrl
     });
 
     return mapRender(updated);
@@ -276,16 +263,7 @@ export const musicService = {
       throw new Error("Music project not found.");
     }
 
-    await prisma.auditLog.create({
-      data: {
-        tenantId: session.tenant.id,
-        actorId: session.user.id,
-        action: "music.project.export",
-        entityType: "music_project",
-        entityId: project.id,
-        payload: JSON.stringify({ format, renderCount: renders.length })
-      }
-    });
+    await logMusicAction(session, "music.project.export", "music_project", project.id, { format, renderCount: renders.length });
 
     if (format === "json") {
       return JSON.stringify(
@@ -337,16 +315,7 @@ export const musicService = {
       }
     });
 
-    await prisma.auditLog.create({
-      data: {
-        tenantId: session.tenant.id,
-        actorId: session.user.id,
-        action: "music.project.duplicate",
-        entityType: "music_project",
-        entityId: duplicated.id,
-        payload: JSON.stringify({ sourceId: project.id })
-      }
-    });
+    await logMusicAction(session, "music.project.duplicate", "music_project", duplicated.id, { sourceId: project.id });
 
     return duplicated;
   },
@@ -365,15 +334,6 @@ export const musicService = {
     });
     await prisma.musicProject.delete({ where: { id: project.id } });
 
-    await prisma.auditLog.create({
-      data: {
-        tenantId: session.tenant.id,
-        actorId: session.user.id,
-        action: "music.project.delete",
-        entityType: "music_project",
-        entityId: project.id,
-        payload: JSON.stringify({ title: project.title })
-      }
-    });
+    await logMusicAction(session, "music.project.delete", "music_project", project.id, { title: project.title });
   }
 };
