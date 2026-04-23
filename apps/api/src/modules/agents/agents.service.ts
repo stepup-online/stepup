@@ -1,5 +1,6 @@
 import { prisma } from "../../lib/prisma";
 import { chatWithOllama, generateEmbedding, cosineSimilarity } from "../../lib/ollama";
+import { generateId } from "../../lib/id";
 import { enqueueJob } from "../../lib/queue";
 import type { RequestSession } from "../../types/fastify";
 import type {
@@ -41,10 +42,6 @@ let swarmRuns: Array<{
   createdAt: Date;
   updatedAt: Date;
 }> = [];
-
-function generateId(prefix: string) {
-  return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
-}
 
 export const agentsService = {
   async createAgent(session: RequestSession, input: AgentCreateInput) {

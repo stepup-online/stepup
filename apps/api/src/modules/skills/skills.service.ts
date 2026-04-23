@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { ollamaChat, ollamaIsAvailable } from "../../lib/ollama";
+import { generateId } from "../../lib/id";
 
 type SkillDefinition = {
   name: string;
@@ -19,10 +20,6 @@ type ExecutionRecord = {
 };
 
 const executionHistory: ExecutionRecord[] = [];
-
-function generateId() {
-  return `exec_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
-}
 
 async function generateWithSkillFallback(prompt: string): Promise<string> {
   const available = await ollamaIsAvailable();
@@ -167,7 +164,7 @@ export const skillsService = {
     }
 
     const record: ExecutionRecord = {
-      id: generateId(),
+      id: generateId("exec"),
       skillName: input.name,
       input: input.payload,
       output: {},
