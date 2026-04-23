@@ -1807,7 +1807,7 @@ export const tablesService = {
     return config.presets ?? [];
   },
 
-  async savePreset(session: RequestSession, tableId: string, input: import("./tables.schema").TablePresetInput) {
+  async savePreset(session: RequestSession, tableId: string, input: any) {
     const table = await db.table.findFirst({
       where: { id: tableId, tenantId: session.tenant.id }
     });

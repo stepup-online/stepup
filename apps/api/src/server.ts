@@ -180,7 +180,7 @@ async function startServer() {
   await server.register(billingRouter);
   await server.register(budgetRouter);
   await server.register(campaignsRouter);
-  await server.register(buildRouter);
+  await
   await server.register(caFirmRouter);
   await server.register(booksRouter);
   await server.register(calendarRouter);

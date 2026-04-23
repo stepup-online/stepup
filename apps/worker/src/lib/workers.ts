@@ -8,7 +8,8 @@ import {
   handleNotificationJob,
   handleReportsJob,
   handleSmsJob,
-  shutdownWorkerHandlers
+  shutdownWorkerHandlers,
+  handleDeskAutomationSweepJob
 } from "./handlers.js";
 import { getRedisConnection, isRedisConfigured, queueNames, type WorkerQueueName } from "./queue.js";
 
@@ -25,7 +26,8 @@ const workerDefinitions: WorkerEntry[] = [
   { queueName: queueNames.sms, description: "sms delivery", processor: handleSmsJob },
   { queueName: queueNames.reports, description: "report generation", processor: handleReportsJob },
   { queueName: queueNames.automate, description: "workflow execution", processor: handleAutomateJob },
-  { queueName: queueNames.flow, description: "flow execution", processor: handleFlowJob }
+  { queueName: queueNames.flow, description: "flow execution", processor: handleFlowJob },
+  { queueName: queueNames.deskAutomation, description: "desk automation sweep", processor: handleDeskAutomationSweepJob }
 ];
 
 export async function startWorkerRuntime() {

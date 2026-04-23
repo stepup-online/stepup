@@ -4,7 +4,7 @@ import { env } from "../config/env";
 
 export async function registerValidation(server: FastifyInstance) {
   server.addHook("preHandler", async (request, reply) => {
-    const config = (request.routeOptions?.config ?? {}) as Record<string, unknown>;
+    const config = (request.routeOptions?.config ?? {}) as unknown as Record<string, unknown>;
     const schema = config.zodSchema as ZodSchema | undefined;
 
     if (!schema) {
@@ -38,7 +38,7 @@ export async function registerValidation(server: FastifyInstance) {
       return;
     }
 
-    const config = (routeOptions.config ?? {}) as Record<string, unknown>;
+    const config = (routeOptions.config ?? {}) as unknown as Record<string, unknown>;
     if (!config.zodSchema && !config.skipBodyValidation) {
       if (env.NODE_ENV === "production") {
         server.log.warn(
