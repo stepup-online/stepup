@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Policy &amp; Controls | StepUp Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#000d60",
+                    "secondary-container": "#5467ea",
+                    "tertiary": "#621700",
+                    "surface-dim": "#d9dadb",
+                    "outline-variant": "#c5c5d7",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-error-container": "#93000a",
+                    "background": "#f8f9fa",
+                    "tertiary-container": "#892400",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e1e3e4",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#2036bd",
+                    "on-surface-variant": "#454654",
+                    "primary": "#001c9d",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "surface-container": "#edeeef",
+                    "surface-bright": "#f8f9fa",
+                    "inverse-primary": "#bcc3ff",
+                    "surface": "#f8f9fa",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-surface": "#191c1d",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "secondary-fixed": "#dfe0ff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "on-background": "#191c1d",
+                    "inverse-surface": "#2e3132",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-primary-fixed": "#000d60",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-error": "#ffffff",
+                    "outline": "#757686",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e1e3e4",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "secondary": "#384dd0",
+                    "surface-container-low": "#f3f4f5",
+                    "primary-fixed": "#dfe0ff",
+                    "on-secondary-container": "#fffbff",
+                    "on-primary-container": "#a9b3ff",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "surface-tint": "#3b4fd3",
+                    "on-tertiary-container": "#ff9f83"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-900 flex flex-col py-6 border-r border-outline-variant/10">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">StepUp</h1>
+<p class="font-public-sans text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Finance &amp; Operations</p>
+</div>
+<nav class="flex-1 space-y-1 px-3">
+<a class="flex items-center px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-medium text-sm rounded" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center px-3 py-2 text-blue-700 dark:text-blue-400 font-bold border-r-4 border-blue-700 dark:border-blue-400 bg-slate-200 dark:bg-slate-800 text-sm rounded-l" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="payments">payments</span> Spend Management
+            </a>
+<a class="flex items-center px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-medium text-sm rounded" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="receipt_long">receipt_long</span> Payroll
+            </a>
+<a class="flex items-center px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-medium text-sm rounded" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="account_balance">account_balance</span> Bank Reconciliation
+            </a>
+<a class="flex items-center px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-medium text-sm rounded" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="inventory_2">inventory_2</span> Inventory
+            </a>
+<a class="flex items-center px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-medium text-sm rounded" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span> Settings
+            </a>
+</nav>
+<div class="mt-auto px-3 space-y-1">
+<button class="w-full bg-primary-container text-on-primary-container py-2.5 rounded-lg text-sm font-semibold mb-6 flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> New Transaction
+            </button>
+<a class="flex items-center px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-sm rounded" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="help">help</span> Support
+            </a>
+<a class="flex items-center px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-sm rounded" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="person">person</span> Account
+            </a>
+</div>
+</aside>
+<!-- TopNavBar Component -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-white/70 backdrop-blur-xl flex justify-between items-center h-16 px-8 shadow-sm">
+<div class="flex items-center gap-8">
+<span class="text-lg font-black text-slate-900 tracking-tighter">StepUp Ledger</span>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<nav class="flex gap-6">
+<a class="font-public-sans text-xs tracking-widest uppercase text-slate-500 hover:text-blue-600" href="#">Directives</a>
+<a class="font-public-sans text-xs tracking-widest uppercase text-blue-700 border-b-2 border-blue-700" href="#">Audit Log</a>
+<a class="font-public-sans text-xs tracking-widest uppercase text-slate-500 hover:text-blue-600" href="#">Policies</a>
+</nav>
+</div>
+<div class="flex items-center gap-5">
+<div class="relative focus-within:ring-1 focus-within:ring-blue-500 rounded-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="search">search</span>
+<input class="bg-surface-container-low border-none text-xs rounded-md pl-9 pr-4 py-2 w-64 focus:ring-0" placeholder="Search directives..." type="text"/>
+</div>
+<button class="text-slate-500 hover:text-blue-700"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="text-slate-500 hover:text-blue-700"><span class="material-symbols-outlined" data-icon="history">history</span></button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close-up professional portrait of a financial executive in a minimalist studio setting with soft directional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxz-8n-YeYwpnGlEu7QUorwydLI6gtc5AdHrYbzIjpLoTjzGGpn3Be_okqusNQ7oHx-znmGoi9jR6VV1IPKXnAy2Dyq2lxh5LXvwLkUU4N_kr4mnXw_CbuImv6QEtLiW_j2J7BueFKsGIOsreoQybq1DDqfMJNkSJcKte-9KA7m6zZu9124tyZfCX_7VrbwkmTpR6Kx2CcZX7AXwmJ_kS59DOvDXYMYABx-459dFbtH39nsQSLLi3rEA53i_XejscdadaQdJfFWA8"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-12 px-12 bg-surface min-h-screen">
+<!-- Header Section -->
+<div class="mb-10 flex justify-between items-end">
+<div class="max-w-2xl">
+<span class="text-[10px] font-bold tracking-[0.3em] uppercase text-on-surface-variant mb-2 block">Governance Framework</span>
+<h2 class="text-5xl font-black tracking-tight text-on-surface mb-4">Policy &amp; Controls</h2>
+<p class="text-on-surface-variant text-sm leading-relaxed opacity-80">Define the architectural constraints of organization spending. These rules are enforced at the point of transaction to ensure fiscal integrity and regulatory compliance.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2.5 bg-surface-container-highest text-primary text-xs font-bold uppercase tracking-widest rounded-md hover:bg-surface-dim transition-all">Export Schema</button>
+<button class="px-6 py-2.5 bg-gradient-to-br from-primary-container to-secondary-container text-on-primary text-xs font-bold uppercase tracking-widest rounded-md shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">Deploy Changes</button>
+</div>
+</div>
+<!-- Bento Grid Layout for Controls -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Column: Spending Rules (Dense List) -->
+<div class="col-span-8 space-y-6">
+<section class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<div class="px-8 py-6 bg-surface-container-low flex justify-between items-center">
+<h3 class="text-sm font-extrabold tracking-tight uppercase text-on-surface">Active Spending Directives</h3>
+<span class="text-[10px] font-medium bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full uppercase tracking-tighter">14 Rules Live</span>
+</div>
+<div class="divide-y divide-outline-variant/10">
+<!-- Rule Item 1 -->
+<div class="px-8 py-5 flex items-center group hover:bg-surface-container-low transition-colors">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<span class="text-sm font-bold text-on-surface">Travel Per Diem Limit</span>
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container px-2 py-0.5 rounded tracking-wide">GLOBAL</span>
+</div>
+<div class="flex gap-4">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">THRESHOLD: <span class="text-on-surface">$500.00</span></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">ENFORCEMENT: <span class="text-primary">HARD BLOCK</span></span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Rule Item 2 -->
+<div class="px-8 py-5 flex items-center group hover:bg-surface-container-low transition-colors">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<span class="text-sm font-bold text-on-surface">Missing Receipt Threshold</span>
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container px-2 py-0.5 rounded tracking-wide">COMPLIANCE</span>
+</div>
+<div class="flex gap-4">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">THRESHOLD: <span class="text-on-surface">$75.00</span></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">ENFORCEMENT: <span class="text-secondary">WARNING</span></span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Rule Item 3 -->
+<div class="px-8 py-5 flex items-center group hover:bg-surface-container-low transition-colors">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<span class="text-sm font-bold text-on-surface">Entertainment Cap (Monthly)</span>
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container px-2 py-0.5 rounded tracking-wide">SALES</span>
+</div>
+<div class="flex gap-4">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">THRESHOLD: <span class="text-on-surface">$2,500.00</span></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">ENFORCEMENT: <span class="text-primary">HARD BLOCK</span></span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Rule Item 4 -->
+<div class="px-8 py-5 flex items-center group hover:bg-surface-container-low transition-colors">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<span class="text-sm font-bold text-on-surface">Software SaaS Subscription</span>
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container px-2 py-0.5 rounded tracking-wide">ENGINEERING</span>
+</div>
+<div class="flex gap-4">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">THRESHOLD: <span class="text-on-surface">$10,000.00</span></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">ENFORCEMENT: <span class="text-primary">AUTO-ROUTE</span></span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Approval Hierarchies & Analytics -->
+<div class="col-span-4 space-y-6">
+<!-- Approval Hierarchy Card -->
+<section class="bg-surface-container-lowest rounded-xl p-8 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-sm font-extrabold tracking-tight uppercase text-on-surface">Approval Hierarchies</h3>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mt-1">Multi-level verification</p>
+</div>
+<button class="h-8 w-8 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+<div class="space-y-6">
+<!-- Level 1 -->
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-[10px] font-bold text-on-primary">1</div>
+<div class="w-[1px] flex-1 bg-outline-variant/30 mt-2"></div>
+</div>
+<div class="pb-4">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.2em] block mb-1">TIER 1 (UP TO $1k)</span>
+<p class="text-xs font-bold text-on-surface mb-2">Direct Department Manager</p>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 overflow-hidden" title="Sarah J.">
+<img alt="Sarah J." data-alt="High-end professional headshot of a woman with a confident smile in a bright corporate office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzVwV_n1peRhgjC4DNSt5WFgpVyo1adASi6yMhNxDmD6ln-jdUaaszCOMWj4cH2xmsY7yCrW7D2SFkfyXOkeH1HmkAspGF6unfGgfCYBWBmy9a-PTX2q9wQoIKiG5hJ1_8i_lxD4Ndhw2XRKf3L_jdbW9UzxpdgeG4wdTYD8wFqpmj0XCbK7QTrcJtpKFBSHKHERDYAuHnmpRb62rp2x_Z1EyCH8an_llqJ1Unz7ui3f9Fl8TaonNU3Ow61YC7BzcYYygHSkZJFDo"/>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 overflow-hidden" title="Marcus T.">
+<img alt="Marcus T." data-alt="Professional man with glasses in a minimalist workspace with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDUNgJuGThe8G0Z5Zwd_xYjV74Iya8bK3dKi7-cU0lnPhdtggIDKfsKOlV-2kT4IpYiqFAvZXdftl8VbdrGGuMXhe2L2IArlJ1a-2u5-LY4_tm3vkyGmGDVmJCyJAFgaCBHqfL_gCYZiUNY_EfqPD2ECPKElYViz3tPvj9sxb7a-aLypaId5EJUk-WmxukEbRa2kgBFgJ2UattHrPnNAsrOJkxdps6pQvGVC6gn_opsZcP_TsGsOvLzyLA_6I6crBtisz5b9DQ3IA"/>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center text-[8px] font-bold">+12</div>
+</div>
+</div>
+</div>
+<!-- Level 2 -->
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-[10px] font-bold text-on-surface">2</div>
+<div class="w-[1px] flex-1 bg-outline-variant/30 mt-2"></div>
+</div>
+<div class="pb-4">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.2em] block mb-1">TIER 2 ($1k - $25k)</span>
+<p class="text-xs font-bold text-on-surface mb-2">Finance Controller Group</p>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+<img alt="User" data-alt="Serious male executive in a navy suit against a soft gray architectural background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArwwcu9PIKkINaSjLrjSGFsOcPdUpS78K-zzqZDS06ZoYkjJ3ACJpkyz3U2PRLv0IowWkxRj0CjJynlHPYBdvryfK0XnaxTBIjBBcgXaIBso2eE5urLBt7sl295yT9F-OK_gv7wH2Leo_CIj_ejpMHH2QvPipURhm_3QMG9l-m8j80rExYS-v4BZenpRvzlH-l4U8cODL8PbfnGW1iOw7Jtm2EKPPqz8sn05iRNPay34KXjNEIxQx0P7asNcHkJ4TJPzmiVhZiZxs"/>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+<img alt="User" data-alt="Female business leader in a professional pose with elegant lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs4dvahTlUWURKj9BLewks0ideK5zLsQPJUkgUAeQnC1D9RLTMKtlIGq51lrA8P6dIRa24Qm1W4QTT9_FNr48sHxcxLrKcM7y85WW4H48yR47rmkY_GLV6PuNEAL6ZinjCJC84myE6wVX68geloq7f6QBSJGG6FRqxMgFrXstLnpP-PfZbqx5kcbB_AyeuN5IWFRvxat1XPsP4hdeQLaXRspuh-sfcOJNS3vuqX-exFFxnF6mCceleBDU0XCSME6s3w0ocq-B5e2c"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Level 3 -->
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-[10px] font-bold text-on-surface">3</div>
+</div>
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.2em] block mb-1">TIER 3 (&gt;$25k)</span>
+<p class="text-xs font-bold text-on-surface mb-2">Executive Committee / CFO</p>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+<img alt="CFO" data-alt="Corporate CEO portrait in a modern glass office at dusk with warm interior light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoucTI9zRezZ547rPKxrJYsKtVMs-SF1qeuxYqGRwJYzVzS69VCRwDonBPV6wueQw-luEMPMaRegce2K4c6FTAy4rMI2squ43xknwLwHXnVYN5pJt7Ddx-p9CtKfPbpv2ukJBhwPAv7lfhZTU5NzIc7CEDZIdTzyrcZ-wVMBSPp5ARtRazyZDDQLGdgUjAy9eh01wRLXTktY9my9UNbIArG0ZXejEG2tn8saw-ukbYYFZ-trd8ogoZsjQyVPKExY9IOjp-Wqmv6Kk"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- System Health/Control Summary -->
+<section class="bg-gradient-to-br from-on-surface to-slate-800 rounded-xl p-8 text-white">
+<span class="text-[10px] font-bold tracking-[0.2em] uppercase opacity-60 block mb-6">Enforcement Engine</span>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-[10px] font-bold uppercase tracking-widest mb-2">
+<span>Policy Adherence</span>
+<span>98.4%</span>
+</div>
+<div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed-dim w-[98.4%]"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white/5 p-3 rounded-lg">
+<span class="text-[9px] font-bold uppercase tracking-widest block opacity-50 mb-1">INTERCEPTED</span>
+<span class="text-xl font-bold tracking-tight">42</span>
+</div>
+<div class="bg-white/5 p-3 rounded-lg">
+<span class="text-[9px] font-bold uppercase tracking-widest block opacity-50 mb-1">SAVINGS EST.</span>
+<span class="text-xl font-bold tracking-tight">$12.4k</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Audit Trail Section (Asymmetric Editorial Style) -->
+<section class="mt-12">
+<div class="flex items-center gap-4 mb-8">
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+<h3 class="text-[10px] font-black tracking-[0.4em] uppercase text-on-surface-variant">Policy Modification Audit</h3>
+<div class="h-[1px] w-24 bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<div class="col-span-3">
+<p class="text-xs font-medium text-on-surface-variant leading-relaxed">
+                        Every change to spending directives is immutably logged. Review recent adjustments to the ledger logic here.
+                    </p>
+</div>
+<div class="col-span-9">
+<div class="space-y-4">
+<div class="flex items-center justify-between py-3 border-b border-outline-variant/10 group cursor-pointer">
+<div class="flex items-center gap-6">
+<span class="text-[10px] font-bold text-on-surface-variant tabular-nums">OCT 24, 09:12 AM</span>
+<span class="text-xs font-bold text-on-surface">Increased "Software SaaS" limit by 15%</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] font-bold text-primary tracking-widest uppercase">REASON: Expansion</span>
+<span class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-outline-variant/10 group cursor-pointer">
+<div class="flex items-center gap-6">
+<span class="text-[10px] font-bold text-on-surface-variant tabular-nums">OCT 22, 14:45 PM</span>
+<span class="text-xs font-bold text-on-surface">Added "Hardware Purchases" route for C-Suite</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] font-bold text-primary tracking-widest uppercase">REASON: Restructure</span>
+<span class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Global Action (FAB) suppressed per Task Instructions for Settings/Details pages -->
+</body></html>

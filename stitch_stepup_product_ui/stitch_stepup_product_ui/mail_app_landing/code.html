@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Mail | Intelligent Mailbox Connectivity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "primary-container": "#3e52d5",
+                "outline": "#757686",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-high": "#e2e7ff",
+                "on-surface-variant": "#454654",
+                "background": "#faf8ff",
+                "on-tertiary-fixed": "#351000",
+                "secondary-container": "#d5e3fc",
+                "on-secondary-fixed-variant": "#3a485b",
+                "on-secondary-fixed": "#0d1c2e",
+                "on-error": "#ffffff",
+                "on-error-container": "#93000a",
+                "surface-container-low": "#f2f3ff",
+                "inverse-primary": "#bbc3ff",
+                "secondary": "#515f74",
+                "primary-fixed-dim": "#bbc3ff",
+                "on-secondary-container": "#57657a",
+                "on-surface": "#131b2e",
+                "inverse-on-surface": "#eef0ff",
+                "on-tertiary": "#ffffff",
+                "tertiary-fixed": "#ffdbcc",
+                "outline-variant": "#c5c5d7",
+                "on-primary-container": "#d7daff",
+                "surface-tint": "#3b4fd2",
+                "primary": "#2036bd",
+                "tertiary": "#7e3100",
+                "surface-bright": "#faf8ff",
+                "surface-dim": "#d2d9f4",
+                "on-tertiary-container": "#ffd3bf",
+                "on-tertiary-fixed-variant": "#7a2f00",
+                "tertiary-fixed-dim": "#ffb694",
+                "surface": "#faf8ff",
+                "on-background": "#131b2e",
+                "on-primary-fixed-variant": "#1d34ba",
+                "tertiary-container": "#a44200",
+                "surface-container-highest": "#dae2fd",
+                "surface-container": "#eaedff",
+                "secondary-fixed-dim": "#b9c7df",
+                "primary-fixed": "#dfe0ff",
+                "surface-variant": "#dae2fd",
+                "secondary-fixed": "#d5e3fc",
+                "inverse-surface": "#283044",
+                "on-secondary": "#ffffff",
+                "on-primary-fixed": "#000d60",
+                "error": "#ba1a1a",
+                "on-primary": "#ffffff",
+                "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["DM Sans"],
+                "body": ["DM Sans"],
+                "label": ["DM Sans"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-white">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none transition-all duration-300 ease-in-out">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50 font-['DM_SANS']">StepUp</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-['DM_SANS'] text-sm tracking-tight text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Docs</a>
+<a class="font-['DM_SANS'] text-sm tracking-tight text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Blog</a>
+<a class="font-['DM_SANS'] text-sm tracking-tight text-indigo-600 dark:text-indigo-400 font-semibold border-b-2 border-indigo-600 dark:border-indigo-400 pb-1" href="#">Mail</a>
+<a class="font-['DM_SANS'] text-sm tracking-tight text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Chat</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:bg-slate-50 p-2 rounded-full transition-colors">search</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-slate-50 p-2 rounded-full transition-colors">account_circle</span>
+</div>
+<button class="signature-gradient text-white px-5 py-2 rounded-lg text-sm font-semibold tracking-tight hover:opacity-90 transition-opacity">
+                    Get Started
+                </button>
+</div>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Hero Section: The Architectural Ledger -->
+<section class="relative min-h-[921px] flex flex-col items-center justify-center px-6 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-tertiary/5 rounded-full blur-[100px]"></div>
+</div>
+<div class="max-w-4xl mx-auto text-center z-10 space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full border border-outline-variant/15">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">Intelligent Connectivity</span>
+</div>
+<h1 class="text-[3.5rem] leading-[1.1] font-bold tracking-tight text-on-surface">
+                    Email management, <br/><span class="text-primary">re-architected for speed.</span>
+</h1>
+<p class="text-lg text-on-surface-variant max-w-2xl mx-auto font-normal leading-relaxed">
+                    StepUp Mail connects your disparate inboxes into a single, high-fidelity ledger. Experience AI-driven follow-ups and architectural precision in every interaction.
+                </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+<button class="signature-gradient text-white px-8 py-4 rounded-xl font-semibold text-base shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform flex items-center gap-2">
+                        Connect Your Account
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="bg-surface-container-high text-on-surface px-8 py-4 rounded-xl font-semibold text-base hover:bg-surface-container-highest transition-colors">
+                        View Demo
+                    </button>
+</div>
+</div>
+<!-- Inbox Preview: Asymmetric Bento Grid -->
+<div class="mt-20 w-full max-w-6xl mx-auto px-4 z-10">
+<div class="grid grid-cols-12 gap-6 items-start">
+<!-- Left Column: Navigation Shell -->
+<div class="hidden lg:block col-span-3 bg-surface-container-low p-6 rounded-2xl space-y-6">
+<div class="space-y-2">
+<div class="flex items-center gap-3 p-2 bg-surface-container-lowest rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-primary">inbox</span>
+<span class="text-sm font-semibold">Inbox</span>
+<span class="ml-auto text-[10px] bg-primary text-white px-2 py-0.5 rounded-full">12</span>
+</div>
+<div class="flex items-center gap-3 p-2 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors cursor-pointer">
+<span class="material-symbols-outlined">auto_graph</span>
+<span class="text-sm">Ledgers</span>
+</div>
+<div class="flex items-center gap-3 p-2 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors cursor-pointer">
+<span class="material-symbols-outlined">schedule_send</span>
+<span class="text-sm">Scheduled</span>
+</div>
+</div>
+<div class="pt-6 border-t border-outline-variant/15">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant px-2">Connected Channels</span>
+<div class="mt-4 space-y-3 px-2">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-blue-500"></div>
+<span class="text-xs">Corporate Gmail</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-orange-500"></div>
+<span class="text-xs">Direct Support</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Preview: Message List -->
+<div class="col-span-12 lg:col-span-6 bg-surface-container-lowest rounded-2xl shadow-xl shadow-on-surface/5 overflow-hidden border border-outline-variant/10">
+<div class="p-4 border-b border-surface-container-low flex items-center justify-between">
+<span class="text-sm font-bold">Priority View</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">tune</span>
+</div>
+<div class="divide-y divide-surface-container-low">
+<!-- Item 1 -->
+<div class="p-5 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-bold text-on-surface">Alex Rivera</span>
+<span class="text-[10px] text-on-surface-variant font-medium">10:42 AM</span>
+</div>
+<div class="text-xs font-semibold text-primary mb-1">Q4 Project Alignment</div>
+<p class="text-xs text-on-surface-variant line-clamp-1">Following up on our discussion regarding the architectural ledger implementation...</p>
+<div class="mt-3 flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[9px] font-bold">URGENT</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary text-[9px] font-bold">AI DRAFT READY</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-5 hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-bold text-on-surface">Design Systems Weekly</span>
+<span class="text-[10px] text-on-surface-variant font-medium">9:15 AM</span>
+</div>
+<div class="text-xs font-semibold text-on-surface mb-1">Newsletter: Tonal Layering in UI</div>
+<p class="text-xs text-on-surface-variant line-clamp-1">Discover how to move away from standard boxes to editorial precision...</p>
+</div>
+<!-- Item 3 -->
+<div class="p-5 hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-bold text-on-surface">Stripe Finance</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Yesterday</span>
+</div>
+<div class="text-xs font-semibold text-on-surface mb-1">Payout Successful: $12,450.00</div>
+<p class="text-xs text-on-surface-variant line-clamp-1">Your funds have been initiated to your primary ledger account.</p>
+</div>
+</div>
+</div>
+<!-- Right Column: AI Assistant Pane -->
+<div class="col-span-12 lg:col-span-3 space-y-6">
+<div class="bg-surface-container-high p-5 rounded-2xl border border-primary/20">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="text-xs font-bold text-primary uppercase tracking-wider">AI Assist Active</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">
+                                "I've drafted a follow-up for Alex's Q4 email based on your previous client ledger history."
+                            </p>
+<button class="w-full py-2 bg-primary text-white text-[10px] font-bold rounded-lg uppercase tracking-widest hover:bg-primary-container transition-colors">
+                                Review Draft
+                            </button>
+</div>
+<div class="bg-surface-container-low p-5 rounded-2xl">
+<h4 class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-4">Connectivity Health</h4>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-[10px] mb-1">
+<span>Sync Accuracy</span>
+<span class="text-primary font-bold">99.9%</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[99%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] mb-1">
+<span>Latency</span>
+<span class="text-primary font-bold">12ms</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[15%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Grid: Tonal Depth & Atmospheric Perspective -->
+<section class="py-32 px-6 bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="grid md:grid-cols-2 gap-24 items-center">
+<div>
+<h2 class="text-4xl font-bold tracking-tight mb-8 leading-tight">Synced Ledgers for <br/><span class="text-primary">Global Visibility.</span></h2>
+<p class="text-lg text-on-surface-variant mb-12 leading-relaxed">
+                            Stop switching between browser tabs. StepUp Mail treats every email as a data point in a unified ledger, allowing you to filter by project, budget, or sentiment across all accounts simultaneously.
+                        </p>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">hub</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Multi-Tenant Bridge</h4>
+<p class="text-sm text-on-surface-variant">Connect up to 50 individual mailboxes with sub-millisecond sync latency.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">security</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">End-to-End Ledgering</h4>
+<p class="text-sm text-on-surface-variant">Your data is hashed and private. We index the structure, not the content, for maximum security.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-4 pt-12">
+<div class="bg-surface-container-lowest p-8 rounded-3xl shadow-sm border border-outline-variant/10 aspect-square flex flex-col justify-end group hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-4xl mb-4 text-primary">sync_alt</span>
+<h3 class="font-bold">Instant Sync</h3>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-3xl shadow-sm border border-outline-variant/10 aspect-square flex flex-col justify-end group hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-4xl mb-4 text-tertiary">analytics</span>
+<h3 class="font-bold">Ledger Analytics</h3>
+</div>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-8 rounded-3xl shadow-sm border border-outline-variant/10 aspect-square flex flex-col justify-end group hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-4xl mb-4 text-primary">auto_fix_high</span>
+<h3 class="font-bold">AI Summaries</h3>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-3xl shadow-sm border border-outline-variant/10 aspect-square flex flex-col justify-end group hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-4xl mb-4 text-secondary">verified_user</span>
+<h3 class="font-bold">Audit Trails</h3>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Assist: Deep Dive Section -->
+<section class="py-32 px-6">
+<div class="max-w-7xl mx-auto bg-primary rounded-[3rem] p-12 md:p-24 overflow-hidden relative">
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-20 pointer-events-none">
+<img class="w-full h-full object-cover" data-alt="abstract architectural glass structures with glowing blue lights and intricate geometrical patterns in a futuristic setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkDhCxtUUWwwmgGtWJS06ex4g-yo8UPzv7VeMQ60TnM2z4hivwD1C92_9pKjP1TNR1atLtTf9py0ENtOZkW482LvUkuFi3tkKKi898QOdtd3Jp_lLwkcFiKaJYvyIkriTMv404rlI68nvzGXinWmTE_dxxTPIJeJhbtNyj7dlxEMdE9h1v2pVjL6QCXgJC-esMOccOaxispaAZs8refttNWMsSvJWir-_lNatw3nBECuBf58WuEKg2F04ti7WXVy_9RS4H5NQvKlzf"/>
+</div>
+<div class="relative z-10 max-w-2xl text-on-primary-container">
+<span class="text-xs font-bold uppercase tracking-[0.3em] opacity-80 mb-6 block">Automated Follow-Ups</span>
+<h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-8 leading-tight text-white">The assistant that actually <span class="text-secondary-container">writes like you.</span></h2>
+<p class="text-lg opacity-90 mb-12 leading-relaxed">
+                        StepUp AI Assist analyzes your historical tone and ledger data to draft context-aware follow-ups. It doesn't just guess; it references past agreements, deadlines, and project statuses to ensure every word counts.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<div class="px-6 py-4 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10">
+<span class="text-2xl font-bold block text-white">85%</span>
+<span class="text-xs font-medium uppercase tracking-widest opacity-80">Time Saved</span>
+</div>
+<div class="px-6 py-4 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10">
+<span class="text-2xl font-bold block text-white">2.4x</span>
+<span class="text-xs font-medium uppercase tracking-widest opacity-80">Response Rate</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-32 text-center px-6">
+<div class="max-w-3xl mx-auto space-y-12">
+<h2 class="text-[3.5rem] font-bold tracking-tight leading-none text-on-surface">Ready for <br/>precision mail?</h2>
+<p class="text-xl text-on-surface-variant">Join 2,500+ enterprises optimizing their digital ledgers today.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<button class="signature-gradient text-white px-10 py-5 rounded-2xl font-bold text-lg hover:scale-105 transition-transform shadow-xl shadow-primary/30">
+                        Connect Your Account
+                    </button>
+<button class="px-10 py-5 rounded-2xl font-bold text-lg text-on-surface hover:bg-surface-container-low transition-colors">
+                        Speak to Sales
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 font-['DM_SANS']">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-7xl mx-auto px-8 py-16">
+<div class="space-y-6">
+<span class="text-lg font-black text-slate-900 dark:text-slate-50">StepUp</span>
+<p class="text-xs text-slate-500 font-semibold tracking-wide leading-relaxed">
+                    Precision in every pixel. Professional infrastructure for the modern communication layer.
+                </p>
+</div>
+<div class="space-y-4">
+<h4 class="text-xs uppercase tracking-widest font-semibold text-slate-900 dark:text-slate-50">Product</h4>
+<ul class="space-y-2">
+<li><a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="#">Mail</a></li>
+<li><a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="#">Connectivity</a></li>
+<li><a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="#">Security</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="text-xs uppercase tracking-widest font-semibold text-slate-900 dark:text-slate-50">Legal</h4>
+<ul class="space-y-2">
+<li><a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="#">Security</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="text-xs uppercase tracking-widest font-semibold text-slate-900 dark:text-slate-50">Support</h4>
+<ul class="space-y-2">
+<li><a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="#">Status</a></li>
+<li><a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="#">Contact Support</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 py-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400">© 2024 StepUp Platform. Precision in every pixel.</span>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer transition-colors">public</span>
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer transition-colors">chat</span>
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer transition-colors">mail</span>
+</div>
+</div>
+</footer>
+</body></html>

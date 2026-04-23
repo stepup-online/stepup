@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Invoice Detail Timeline - StepUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#e1e3e4",
+                      "error-container": "#ffdad6",
+                      "background": "#f8f9fa",
+                      "on-tertiary-fixed-variant": "#862300",
+                      "on-secondary-container": "#fffbff",
+                      "primary-container": "#2036bd",
+                      "tertiary-fixed-dim": "#ffb59f",
+                      "surface-container": "#edeeef",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f3f4f5",
+                      "on-error-container": "#93000a",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#892400",
+                      "primary": "#001c9d",
+                      "primary-fixed-dim": "#bcc3ff",
+                      "surface-bright": "#f8f9fa",
+                      "on-tertiary-fixed": "#3a0a00",
+                      "secondary-fixed-dim": "#bbc3ff",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#bcc3ff",
+                      "outline": "#757686",
+                      "on-tertiary-container": "#ff9f83",
+                      "surface-container-high": "#e7e8e9",
+                      "surface-container-highest": "#e1e3e4",
+                      "on-surface-variant": "#454654",
+                      "tertiary": "#621700",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed": "#dfe0ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed": "#ffdbd1",
+                      "surface-tint": "#3b4fd3",
+                      "on-primary-container": "#a9b3ff",
+                      "outline-variant": "#c5c5d7",
+                      "surface": "#f8f9fa",
+                      "on-primary-fixed-variant": "#1d33bb",
+                      "inverse-on-surface": "#f0f1f2",
+                      "secondary": "#384dd0",
+                      "on-surface": "#191c1d",
+                      "surface-dim": "#d9dadb",
+                      "on-secondary-fixed-variant": "#1d34ba",
+                      "on-secondary-fixed": "#000d60",
+                      "inverse-surface": "#2e3132",
+                      "primary-fixed": "#dfe0ff",
+                      "on-background": "#191c1d",
+                      "secondary-container": "#5467ea",
+                      "on-primary-fixed": "#000d60"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<nav class="bg-slate-50/70 dark:bg-slate-900/70 backdrop-blur-xl docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-6 py-3 max-w-[1920px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-blue-800 dark:text-blue-300">StepUp</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 font-['Public_Sans'] text-sm tracking-tight font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-blue-700 dark:text-blue-400 font-semibold border-b-2 border-blue-700 dark:border-blue-400 pb-1 font-['Public_Sans'] text-sm tracking-tight" href="#">Reports</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 font-['Public_Sans'] text-sm tracking-tight font-medium transition-colors" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-500 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search ledger..." type="text"/>
+</div>
+<button class="material-symbols-outlined p-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-full">notifications</button>
+<button class="material-symbols-outlined p-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-full">help_outline</button>
+<button class="material-symbols-outlined p-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-full">account_circle</button>
+</div>
+</nav>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col items-center z-40 bg-slate-100 dark:bg-slate-950 h-screen w-20 py-6">
+<div class="mb-10 text-blue-800 dark:text-blue-300 flex flex-col items-center">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-500 w-16 h-16 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition-all cursor-pointer group">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-['Public_Sans'] text-[11px] uppercase tracking-[0.05em] font-bold mt-1">Ledger</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-500 w-16 h-16 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition-all cursor-pointer group">
+<span class="material-symbols-outlined">mail</span>
+<span class="font-['Public_Sans'] text-[11px] uppercase tracking-[0.05em] font-bold mt-1">Mail</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 w-16 h-16 rounded-lg mb-2 shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-['Public_Sans'] text-[11px] uppercase tracking-[0.05em] font-bold mt-1">Finance</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-500 w-16 h-16 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition-all cursor-pointer group">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-['Public_Sans'] text-[11px] uppercase tracking-[0.05em] font-bold mt-1">Chat</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-500 w-16 h-16 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition-all cursor-pointer group">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-['Public_Sans'] text-[11px] uppercase tracking-[0.05em] font-bold mt-1">Assets</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-500 w-16 h-16 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition-all cursor-pointer group">
+<span class="material-symbols-outlined">group</span>
+<span class="font-['Public_Sans'] text-[11px] uppercase tracking-[0.05em] font-bold mt-1">Team</span>
+</div>
+</div>
+<div class="flex flex-col gap-4 mt-auto">
+<div class="flex flex-col items-center text-slate-500 cursor-pointer">
+<span class="material-symbols-outlined">support_agent</span>
+</div>
+<div class="flex flex-col items-center text-slate-500 cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-20 flex-grow p-12 max-w-7xl mx-auto">
+<!-- Breadcrumbs & Actions -->
+<div class="flex justify-between items-end mb-12">
+<div>
+<div class="flex items-center gap-2 mb-4 text-on-surface-variant font-medium tracking-wide text-xs uppercase">
+<span>Ledger</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Invoices</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface">Audit Trail</span>
+</div>
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">INV-2024-0892</h1>
+<p class="text-on-surface-variant font-medium">Acme Architectural Group • Issued Oct 12, 2023</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface-container-highest text-primary px-6 py-2.5 rounded-md font-bold text-sm tracking-tight hover:opacity-90 transition-all">Download PDF</button>
+<button class="bg-gradient-to-br from-primary-container to-secondary-container text-on-primary px-6 py-2.5 rounded-md font-bold text-sm tracking-tight shadow-md hover:shadow-lg transition-all">Send Reminder</button>
+</div>
+</div>
+<!-- Header Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_32px_64px_-12px_rgba(25,28,29,0.06)] flex flex-col justify-between">
+<span class="text-[10px] font-bold tracking-[0.1em] text-on-surface-variant uppercase mb-4">Amount Due</span>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-extrabold text-on-surface tracking-tighter">$14,250</span>
+<span class="text-on-surface-variant font-medium text-sm">USD</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_32px_64px_-12px_rgba(25,28,29,0.06)] flex flex-col justify-between">
+<span class="text-[10px] font-bold tracking-[0.1em] text-on-surface-variant uppercase mb-4">Status</span>
+<div class="flex items-center gap-3">
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Overdue</span>
+<span class="text-on-surface-variant text-sm font-medium">14 days past terms</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_32px_64px_-12px_rgba(25,28,29,0.06)] flex flex-col justify-between">
+<span class="text-[10px] font-bold tracking-[0.1em] text-on-surface-variant uppercase mb-4">Client Risk Score</span>
+<div class="flex items-center gap-4">
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[72%]"></div>
+</div>
+<span class="text-xl font-bold text-on-surface">72</span>
+</div>
+</div>
+</div>
+<!-- Content Grid: Timeline vs Sidecards -->
+<div class="grid grid-cols-12 gap-12">
+<!-- Audit Timeline -->
+<div class="col-span-12 lg:col-span-8">
+<div class="mb-10">
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">Invoice Life Cycle</h2>
+<div class="h-1 w-12 bg-primary mt-2"></div>
+</div>
+<div class="relative">
+<!-- Vertical Line -->
+<div class="absolute left-[23px] top-4 bottom-4 w-px bg-outline-variant/30"></div>
+<!-- Timeline Nodes -->
+<div class="space-y-16">
+<!-- Created -->
+<div class="flex gap-8 group">
+<div class="relative z-10 w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center ring-8 ring-background">
+<span class="material-symbols-outlined text-primary text-xl">add_circle</span>
+</div>
+<div class="flex-grow pt-1">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="text-lg font-bold text-on-surface">Created</h3>
+<span class="text-xs font-bold tracking-widest text-on-surface-variant uppercase">Oct 12, 2023 • 09:14 AM</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed max-w-md">Invoice draft generated by <span class="text-on-surface font-semibold">Sarah Jenkins (Admin)</span> based on Project: Skyview Tower phase 1.</p>
+</div>
+</div>
+<!-- E-mailed -->
+<div class="flex gap-8 group">
+<div class="relative z-10 w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center ring-8 ring-background">
+<span class="material-symbols-outlined text-primary text-xl">send</span>
+</div>
+<div class="flex-grow pt-1">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="text-lg font-bold text-on-surface">E-mailed</h3>
+<span class="text-xs font-bold tracking-widest text-on-surface-variant uppercase">Oct 12, 2023 • 10:45 AM</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed">System sent automated delivery to <span class="text-on-surface font-semibold">finance@acme-arch.com</span>.</p>
+</div>
+</div>
+<!-- Viewed by Client -->
+<div class="flex gap-8 group">
+<div class="relative z-10 w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center ring-8 ring-background">
+<span class="material-symbols-outlined text-secondary text-xl">visibility</span>
+</div>
+<div class="flex-grow pt-1">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="text-lg font-bold text-on-surface">Viewed by Client</h3>
+<span class="text-xs font-bold tracking-widest text-on-surface-variant uppercase">Oct 14, 2023 • 02:22 PM</span>
+</div>
+<div class="flex items-center gap-3 mt-3 px-4 py-3 bg-surface-container-lowest rounded-lg w-fit">
+<span class="material-symbols-outlined text-on-surface-variant text-base">location_on</span>
+<span class="text-xs font-medium text-on-surface-variant">IP: 192.168.1.1 (Chicago, IL) • Desktop</span>
+</div>
+</div>
+</div>
+<!-- Payment Link Clicked -->
+<div class="flex gap-8 group">
+<div class="relative z-10 w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center ring-8 ring-background">
+<span class="material-symbols-outlined text-primary text-xl">ads_click</span>
+</div>
+<div class="flex-grow pt-1">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="text-lg font-bold text-on-surface">Payment Link Clicked</h3>
+<span class="text-xs font-bold tracking-widest text-on-surface-variant uppercase">Oct 14, 2023 • 02:25 PM</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed">User navigated to secure Stripe portal.</p>
+</div>
+</div>
+<!-- Partial Payment -->
+<div class="flex gap-8 group">
+<div class="relative z-10 w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center ring-8 ring-background">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant text-xl">payments</span>
+</div>
+<div class="flex-grow pt-1">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="text-lg font-bold text-on-surface">Partial Payment Received</h3>
+<span class="text-xs font-bold tracking-widest text-on-surface-variant uppercase">Oct 14, 2023 • 02:31 PM</span>
+</div>
+<div class="bg-secondary-fixed/20 p-4 rounded-lg flex justify-between items-center max-w-sm">
+<div>
+<p class="text-xl font-extrabold text-secondary">$5,750</p>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wide">Visa ending in 4492</p>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-50">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Reminder Sent -->
+<div class="flex gap-8 group">
+<div class="relative z-10 w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center ring-8 ring-background">
+<span class="material-symbols-outlined text-error text-xl">campaign</span>
+</div>
+<div class="flex-grow pt-1">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="text-lg font-bold text-on-surface">Reminder Sent</h3>
+<span class="text-xs font-bold tracking-widest text-on-surface-variant uppercase">Oct 26, 2023 • 09:00 AM</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed">Automated "Final Notice" email dispatched. Subject: Action Required: Overdue Balance for INV-2024-0892.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Cards -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Activity Heatmap -->
+<section class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_32px_64px_-12px_rgba(25,28,29,0.04)]">
+<h3 class="text-sm font-bold tracking-wider text-on-surface-variant uppercase mb-6">Client Activity Heatmap</h3>
+<div class="grid grid-cols-7 gap-2 mb-4">
+<!-- Just representative blocks -->
+<div class="h-6 rounded bg-primary/10"></div>
+<div class="h-6 rounded bg-primary/5"></div>
+<div class="h-6 rounded bg-primary/20"></div>
+<div class="h-6 rounded bg-primary/40"></div>
+<div class="h-6 rounded bg-primary/10"></div>
+<div class="h-6 rounded bg-primary/5"></div>
+<div class="h-6 rounded bg-primary/5"></div>
+<div class="h-6 rounded bg-primary/5"></div>
+<div class="h-6 rounded bg-primary/10"></div>
+<div class="h-6 rounded bg-primary/80"></div>
+<div class="h-6 rounded bg-primary/100"></div>
+<div class="h-6 rounded bg-primary/60"></div>
+<div class="h-6 rounded bg-primary/20"></div>
+<div class="h-6 rounded bg-primary/5"></div>
+<div class="h-6 rounded bg-primary/5"></div>
+<div class="h-6 rounded bg-primary/5"></div>
+<div class="h-6 rounded bg-primary/10"></div>
+<div class="h-6 rounded bg-primary/20"></div>
+<div class="h-6 rounded bg-primary/5"></div>
+<div class="h-6 rounded bg-primary/5"></div>
+<div class="h-6 rounded bg-primary/5"></div>
+</div>
+<div class="flex justify-between text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">
+<span>Mon</span>
+<span>Wed</span>
+<span>Fri</span>
+<span>Sun</span>
+</div>
+<p class="mt-6 text-xs text-on-surface-variant leading-relaxed italic">
+                            "Peak activity observed on Thursday afternoon. Client tends to review invoices within 48 hours of receipt."
+                        </p>
+</section>
+<!-- Communication Logs -->
+<section class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_32px_64px_-12px_rgba(25,28,29,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-sm font-bold tracking-wider text-on-surface-variant uppercase">Communication Logs</h3>
+<button class="text-xs font-bold text-primary">View All</button>
+</div>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xs">mail</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface mb-0.5">Automated Reminder</p>
+<p class="text-[11px] text-on-surface-variant mb-1">Delivered • 2 days ago</p>
+<p class="text-[11px] text-on-surface-variant italic">"Just a friendly reminder that..."</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xs">call</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface mb-0.5">Outgoing Call</p>
+<p class="text-[11px] text-on-surface-variant mb-1">Missed • 4 days ago</p>
+<p class="text-[11px] text-on-surface-variant italic">Left voicemail for John Doe.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xs">chat</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface mb-0.5">Client Portal Note</p>
+<p class="text-[11px] text-on-surface-variant mb-1">Read • 1 week ago</p>
+<p class="text-[11px] text-on-surface-variant italic">"We are waiting on internal..."</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 bg-surface-container border border-dashed border-outline-variant rounded-md text-[11px] font-bold uppercase tracking-[0.05em] text-on-surface-variant hover:bg-surface-variant/50 transition-colors">
+                            Log Manual Contact
+                        </button>
+</section>
+<!-- Client Profile Snippet -->
+<div class="relative overflow-hidden rounded-xl h-48 group">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Interior of a modern high-end architectural firm office with clean lines and soft daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtC7KVgv784H4kSVry1VNvBk_bTYJi_vKScdwQBso1Pc0c2kPivpR0LlxNmyPr_3Of2wmypDpoUoImAzGuI9Ih8rPxQd3zrsJ1YwIZVZw9kOcKeL916zcYzgNc62N1tRi34Enwsxsj0eJCzLUmEeCyNYzhtAXjscSgy4KWZTTH0KroESSpxO4ScoAWxXBFwUTorDaixhGCa-Ak-nv_ZxIEK1M-sGu0uyg4d5j-OzdfjvMoeG4UggHnaYJi90Q4H9evoEdX1Md0Kvk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+<span class="text-[10px] font-bold text-white/70 uppercase tracking-widest mb-1">Primary Contact</span>
+<p class="text-lg font-bold text-white">Jonathan H. Acme</p>
+<p class="text-xs text-white/60">CEO, Acme Architectural Group</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

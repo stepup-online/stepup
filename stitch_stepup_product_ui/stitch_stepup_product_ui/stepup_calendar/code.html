@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp | Precision Scheduling</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#7e3100",
+                        "on-tertiary-fixed-variant": "#7a2f00",
+                        "surface-variant": "#dae2fd",
+                        "surface-tint": "#3b4fd2",
+                        "surface-container-high": "#e2e7ff",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#d5e3fc",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-tertiary-fixed": "#351000",
+                        "tertiary-fixed": "#ffdbcc",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#757686",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c5c5d7",
+                        "secondary-container": "#d5e3fc",
+                        "background": "#faf8ff",
+                        "inverse-surface": "#283044",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "on-surface": "#131b2e",
+                        "primary-container": "#3e52d5",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#dfe0ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#dae2fd",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "on-tertiary-container": "#ffd3bf",
+                        "tertiary-container": "#a44200",
+                        "secondary": "#515f74",
+                        "on-primary-container": "#d7daff",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "inverse-primary": "#bbc3ff",
+                        "on-surface-variant": "#454654",
+                        "on-secondary-container": "#57657a",
+                        "on-primary-fixed-variant": "#1d34ba",
+                        "on-background": "#131b2e",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#000d60",
+                        "surface-dim": "#d2d9f4",
+                        "surface-bright": "#faf8ff",
+                        "surface": "#faf8ff",
+                        "primary": "#2036bd",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "surface-container": "#eaedff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["DM Sans", "sans-serif"],
+                        "body": ["DM Sans", "sans-serif"],
+                        "label": ["DM Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<header class="sticky top-0 z-50 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">StepUp</span>
+<nav class="hidden md:flex items-center space-y-0 space-x-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-sans text-sm tracking-tight" href="#">Product</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-sans text-sm tracking-tight" href="#">Blog</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-sans text-sm tracking-tight" href="#">Careers</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-sans text-sm tracking-tight" href="#">Docs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-600 hover:bg-slate-50 rounded-lg transition-all">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<button class="signature-gradient text-white px-5 py-2 rounded-lg font-sans text-sm font-semibold tracking-tight shadow-sm hover:opacity-90 transition-all">
+                    Get Started
+                </button>
+</div>
+</div>
+</header>
+<main class="relative overflow-hidden">
+<section class="max-w-7xl mx-auto px-6 pt-20 pb-32">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-bold tracking-widest uppercase">
+                        New: Deep Integration
+                    </div>
+<h1 class="text-5xl md:text-7xl font-bold tracking-tighter text-on-surface leading-[1.1]">
+                        Master your <span class="text-primary">time</span> with precision.
+                    </h1>
+<p class="text-lg text-on-surface-variant max-w-xl leading-relaxed">
+                        StepUp Calendar transforms scheduling from a chore into a competitive advantage. Meticulously layered resource management for modern architectural workflows.
+                    </p>
+<div class="flex items-center gap-4 pt-4">
+<button class="signature-gradient text-white px-8 py-4 rounded-lg font-semibold flex items-center gap-2">
+                            Explore Ecosystem
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="bg-surface-container-high text-on-surface px-8 py-4 rounded-lg font-semibold">
+                            Request Demo
+                        </button>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -inset-4 bg-primary-container/10 blur-3xl rounded-full"></div>
+<div class="relative bg-surface-container-lowest p-6 rounded-xl shadow-2xl border border-outline-variant/15">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-xl font-bold tracking-tight">Availability Ledger</h3>
+<div class="flex gap-2">
+<span class="w-3 h-3 rounded-full bg-error"></span>
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-4">
+<div class="text-center text-on-surface-variant font-bold text-[10px] uppercase tracking-widest">Mon</div>
+<div class="text-center text-on-surface-variant font-bold text-[10px] uppercase tracking-widest">Tue</div>
+<div class="text-center text-on-surface-variant font-bold text-[10px] uppercase tracking-widest">Wed</div>
+<div class="text-center text-on-surface-variant font-bold text-[10px] uppercase tracking-widest">Thu</div>
+<div class="text-center text-on-surface-variant font-bold text-[10px] uppercase tracking-widest">Fri</div>
+<div class="text-center text-on-surface-variant font-bold text-[10px] uppercase tracking-widest">Sat</div>
+<div class="text-center text-on-surface-variant font-bold text-[10px] uppercase tracking-widest">Sun</div>
+<div class="aspect-square rounded-lg bg-surface-container-low flex items-center justify-center text-sm">24</div>
+<div class="aspect-square rounded-lg bg-surface-container-low flex items-center justify-center text-sm">25</div>
+<div class="aspect-square rounded-lg bg-primary text-white flex items-center justify-center text-sm font-bold shadow-lg">26</div>
+<div class="aspect-square rounded-lg bg-surface-container-low flex items-center justify-center text-sm">27</div>
+<div class="aspect-square rounded-lg bg-surface-container-low flex items-center justify-center text-sm">28</div>
+<div class="aspect-square rounded-lg bg-surface-container-low/50 flex items-center justify-center text-sm text-on-surface-variant">29</div>
+<div class="aspect-square rounded-lg bg-surface-container-low/50 flex items-center justify-center text-sm text-on-surface-variant">30</div>
+</div>
+<div class="mt-8 space-y-3">
+<div class="p-3 bg-primary-fixed/30 rounded-lg flex items-center justify-between border-l-4 border-primary">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-primary-fixed-variant">Project: Alpha Design</span>
+<span class="text-[10px] text-on-surface-variant">14:00 - 15:30 • Google Meet</span>
+</div>
+<span class="material-symbols-outlined text-primary">videocam</span>
+</div>
+<div class="p-3 bg-tertiary-fixed/30 rounded-lg flex items-center justify-between border-l-4 border-tertiary">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-tertiary-fixed-variant">Resource Review</span>
+<span class="text-[10px] text-on-surface-variant">16:00 - 17:00 • Boardroom</span>
+</div>
+<span class="material-symbols-outlined text-tertiary">inventory_2</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-surface-container-low py-32">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-10 flex flex-col justify-between overflow-hidden relative group">
+<div class="relative z-10">
+<h3 class="text-3xl font-bold tracking-tight mb-4">Deep Workspace Integration</h3>
+<p class="text-on-surface-variant max-w-md mb-8">
+                                Seamlessly link your schedule to specific Projects, Tasks, and Meet links. StepUp isn't just a calendar; it's the operational hub for your architectural firm.
+                            </p>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 px-4 py-2 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-semibold">
+<span class="material-symbols-outlined text-sm">hub</span> Google Workspace
+                                </div>
+<div class="flex items-center gap-2 px-4 py-2 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-semibold">
+<span class="material-symbols-outlined text-sm">task_alt</span> Project Ledger
+                                </div>
+</div>
+</div>
+<div class="absolute right-0 bottom-0 w-1/2 h-full opacity-10 group-hover:opacity-20 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="abstract architectural blueprint lines crossing with digital nodes and connection points in a minimal tech style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVqgxGtea_Ptsc95Syrj9mV9x7Xt-zSUBAJ6Y4fueMKHZddlX4qKBQ7Et5PxX7gF67fKHmJCyRzdVquI-NBDCtnuPPCNu16nuYabfSNc2z47qhrQ7gjzrx2TlCPG870Xn6P77z7AgqHEx76VckMt3huYHTmZgfgHq2CvdPhZ7cA62aCgq_7ajxzxahOovcYL42J4B7D7fX4h0LD0JLjtXwAQHylIYeLlVGryVP5fIC7ecFDlztA9QMgDBJZG2jQB6HJW00YGT_nwKA"/>
+</div>
+</div>
+<div class="md:col-span-4 bg-primary-container rounded-xl p-10 text-on-primary-container flex flex-col justify-center relative overflow-hidden">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-4xl mb-6" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<h3 class="text-2xl font-bold tracking-tight mb-4">Resource Management</h3>
+<p class="text-primary-fixed-dim text-sm leading-relaxed">
+                                Intelligently allocate office space, equipment, and focus time based on project priority and team capacity.
+                            </p>
+</div>
+</div>
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-10 flex flex-col justify-center border border-outline-variant/15">
+<span class="material-symbols-outlined text-tertiary text-3xl mb-4">verified_user</span>
+<h4 class="text-lg font-bold mb-2">Secure Booking</h4>
+<p class="text-on-surface-variant text-sm">Enterprise-grade encryption for all internal and external meeting logs.</p>
+</div>
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-10 flex items-center justify-between border border-outline-variant/15">
+<div class="max-w-md">
+<h4 class="text-xl font-bold mb-2">Automated Meeting Minutes</h4>
+<p class="text-on-surface-variant text-sm">StepUp AI automatically drafts summaries from your Meet recordings and attaches them directly to the Project Ledger.</p>
+</div>
+<div class="hidden sm:block">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">auto_awesome</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto px-6 py-32 text-center">
+<h2 class="text-4xl font-bold tracking-tight mb-6">Built for High-Precision Teams</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto mb-12">
+                Join the 500+ architecture and design firms that have streamlined their scheduling workflows with StepUp.
+            </p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex items-center justify-center font-black text-xl italic tracking-widest">FORMA</div>
+<div class="flex items-center justify-center font-black text-xl italic tracking-widest">VOID_</div>
+<div class="flex items-center justify-center font-black text-xl italic tracking-widest">STRUCTURE</div>
+<div class="flex items-center justify-center font-black text-xl italic tracking-widest">AXIS</div>
+</div>
+</section>
+</main>
+<footer class="bg-white dark:bg-slate-900 w-full py-12 border-t border-slate-100 dark:border-slate-800">
+<div class="grid grid-cols-1 md:grid-cols-2 max-w-7xl mx-auto px-8 gap-8">
+<div class="flex flex-col gap-4">
+<span class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">StepUp Architectural Ledger</span>
+<p class="text-slate-500 text-xs leading-relaxed max-w-sm">
+                    © 2024 StepUp Architectural Ledger. All rights reserved.
+                </p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4 md:justify-end items-center">
+<a class="font-sans text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Privacy Policy</a>
+<a class="font-sans text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Terms of Service</a>
+<a class="font-sans text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Cookie Settings</a>
+<a class="font-sans text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Security</a>
+<a class="font-sans text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Accessibility</a>
+</div>
+</div>
+</footer>
+</body></html>

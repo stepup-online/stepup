@@ -1,0 +1,163 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.header{padding:20px 0 16px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:20px}
+.title{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.sub{font-size:13px;color:var(--color-text-secondary);margin-top:4px}
+.stats{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 16px;text-align:center;min-width:90px}
+.stat-n{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.stat-l{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filter-btn{font-size:12px;padding:5px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;font-family:var(--font-sans)}
+.filter-btn.active{border-color:var(--color-border-primary);color:var(--color-text-primary);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.cat-block{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;background:var(--color-background-primary);transition:border-color 0.15s}
+.cat-block:hover{border-color:var(--color-border-secondary)}
+.cat-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.cat-name{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.cat-count{font-size:11px;color:var(--color-text-secondary);margin-left:auto}
+.app-chip{font-size:11px;color:var(--color-text-secondary);padding:3px 0;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:6px;line-height:1.4}
+.app-chip:last-child{border-bottom:none}
+.new-badge{font-size:9px;padding:1px 5px;border-radius:3px;background:var(--color-background-success);color:var(--color-text-success);font-weight:500;flex-shrink:0}
+.orig-badge{font-size:9px;padding:1px 5px;border-radius:3px;background:var(--color-background-info);color:var(--color-text-info);font-weight:500;flex-shrink:0}
+.zoho-badge{font-size:9px;padding:1px 5px;border-radius:3px;background:var(--color-background-warning);color:var(--color-text-warning);font-weight:500;flex-shrink:0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;font-size:12px;color:var(--color-text-secondary)}
+.legend span{display:flex;align-items:center;gap:5px}
+.leg-dot{width:8px;height:8px;border-radius:2px}
+</style>
+
+<div class="header">
+  <div class="title">StepUp — Complete App Universe</div>
+  <div class="sub">All 75 apps across 15 categories · India's Business OS</div>
+  <div class="stats">
+    <div class="stat"><div class="stat-n">75</div><div class="stat-l">Total Apps</div></div>
+    <div class="stat"><div class="stat-n">15</div><div class="stat-l">Categories</div></div>
+    <div class="stat"><div class="stat-n">18</div><div class="stat-l">New Apps</div></div>
+    <div class="stat"><div class="stat-n">8</div><div class="stat-l">Original</div></div>
+    <div class="stat"><div class="stat-n">10</div><div class="stat-l">Parallel Agents</div></div>
+  </div>
+</div>
+
+<div class="legend">
+  <span><span class="leg-dot" style="background:#4ade80"></span>New in v2</span>
+  <span><span class="leg-dot" style="background:#60a5fa"></span>Original (no competitor)</span>
+  <span><span class="leg-dot" style="background:#fbbf24"></span>Zoho parity</span>
+</div>
+
+<div class="filters" id="filters">
+  <button class="filter-btn active" onclick="filterCat(this,'all')">All (75)</button>
+  <button class="filter-btn" onclick="filterCat(this,'new')">New Apps</button>
+  <button class="filter-btn" onclick="filterCat(this,'original')">Original Only</button>
+  <button class="filter-btn" onclick="filterCat(this,'zoho')">Zoho Parity</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const cats = [
+  {name:"Communication",color:"#7C3AED",apps:[
+    {n:"StepUp Mail",t:"zoho"},{n:"StepUp Chat (E2E)",t:"original"},{n:"StepUp Meet",t:"zoho"},{n:"StepUp Calendar",t:"zoho"}
+  ]},
+  {name:"Social & Community",color:"#EC4899",apps:[
+    {n:"StepUp Space",t:"new",orig:true},{n:"StepUp Pulse",t:"new",orig:true}
+  ]},
+  {name:"Analytics & BI",color:"#F59E0B",apps:[
+    {n:"StepUp Analytics",t:"zoho"},{n:"StepUp Reports",t:"zoho"},{n:"StepUp DataPrep",t:"zoho"}
+  ]},
+  {name:"Finance",color:"#10B981",apps:[
+    {n:"StepUp Books",t:"zoho"},{n:"StepUp GST",t:"original"},{n:"StepUp Invoicing",t:"zoho"},
+    {n:"StepUp Payroll",t:"zoho"},{n:"StepUp Expenses",t:"zoho"},{n:"StepUp Budget",t:"zoho"},
+    {n:"StepUp Spend",t:"new"},{n:"StepUp Checkout",t:"new"},{n:"StepUp Billing",t:"new"}
+  ]},
+  {name:"Operations",color:"#EF4444",apps:[
+    {n:"StepUp Inventory",t:"zoho"},{n:"StepUp Purchase",t:"zoho"},
+    {n:"StepUp Manufacturing",t:"zoho"},{n:"StepUp Quality",t:"zoho"}
+  ]},
+  {name:"HR & People",color:"#8B5CF6",apps:[
+    {n:"StepUp HR Core",t:"zoho"},{n:"StepUp Recruit",t:"zoho"},{n:"StepUp Attendance",t:"original"},
+    {n:"StepUp Leave",t:"zoho"},{n:"StepUp Appraisals",t:"zoho"},{n:"StepUp Learning",t:"zoho"}
+  ]},
+  {name:"Customer Support",color:"#06B6D4",apps:[
+    {n:"StepUp Desk",t:"zoho"},{n:"StepUp Knowledge Base",t:"zoho"},
+    {n:"StepUp Live Chat",t:"zoho"},{n:"StepUp Field Service",t:"zoho"}
+  ]},
+  {name:"Marketing",color:"#F97316",apps:[
+    {n:"StepUp Campaigns",t:"zoho"},{n:"StepUp SMS/WhatsApp",t:"original"},
+    {n:"StepUp Social",t:"zoho"},{n:"StepUp Events",t:"zoho"},
+    {n:"StepUp Webinar",t:"new"},{n:"StepUp Landing Page",t:"new"},{n:"StepUp PageSense",t:"new"}
+  ]},
+  {name:"Website & Commerce",color:"#84CC16",apps:[
+    {n:"StepUp Website Builder",t:"zoho"},{n:"StepUp Store",t:"zoho"},{n:"StepUp Booking",t:"zoho"}
+  ]},
+  {name:"Office Suite",color:"#3B82F6",apps:[
+    {n:"StepUp Writer",t:"new"},{n:"StepUp Sheet",t:"new"},{n:"StepUp Show",t:"new"},
+    {n:"StepUp Sign",t:"new"},{n:"StepUp Notebook",t:"new"},{n:"StepUp ToDo",t:"new"}
+  ]},
+  {name:"Projects & Work",color:"#A78BFA",apps:[
+    {n:"StepUp Projects",t:"zoho"},{n:"StepUp Timesheets",t:"zoho"},
+    {n:"StepUp Documents",t:"zoho"},{n:"StepUp Tables",t:"zoho"}
+  ]},
+  {name:"Automation & Dev",color:"#6366F1",apps:[
+    {n:"StepUp Automate",t:"zoho"},{n:"StepUp Studio",t:"zoho"},
+    {n:"StepUp Build",t:"new",orig:true},{n:"StepUp MCP Server",t:"new",orig:true},
+    {n:"StepUp Flow",t:"new"}
+  ]},
+  {name:"Security & IT",color:"#64748B",apps:[
+    {n:"StepUp Vault",t:"new"},{n:"StepUp Directory",t:"new"},{n:"StepUp Assist",t:"new"}
+  ]},
+  {name:"Legal",color:"#D97706",apps:[
+    {n:"StepUp Contracts",t:"new"},{n:"StepUp Sign",t:"zoho"}
+  ]},
+  {name:"Verticals & Platform",color:"#14B8A6",apps:[
+    {n:"School Management",t:"original"},{n:"Clinic/Hospital",t:"original"},
+    {n:"Hotel PMS",t:"original"},{n:"Restaurant",t:"original"},
+    {n:"Real Estate CRM",t:"original"},{n:"CA Firm",t:"original"},
+    {n:"Salon & Spa",t:"original"},{n:"Construction",t:"original"},
+    {n:"StepUp Pocket",t:"original"},{n:"StepUp ONDC",t:"original"},{n:"StepUp Lens",t:"new"}
+  ]}
+];
+
+let activeFilter = 'all';
+
+function getBadge(t, orig) {
+  if(orig || t==='original') return '<span class="orig-badge">Original</span>';
+  if(t==='new') return '<span class="new-badge">New</span>';
+  if(t==='zoho') return '<span class="zoho-badge">Zoho parity</span>';
+  return '';
+}
+
+function filterCat(btn, f) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function render() {
+  const grid = document.getElementById('grid');
+  let html = '';
+  let total = 0;
+  cats.forEach(cat => {
+    let apps = cat.apps;
+    if(activeFilter === 'new') apps = apps.filter(a=>a.t==='new');
+    else if(activeFilter === 'original') apps = apps.filter(a=>a.t==='original'||a.orig);
+    else if(activeFilter === 'zoho') apps = apps.filter(a=>a.t==='zoho');
+    if(!apps.length) return;
+    total += apps.length;
+    html += `<div class="cat-block">
+      <div class="cat-head">
+        <div class="cat-dot" style="background:${cat.color}"></div>
+        <div class="cat-name">${cat.name}</div>
+        <div class="cat-count">${apps.length}</div>
+      </div>
+      ${apps.map(a=>`<div class="app-chip">${a.n}${getBadge(a.t,a.orig)}</div>`).join('')}
+    </div>`;
+  });
+  grid.innerHTML = html;
+}
+
+render();
+</script>

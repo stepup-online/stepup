@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp | Create Your Workspace</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#d5e3fc",
+                    "outline": "#757686",
+                    "inverse-primary": "#bbc3ff",
+                    "error": "#ba1a1a",
+                    "tertiary": "#7e3100",
+                    "surface-container-low": "#f2f3ff",
+                    "secondary": "#515f74",
+                    "primary-fixed": "#dfe0ff",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#3b4fd2",
+                    "inverse-on-surface": "#eef0ff",
+                    "primary": "#2036bd",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "on-background": "#131b2e",
+                    "tertiary-container": "#a44200",
+                    "surface-bright": "#faf8ff",
+                    "surface-container-high": "#e2e7ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dae2fd",
+                    "surface": "#faf8ff",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdbcc",
+                    "on-tertiary-container": "#ffd3bf",
+                    "background": "#faf8ff",
+                    "on-surface": "#131b2e",
+                    "outline-variant": "#c5c5d7",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "on-primary-container": "#d7daff",
+                    "surface-container": "#eaedff",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "surface-dim": "#d2d9f4",
+                    "on-primary-fixed": "#000d60",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "surface-variant": "#dae2fd",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "primary-container": "#3e52d5",
+                    "on-secondary-container": "#57657a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#454654",
+                    "secondary-container": "#d5e3fc",
+                    "on-tertiary-fixed": "#351000",
+                    "inverse-surface": "#283044",
+                    "on-tertiary-fixed-variant": "#7a2f00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans"],
+                    "body": ["DM Sans"],
+                    "label": ["DM Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        display: inline-block;
+        line-height: 1;
+        text-transform: none;
+        letter-spacing: normal;
+        word-wrap: normal;
+        white-space: nowrap;
+        direction: ltr;
+      }
+      .glass-effect {
+        backdrop-filter: blur(24px);
+        background: rgba(255, 255, 255, 0.8);
+      }
+      .dark-glass-effect {
+        backdrop-filter: blur(24px);
+        background: rgba(19, 27, 46, 0.8);
+      }
+      .architectural-grid {
+        background-image: radial-gradient(#c5c5d7 0.5px, transparent 0.5px);
+        background-size: 24px 24px;
+      }
+      .signature-gradient {
+        background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+      }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased overflow-hidden">
+<main class="min-h-screen flex flex-col md:flex-row">
+<!-- Left Section: Transactional Focus -->
+<section class="w-full md:w-[45%] lg:w-[40%] flex flex-col p-8 md:p-16 lg:p-24 bg-surface-container-lowest z-10 relative overflow-y-auto">
+<div class="mb-12">
+<span class="text-primary font-bold tracking-tighter text-2xl">StepUp</span>
+</div>
+<div class="max-w-md w-full mx-auto md:mx-0 flex-grow flex flex-col justify-center">
+<header class="mb-10">
+<h1 class="text-4xl md:text-5xl font-headline font-bold text-on-surface tracking-tight mb-4">
+                        Build your ledger.
+                    </h1>
+<p class="text-on-surface-variant text-lg leading-relaxed">
+                        Design the workspace where your team's most critical operations scale with architectural precision.
+                    </p>
+</header>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="block text-xs font-label font-semibold text-on-surface-variant uppercase tracking-widest" for="company_name">
+                            Company Name
+                        </label>
+<input class="w-full px-4 py-3.5 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all placeholder:text-outline" id="company_name" name="company_name" placeholder="e.g. Apex Operations" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-label font-semibold text-on-surface-variant uppercase tracking-widest" for="workspace_url">
+                            Workspace URL
+                        </label>
+<div class="relative flex items-center">
+<input class="w-full px-4 py-3.5 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all placeholder:text-outline pr-32" id="workspace_url" name="workspace_url" placeholder="apex-ops" type="text"/>
+<span class="absolute right-4 text-outline font-medium text-sm">.stepup.io</span>
+</div>
+<p class="text-xs text-outline mt-1 italic">Unique identifiers help teams find you faster.</p>
+</div>
+<div class="pt-4">
+<button class="w-full signature-gradient text-white font-semibold py-4 rounded-lg shadow-sm hover:opacity-90 transition-all flex items-center justify-center gap-2 group" type="submit">
+                            Create Workspace
+                            <span class="material-symbols-outlined text-xl group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</form>
+<footer class="mt-12 pt-8 border-t border-outline-variant/15">
+<div class="flex items-center gap-4 text-xs font-label font-bold text-on-surface-variant uppercase tracking-widest">
+<span>Trusted by leading teams</span>
+<div class="h-px flex-grow bg-outline-variant/15"></div>
+</div>
+<div class="flex gap-6 mt-6 opacity-40 grayscale">
+<span class="material-symbols-outlined text-3xl" data-icon="polymer">polymer</span>
+<span class="material-symbols-outlined text-3xl" data-icon="token">token</span>
+<span class="material-symbols-outlined text-3xl" data-icon="deployed_code">deployed_code</span>
+<span class="material-symbols-outlined text-3xl" data-icon="database">database</span>
+</div>
+</footer>
+</div>
+</section>
+<!-- Right Section: Visual Depth -->
+<section class="hidden md:flex flex-1 relative bg-surface-container-low architectural-grid items-center justify-center overflow-hidden">
+<!-- Abstract 3D Architecture Elements -->
+<div class="absolute inset-0 z-0 flex items-center justify-center">
+<div class="w-[120%] h-[120%] opacity-10 absolute -rotate-12 translate-x-1/4">
+<img class="w-full h-full object-cover" data-alt="abstract 3d architectural wireframe blueprint of a complex geometric structure clean lines blue on white background minimalist high end tech" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv-lPIa9_3XvKON1MzgNDfE8Tqv04yx-xefUC3KPAlyuX2xnZPfoJYDjAUd-nBGShiM69s0RhgnlWvFnl9ihXqxLh3a9MGH4UfG8FlPkUi08Vh_ZfBp1v8tx70nqVo6x2c4Nw_jc6GXwB0HX6tsgCys-ZXd0Nfv0RJpglBlOKvYDmCXNwUgWfUgP1A3fDizNv4Y32zg9qCwnwJEIDbS5Kr84aMv32C0AFqU9hqM9gGLkQoPv5HZA4lfvX0ddQyqurC9m1iwn9Wlyuz"/>
+</div>
+</div>
+<div class="relative z-10 w-full max-w-2xl px-12 space-y-12">
+<!-- Quote Card -->
+<div class="dark-glass-effect p-8 rounded-xl shadow-2xl border border-white/10 text-white transform -rotate-1 translate-y-4">
+<div class="flex items-start gap-4 mb-6">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-primary/50">
+<img class="w-full h-full object-cover" data-alt="professional headshot of a female executive in minimalist clothing looking confidently with soft studio lighting clean modern look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOVxKG07pQFVjU6hiweMVz-0RQrafangrT2xTDWmPfypBPGOsxz8fQEPK3ij-vUgz8lMO9MazGR9-jg5znwYrziuKq5p5sLALJRo1_H9Fw-qKNgQX0QILDeagDumBrvfwzXzkyh5ueNYlJM0RgOgte49XmBA1juvVgQ02tBt5zFNOTCZoBv-hA2pGghv48ohST-YkizxkalIrwW7j4xLsVryHQGwwwRBmKZwwriEup8r-wh2LhoaqHzRTx6urrJjSwvpVxZU6_3oeT"/>
+</div>
+<div>
+<p class="font-headline font-semibold text-lg leading-snug">
+                                "The level of operational precision StepUp provides is equivalent to architectural engineering for our business logic."
+                            </p>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-sm font-label font-bold uppercase tracking-widest text-primary-fixed">Elena Vance</span>
+<span class="w-1 h-1 bg-white/20 rounded-full"></span>
+<span class="text-xs text-white/60">COO, Lumon Industries</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Badge Grid -->
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest/80 backdrop-blur-md p-6 rounded-xl flex flex-col items-center justify-center text-center shadow-sm border border-outline-variant/15">
+<span class="material-symbols-outlined text-primary text-3xl mb-3" data-icon="verified_user">verified_user</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-tighter text-on-surface">SOC2 Type II</span>
+</div>
+<div class="bg-surface-container-lowest/80 backdrop-blur-md p-6 rounded-xl flex flex-col items-center justify-center text-center shadow-sm border border-outline-variant/15">
+<span class="material-symbols-outlined text-primary text-3xl mb-3" data-icon="lock">lock</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-tighter text-on-surface">AES-256 Bit</span>
+</div>
+<div class="bg-surface-container-lowest/80 backdrop-blur-md p-6 rounded-xl flex flex-col items-center justify-center text-center shadow-sm border border-outline-variant/15">
+<span class="material-symbols-outlined text-primary text-3xl mb-3" data-icon="security">security</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-tighter text-on-surface">GDPR Ready</span>
+</div>
+</div>
+<!-- Secondary Floating Detail -->
+<div class="absolute -bottom-20 -right-20 w-80 h-80 opacity-20 pointer-events-none">
+<div class="w-full h-full border-[20px] border-primary-container rounded-full animate-pulse"></div>
+</div>
+</div>
+<!-- Corner Accent -->
+<div class="absolute top-0 right-0 p-8">
+<div class="flex items-center gap-4">
+<span class="text-xs font-label font-bold uppercase tracking-widest text-outline">v4.2.1-stable</span>
+<div class="w-8 h-[1px] bg-outline-variant/30"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Global Footer (Suppressed for transactional focus as per shell visibility rule, but keeping minor branding) -->
+<div class="fixed bottom-0 left-0 w-full md:w-[45%] lg:w-[40%] p-8 pointer-events-none">
+<div class="flex justify-between items-center text-[10px] font-label font-medium text-outline uppercase tracking-widest">
+<p>© 2024 StepUp OS. Engineered for Precision.</p>
+<div class="flex gap-4 pointer-events-auto">
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms</a>
+</div>
+</div>
+</div>
+</body></html>

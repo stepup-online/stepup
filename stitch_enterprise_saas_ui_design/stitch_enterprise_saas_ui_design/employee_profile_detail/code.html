@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Profile - StepUp Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f3f4f5",
+                    "surface-tint": "#3b4fd3",
+                    "surface-container-high": "#e7e8e9",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-background": "#191c1d",
+                    "tertiary-fixed": "#ffdbd1",
+                    "tertiary": "#621700",
+                    "error": "#ba1a1a",
+                    "primary": "#001c9d",
+                    "on-secondary-container": "#fffbff",
+                    "on-surface-variant": "#454654",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "on-secondary-fixed": "#000d60",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "on-primary-container": "#a9b3ff",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "surface-variant": "#e1e3e4",
+                    "tertiary-container": "#892400",
+                    "on-primary-fixed": "#000d60",
+                    "inverse-primary": "#bcc3ff",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "secondary": "#384dd0",
+                    "inverse-surface": "#2e3132",
+                    "secondary-container": "#5467ea",
+                    "primary-fixed": "#dfe0ff",
+                    "secondary-fixed": "#dfe0ff",
+                    "primary-container": "#2036bd",
+                    "error-container": "#ffdad6",
+                    "background": "#f8f9fa",
+                    "on-surface": "#191c1d",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-dim": "#d9dadb",
+                    "outline-variant": "#c5c5d7",
+                    "outline": "#757686",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "on-error-container": "#93000a",
+                    "surface": "#f8f9fa",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#ff9f83"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-slate-50/70 backdrop-blur-xl flex justify-between items-center h-16 px-8 w-full max-w-full font-['Public_Sans'] tracking-tight">
+<div class="flex items-center gap-12">
+<span class="text-xl font-bold tracking-tighter text-slate-900">StepUp Enterprise</span>
+<div class="hidden md:flex gap-8">
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Finance</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Operations</a>
+<a class="text-blue-700 font-semibold border-b-2 border-blue-700 pb-1" href="#">HR</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Analytics</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-200/50 rounded-md transition-all duration-200">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-200/50 rounded-md transition-all duration-200">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-container-high overflow-hidden ml-2">
+<img alt="User profile" class="h-full w-full object-cover" data-alt="professional headshot of a corporate executive with a friendly expression in a brightly lit modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-5N0HBlvFRRclpIJAEk10gulnewCs3G0gIZ2b-OwMfFDTO-Q8qNLuFXyNhy6-wKJZmReoQXMFB6asBtO3VLcYTT7_AsDqYtCc9BjqWr6z4ND99LYTIpJcnWkbAoVowLuqsCnH3PQmah1ScB_TVr4E1TywUA32V0umC0E9pYuSZwU0Do3r93JPKwxZnZ086m75borfvLL6Ye8s833LZJukaC4Hz9wD97RF3K6UfznHLPi34wyBouqnjZgB_f2-d22fA5DGT3Ejlg8"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 flex flex-col py-6 border-r border-slate-200/10 z-40">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl signature-gradient flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+</div>
+<div>
+<div class="text-lg font-black text-slate-900 leading-none">Global HQ</div>
+<div class="text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">Enterprise Division</div>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<a class="flex items-center gap-3 py-3 px-4 mx-2 text-slate-500 hover:bg-slate-200 rounded-md transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="font-['Public_Sans'] text-sm font-medium">Ledgers</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 mx-2 text-slate-500 hover:bg-slate-200 rounded-md transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="sync_alt">sync_alt</span>
+<span class="font-['Public_Sans'] text-sm font-medium">Reconciliation</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 mx-2 text-slate-500 hover:bg-slate-200 rounded-md transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Public_Sans'] text-sm font-medium">Spend Queue</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 bg-white text-blue-700 rounded-l-xl shadow-sm scale-95 duration-100 ml-4" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span class="font-['Public_Sans'] text-sm font-medium">Directory</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 mx-2 text-slate-500 hover:bg-slate-200 rounded-md transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-['Public_Sans'] text-sm font-medium">Pipelines</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 mx-2 text-slate-500 hover:bg-slate-200 rounded-md transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-['Public_Sans'] text-sm font-medium">Reporting</span>
+</a>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full signature-gradient text-white py-3 rounded-md font-semibold text-sm shadow-md hover:opacity-90 transition-opacity">
+                New Request
+            </button>
+</div>
+<div class="border-t border-slate-200/50 pt-4 px-2">
+<a class="flex items-center gap-3 py-2 px-4 text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="help_outline">help_outline</span>
+<span class="text-xs font-medium">Support</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-4 text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span>
+<span class="text-xs font-medium">Documentation</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 mt-16 p-10 min-h-[calc(100vh-64px)] bg-surface">
+<!-- Breadcrumbs & Header -->
+<header class="mb-12">
+<nav class="flex items-center gap-2 text-[11px] font-bold tracking-[0.1em] text-on-surface-variant uppercase mb-4">
+<span>Directory</span>
+<span class="material-symbols-outlined text-[12px]" data-icon="chevron_right">chevron_right</span>
+<span>Engineering</span>
+<span class="material-symbols-outlined text-[12px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary">E0442 - Elena Rodriguez</span>
+</nav>
+<div class="flex items-end justify-between">
+<div class="flex items-center gap-8">
+<div class="w-32 h-32 rounded-xl bg-surface-container-high overflow-hidden shadow-sm">
+<img alt="Elena Rodriguez" class="h-full w-full object-cover" data-alt="Close-up portrait of a professional woman with glasses, smiling confidently, soft natural lighting in a studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYScQikXFcOD2GN4gKTP8rWNzcAN5NVr6BEXz-l4RB9QWa4YoLDKRIyabechmDVSMwyyztQW7dydByJfuaRyqW0bzCSf39WDQKGznN4oia6Y3jKrft6PcnPAt99WJx6-Cyg1r6eXIAsW0tfRzaO9XLhAPtrvrez1maiY_OBKsDQkxTnRhLf45be-TOoQSAXhDNeUNx30kZ1fLea58xd7HmDfZ2frDXzN0shIsgouxzbXWHa7IKCv41G7II0_7ZA6MmOgDZJbKGie4"/>
+</div>
+<div>
+<h1 class="text-5xl font-black tracking-tight text-on-surface mb-2">Elena Rodriguez</h1>
+<div class="flex items-center gap-4">
+<span class="text-on-surface-variant font-medium">Senior Software Architect</span>
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+<span class="text-on-surface-variant font-medium">Cloud Infrastructure Team</span>
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold tracking-wider rounded-full uppercase">Active</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3 mb-1">
+<button class="bg-surface-container-highest text-primary font-bold px-6 py-2.5 rounded-md hover:bg-surface-container-high transition-colors">Actions</button>
+<button class="signature-gradient text-white font-bold px-6 py-2.5 rounded-md hover:opacity-90 transition-opacity">Edit Profile</button>
+</div>
+</div>
+</header>
+<!-- Tab Navigation -->
+<nav class="flex gap-12 mb-10 border-b border-surface-container">
+<button class="pb-4 border-b-2 border-primary text-primary font-bold text-sm">Overview</button>
+<button class="pb-4 text-on-surface-variant hover:text-on-surface font-medium text-sm transition-colors">Personal</button>
+<button class="pb-4 text-on-surface-variant hover:text-on-surface font-medium text-sm transition-colors">Employment</button>
+<button class="pb-4 text-on-surface-variant hover:text-on-surface font-medium text-sm transition-colors">Compensation</button>
+<button class="pb-4 text-on-surface-variant hover:text-on-surface font-medium text-sm transition-colors">Benefits</button>
+<button class="pb-4 text-on-surface-variant hover:text-on-surface font-medium text-sm transition-colors">Documents</button>
+</nav>
+<!-- Bento Layout Content -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Contact Info & Identity -->
+<section class="col-span-4 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<h3 class="text-[11px] font-bold tracking-widest text-on-surface-variant uppercase mb-8">Contact &amp; Identity</h3>
+<div class="space-y-6">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-outline uppercase tracking-wider mb-1">Primary Email</span>
+<span class="text-on-surface font-medium">elena.rodriguez@stepup.io</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-outline uppercase tracking-wider mb-1">Slack Alias</span>
+<span class="text-on-surface font-medium">@erodriguez_arch</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-outline uppercase tracking-wider mb-1">Physical Location</span>
+<span class="text-on-surface font-medium">Austin, TX — North Campus</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-outline uppercase tracking-wider mb-1">Timezone</span>
+<span class="text-on-surface font-medium">Central Standard Time (CST)</span>
+</div>
+</div>
+</section>
+<!-- Performance Summary -->
+<section class="col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex justify-between items-start mb-8">
+<h3 class="text-[11px] font-bold tracking-widest text-on-surface-variant uppercase">Performance Summary</h3>
+<span class="text-[10px] font-bold text-primary tracking-widest uppercase">Q3 2023 Review Cycle</span>
+</div>
+<div class="grid grid-cols-3 gap-12">
+<div>
+<div class="text-5xl font-black text-primary mb-2">4.8<span class="text-lg text-outline-variant">/5</span></div>
+<div class="text-[10px] font-bold text-outline uppercase tracking-widest">Aggregate Rating</div>
+</div>
+<div>
+<div class="text-5xl font-black text-secondary mb-2">92%</div>
+<div class="text-[10px] font-bold text-outline uppercase tracking-widest">OKRs Completed</div>
+</div>
+<div>
+<div class="text-5xl font-black text-on-surface mb-2">124</div>
+<div class="text-[10px] font-bold text-outline uppercase tracking-widest">Peer Kudos</div>
+</div>
+</div>
+<div class="mt-12 bg-surface-container-low rounded-lg p-6">
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+<div>
+<h4 class="text-sm font-bold text-on-surface mb-2">Manager Insight</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed italic">
+                                "Elena has been pivotal in our migration to micro-services. Her technical leadership and mentorship of junior engineers have significantly improved team velocity."
+                            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Upcoming Milestones -->
+<section class="col-span-7 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<h3 class="text-[11px] font-bold tracking-widest text-on-surface-variant uppercase mb-8">Upcoming Milestones</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="cake">cake</span>
+</div>
+<div>
+<div class="font-bold text-on-surface">5-Year Work Anniversary</div>
+<div class="text-xs text-on-surface-variant">November 14, 2023</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold text-on-surface-variant">IN 12 DAYS</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+</div>
+<div>
+<div class="font-bold text-on-surface">Quarterly Performance Review</div>
+<div class="text-xs text-on-surface-variant">December 05, 2023</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold text-on-surface-variant">SCHEDULED</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="flight_takeoff">flight_takeoff</span>
+</div>
+<div>
+<div class="font-bold text-on-surface">Planned Time Off (PTO)</div>
+<div class="text-xs text-on-surface-variant">Dec 20 - Jan 02</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold text-on-surface-variant">APPROVED</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Team Map/Visual -->
+<section class="col-span-5 relative rounded-xl overflow-hidden shadow-sm group">
+<img alt="Modern Office" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="wide angle shot of a minimalist luxury office interior with floor to ceiling windows and sleek designer furniture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKnZjv3jFbZ9QFFuMdFayQ8Ky8dBC1vgvZ_gWUBokOz8cCr1B_hvcRpzMNyDrbjwr8NKbjUBM0mC1RPL8XrBJmk9biSGDH7azrg3fhFKrhd2-ihOTlIC6qgZNX1sbJwXgGkJtsXRRRYIysEDkM2-RIS7DGd5GEfmzmw3ounVd7y7N22f7AvMfigXAbhxAgxQUxCmS3h2M2ehBC6N2wU3Njr7_HdkK_YugoE0XePuJCoZjM3GvCM6aJdrJAyVeGxUVZXf99po0IzMo"/>
+<div class="absolute inset-0 signature-gradient opacity-60"></div>
+<div class="absolute inset-0 p-8 flex flex-col justify-between">
+<h3 class="text-[11px] font-bold tracking-widest text-white uppercase opacity-80">Organizational Context</h3>
+<div>
+<div class="flex -space-x-3 mb-4">
+<img alt="Team member" class="w-10 h-10 rounded-full border-2 border-white object-cover" data-alt="portrait of a young man with beard in a tech setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0VCjXhczgfHjRN7XcMuLw5bs9fjuJre_RAIOFzaOpWHLfXyRqSTF6VVL73B2aXnp4uvEXiZSsOp2c0j-fDTaJ3OmC1ZJoHvUFtVC1DhwF4m9x62fpBAUzcemH4BJtLEIJZu0KumL4OW5ffR3d2oDv_iiaTCu5ozlQcR8ZpoOUjKYIcyHSVC3eJDlYUblSu-Tuj5oyLJNg8zxHMM62c57YsDa0mmbXDIz4YFRw09feYU038dsgsvW11eSzn9g1Nlkdj-_hR2xvy7k"/>
+<img alt="Team member" class="w-10 h-10 rounded-full border-2 border-white object-cover" data-alt="portrait of a woman in a creative studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn2D3q5NSFqXPbJ3-VtNAKYrvyCp8YzqhlKAcLFvhN6HSNsK4ZFpvJhXE3l2uXuKZXf1XGrWiiDeJ6mxvr2dsq8VU_BBp2LpfSOZtqbIKnZbsbFvrc_fd07XBTAz-kjy2DGYtAd3i379FaCKh2O7Sc8Ieqc_F0i_d-fHPz-7Af-feFULWVP2GU61i-Wyk3XVKrcJFIT5hLGt45rHm0aHgPulkuATi-H9Q_V7AyRSRGUtXG3Fm2rbIsMK7Jtt5Z22iK6Alab6EMpoA"/>
+<img alt="Team member" class="w-10 h-10 rounded-full border-2 border-white object-cover" data-alt="portrait of a student in library" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5gz6HMLaTPtwE1Yi4GpIbQXb0cZx0a-k_KgjQYkMRufndWmawqnINYviWVNEMlyTYWD0dLd9pd7vKcQ_R17lrvFnjDd8EjYO5MXpbKSfaaNQULSt6Z0chaPOt7RvjNBWDf5j33awBD4UgdO0e4tMA46LXbpEr1mqzceuojzzQf7thWqCd3Kek6icr0S8lTwqVXOp2HRK0ZDUx5sAdFzsjhCbGge1NzpWhbcahO-NEV89rCxCBijuTs4raoIHVIGvi4bKioKnTxtc"/>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center text-[10px] font-bold text-on-surface">+12</div>
+</div>
+<p class="text-white text-lg font-bold mb-1">Cloud Infrastructure</p>
+<p class="text-white/80 text-xs">Directly reports to Sarah Jenkins (Director of Platform)</p>
+</div>
+</div>
+</section>
+<!-- Metadata Row -->
+<section class="col-span-12 flex justify-between items-center py-6 px-4 border-t border-surface-container-high mt-6">
+<div class="flex gap-12">
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-outline uppercase tracking-widest mb-1">Employee ID</span>
+<span class="text-xs font-medium text-on-surface">E-8829441-A</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-outline uppercase tracking-widest mb-1">Hire Date</span>
+<span class="text-xs font-medium text-on-surface">Nov 14, 2018</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-outline uppercase tracking-widest mb-1">Department Code</span>
+<span class="text-xs font-medium text-on-surface">ENG-CLOUD-04</span>
+</div>
+</div>
+<div class="text-[10px] text-outline italic">
+                    Last profile audit: October 28, 2023 by Admin System
+                </div>
+</section>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payroll Run Detail - StepUp Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f0f1f2",
+                        "outline-variant": "#c5c5d7",
+                        "secondary-container": "#5467ea",
+                        "on-secondary-fixed": "#000d60",
+                        "surface": "#f8f9fa",
+                        "primary-container": "#2036bd",
+                        "tertiary-container": "#892400",
+                        "surface-dim": "#d9dadb",
+                        "on-primary-fixed": "#000d60",
+                        "primary-fixed": "#dfe0ff",
+                        "primary": "#001c9d",
+                        "on-primary-container": "#a9b3ff",
+                        "background": "#f8f9fa",
+                        "surface-tint": "#3b4fd3",
+                        "surface-variant": "#e1e3e4",
+                        "surface-container": "#edeeef",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-container": "#ff9f83",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-error-container": "#93000a",
+                        "on-background": "#191c1d",
+                        "on-surface-variant": "#454654",
+                        "surface-bright": "#f8f9fa",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "inverse-primary": "#bcc3ff",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#621700",
+                        "secondary-fixed": "#dfe0ff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "outline": "#757686",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary": "#384dd0",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl shadow-sm flex justify-between items-center px-8 py-3 h-16 font-public-sans tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#191c1d]">StepUp Enterprise</span>
+<div class="hidden md:flex gap-6">
+<a class="text-slate-500 font-medium hover:text-[#2036BD] transition-colors duration-200 cursor-pointer">Dashboard</a>
+<a class="text-[#2036BD] border-b-2 border-[#2036BD] pb-1 font-medium cursor-pointer">Reports</a>
+<a class="text-slate-500 font-medium hover:text-[#2036BD] transition-colors duration-200 cursor-pointer">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-surface-container rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search report data..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-slate-500 hover:text-[#2036BD] transition-colors">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:text-[#2036BD] transition-colors">apps</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbQymGgr_Bdmo1sMEaOxK5n-53QiGV1yn3O5SAvVKe0S4HU1T_vnjDJ4Zge7z7xSWXP4He0_NzeUDzN5lzVppuoCgDcqfH5XSRboRGOgq6OUyASQOyYVFvJheDtwkkLxt1rvQaoOsLK0Jjffxm5KoiHBYZe7fuJwLfdeA_xYAhT_9NBa6UoZOBiKsBFFM_Kmsuz6QxcQlbzYbS-XLzMrJJLuQEwfGmeFiTKQQFgHYhzA0lx1-7IKcV2z_a2Q0V_eqlobUXgIjo1b4"/>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 bg-slate-50 flex flex-col pt-20 pb-8 space-y-2 border-r border-slate-100">
+<div class="px-6 mb-6">
+<h2 class="font-public-sans text-sm font-semibold uppercase tracking-widest text-slate-500">StepUp Corp</h2>
+<p class="text-[10px] text-slate-400 uppercase tracking-[0.2em]">Enterprise Ledger</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="bg-white text-[#2036BD] rounded-l-lg ml-2 shadow-sm flex items-center px-4 py-3 cursor-pointer group">
+<span class="material-symbols-outlined mr-3">payments</span>
+<span class="font-public-sans text-sm font-semibold uppercase tracking-widest">Finance</span>
+</div>
+<div class="text-slate-500 hover:bg-slate-200/50 rounded-lg mx-2 flex items-center px-4 py-3 cursor-pointer group transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined mr-3">account_tree</span>
+<span class="font-public-sans text-sm font-semibold uppercase tracking-widest">Operations</span>
+</div>
+<div class="text-slate-500 hover:bg-slate-200/50 rounded-lg mx-2 flex items-center px-4 py-3 cursor-pointer group transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined mr-3">badge</span>
+<span class="font-public-sans text-sm font-semibold uppercase tracking-widest">Human Resources</span>
+</div>
+<div class="text-slate-500 hover:bg-slate-200/50 rounded-lg mx-2 flex items-center px-4 py-3 cursor-pointer group transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined mr-3">inventory_2</span>
+<span class="font-public-sans text-sm font-semibold uppercase tracking-widest">Inventory</span>
+</div>
+<div class="text-slate-500 hover:bg-slate-200/50 rounded-lg mx-2 flex items-center px-4 py-3 cursor-pointer group transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined mr-3">monitoring</span>
+<span class="font-public-sans text-sm font-semibold uppercase tracking-widest">Analytics</span>
+</div>
+<div class="text-slate-500 hover:bg-slate-200/50 rounded-lg mx-2 flex items-center px-4 py-3 cursor-pointer group transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined mr-3">admin_panel_settings</span>
+<span class="font-public-sans text-sm font-semibold uppercase tracking-widest">Admin</span>
+</div>
+</nav>
+<div class="px-4 mt-auto space-y-1">
+<div class="text-slate-500 hover:bg-slate-200/50 rounded-lg flex items-center px-4 py-2 cursor-pointer text-sm font-semibold uppercase tracking-widest">
+<span class="material-symbols-outlined mr-3 text-lg">help</span> Help
+            </div>
+<div class="text-slate-500 hover:bg-slate-200/50 rounded-lg flex items-center px-4 py-2 cursor-pointer text-sm font-semibold uppercase tracking-widest">
+<span class="material-symbols-outlined mr-3 text-lg">logout</span> Logout
+            </div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-20 px-10 pb-12 min-h-screen">
+<!-- Header Section -->
+<header class="mb-10 flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-widest text-on-surface-variant">
+<span>Payroll</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span>History</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary">Q3-Run-04</span>
+</nav>
+<h1 class="text-4xl font-extrabold tracking-tighter text-on-surface">September 2024 Payroll</h1>
+<p class="text-on-surface-variant mt-1 text-sm">Processing Period: Sep 01 - Sep 30, 2024 • Status: <span class="bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded-full text-[10px] font-bold">COMPLETED</span></p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-highest text-primary font-bold py-2 px-5 rounded-md text-sm hover:bg-surface-variant transition-colors">
+                    Download Summary
+                </button>
+<button class="bg-gradient-to-br from-primary-container to-secondary-container text-white font-bold py-2 px-6 rounded-md text-sm shadow-sm active:opacity-90">
+                    Export to Ledger
+                </button>
+</div>
+</header>
+<!-- Summary Asymmetric Bento Grid -->
+<div class="grid grid-cols-12 gap-6 mb-12">
+<!-- Net Pay (Hero Card) -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-lowest p-8 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-8xl">account_balance_wallet</span>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-2">Total Net Disbursement</p>
+<div class="flex items-baseline gap-2">
+<h2 class="text-5xl font-black tracking-tighter text-primary">$1,248,392</h2>
+<span class="text-xs font-bold text-on-tertiary-fixed-variant bg-tertiary-fixed px-1.5 py-0.5 rounded">+4.2% vs last month</span>
+</div>
+<div class="mt-8 flex gap-8">
+<div>
+<p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Employees Paid</p>
+<p class="text-xl font-bold">482</p>
+</div>
+<div>
+<p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Avg. Per Capita</p>
+<p class="text-xl font-bold">$2,589</p>
+</div>
+</div>
+</div>
+<!-- Breakdown Sub-Cards -->
+<div class="col-span-12 md:col-span-6 lg:col-span-3 flex flex-col gap-6">
+<div class="bg-surface-container p-6 rounded-xl flex-1">
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-4">Gross Earnings</p>
+<p class="text-3xl font-bold tracking-tight">$1,492,000</p>
+<div class="mt-4 h-1 w-full bg-slate-200 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+<p class="text-[10px] text-slate-500 mt-2">Base Salaries: 92% of gross</p>
+</div>
+<div class="bg-surface-container p-6 rounded-xl flex-1">
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-4">Total Deductions</p>
+<p class="text-3xl font-bold tracking-tight text-error">$243,608</p>
+<div class="mt-4 flex justify-between text-[10px] font-bold">
+<span class="text-slate-500">TAX &amp; STATUTORY</span>
+<span class="text-on-surface">$198,000</span>
+</div>
+</div>
+</div>
+<!-- Visual Insight -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 bg-surface-container-low rounded-xl relative overflow-hidden flex flex-col">
+<div class="p-6">
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-4">Cost Center Distribution</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium">Engineering</span>
+<span class="text-xs font-bold">$640k</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium">Sales &amp; Marketing</span>
+<span class="text-xs font-bold">$420k</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium">Operations</span>
+<span class="text-xs font-bold">$188k</span>
+</div>
+</div>
+</div>
+<div class="mt-auto p-1">
+<div class="w-full h-24 rounded-b-lg overflow-hidden bg-white/20">
+<img class="w-full h-full object-cover grayscale opacity-50" data-alt="Abstract minimalist line graph showing payroll cost trends over six months with a clean blue stroke on a soft light grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjsk5MEVsRnHZ1e89Zqg2X5bb849bI6MOCrH1i_1Rn0S_Kg6_RfTGypPO2ie0gppdppmqMVon7EUBazD_NPFzIh-ELukQMk6NJcFrqHxD_JprjTFDMs8AdiKkmVOqdxZXkmtDY3oCqkLIIRpD9ZpsUp5rUpnozSxzHsjxF34FN-1Zu-NS6yEjr9ACWsq7U9OLkC5MBvS5V1M5zrN9u5vowka6gHa-LZ3YtAgQxFF4TIpgi7rTxLGT7NQfdUWmX2-GbBRoERs0nZxw"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Employee Table Section -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/15 overflow-hidden">
+<div class="px-8 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+<h3 class="text-xl font-bold tracking-tight">Individual Disbursements</h3>
+<div class="flex gap-4 w-full md:w-auto">
+<div class="flex items-center gap-2 px-4 py-2 bg-surface rounded-lg border border-outline-variant/20 flex-1 md:w-64">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full" placeholder="Search by name or ID..." type="text"/>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 text-sm font-bold text-on-surface-variant bg-surface-container rounded-lg">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                        Filter
+                    </button>
+</div>
+</div>
+<!-- ERP Style Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
+<th class="px-8 py-4">Employee</th>
+<th class="px-4 py-4">ID</th>
+<th class="px-4 py-4">Earnings</th>
+<th class="px-4 py-4">Deductions</th>
+<th class="px-4 py-4">Net Pay</th>
+<th class="px-4 py-4">Status</th>
+<th class="px-8 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-4 flex items-center gap-3">
+<img alt="Avatar" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnOCf3ZCD42ivbg8V9Wel86J7PnU1gbjm-2IpseBzp8sO3bkH78-NWC373Ez_qY5Su-gga2YFQvIJgHd_1sQPTML69dIYsO47uem5k-MZj4FfsKxEiI-d-nLP5mfaTvC4Io_FKumDvojsHejECiUdUpO_nnRIp2CKshU-bSob8Ero0Lkw9FHawD17M0bk1SGPWHPtGt7dgS8QnqnWQvI99dqoVoVzEdh4PAOFW2FQExASCTHjReaKUiSwvSCQ0zFZguPQkDX2KXws"/>
+<div>
+<p class="font-bold">Jonathan Doe</p>
+<p class="text-[10px] text-slate-400">Senior Systems Architect</p>
+</div>
+</td>
+<td class="px-4 py-4 text-slate-500 font-mono text-xs">STP-9482</td>
+<td class="px-4 py-4 font-semibold">$12,400.00</td>
+<td class="px-4 py-4 text-error">$3,120.00</td>
+<td class="px-4 py-4 font-bold text-primary">$9,280.00</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-[10px] font-bold text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                                    PROCESSED
+                                </span>
+</td>
+<td class="px-8 py-4 text-right">
+<a class="text-primary font-bold hover:underline" href="#">View Payslip</a>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-4 flex items-center gap-3">
+<img alt="Avatar" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZpvR7A3CkKccYtuZR1iLO03MDHwKJxzumeBzW-tdvb6piek2pBtucLvi0xQXFkj09x2zio4_hrnzGln80Gm5zsipNpZCkH1kGMctUBh81odkItHgM_1Zfx-7X1kgLy6sopfSsjvYSSJ0flc0rd2LFjTw68JQop38QhIjkeOvfAtuuPjUYjrvqsPobTvxzLiw_EcUR48x_fyQSFmEhTJ40RGTEBiFIeH-VBfwiQP_UkTu-DSPLUkclKg9iIZANv5THjM9sILUYs5I"/>
+<div>
+<p class="font-bold">Alice Morrison</p>
+<p class="text-[10px] text-slate-400">UX Lead</p>
+</div>
+</td>
+<td class="px-4 py-4 text-slate-500 font-mono text-xs">STP-8821</td>
+<td class="px-4 py-4 font-semibold">$11,800.00</td>
+<td class="px-4 py-4 text-error">$2,950.00</td>
+<td class="px-4 py-4 font-bold text-primary">$8,850.00</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-[10px] font-bold text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                                    PROCESSED
+                                </span>
+</td>
+<td class="px-8 py-4 text-right">
+<a class="text-primary font-bold hover:underline" href="#">View Payslip</a>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-4 flex items-center gap-3">
+<img alt="Avatar" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHs_1f3EmovTHjd_Moi5uWDW6JzXjxcoUX3_EZttfd8OQhfDZarGJgRm-AgpJ6RZYr1KlJuN9p4mVFhdjfnxMuk9rqilNrYajpDXwUeo5v0gC3QZbeHCWLJnL4ttXlxHNczjbp1wZ5ZELaiMMmDpxBuM3OQZtVlSHotsJJeLjitryAINPWXXRHUQAG_okgluUzWDGjXNBeriLsTrSLaaQazmQEfm-rgbInDUerMxhSgpn0fdq7LOotkhrmWKp7zOzE1_g4YAyz-VI"/>
+<div>
+<p class="font-bold">Robert Kovic</p>
+<p class="text-[10px] text-slate-400">Financial Analyst</p>
+</div>
+</td>
+<td class="px-4 py-4 text-slate-500 font-mono text-xs">STP-7723</td>
+<td class="px-4 py-4 font-semibold">$9,200.00</td>
+<td class="px-4 py-4 text-error">$2,116.00</td>
+<td class="px-4 py-4 font-bold text-primary">$7,084.00</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-[10px] font-bold text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                                    PROCESSED
+                                </span>
+</td>
+<td class="px-8 py-4 text-right">
+<a class="text-primary font-bold hover:underline" href="#">View Payslip</a>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-4 flex items-center gap-3">
+<img alt="Avatar" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfRnMO66VLQD081vmW5d7OBY2jAMy9kQ8UCsLPJhacFQCMgH1BmEvPX7xfmEy_G2K302bLoO9Ck8c3sTdqdd6IQoDILe2UejkXTuqcFprVqcNN1s6j8Xvp8JZu-LRnkHDfkfSoYZqgEEhonk0YL6MDavU0drZRkOk8jqy0bD8bN8uu_9apbis9HkgSnON1beItNpSMK9miOgcbLckipRKKnlTg8cCFORG4BuqPLP9cHAb3Zc_sxjxDfe9yU3rIrDvtJPa_JNldT_E"/>
+<div>
+<p class="font-bold">Sarah Chen</p>
+<p class="text-[10px] text-slate-400">Product Manager</p>
+</div>
+</td>
+<td class="px-4 py-4 text-slate-500 font-mono text-xs">STP-4491</td>
+<td class="px-4 py-4 font-semibold">$14,500.00</td>
+<td class="px-4 py-4 text-error">$4,350.00</td>
+<td class="px-4 py-4 font-bold text-primary">$10,150.00</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-[10px] font-bold text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                                    PROCESSED
+                                </span>
+</td>
+<td class="px-8 py-4 text-right">
+<a class="text-primary font-bold hover:underline" href="#">View Payslip</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="px-8 py-4 bg-surface-container-low flex justify-between items-center text-xs font-bold text-on-surface-variant">
+<span>SHOWING 1-4 OF 482 EMPLOYEES</span>
+<div class="flex gap-2">
+<button class="p-1 hover:bg-slate-200 rounded">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="px-2 py-1 bg-white rounded shadow-sm text-primary">1</button>
+<button class="px-2 py-1 hover:bg-slate-200 rounded">2</button>
+<button class="px-2 py-1 hover:bg-slate-200 rounded">3</button>
+<span class="py-1">...</span>
+<button class="px-2 py-1 hover:bg-slate-200 rounded">48</button>
+<button class="p-1 hover:bg-slate-200 rounded">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+</body></html>

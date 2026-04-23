@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#bcc3ff",
+                    "on-background": "#191c1d",
+                    "secondary-fixed": "#dfe0ff",
+                    "surface-dim": "#d9dadb",
+                    "primary": "#001c9d",
+                    "inverse-surface": "#2e3132",
+                    "on-tertiary-container": "#ff9f83",
+                    "on-surface": "#191c1d",
+                    "outline-variant": "#c5c5d7",
+                    "surface-variant": "#e1e3e4",
+                    "on-secondary-container": "#fffbff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#dfe0ff",
+                    "surface-container": "#edeeef",
+                    "primary-container": "#2036bd",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#621700",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "secondary-container": "#5467ea",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-secondary-fixed": "#000d60",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-surface-variant": "#454654",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "outline": "#757686",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#3b4fd3",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary-container": "#892400",
+                    "secondary": "#384dd0",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "on-primary-container": "#a9b3ff",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-primary-fixed": "#000d60",
+                    "tertiary-fixed": "#ffdbd1",
+                    "background": "#f8f9fa",
+                    "surface": "#f8f9fa",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-bright": "#f8f9fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        /* Custom scrollbar to match architectural feel */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f8f9fa; }
+        ::-webkit-scrollbar-thumb { background: #c5c5d7; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 left-0 sticky flex flex-col h-full py-6 bg-[#f3f4f5] dark:bg-slate-900">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-lg signature-gradient flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" data-icon="architecture">architecture</span>
+</div>
+<h1 class="text-lg font-black text-[#191c1d] dark:text-white">Architectural Ledger</h1>
+</div>
+<p class="font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest text-on-surface-variant">Enterprise Suite</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="text-[#454654] dark:text-slate-400 px-4 py-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all cursor-pointer flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span class="font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">Mail</span>
+</div>
+<div class="text-[#454654] dark:text-slate-400 px-4 py-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all cursor-pointer flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">Chat</span>
+</div>
+<div class="text-[#454654] dark:text-slate-400 px-4 py-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all cursor-pointer flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">Calendar</span>
+</div>
+<div class="text-[#454654] dark:text-slate-400 px-4 py-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all cursor-pointer flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">Finance</span>
+</div>
+<div class="bg-[#ffffff] dark:bg-slate-800 text-[#2036BD] dark:text-white rounded-l-lg ml-2 shadow-sm px-4 py-3 flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="settings_applications">settings_applications</span>
+<span class="font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">Operations</span>
+</div>
+<div class="text-[#454654] dark:text-slate-400 px-4 py-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all cursor-pointer flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">HR</span>
+</div>
+</nav>
+<div class="mt-auto px-6 py-4">
+<button class="w-full signature-gradient text-on-primary py-3 rounded-md font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-opacity">
+                New Entry
+            </button>
+</div>
+<footer class="pt-4 border-t border-outline-variant/10">
+<div class="text-[#454654] px-4 py-2 hover:bg-[#edeeef] transition-all cursor-pointer flex items-center gap-3">
+<span class="material-symbols-outlined text-sm" data-icon="settings">settings</span>
+<span class="font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">Settings</span>
+</div>
+<div class="text-[#454654] px-4 py-2 hover:bg-[#edeeef] transition-all cursor-pointer flex items-center gap-3">
+<span class="material-symbols-outlined text-sm" data-icon="help">help</span>
+<span class="font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">Support</span>
+</div>
+</footer>
+</aside>
+<main class="flex-1 flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 flex justify-between items-center px-6 py-3 bg-[#f8f9fa] dark:bg-slate-950">
+<div class="flex items-center gap-6">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="bg-surface-container-lowest border-none rounded-md pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-1 focus:ring-primary-container" placeholder="Search modules..." type="text"/>
+</div>
+<nav class="hidden md:flex gap-6">
+<a class="font-['Public_Sans'] text-sm tracking-tight text-[#2036BD] dark:text-[#5467ea] border-b-2 border-[#2036BD] pb-1" href="#">Modules</a>
+<a class="font-['Public_Sans'] text-sm tracking-tight text-[#454654] dark:text-slate-400 hover:text-[#191c1d]" href="#">Reports</a>
+<a class="font-['Public_Sans'] text-sm tracking-tight text-[#454654] dark:text-slate-400 hover:text-[#191c1d]" href="#">Directory</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="mail">mail</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="chat">chat</span>
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden ml-2">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="professional portrait of a male architect in a bright modern studio setting with warm natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtRE43KEiaIwU2qH_8Hp7utojrBDKygZU-G3pjKU9QN55RYDJMzEbdsmO4TXwg6j491az_bOO_8B7JqZ1ZBTiBr_MBA8Yrtk5sT5WVdEj831zAA8Bf_Pgn-USkFOEOG2O5O_FsU4KARwRUXcyzoZYoDVaUBjV-tZQxpWvXqlqcVRZhMWzc2dCrJAlyv7wTJle0A0oaK0pbFcBLA33c2Qfpl26mCw65R_pvykHptZrX59JCjN-hxsdyNCOjRGlvyWOZXLYTcV7P_1o"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<section class="p-8 max-w-7xl mx-auto w-full">
+<div class="mb-12">
+<h2 class="text-5xl font-black tracking-tighter mb-2 text-on-surface">Knowledge Base</h2>
+<div class="flex items-center gap-4">
+<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">Editorial Directory</span>
+<div class="h-[1px] w-12 bg-outline-variant/30"></div>
+<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Documentation &amp; Guidelines</span>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Featured Article -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl overflow-hidden relative min-h-[400px] flex flex-col justify-end group cursor-pointer transition-all hover:translate-y-[-4px]">
+<div class="absolute inset-0">
+<img alt="Architectural design" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="dramatic low angle shot of a modern glass skyscraper reflecting the blue sky and clouds with clean geometric lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6UD4TVed7QZJri9RA-xNiF5trrB61XT6_3Vk5xVUKymMV4xvNrNyNGVNeeOLcZif8oqnCbZr9HVMuNoOj_txFqsUExIUBy0JaefgSwau3rVAz3-7NIlCCrSN6C3D-EjP1ukjY9fDm8ZUwcJueu7KWV4W44lNuutR2REfSCBaRTTmiKLGOPPSxGNe3LJKcTxzPRFszdlzSN5fQ2KooiGFp_FojuaVUj_nSmKGfEAOmpDHq7CManTqPXNB9HCZ9KhLgKISLmWN_h_c"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#191c1d] via-[#191c1d]/60 to-transparent"></div>
+</div>
+<div class="relative p-10">
+<span class="inline-block px-3 py-1 bg-primary-container text-white text-[10px] font-bold uppercase tracking-widest rounded-full mb-4">Featured Guide</span>
+<h3 class="text-4xl font-bold text-white mb-4 leading-tight max-w-2xl">Structural Integrity in High-Density Urban Frameworks</h3>
+<div class="flex items-center gap-6 text-white/70 text-xs">
+<div class="flex items-center gap-2">
+<img alt="Author" class="w-6 h-6 rounded-full object-cover border border-white/20" data-alt="headshot of a female structural engineer with confident expression in a bright professional environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNcFnCNcwhIGIw7lbc0QbBwAQS4jbasosAf4J-2mWQFrLSay9l_E-U4ul_Lwk3GyerE5U2fxDQF-zuHbIOAcPSodsJO23OFL_AnZ1x0LtbMfEGqwVnwbptOcc7wX6DY6MuyXUc_czX_qw7qS6yAkpMllO51z3ZZ1LOQTZcVUY3cmm6zn7yOsFIEehgRtqnEsexzHjpxLALL2eeOj84SD-s0UY7YvQKE-xtpiyoEM2WtqIXgvMze5cPRuptiNF1vmTqAsiSaAh9EEI"/>
+<span>Elena Rodriguez</span>
+</div>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="calendar_today">calendar_today</span> Oct 12, 2023</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="visibility">visibility</span> 4.2k Views</span>
+</div>
+</div>
+</div>
+<!-- Trending Categories (Asymmetric Card) -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-low rounded-xl p-8 flex flex-col">
+<h4 class="text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-6">Trending Categories</h4>
+<ul class="space-y-4">
+<li class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg group cursor-pointer hover:bg-primary-container hover:text-white transition-all">
+<span class="font-bold tracking-tight">Technical Audits</span>
+<span class="text-xs text-on-surface-variant group-hover:text-white/80">24 Articles</span>
+</li>
+<li class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg group cursor-pointer hover:bg-primary-container hover:text-white transition-all">
+<span class="font-bold tracking-tight">Compliance Standards</span>
+<span class="text-xs text-on-surface-variant group-hover:text-white/80">18 Articles</span>
+</li>
+<li class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg group cursor-pointer hover:bg-primary-container hover:text-white transition-all">
+<span class="font-bold tracking-tight">Material Sourcing</span>
+<span class="text-xs text-on-surface-variant group-hover:text-white/80">09 Articles</span>
+</li>
+<li class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg group cursor-pointer hover:bg-primary-container hover:text-white transition-all">
+<span class="font-bold tracking-tight">Sustainability Protocols</span>
+<span class="text-xs text-on-surface-variant group-hover:text-white/80">32 Articles</span>
+</li>
+</ul>
+<div class="mt-auto pt-6">
+<button class="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest group">
+                            Explore All Categories
+                            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Editorial List Section -->
+<div class="col-span-12 mt-8">
+<div class="flex items-end justify-between mb-8">
+<div>
+<h3 class="text-3xl font-black tracking-tighter">Latest Documentation</h3>
+<p class="text-on-surface-variant text-sm mt-1">Foundational resources for technical excellence.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container rounded-md text-xs font-bold uppercase tracking-widest text-on-surface-variant hover:bg-surface-container-high transition-colors">Filters</button>
+<button class="px-4 py-2 bg-on-surface text-surface rounded-md text-xs font-bold uppercase tracking-widest hover:opacity-90 transition-opacity">Recent First</button>
+</div>
+</div>
+<!-- Article List (ERP Density Style) -->
+<div class="space-y-[4px]">
+<!-- Row 1 -->
+<div class="grid grid-cols-12 gap-4 items-center p-5 bg-surface-container-lowest hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-primary group-hover:signature-gradient group-hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div>
+<h5 class="font-bold tracking-tight text-on-surface">Foundation Load Variance Calculation (ISO-902)</h5>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Standard Procedures</p>
+</div>
+</div>
+<div class="col-span-2 text-sm text-on-surface-variant">
+                                Marcus Thorne
+                            </div>
+<div class="col-span-2 text-sm text-on-surface-variant">
+                                2 days ago
+                            </div>
+<div class="col-span-2 text-sm text-on-surface-variant font-medium">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="visibility">visibility</span> 1.1k</span>
+</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 gap-4 items-center p-5 bg-surface-container hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-surface-container-highest flex items-center justify-center text-primary group-hover:signature-gradient group-hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<h5 class="font-bold tracking-tight text-on-surface">LEED Platinum Certification Checklist 2024</h5>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Sustainability</p>
+</div>
+</div>
+<div class="col-span-2 text-sm text-on-surface-variant">
+                                Sarah Jenkins
+                            </div>
+<div class="col-span-2 text-sm text-on-surface-variant">
+                                5 days ago
+                            </div>
+<div class="col-span-2 text-sm text-on-surface-variant font-medium">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="visibility">visibility</span> 842</span>
+</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 gap-4 items-center p-5 bg-surface-container-lowest hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-primary group-hover:signature-gradient group-hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+</div>
+<div>
+<h5 class="font-bold tracking-tight text-on-surface">Cantilever Mechanics in Brutalist Residential Design</h5>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Design Philosophy</p>
+</div>
+</div>
+<div class="col-span-2 text-sm text-on-surface-variant">
+                                Dr. Arthur Klein
+                            </div>
+<div class="col-span-2 text-sm text-on-surface-variant">
+                                1 week ago
+                            </div>
+<div class="col-span-2 text-sm text-on-surface-variant font-medium">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="visibility">visibility</span> 3.5k</span>
+</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="grid grid-cols-12 gap-4 items-center p-5 bg-surface-container hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-surface-container-highest flex items-center justify-center text-primary group-hover:signature-gradient group-hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+</div>
+<div>
+<h5 class="font-bold tracking-tight text-on-surface">Zoning Regulation Updates: Sector 7-B</h5>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Legal Compliance</p>
+</div>
+</div>
+<div class="col-span-2 text-sm text-on-surface-variant">
+                                Legal Dept.
+                            </div>
+<div class="col-span-2 text-sm text-on-surface-variant">
+                                2 weeks ago
+                            </div>
+<div class="col-span-2 text-sm text-on-surface-variant font-medium">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="visibility">visibility</span> 2.2k</span>
+</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-8 flex items-center justify-between pt-6 border-t border-outline-variant/20">
+<span class="text-xs text-on-surface-variant font-bold uppercase tracking-widest">Showing 1-10 of 142 Documents</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-md border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md signature-gradient text-white font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md hover:bg-surface-container text-xs font-bold">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md hover:bg-surface-container text-xs font-bold">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Surface (Bottom Navigation - Mobile Only) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full h-16 glass-header border-t border-outline-variant/10 flex justify-around items-center px-4 z-[100]">
+<div class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[9px] font-bold uppercase tracking-widest">Home</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-[9px] font-bold uppercase tracking-widest">Explore</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+<span class="text-[9px] font-bold uppercase tracking-widest">Saved</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[9px] font-bold uppercase tracking-widest">Profile</span>
+</div>
+</div>
+</body></html>

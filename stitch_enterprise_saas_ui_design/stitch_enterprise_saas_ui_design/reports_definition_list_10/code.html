@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp | Reports Repository</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f3f4f5",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-fixed": "#000d60",
+                    "tertiary-container": "#892400",
+                    "tertiary-fixed": "#ffdbd1",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-surface-variant": "#454654",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#3b4fd3",
+                    "surface-bright": "#f8f9fa",
+                    "on-background": "#191c1d",
+                    "on-tertiary-container": "#ff9f83",
+                    "surface-container-high": "#e7e8e9",
+                    "tertiary": "#621700",
+                    "on-primary-fixed": "#000d60",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#dfe0ff",
+                    "error-container": "#ffdad6",
+                    "background": "#f8f9fa",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "secondary-fixed": "#dfe0ff",
+                    "surface-variant": "#e1e3e4",
+                    "on-error": "#ffffff",
+                    "outline": "#757686",
+                    "on-primary-container": "#a9b3ff",
+                    "secondary": "#384dd0",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-surface": "#191c1d",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#bcc3ff",
+                    "surface": "#f8f9fa",
+                    "on-secondary-container": "#fffbff",
+                    "surface-dim": "#d9dadb",
+                    "primary-container": "#2036bd",
+                    "primary": "#001c9d",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "outline-variant": "#c5c5d7",
+                    "secondary-container": "#5467ea"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- SideNavBar Component (Shared Anchor) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 dark:bg-slate-950 flex flex-col py-6 px-4 gap-2 z-40">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black text-slate-900 dark:text-slate-50 tracking-tight">The Ledger</h1>
+<p class="font-['Public_Sans'] text-[10px] font-bold uppercase tracking-widest text-slate-500">Architectural Workspace</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Ledger</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Mail</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Chat</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Finance</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Assets</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Team</span>
+</a>
+</nav>
+<button class="mt-4 mx-4 signature-gradient text-on-primary rounded-lg py-3 font-bold text-xs uppercase tracking-widest shadow-lg active:scale-95 transition-all">
+            New Entry
+        </button>
+<div class="mt-auto border-t border-slate-200 pt-4 space-y-1">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Support</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Account</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen bg-surface">
+<!-- TopNavBar Component (Shared Anchor) -->
+<header class="docked full-width top-0 sticky z-50 bg-slate-50/70 dark:bg-slate-900/70 backdrop-blur-xl flex justify-between items-center w-full px-8 py-4">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50">StepUp</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-['Public_Sans'] text-sm tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900" href="#">Dashboard</a>
+<a class="font-['Public_Sans'] text-sm tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900" href="#">Analytics</a>
+<a class="font-['Public_Sans'] text-sm tracking-tight text-indigo-700 dark:text-indigo-400 font-semibold border-b-2 border-indigo-700" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-lg" data-icon="search">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-lowest border-none rounded-md text-sm focus:ring-2 focus:ring-primary/20 w-64 transition-all outline-none" placeholder="Search reports..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border-2 border-white shadow-sm" data-alt="professional headshot of a corporate executive with minimalist architectural background, soft studio lighting, muted tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7Z-wvfXa75FNqqi4OLsEPUzU4sqQ_HON_WVqk4Efh8DpAd5p2_lRcP1IxKcFrWIdttkeNrcbp3qz-vsmK7U3jP8oxFXpTCZLWcB54CxKY_hjYSiqid58C5YGTZNi11was7UXLCr01jfYskFEYyM3oYKeTPQ9TpafZu3FB2Hp76AkWxdscpIwSD4YFilZvKmjEsLMfG3myAamDHx14oxcLF70S4voNb-xwP6RGUsVupLUXCf9O031GTgTCjNAs4wxjUrchNEeiDxE"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-10 max-w-7xl mx-auto w-full">
+<!-- Page Header Section -->
+<div class="mb-12 flex justify-between items-end">
+<div>
+<h2 class="text-4xl font-black tracking-tight text-on-surface mb-2">Reports Repository</h2>
+<p class="text-on-surface-variant font-medium tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="database">database</span>
+                        248 TOTAL DEFINITIONS
+                    </p>
+</div>
+<div class="flex gap-3">
+<div class="flex bg-surface-container-low p-1 rounded-xl">
+<button class="px-6 py-2 rounded-lg text-xs font-bold uppercase tracking-widest bg-surface-container-lowest text-primary shadow-sm">System Reports</button>
+<button class="px-6 py-2 rounded-lg text-xs font-bold uppercase tracking-widest text-on-surface-variant hover:text-on-surface">Custom Reports</button>
+</div>
+<button class="flex items-center gap-2 signature-gradient text-on-primary px-6 py-2 rounded-lg font-bold text-xs uppercase tracking-widest shadow-lg active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                        Create Report
+                    </button>
+</div>
+</div>
+<!-- Bento Filter Section -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col gap-1 transition-all hover:bg-surface-bright">
+<span class="font-['Public_Sans'] text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Active Schedules</span>
+<span class="text-3xl font-black text-primary">12</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col gap-1 transition-all hover:bg-surface-bright">
+<span class="font-['Public_Sans'] text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Recent Runs</span>
+<span class="text-3xl font-black text-secondary">42</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col gap-1 transition-all hover:bg-surface-bright">
+<span class="font-['Public_Sans'] text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Failed Reports</span>
+<span class="text-3xl font-black text-error">0</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col gap-1 transition-all hover:bg-surface-bright">
+<span class="font-['Public_Sans'] text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Storage Used</span>
+<span class="text-3xl font-black text-on-surface">1.4 GB</span>
+</div>
+</div>
+<!-- Table Container (Architectural Ledger Style) -->
+<div class="bg-surface-container-low rounded-2xl overflow-hidden p-1 shadow-sm">
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-left">
+<th class="px-6 py-4 font-['Public_Sans'] text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Report Name</th>
+<th class="px-6 py-4 font-['Public_Sans'] text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Category</th>
+<th class="px-6 py-4 font-['Public_Sans'] text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Frequency</th>
+<th class="px-6 py-4 font-['Public_Sans'] text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Last Run</th>
+<th class="px-6 py-4 font-['Public_Sans'] text-[10px] font-bold uppercase tracking-widest text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<!-- Row 1 -->
+<tr class="group hover:bg-surface-container transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span>
+</div>
+<div>
+<div class="text-sm font-bold text-on-surface">Q3 Financial Performance</div>
+<div class="text-[11px] text-on-surface-variant">Full ledger reconciliation</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-secondary-fixed text-on-secondary-fixed">Finance</span>
+</td>
+<td class="px-6 py-5 text-xs text-on-surface-variant font-medium">Monthly</td>
+<td class="px-6 py-5 text-xs text-on-surface-variant font-medium">Oct 12, 2023 · 09:15 AM</td>
+<td class="px-6 py-5">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-primary-fixed rounded-lg text-primary transition-all active:scale-95" title="Run Now">
+<span class="material-symbols-outlined text-lg" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant transition-all active:scale-95" title="Edit Schedule">
+<span class="material-symbols-outlined text-lg" data-icon="calendar_month">calendar_month</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant transition-all active:scale-95" title="Edit Definition">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low group hover:bg-surface-container transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<div class="text-sm font-bold text-on-surface">Daily Sales Velocity</div>
+<div class="text-[11px] text-on-surface-variant">Regional conversion metrics</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-tertiary-fixed text-on-tertiary-fixed">Sales</span>
+</td>
+<td class="px-6 py-5 text-xs text-on-surface-variant font-medium">Daily</td>
+<td class="px-6 py-5 text-xs text-on-surface-variant font-medium">Today · 06:00 AM</td>
+<td class="px-6 py-5">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-primary-fixed rounded-lg text-primary transition-all active:scale-95" title="Run Now">
+<span class="material-symbols-outlined text-lg" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant transition-all active:scale-95" title="Edit Schedule">
+<span class="material-symbols-outlined text-lg" data-icon="calendar_month">calendar_month</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant transition-all active:scale-95" title="Edit Definition">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-surface-container transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="settings_suggest">settings_suggest</span>
+</div>
+<div>
+<div class="text-sm font-bold text-on-surface">Ops Efficiency Audit</div>
+<div class="text-[11px] text-on-surface-variant">Workflow bottleneck analysis</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-surface-variant text-on-surface-variant">Ops</span>
+</td>
+<td class="px-6 py-5 text-xs text-on-surface-variant font-medium">Weekly</td>
+<td class="px-6 py-5 text-xs text-on-surface-variant font-medium">Oct 09, 2023 · 11:45 PM</td>
+<td class="px-6 py-5">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-primary-fixed rounded-lg text-primary transition-all active:scale-95" title="Run Now">
+<span class="material-symbols-outlined text-lg" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant transition-all active:scale-95" title="Edit Schedule">
+<span class="material-symbols-outlined text-lg" data-icon="calendar_month">calendar_month</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant transition-all active:scale-95" title="Edit Definition">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low group hover:bg-surface-container transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<div class="text-sm font-bold text-on-surface">Consolidated Balance Sheet</div>
+<div class="text-[11px] text-on-surface-variant">Group level fiscal summary</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-secondary-fixed text-on-secondary-fixed">Finance</span>
+</td>
+<td class="px-6 py-5 text-xs text-on-surface-variant font-medium">Quarterly</td>
+<td class="px-6 py-5 text-xs text-on-surface-variant font-medium">Sep 30, 2023 · 08:00 AM</td>
+<td class="px-6 py-5">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-primary-fixed rounded-lg text-primary transition-all active:scale-95" title="Run Now">
+<span class="material-symbols-outlined text-lg" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant transition-all active:scale-95" title="Edit Schedule">
+<span class="material-symbols-outlined text-lg" data-icon="calendar_month">calendar_month</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant transition-all active:scale-95" title="Edit Definition">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Pagination & Footer Stats -->
+<div class="mt-6 flex justify-between items-center text-on-surface-variant">
+<span class="text-xs font-bold uppercase tracking-widest">SHOWING 4 OF 248 REPORTS</span>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center bg-surface-container-lowest rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center bg-primary text-on-primary rounded-lg font-bold text-xs">1</button>
+<button class="w-10 h-10 flex items-center justify-center bg-surface-container-lowest rounded-lg hover:bg-surface-container transition-colors font-bold text-xs">2</button>
+<button class="w-10 h-10 flex items-center justify-center bg-surface-container-lowest rounded-lg hover:bg-surface-container transition-colors font-bold text-xs">3</button>
+<button class="w-10 h-10 flex items-center justify-center bg-surface-container-lowest rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Featured Resource Section (Visual Depth) -->
+<section class="mt-auto px-10 pb-10">
+<div class="relative overflow-hidden rounded-3xl signature-gradient p-12 text-on-primary">
+<div class="relative z-10 max-w-xl">
+<span class="font-['Public_Sans'] text-[10px] font-bold uppercase tracking-widest opacity-80 mb-4 block">Knowledge Base</span>
+<h3 class="text-4xl font-black mb-6">Optimizing your data queries for faster report generation.</h3>
+<p class="text-lg opacity-90 mb-8 leading-relaxed">Learn how StepUp's new architectural engine processes millions of rows in milliseconds using intelligent caching.</p>
+<a class="inline-flex items-center gap-3 bg-surface-container-lowest text-primary px-8 py-3 rounded-xl font-bold text-xs uppercase tracking-widest hover:shadow-xl transition-all active:scale-95" href="#">
+                        Read Whitepaper
+                        <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<!-- Decorative Abstract Architectural Image -->
+<div class="absolute top-0 right-0 h-full w-1/2 opacity-30">
+<img alt="Architectural abstract" class="object-cover h-full w-full" data-alt="abstract architectural blueprint lines minimalist clean composition futuristic white and blue layers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBkQ_X1ehvqjoTZ83BVhG3fRA5JdvDHDRpPafhJLlWQ47IZIh6HlobLGko4V9htL6jd9iEu1h7F_sLTzTGebFekhd6IyuespxjwUgmn-q5xsWSXaFgYXD6KZVJjvOD478ElpkWrtH_v_xYLI4unELC4z-ufAVFXMwKBe8y307nIsDRdmqnwOPygY73-s8p-19G3XtAnmG7rSCxr8A-i_z-Jv0XEontv1af4IodsR_WHhNaN5acrgH-QRWoJuF32EZFPaxwxCvOuQQ"/>
+</div>
+</div>
+</section>
+</main>
+</body></html>

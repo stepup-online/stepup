@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp GST Dashboard | Precision Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c5c5d7",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#57657a",
+                    "tertiary-fixed": "#ffdbcc",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "outline": "#757686",
+                    "surface-container-highest": "#dae2fd",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#e2e7ff",
+                    "primary-container": "#3e52d5",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#eaedff",
+                    "secondary": "#515f74",
+                    "on-background": "#131b2e",
+                    "primary": "#2036bd",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "surface": "#faf8ff",
+                    "on-primary-container": "#d7daff",
+                    "inverse-primary": "#bbc3ff",
+                    "tertiary": "#7e3100",
+                    "background": "#faf8ff",
+                    "surface-dim": "#d2d9f4",
+                    "secondary-container": "#d5e3fc",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-bright": "#faf8ff",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "tertiary-container": "#a44200",
+                    "primary-fixed": "#dfe0ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "inverse-on-surface": "#eef0ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "surface-tint": "#3b4fd2",
+                    "surface-container-low": "#f2f3ff",
+                    "secondary-fixed": "#d5e3fc",
+                    "on-tertiary-container": "#ffd3bf",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#131b2e",
+                    "surface-variant": "#dae2fd",
+                    "on-primary-fixed": "#000d60",
+                    "inverse-surface": "#283044",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#454654"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans"],
+                    "body": ["DM Sans"],
+                    "label": ["DM Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(250, 248, 255, 0.8);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar -->
+<aside class="flex flex-col fixed left-0 top-0 h-full py-6 h-screen w-64 border-r-0 bg-[#f2f3ff] dark:bg-slate-900 z-[60]">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-container rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">step</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tighter text-[#131b2e] dark:text-slate-100">StepUp</h1>
+<p class="text-[10px] font-medium uppercase tracking-[0.2em] text-on-secondary-container">Precision Suite</p>
+</div>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-br from-primary to-primary-container text-white rounded-xl font-semibold shadow-lg shadow-primary/20 scale-95 active:opacity-80 transition-all">
+<span class="material-symbols-outlined">add</span>
+<span>New Entry</span>
+</button>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#454654] dark:text-slate-400 hover:bg-[#faf8ff] dark:hover:bg-slate-800 transition-colors duration-200 font-['DM_SANS'] text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined">mail</span> Mail
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#454654] dark:text-slate-400 hover:bg-[#faf8ff] dark:hover:bg-slate-800 transition-colors duration-200 font-['DM_SANS'] text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined">account_balance</span> Finances
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#454654] dark:text-slate-400 hover:bg-[#faf8ff] dark:hover:bg-slate-800 transition-colors duration-200 font-['DM_SANS'] text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined">list_alt</span> Ledger
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#454654] dark:text-slate-400 hover:bg-[#faf8ff] dark:hover:bg-slate-800 transition-colors duration-200 font-['DM_SANS'] text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined">receipt_long</span> Journal
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#3e52d5] dark:text-white font-semibold border-r-4 border-[#3e52d5] bg-[#faf8ff] dark:bg-slate-800 transition-colors duration-200 font-['DM_SANS'] text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">article</span> GST
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#454654] dark:text-slate-400 hover:bg-[#faf8ff] dark:hover:bg-slate-800 transition-colors duration-200 font-['DM_SANS'] text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined">verified_user</span> Compliance
+            </a>
+</nav>
+<div class="px-3 pt-6 mt-6 border-t border-outline-variant/10">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#454654] hover:bg-[#faf8ff] transition-colors duration-200 font-['DM_SANS'] text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#454654] hover:bg-[#faf8ff] transition-colors duration-200 font-['DM_SANS'] text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined">help_outline</span> Support
+            </a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-8 py-3 ml-64 max-w-[calc(100%-16rem)] bg-[#ffffff]/80 dark:bg-slate-900/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0_32px_32px_-4px_rgba(19,27,46,0.06)]">
+<div class="flex items-center gap-8 flex-1">
+<div class="flex items-center bg-surface-container-low px-4 py-2 rounded-full w-96 group focus-within:ring-2 focus-within:ring-[#3e52d5]/40 transition-all">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full font-medium ml-2" placeholder="Search filings, invoices, or HSN codes..." type="text"/>
+</div>
+<nav class="hidden lg:flex gap-6 font-['DM_SANS'] text-xs font-semibold uppercase tracking-widest">
+<a class="text-[#454654] hover:text-[#3e52d5] transition-all" href="#">Inbox</a>
+<a class="text-[#454654] hover:text-[#3e52d5] transition-all" href="#">Drafts</a>
+<a class="text-[#3e52d5] border-b-2 border-[#3e52d5] pb-1" href="#">Ledger</a>
+</nav>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex gap-4 items-center">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">history</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">help</span></button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-[10px] font-bold text-on-surface">FINCORP ADMIN</p>
+<p class="text-[9px] text-on-surface-variant font-medium">Precision Mode</p>
+</div>
+<img alt="Administrator profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-primary/20" data-alt="Close up portrait of a professional male executive in a sharp navy suit against a clean architectural office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaPhDuehoHO9P2B8ibrV7SXGf9PpdzCM1QyaeWRFiqcL8tIMVoGOprQ42nxKzQScpCVv99aa3Gha_8KEzFSBzPKiAj0EEqLGkRG08aBwBP81CE7t-S1XrtgUAx61KwtdjhRq7XNSuK4XGHN3mibWghzmyTCzaBuKVG-BeapmFnm39OFHuECRGTdWllhCLT5o_xEFx4KD-exdbErYIBQ2qzIU7r0I46PGfGj_Dbr8y-sDOyjuf-FmSL-3vkS5brqeq8eRYkHMtVn2fi"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-8 min-h-screen">
+<!-- Dashboard Header -->
+<div class="flex justify-between items-end mb-10">
+<div>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface">GST Compliance Posture</h2>
+<p class="text-on-surface-variant mt-1 font-medium italic">Filing Period: October 2023 • Quarter 3</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 bg-surface-container-high text-on-surface font-semibold rounded-xl text-sm flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-lg">download</span> Export Ledger
+                </button>
+<button class="px-5 py-2.5 bg-gradient-to-br from-primary to-primary-container text-white font-semibold rounded-xl text-sm flex items-center gap-2 shadow-lg shadow-primary/15">
+<span class="material-symbols-outlined text-lg">upload_file</span> File Return
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Liability Snapshots -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<p class="text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-4">Total Output Tax</p>
+<h3 class="text-2xl font-black text-on-surface">₹42,85,200</h3>
+<div class="mt-4 flex items-center gap-2 text-primary font-bold text-xs">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+12.4% vs Last Month</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-tertiary/5 rounded-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<p class="text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-4">Eligible ITC</p>
+<h3 class="text-2xl font-black text-on-surface">₹31,10,450</h3>
+<div class="mt-4 flex items-center gap-2 text-tertiary font-bold text-xs">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span>Reconciled 98.2%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm relative overflow-hidden group border-b-4 border-primary">
+<div class="absolute top-0 right-0 w-24 h-24 bg-secondary/5 rounded-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<p class="text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-4">Net Cash Liability</p>
+<h3 class="text-2xl font-black text-on-surface">₹11,74,750</h3>
+<div class="mt-4 flex items-center gap-2 text-on-surface-variant font-bold text-xs">
+<span class="material-symbols-outlined text-sm">account_balance_wallet</span>
+<span>Due in 4 Days</span>
+</div>
+</div>
+</div>
+<!-- Reconciliation Alerts -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-sm font-black uppercase tracking-widest text-on-surface">Reconciliation Alerts</h4>
+<span class="px-2 py-1 bg-error-container text-on-error-container text-[10px] font-bold rounded-full">3 CRITICAL</span>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4 p-3 bg-surface-container-lowest rounded-xl border-l-4 border-error">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<p class="text-xs font-bold text-on-surface">GSTR-2B vs Purchase Register</p>
+<p class="text-[11px] text-on-surface-variant mt-1 italic">Mismatch of ₹2,45,000 detected in vendor "Steel-Line Tech".</p>
+</div>
+</div>
+<div class="flex gap-4 p-3 bg-surface-container-lowest rounded-xl border-l-4 border-tertiary">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">pending_actions</span>
+<div>
+<p class="text-xs font-bold text-on-surface">Delayed Vendor Filing</p>
+<p class="text-[11px] text-on-surface-variant mt-1 italic">12 vendors have not filed GSTR-1 yet. ITC at risk: ₹1.2L.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Filing Calendar -->
+<div class="col-span-12 lg:col-span-3 bg-surface-container-lowest p-6 rounded-2xl shadow-sm">
+<h4 class="text-sm font-black uppercase tracking-widest text-on-surface mb-6">Filing Calendar</h4>
+<div class="space-y-6">
+<div class="flex items-center gap-4 group">
+<div class="flex flex-col items-center justify-center w-12 h-14 bg-surface-container-low rounded-xl group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="text-[10px] font-bold uppercase">Oct</span>
+<span class="text-lg font-black">11</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">GSTR-1</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-semibold">Completed</p>
+</div>
+<span class="ml-auto material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="flex flex-col items-center justify-center w-12 h-14 bg-primary text-white rounded-xl">
+<span class="text-[10px] font-bold uppercase">Oct</span>
+<span class="text-lg font-black">20</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">GSTR-3B</p>
+<p class="text-[10px] text-on-primary-container font-semibold">Due in 4 Days</p>
+</div>
+<span class="ml-auto material-symbols-outlined text-outline-variant animate-pulse">timer</span>
+</div>
+<div class="flex items-center gap-4 group opacity-50">
+<div class="flex flex-col items-center justify-center w-12 h-14 bg-surface-container-low rounded-xl">
+<span class="text-[10px] font-bold uppercase">Oct</span>
+<span class="text-lg font-black">25</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">GSTR-9 (Annual)</p>
+<p class="text-[10px] text-on-surface-variant font-semibold">Approaching</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Ledger / Posture Analysis -->
+<div class="col-span-12 lg:col-span-9 bg-surface-container-lowest p-6 rounded-2xl shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<h4 class="text-sm font-black uppercase tracking-widest text-on-surface">GSTIN Distribution &amp; Posture</h4>
+<div class="flex gap-2">
+<span class="flex items-center gap-1.5 text-[10px] font-bold text-on-surface-variant bg-surface-container-low px-3 py-1 rounded-full border border-outline-variant/20">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> IGST
+                        </span>
+<span class="flex items-center gap-1.5 text-[10px] font-bold text-on-surface-variant bg-surface-container-low px-3 py-1 rounded-full border border-outline-variant/20">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> CGST
+                        </span>
+<span class="flex items-center gap-1.5 text-[10px] font-bold text-on-surface-variant bg-surface-container-low px-3 py-1 rounded-full border border-outline-variant/20">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> SGST
+                        </span>
+</div>
+</div>
+<!-- Abstract Visualization of Tax Slabs -->
+<div class="h-64 flex items-end justify-between gap-4 px-4 pb-4">
+<div class="w-full flex flex-col items-center gap-4">
+<div class="w-full flex flex-col gap-1">
+<div class="w-full h-24 bg-primary/80 rounded-t-lg"></div>
+<div class="w-full h-8 bg-tertiary/80"></div>
+<div class="w-full h-8 bg-secondary/80 rounded-b-lg"></div>
+</div>
+<p class="text-[10px] font-black text-on-surface uppercase tracking-tighter">Maharashtra (27)</p>
+</div>
+<div class="w-full flex flex-col items-center gap-4">
+<div class="w-full flex flex-col gap-1">
+<div class="w-full h-32 bg-primary/80 rounded-t-lg"></div>
+<div class="w-full h-12 bg-tertiary/80"></div>
+<div class="w-full h-12 bg-secondary/80 rounded-b-lg"></div>
+</div>
+<p class="text-[10px] font-black text-on-surface uppercase tracking-tighter">Karnataka (29)</p>
+</div>
+<div class="w-full flex flex-col items-center gap-4">
+<div class="w-full flex flex-col gap-1">
+<div class="w-full h-16 bg-primary/80 rounded-t-lg"></div>
+<div class="w-full h-6 bg-tertiary/80"></div>
+<div class="w-full h-6 bg-secondary/80 rounded-b-lg"></div>
+</div>
+<p class="text-[10px] font-black text-on-surface uppercase tracking-tighter">Delhi (07)</p>
+</div>
+<div class="w-full flex flex-col items-center gap-4">
+<div class="w-full flex flex-col gap-1">
+<div class="w-full h-20 bg-primary/80 rounded-t-lg"></div>
+<div class="w-full h-8 bg-tertiary/80"></div>
+<div class="w-full h-8 bg-secondary/80 rounded-b-lg"></div>
+</div>
+<p class="text-[10px] font-black text-on-surface uppercase tracking-tighter">Gujarat (24)</p>
+</div>
+</div>
+</div>
+<!-- Recent Invoices Table (No Borders Rule applied) -->
+<div class="col-span-12 bg-surface-container-lowest p-8 rounded-2xl shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<h4 class="text-sm font-black uppercase tracking-widest text-on-surface">Anomalous Transactions</h4>
+<button class="text-primary text-xs font-bold flex items-center gap-1 hover:underline">
+                        Review All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="text-left font-['DM_SANS'] text-xs font-bold text-on-surface-variant uppercase tracking-widest">
+<th class="pb-6 px-4">Invoice No.</th>
+<th class="pb-6 px-4">Vendor / Customer</th>
+<th class="pb-6 px-4">Taxable Value</th>
+<th class="pb-6 px-4">GST Amount</th>
+<th class="pb-6 px-4">Status</th>
+<th class="pb-6 px-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="space-y-4">
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-4 rounded-l-xl text-sm font-bold">INV-2023-9081</td>
+<td class="py-4 px-4 text-sm font-medium">TechnoServe Systems Pvt Ltd</td>
+<td class="py-4 px-4 text-sm">₹12,50,000</td>
+<td class="py-4 px-4 text-sm font-bold text-primary">₹2,25,000</td>
+<td class="py-4 px-4">
+<span class="px-3 py-1 bg-error-container/50 text-error font-bold text-[10px] rounded-full uppercase tracking-tighter">ITC Mismatch</span>
+</td>
+<td class="py-4 px-4 text-right rounded-r-xl">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-4 rounded-l-xl text-sm font-bold">INV-2023-9082</td>
+<td class="py-4 px-4 text-sm font-medium">Global Logistics Ltd</td>
+<td class="py-4 px-4 text-sm">₹4,80,000</td>
+<td class="py-4 px-4 text-sm font-bold text-primary">₹86,400</td>
+<td class="py-4 px-4">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container font-bold text-[10px] rounded-full uppercase tracking-tighter">Pending GSTR-1</span>
+</td>
+<td class="py-4 px-4 text-right rounded-r-xl">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">more_vert</button>
+</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-4 rounded-l-xl text-sm font-bold">INV-2023-9085</td>
+<td class="py-4 px-4 text-sm font-medium">Vertex Media Solutions</td>
+<td class="py-4 px-4 text-sm">₹2,10,000</td>
+<td class="py-4 px-4 text-sm font-bold text-primary">₹37,800</td>
+<td class="py-4 px-4">
+<span class="px-3 py-1 bg-surface-container-highest text-primary font-bold text-[10px] rounded-full uppercase tracking-tighter">HSN Conflict</span>
+</td>
+<td class="py-4 px-4 text-right rounded-r-xl">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- System Status Footer -->
+<footer class="mt-12 flex justify-between items-center text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.2em] opacity-60">
+<div class="flex gap-6">
+<span>GST Portal Sync: Active (2m ago)</span>
+<span>E-Way Bill Integration: Healthy</span>
+</div>
+<div>
+                © 2023 StepUp Precision Suite • Enterprise v4.2.0
+            </div>
+</footer>
+</main>
+<!-- FAB for Critical Compliance -->
+<div class="fixed bottom-8 right-8 z-[100]">
+<button class="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-container text-white flex items-center justify-center shadow-2xl shadow-primary/40 hover:scale-110 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-3xl">bolt</span>
+</button>
+</div>
+</body></html>

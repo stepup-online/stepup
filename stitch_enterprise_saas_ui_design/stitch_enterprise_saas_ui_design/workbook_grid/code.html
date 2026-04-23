@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Enterprise | Workbook Grid</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        /* Custom scrollbar for dense data */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #edeeef;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c5c5d7;
+            border-radius: 10px;
+        }
+        /* Grid Alignment */
+        .workbook-grid {
+            display: grid;
+            grid-template-columns: 48px 180px repeat(6, 1fr);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#bcc3ff",
+                        "on-background": "#191c1d",
+                        "secondary-fixed": "#dfe0ff",
+                        "surface-dim": "#d9dadb",
+                        "primary": "#001c9d",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-container": "#ff9f83",
+                        "on-surface": "#191c1d",
+                        "outline-variant": "#c5c5d7",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dfe0ff",
+                        "surface-container": "#edeeef",
+                        "primary-container": "#2036bd",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#621700",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "secondary-container": "#5467ea",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "on-secondary-fixed": "#000d60",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-surface-variant": "#454654",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "outline": "#757686",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#3b4fd3",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary-container": "#892400",
+                        "secondary": "#384dd0",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "on-primary-container": "#a9b3ff",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary-fixed": "#000d60",
+                        "tertiary-fixed": "#ffdbd1",
+                        "background": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-bright": "#f8f9fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 left-0 sticky flex flex-col py-6 bg-surface-container-low transition-all duration-200">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-on-surface tracking-tight">Architectural Ledger</h1>
+<p class="text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">Enterprise Suite</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full signature-gradient text-on-primary py-2.5 rounded-lg text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Entry
+            </button>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Mail</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Chat</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Calendar</span>
+</a>
+<a class="flex items-center gap-3 bg-surface-container-lowest text-primary rounded-l-lg ml-2 shadow-sm px-4 py-3" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Finance</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">settings_applications</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Operations</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-xs font-semibold uppercase tracking-widest">HR</span>
+</a>
+</div>
+</nav>
+<div class="pt-6 border-t border-outline-variant/10">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Settings</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-w-0 bg-surface">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 flex justify-between items-center px-6 py-3 bg-surface-container-low">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-on-surface">StepUp Enterprise</span>
+<div class="hidden md:flex items-center gap-6 font-['Public_Sans'] text-sm tracking-tight">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Modules</a>
+<a class="text-primary border-b-2 border-primary pb-1" href="#">Reports</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Directory</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative flex items-center bg-surface-container rounded-lg px-3 py-1.5 w-64">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2">search</span>
+<input class="bg-transparent border-none text-xs focus:ring-0 w-full placeholder-on-surface-variant" placeholder="Search analytics..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">chat</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-outline-variant">
+<img alt="User profile" data-alt="professional headshot of a corporate executive in a modern bright office setting with soft professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe5NeIgFusBsd0rCX2ud0UlgLadSkcu_U96tTpGwbvm8hnNt8UFnA3FZa6ycRAV8xnAE806nY9fv-XXZbgeNC9wGravu6GmgJHucPrAe1jEhZkRyY52FfBKW3U8__q_eOrXDdnH_clS6t2S0U0o_U0qS31FtIw0R9mhJvOgwQvg2Pnvf1DoHo6MPxO5OWgH8VaLgowmO1wTeJt7rValOADm5mOZteBdk3dprVlX3qGWjbAwY5LEWtB9puiCtbQ-jKRs3tqHPeUVWY"/>
+</div>
+</div>
+</header>
+<!-- Workbook Container -->
+<div class="p-8 flex-1 overflow-hidden flex flex-col">
+<!-- Page Header / Editorial Title -->
+<div class="mb-10 flex justify-between items-end">
+<div>
+<h2 class="text-5xl font-extrabold text-on-surface tracking-tighter mb-2">Q3 Asset Ledger</h2>
+<p class="text-xs font-medium text-on-surface-variant tracking-[0.2em] uppercase">Quarterly Performance Analysis &amp; Valuation Metrics</p>
+</div>
+<div class="flex gap-4 mb-1">
+<div class="bg-surface-container-highest px-4 py-2 rounded flex flex-col items-end">
+<span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Total Valuation</span>
+<span class="text-xl font-bold tracking-tighter text-primary">$142.8M</span>
+</div>
+<div class="bg-surface-container-highest px-4 py-2 rounded flex flex-col items-end">
+<span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Risk Index</span>
+<span class="text-xl font-bold tracking-tighter text-tertiary">0.24</span>
+</div>
+</div>
+</div>
+<!-- Workbook Interface -->
+<div class="flex-1 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col border border-outline-variant/10">
+<!-- Grid Toolbar (Glassmorphism) -->
+<div class="glass-header flex items-center justify-between px-4 py-2 border-b border-surface-container">
+<div class="flex items-center gap-4">
+<div class="flex border-r border-outline-variant/20 pr-4">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded">
+<span class="material-symbols-outlined text-lg">filter_alt</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded">
+<span class="material-symbols-outlined text-lg">sort</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded">
+<span class="material-symbols-outlined text-lg">view_column</span>
+</button>
+</div>
+<div class="flex gap-1">
+<span class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Historical Data</span>
+<span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Live Audit</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-on-surface-variant font-bold">SAVED 2M AGO</span>
+<button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant hover:text-on-surface border border-outline-variant/40 rounded">EXPORT</button>
+<button class="signature-gradient text-on-primary px-4 py-1.5 text-xs font-bold rounded shadow-sm">CALCULATE</button>
+</div>
+</div>
+<!-- Spreadsheet Grid -->
+<div class="flex-1 overflow-auto custom-scrollbar">
+<div class="min-w-[1200px]">
+<!-- Header Row -->
+<div class="workbook-grid sticky top-0 z-20 bg-surface-container-high border-b border-outline-variant">
+<div class="flex items-center justify-center p-2 border-r border-outline-variant/20 bg-surface-dim">
+<span class="material-symbols-outlined text-sm">check_box_outline_blank</span>
+</div>
+<div class="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant border-r border-outline-variant/20">Asset Identifier</div>
+<div class="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant border-r border-outline-variant/20 text-right">Valuation (USD)</div>
+<div class="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant border-r border-outline-variant/20">Classification</div>
+<div class="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant border-r border-outline-variant/20">Status</div>
+<div class="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant border-r border-outline-variant/20 text-right">Yield %</div>
+<div class="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant border-r border-outline-variant/20">Last Audit</div>
+<div class="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Risk Vector</div>
+</div>
+<!-- Data Rows -->
+<div class="flex flex-col">
+<!-- Row 1: Active/Selected -->
+<div class="workbook-grid bg-surface-container-lowest hover:bg-surface-container-low transition-colors border-b border-outline-variant/10 group">
+<div class="flex items-center justify-center border-r border-outline-variant/10 bg-surface-container-low/30">
+<span class="text-[10px] font-bold text-on-surface-variant/40">01</span>
+</div>
+<div class="px-4 py-3 text-xs font-bold text-primary border-r border-outline-variant/10">NY-METRO-0042-A</div>
+<div class="px-4 py-3 text-xs font-mono font-medium text-right border-r border-outline-variant/10">$2,450,000.00</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="text-[10px] font-bold tracking-tight text-on-surface-variant">Commercial RE</span>
+</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold text-on-surface">Active</span>
+</span>
+</div>
+<div class="px-4 py-3 text-xs font-mono text-right border-r border-outline-variant/10 text-primary">5.24%</div>
+<div class="px-4 py-3 text-[10px] font-medium text-on-surface-variant border-r border-outline-variant/10">14 Oct 2023</div>
+<div class="px-4 py-3">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="signature-gradient h-1.5 rounded-full" style="width: 25%"></div>
+</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="workbook-grid bg-surface-container-low/20 hover:bg-surface-container-low transition-colors border-b border-outline-variant/10 group">
+<div class="flex items-center justify-center border-r border-outline-variant/10 bg-surface-container-low/30">
+<span class="text-[10px] font-bold text-on-surface-variant/40">02</span>
+</div>
+<div class="px-4 py-3 text-xs font-bold text-on-surface border-r border-outline-variant/10">LN-HUB-9912-B</div>
+<div class="px-4 py-3 text-xs font-mono font-medium text-right border-r border-outline-variant/10">$18,220,100.50</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="text-[10px] font-bold tracking-tight text-on-surface-variant">Sovereign Debt</span>
+</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span class="text-[10px] font-bold text-on-surface">Pending</span>
+</span>
+</div>
+<div class="px-4 py-3 text-xs font-mono text-right border-r border-outline-variant/10 text-on-surface-variant">3.11%</div>
+<div class="px-4 py-3 text-[10px] font-medium text-on-surface-variant border-r border-outline-variant/10">02 Nov 2023</div>
+<div class="px-4 py-3">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-outline h-1.5 rounded-full" style="width: 12%"></div>
+</div>
+</div>
+</div>
+<!-- Row 3: High Risk -->
+<div class="workbook-grid bg-surface-container-lowest hover:bg-surface-container-low transition-colors border-b border-outline-variant/10 group">
+<div class="flex items-center justify-center border-r border-outline-variant/10 bg-surface-container-low/30">
+<span class="text-[10px] font-bold text-on-surface-variant/40">03</span>
+</div>
+<div class="px-4 py-3 text-xs font-bold text-on-surface border-r border-outline-variant/10">TK-ZONE-1102-C</div>
+<div class="px-4 py-3 text-xs font-mono font-medium text-right border-r border-outline-variant/10">$942,000.00</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="text-[10px] font-bold tracking-tight text-on-surface-variant">Speculative Fund</span>
+</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="text-[10px] font-bold text-on-surface">Review Required</span>
+</span>
+</div>
+<div class="px-4 py-3 text-xs font-mono text-right border-r border-outline-variant/10 text-error">12.8%</div>
+<div class="px-4 py-3 text-[10px] font-medium text-on-surface-variant border-r border-outline-variant/10">29 Oct 2023</div>
+<div class="px-4 py-3">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-error h-1.5 rounded-full" style="width: 88%"></div>
+</div>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="workbook-grid bg-surface-container-low/20 hover:bg-surface-container-low transition-colors border-b border-outline-variant/10 group">
+<div class="flex items-center justify-center border-r border-outline-variant/10 bg-surface-container-low/30">
+<span class="text-[10px] font-bold text-on-surface-variant/40">04</span>
+</div>
+<div class="px-4 py-3 text-xs font-bold text-on-surface border-r border-outline-variant/10">HK-VAL-0051-D</div>
+<div class="px-4 py-3 text-xs font-mono font-medium text-right border-r border-outline-variant/10">$5,401,200.00</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="text-[10px] font-bold tracking-tight text-on-surface-variant">Index Tracking</span>
+</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold text-on-surface">Active</span>
+</span>
+</div>
+<div class="px-4 py-3 text-xs font-mono text-right border-r border-outline-variant/10 text-primary">4.82%</div>
+<div class="px-4 py-3 text-[10px] font-medium text-on-surface-variant border-r border-outline-variant/10">10 Nov 2023</div>
+<div class="px-4 py-3">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="signature-gradient h-1.5 rounded-full" style="width: 18%"></div>
+</div>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="workbook-grid bg-surface-container-lowest hover:bg-surface-container-low transition-colors border-b border-outline-variant/10 group">
+<div class="flex items-center justify-center border-r border-outline-variant/10 bg-surface-container-low/30">
+<span class="text-[10px] font-bold text-on-surface-variant/40">05</span>
+</div>
+<div class="px-4 py-3 text-xs font-bold text-on-surface border-r border-outline-variant/10">SG-CORP-4491-X</div>
+<div class="px-4 py-3 text-xs font-mono font-medium text-right border-r border-outline-variant/10">$1,120,500.00</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="text-[10px] font-bold tracking-tight text-on-surface-variant">Private Equity</span>
+</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold text-on-surface">Active</span>
+</span>
+</div>
+<div class="px-4 py-3 text-xs font-mono text-right border-r border-outline-variant/10 text-primary">7.55%</div>
+<div class="px-4 py-3 text-[10px] font-medium text-on-surface-variant border-r border-outline-variant/10">22 Oct 2023</div>
+<div class="px-4 py-3">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="signature-gradient h-1.5 rounded-full" style="width: 42%"></div>
+</div>
+</div>
+</div>
+<!-- Row 6 (Focused State) -->
+<div class="workbook-grid bg-surface-bright ring-1 ring-primary/20 transition-colors border-b border-outline-variant/10 group">
+<div class="flex items-center justify-center border-r border-outline-variant/10 bg-primary/5">
+<span class="text-[10px] font-bold text-primary">06</span>
+</div>
+<div class="px-4 py-3 text-xs font-bold text-primary border-r border-outline-variant/10 bg-primary/5">SYD-RE-8821-E</div>
+<div class="px-4 py-3 text-xs font-mono font-bold text-right border-r border-outline-variant/10">$3,890,440.00</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="text-[10px] font-bold tracking-tight text-on-surface-variant">Infrastucture</span>
+</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold text-on-surface">Active</span>
+</span>
+</div>
+<div class="px-4 py-3 text-xs font-mono text-right border-r border-outline-variant/10 text-primary font-bold">6.01%</div>
+<div class="px-4 py-3 text-[10px] font-medium text-on-surface-variant border-r border-outline-variant/10">05 Nov 2023</div>
+<div class="px-4 py-3">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="signature-gradient h-1.5 rounded-full" style="width: 31%"></div>
+</div>
+</div>
+</div>
+<!-- Row 7 -->
+<div class="workbook-grid bg-surface-container-low/20 hover:bg-surface-container-low transition-colors border-b border-outline-variant/10 group">
+<div class="flex items-center justify-center border-r border-outline-variant/10 bg-surface-container-low/30">
+<span class="text-[10px] font-bold text-on-surface-variant/40">07</span>
+</div>
+<div class="px-4 py-3 text-xs font-bold text-on-surface border-r border-outline-variant/10">BR-AGRI-1012-G</div>
+<div class="px-4 py-3 text-xs font-mono font-medium text-right border-r border-outline-variant/10">$7,411,000.00</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="text-[10px] font-bold tracking-tight text-on-surface-variant">Commodities</span>
+</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span class="text-[10px] font-bold text-on-surface">Audit Pending</span>
+</span>
+</div>
+<div class="px-4 py-3 text-xs font-mono text-right border-r border-outline-variant/10 text-on-surface-variant">2.44%</div>
+<div class="px-4 py-3 text-[10px] font-medium text-on-surface-variant border-r border-outline-variant/10">01 Nov 2023</div>
+<div class="px-4 py-3">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-outline h-1.5 rounded-full" style="width: 55%"></div>
+</div>
+</div>
+</div>
+<!-- Row 8 -->
+<div class="workbook-grid bg-surface-container-lowest hover:bg-surface-container-low transition-colors border-b border-outline-variant/10 group">
+<div class="flex items-center justify-center border-r border-outline-variant/10 bg-surface-container-low/30">
+<span class="text-[10px] font-bold text-on-surface-variant/40">08</span>
+</div>
+<div class="px-4 py-3 text-xs font-bold text-on-surface border-r border-outline-variant/10">DE-MFG-3301-K</div>
+<div class="px-4 py-3 text-xs font-mono font-medium text-right border-r border-outline-variant/10">$12,940,000.00</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="text-[10px] font-bold tracking-tight text-on-surface-variant">Industrial</span>
+</div>
+<div class="px-4 py-3 border-r border-outline-variant/10 flex items-center">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold text-on-surface">Active</span>
+</span>
+</div>
+<div class="px-4 py-3 text-xs font-mono text-right border-r border-outline-variant/10 text-primary">3.90%</div>
+<div class="px-4 py-3 text-[10px] font-medium text-on-surface-variant border-r border-outline-variant/10">28 Oct 2023</div>
+<div class="px-4 py-3">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="signature-gradient h-1.5 rounded-full" style="width: 20%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Summary (Glassmorphism) -->
+<div class="glass-header border-t border-outline-variant/20 px-6 py-3 flex items-center justify-between">
+<div class="flex gap-8">
+<div class="flex flex-col">
+<span class="text-[8px] font-black uppercase tracking-[0.2em] text-on-surface-variant">Selected Count</span>
+<span class="text-sm font-bold text-on-surface">1 Row Selected</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[8px] font-black uppercase tracking-[0.2em] text-on-surface-variant">Mean Yield</span>
+<span class="text-sm font-bold text-on-surface">5.14%</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<button class="p-1 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-sm">first_page</span></button>
+<button class="p-1 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<span class="text-[10px] font-bold px-2 text-on-surface">PAGE 1 OF 48</span>
+<button class="p-1 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+<button class="p-1 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-sm">last_page</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Float Info Panel (Asymmetrical Layout Detail) -->
+<div class="fixed bottom-8 right-8 w-80 bg-surface-container-lowest rounded-xl shadow-2xl p-6 border border-outline-variant/10 z-[60]">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest">Macro Insight</span>
+<button class="text-on-surface-variant"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+<h3 class="text-lg font-bold text-on-surface tracking-tight leading-tight mb-2">Portfolio sensitivity is shifting towards APAC.</h3>
+<p class="text-[11px] text-on-surface-variant leading-relaxed mb-4">Current workbook analysis suggests a 4.2% increase in volatility across commercial real estate holdings in the NY Metro region.</p>
+<div class="h-16 w-full bg-surface-container-low rounded-lg mb-4 flex items-end px-2 pb-1 gap-1">
+<div class="flex-1 bg-primary/20 h-[30%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/40 h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/30 h-[40%] rounded-t-sm"></div>
+<div class="flex-1 signature-gradient h-[85%] rounded-t-sm"></div>
+<div class="flex-1 signature-gradient h-[70%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[50%] rounded-t-sm"></div>
+</div>
+<button class="w-full text-center text-[10px] font-bold text-primary uppercase tracking-widest hover:underline">View Detailed Risk Model</button>
+</div>
+</main>
+</body></html>

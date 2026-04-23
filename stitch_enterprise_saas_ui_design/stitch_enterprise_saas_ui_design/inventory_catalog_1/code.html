@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventory Catalog | The Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f8f9fa",
+                        "on-surface-variant": "#454654",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#191c1d",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary": "#621700",
+                        "primary": "#001c9d",
+                        "surface-variant": "#e1e3e4",
+                        "outline-variant": "#c5c5d7",
+                        "tertiary-container": "#892400",
+                        "background": "#f8f9fa",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed": "#dfe0ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#fffbff",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "surface": "#f8f9fa",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e7e8e9",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ff9f83",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed": "#000d60",
+                        "on-primary-container": "#a9b3ff",
+                        "primary-container": "#2036bd",
+                        "inverse-primary": "#bcc3ff",
+                        "on-secondary-fixed": "#000d60",
+                        "surface-tint": "#3b4fd3",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "surface-dim": "#d9dadb",
+                        "secondary-fixed": "#dfe0ff",
+                        "inverse-surface": "#2e3132",
+                        "on-primary": "#ffffff",
+                        "secondary": "#384dd0",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#5467ea",
+                        "surface-container-highest": "#e1e3e4",
+                        "outline": "#757686"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 dark:bg-slate-900 shadow-[inset_-1px_0_0_0_rgba(0,0,0,0.05)] flex flex-col py-6 px-4 z-50">
+<div class="mb-8 px-2">
+<h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">The Ledger</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Architectural Finance</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-sm font-medium">GST Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-sm font-medium">Reporting</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-sm font-medium">Budgeting</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="text-sm font-medium">Bank Reconciliation</span>
+</a>
+<!-- Active Navigation Logic: Inventory is current page -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-blue-700 dark:text-blue-400 font-semibold border-r-2 border-blue-700 dark:border-blue-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-sm font-medium">Inventory</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-sm font-medium">Support</span>
+</a>
+<div class="mt-4 px-3 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-300 overflow-hidden">
+<img alt="User Profile" data-alt="professional headshot of a middle-aged man with short hair wearing a navy blue blazer and white shirt, clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArU-jZjlvHmPspZVavcUrpBHuOpmzwGRzOkAWxhmSqc3mT7I-y4GNZxB1xbCbd_FSXfoduj0jYF_1pEM_264-hB2_vUqMLAEr1PpKjbWqCFhTlfKHSciLspIHsGU9V8nZSEsClg54s6Nm77rOOd-guSzFXogZ0xiS_Wpgs-wsUGI9Qgrbflnuid-3U5dlra4hn8A0Kq5y9wQQeRCv8JA-KrbNgY_dvwKKVss6CqpTdxwV4hsIamTIbEw0qid2eu7DWER5TFJDQn7Y"/>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-900 dark:text-white">Admin</span>
+<span class="text-[10px] text-slate-500 uppercase tracking-tighter">Premium Account</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="sticky top-0 z-40 ml-64 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl flex justify-between items-center px-8 h-16 w-[calc(100%-16rem)]">
+<div class="flex items-center gap-8">
+<span class="text-base font-black uppercase tracking-widest text-slate-900 dark:text-white">Finance &amp; Operations</span>
+<nav class="flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 pb-1 hover:text-blue-600 dark:hover:text-blue-300 transition-all text-sm tracking-wide" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 pb-1 hover:text-blue-600 dark:hover:text-blue-300 transition-all text-sm tracking-wide" href="#">Ledger</a>
+<a class="text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-1 text-sm tracking-wide font-medium" href="#">Entities</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400 text-lg">search</span>
+<input class="bg-surface-container-low border-none rounded-md pl-10 pr-4 py-1.5 text-xs w-64 focus:ring-1 focus:ring-primary transition-all" placeholder="Global Search..." type="text"/>
+</div>
+<div class="flex items-center gap-2 text-slate-500">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="apps">apps</span>
+</button>
+</div>
+</div>
+</header>
+<main class="ml-64 p-8 min-h-[calc(100vh-4rem)]">
+<!-- Page Header & Actions -->
+<div class="flex justify-between items-end mb-10">
+<div>
+<h2 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">Inventory Catalog</h2>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="text-[11px] font-bold tracking-[0.2em] uppercase">StepUp Global Operations</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="text-sm font-medium">1,248 Total SKU Items</span>
+</div>
+</div>
+<button class="signature-gradient text-on-primary px-6 py-2.5 rounded-md flex items-center gap-2 font-bold text-sm tracking-wide shadow-xl shadow-primary/20 hover:scale-[1.02] transition-transform active:opacity-80">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'wght' 700;">add</span>
+                ADD ITEM
+            </button>
+</div>
+<div class="flex gap-8">
+<!-- Advanced Filtering Sidebar -->
+<aside class="w-72 flex-shrink-0 space-y-8">
+<section>
+<h3 class="text-[11px] font-bold tracking-[0.15em] text-on-surface-variant uppercase mb-4">Categories</h3>
+<div class="space-y-2">
+<label class="flex items-center gap-3 group cursor-pointer">
+<div class="w-5 h-5 rounded-md bg-surface-container flex items-center justify-center group-hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-xs text-primary hidden">check</span>
+</div>
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Architectural Fittings</span>
+<span class="ml-auto text-xs text-on-surface-variant font-mono">412</span>
+</label>
+<label class="flex items-center gap-3 group cursor-pointer">
+<div class="w-5 h-5 rounded-md bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-xs text-white" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<span class="text-sm font-semibold text-primary">Structural Steel</span>
+<span class="ml-auto text-xs text-on-surface-variant font-mono">128</span>
+</label>
+<label class="flex items-center gap-3 group cursor-pointer">
+<div class="w-5 h-5 rounded-md bg-surface-container flex items-center justify-center"></div>
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Safety Gear</span>
+<span class="ml-auto text-xs text-on-surface-variant font-mono">56</span>
+</label>
+<label class="flex items-center gap-3 group cursor-pointer">
+<div class="w-5 h-5 rounded-md bg-surface-container flex items-center justify-center"></div>
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Precision Tools</span>
+<span class="ml-auto text-xs text-on-surface-variant font-mono">89</span>
+</label>
+</div>
+</section>
+<section>
+<h3 class="text-[11px] font-bold tracking-[0.15em] text-on-surface-variant uppercase mb-4">Stock Status</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface text-[10px] font-bold uppercase rounded-full cursor-pointer hover:bg-primary hover:text-white transition-all">In Stock</span>
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface text-[10px] font-bold uppercase rounded-full cursor-pointer hover:bg-primary hover:text-white transition-all">Low Stock</span>
+<span class="px-3 py-1 bg-secondary text-white text-[10px] font-bold uppercase rounded-full cursor-pointer">Backorder</span>
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface text-[10px] font-bold uppercase rounded-full cursor-pointer hover:bg-primary hover:text-white transition-all">Discontinued</span>
+</div>
+</section>
+<section>
+<h3 class="text-[11px] font-bold tracking-[0.15em] text-on-surface-variant uppercase mb-4">Price Range</h3>
+<div class="px-2">
+<div class="h-1.5 w-full bg-surface-container-high rounded-full relative">
+<div class="absolute left-1/4 right-1/4 h-full bg-primary-container rounded-full"></div>
+<div class="absolute left-1/4 -top-1.5 w-4 h-4 bg-white border-2 border-primary rounded-full shadow-md"></div>
+<div class="absolute right-1/4 -top-1.5 w-4 h-4 bg-white border-2 border-primary rounded-full shadow-md"></div>
+</div>
+<div class="flex justify-between mt-4">
+<div class="bg-surface-container-lowest p-2 rounded border border-outline-variant/10 w-24">
+<span class="block text-[8px] text-on-surface-variant font-bold uppercase">Min</span>
+<span class="text-xs font-mono">$450.00</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded border border-outline-variant/10 w-24">
+<span class="block text-[8px] text-on-surface-variant font-bold uppercase">Max</span>
+<span class="text-xs font-mono">$4,200.00</span>
+</div>
+</div>
+</div>
+</section>
+<div class="bg-surface-container-low p-6 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full -mr-12 -mt-12"></div>
+<span class="material-symbols-outlined text-primary mb-2">auto_awesome</span>
+<h4 class="text-sm font-bold text-on-surface mb-2 leading-tight">Optimized Inventory<br/>Insights</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">Based on your trend analysis, stocking 15% more H-Beams could reduce lead time by 4 days.</p>
+<button class="text-primary text-[10px] font-extrabold tracking-widest uppercase flex items-center gap-1 hover:gap-2 transition-all">
+                        View Report <span class="material-symbols-outlined text-[14px]">arrow_right_alt</span>
+</button>
+</div>
+</aside>
+<!-- Product List Area -->
+<div class="flex-1">
+<!-- Search & Layout Toggle -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-4 mb-6">
+<div class="relative flex-1 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface border-none rounded pl-10 pr-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="Search by SKU, Name or Description..." type="text"/>
+</div>
+<div class="flex bg-surface p-1 rounded-md">
+<button class="p-2 bg-white shadow-sm rounded text-primary transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">table_rows</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-slate-600 transition-all">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+</div>
+</div>
+<!-- Dense Table Layout -->
+<div class="space-y-1">
+<!-- Table Header -->
+<div class="grid grid-cols-[80px_1fr_180px_140px_120px_120px] items-center px-6 py-3 bg-surface-container-high rounded-t-xl">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Preview</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Product Name / SKU</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Category</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider text-right">Stock Level</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider text-right">Unit Price</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider text-center">Actions</span>
+</div>
+<!-- Product Rows -->
+<!-- Row 1 -->
+<div class="grid grid-cols-[80px_1fr_180px_140px_120px_120px] items-center px-6 py-4 bg-surface-container-lowest hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-12 h-12 bg-surface rounded-md overflow-hidden p-1">
+<img alt="Industrial beam" class="w-full h-full object-cover rounded" data-alt="close-up of industrial silver metallic H-beam architectural component with brushed texture, neutral warehouse lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATHWo6oiEN6QdYOw5GKnxGgxxo1QQWlmlAJv98L5TXANieLx6mhDfpOKw-DKgOvBWQKuTE2eSMHwrBv8S7gCT-4Wbrf0mDzU7cKlJQLo8LF1LisQLmOX1geKQOZ1FXzg9Gx_HXPZbAUctsYAeNFeVQOXzkiRSBASQC-oUIKvk6RpjQeduMami-hIjz1fSOj0w-LEfuKWqx3iy3E3BgdkQPUy9f_tzPP6qMLHPoAgPkmY6pyq0nEIH1SLWuwNWJsNDKzlf7DcbV4qI"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">Galvanized H-Beam 200 Series</span>
+<span class="text-[11px] font-mono text-on-surface-variant">SKU-2938-AZ</span>
+</div>
+<div>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-[10px] font-semibold rounded">Structural Steel</span>
+</div>
+<div class="text-right">
+<div class="flex flex-col items-end">
+<span class="text-sm font-mono font-bold text-on-surface">142 Units</span>
+<div class="w-16 h-1 bg-surface-container rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-emerald-500 w-[85%]"></div>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-sm font-mono font-bold text-on-surface">$1,240.00</span>
+</div>
+<div class="flex justify-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">edit</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-[80px_1fr_180px_140px_120px_120px] items-center px-6 py-4 bg-surface-container-low hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-12 h-12 bg-surface rounded-md overflow-hidden p-1">
+<img alt="Modern light fixture" class="w-full h-full object-cover rounded" data-alt="sleek modern minimalist recessed ceiling light fixture, black matte finish, architectural indoor photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdbLaDbIKAfGxJiXB1yFQ5-5B2dSMSq0DF2diOXlzc0WUSiSrxpvEeOB9tGQS2jx8fKC8I7KnVh9VafyvrT7iprfLxnuLIs_WNuy6FnqGXIPI1Ym9cKBHTSbafopWy5i_Pt1GIF7u97ZondVzRoYVHH2-yF_JHAnXxBg-7kCXhGe8ZcBjNwEnmQbCm4HCS1tHGT_PZUsz8PoNub1Dhhu-D-K8n4Qv8JqSJwk6-r8qslRuw1dWSjNVKxjsJKm3H-rNxYaO0TZOEBek"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">Aura Recessed LED Luminaire</span>
+<span class="text-[11px] font-mono text-on-surface-variant">SKU-4410-LX</span>
+</div>
+<div>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-[10px] font-semibold rounded">Architectural Fittings</span>
+</div>
+<div class="text-right">
+<div class="flex flex-col items-end">
+<span class="text-sm font-mono font-bold text-error">12 Units</span>
+<div class="w-16 h-1 bg-surface-container rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-error w-[15%]"></div>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-sm font-mono font-bold text-on-surface">$385.50</span>
+</div>
+<div class="flex justify-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors text-error">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">error</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-[80px_1fr_180px_140px_120px_120px] items-center px-6 py-4 bg-surface-container-lowest hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-12 h-12 bg-surface rounded-md overflow-hidden p-1">
+<img alt="Titanium Bolts" class="w-full h-full object-cover rounded" data-alt="macro photo of high-precision titanium mechanical bolts with rainbow heat-treated finish on reflective white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL86viOv4f5-HpnoH61roMzXH9V65ukvWXQ7SYu6ysyOWvEePznZXQrs_Y52rpo11Q02-k2Rs99S_VhazYHvEY5ETnyEsCpOxQo4vGy3hvSC5PhSDTH-rxyDR3AbgL6Kq8NOFwcvxPe5_Doz59TxVSB_i_E6QSzdzdJRqZiYF-Qim2edDACBrlUdM2pLqYe0DVqiGZndrURy_sQfqQk6TXr5qLRKHReWf75F2Mvan9fRvC5PXHB3zrd0LqE-hGDoQTYp260nphVLc"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">Precision Grade Titanium M12</span>
+<span class="text-[11px] font-mono text-on-surface-variant">SKU-0092-TT</span>
+</div>
+<div>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-[10px] font-semibold rounded">Precision Tools</span>
+</div>
+<div class="text-right">
+<div class="flex flex-col items-end">
+<span class="text-sm font-mono font-bold text-on-surface">1,200 Units</span>
+<div class="w-16 h-1 bg-surface-container rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-blue-500 w-full"></div>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-sm font-mono font-bold text-on-surface">$12.25</span>
+</div>
+<div class="flex justify-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">edit</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="grid grid-cols-[80px_1fr_180px_140px_120px_120px] items-center px-6 py-4 bg-surface-container-low hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-12 h-12 bg-surface rounded-md overflow-hidden p-1">
+<img alt="Fiber Optic Cable" class="w-full h-full object-cover rounded" data-alt="bundle of industrial grade orange fiber optic cables with blue connectors, sharp focus, technical professional photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUKFoiIcJrv37OXgfJqSrb_Q9Xsg6DsGqYfTnXbbIPicsMgD4SF9GgJnJnsarHsLewxEl3e832d5VZ3RULhsJIaeWXkwYsTDDJyW8P2glTuX-BEDOTWw2AsTXWIAjIbUKRjmOndjSgG65isg1rnpXQDpcbStcvUTs3DmAmev_YEJoxmu5F8GpKNQjd-jharT-59fCBOsK7H5kMViD4mgtxShd0weDMpXJXTsCFqSlxKQjDyBf3ECj-1PZGlSfLWeE7KVzdwZ-gqUA"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">Multi-Core Fiber Optic (50m)</span>
+<span class="text-[11px] font-mono text-on-surface-variant">SKU-8821-FO</span>
+</div>
+<div>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-[10px] font-semibold rounded">Infrastructure</span>
+</div>
+<div class="text-right">
+<div class="flex flex-col items-end">
+<span class="text-sm font-mono font-bold text-secondary">Backorder</span>
+<div class="w-16 h-1 bg-surface-container rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-secondary w-0"></div>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-sm font-mono font-bold text-on-surface">$2,450.00</span>
+</div>
+<div class="flex justify-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">edit</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="grid grid-cols-[80px_1fr_180px_140px_120px_120px] items-center px-6 py-4 bg-surface-container-lowest rounded-b-xl hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-12 h-12 bg-surface rounded-md overflow-hidden p-1">
+<img alt="Solar Panel Plate" class="w-full h-full object-cover rounded" data-alt="abstract architectural close-up of a blue crystalline solar panel surface, geometric patterns, clean tech aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACahTnUJM28hkOgsk5DpXxPWEA8AbsDZgI4JAqQOOJMWKvV0WahdhNmITPr1f-I3icF0pK9Amn-nayXx95TyNLKjE2b8mRp5Aqk_eLq-a5tGcqTZpy7X8ov97ruLW8bYqGOVeyweKQdCDxSHhqN50xMNBMXEw6Y00Zsv66TznHoVihqIyNqBrPi27c5w8QGCmRAL_0XgwiX9VADx4gFoCXEdg6s8MN0gFbawMIkvQPgoh0xnfDjc0dAy2zaWw4l13Cp2aIf1nHm4s"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">Monocrystalline Solar Shingle</span>
+<span class="text-[11px] font-mono text-on-surface-variant">SKU-1011-SL</span>
+</div>
+<div>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-[10px] font-semibold rounded">Energy Solutions</span>
+</div>
+<div class="text-right">
+<div class="flex flex-col items-end">
+<span class="text-sm font-mono font-bold text-on-surface">58 Units</span>
+<div class="w-16 h-1 bg-surface-container rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-orange-400 w-[40%]"></div>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-sm font-mono font-bold text-on-surface">$54.00</span>
+</div>
+<div class="flex justify-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">edit</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-8 flex justify-between items-center px-2">
+<span class="text-xs text-on-surface-variant">Showing <span class="font-bold text-on-surface">1 - 5</span> of 1,248 items</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-low text-on-surface-variant hover:bg-primary hover:text-white transition-all cursor-not-allowed opacity-50">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-low text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-all font-bold text-xs">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-low text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-all font-bold text-xs">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-on-surface-variant">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-low text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-all font-bold text-xs">250</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-low text-on-surface-variant hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Surface (Floating) -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="signature-gradient w-14 h-14 rounded-full flex items-center justify-center text-white shadow-2xl shadow-primary/40 hover:scale-110 active:scale-95 transition-all group">
+<span class="material-symbols-outlined group-hover:rotate-90 transition-transform">add</span>
+</button>
+</div>
+</body></html>

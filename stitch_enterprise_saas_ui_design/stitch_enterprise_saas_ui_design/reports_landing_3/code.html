@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reports Directory | StepUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f8f9fa",
+                    "on-surface-variant": "#454654",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary": "#621700",
+                    "primary": "#001c9d",
+                    "surface-variant": "#e1e3e4",
+                    "outline-variant": "#c5c5d7",
+                    "tertiary-container": "#892400",
+                    "background": "#f8f9fa",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "surface-container-low": "#f3f4f5",
+                    "primary-fixed": "#dfe0ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#fffbff",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "surface": "#f8f9fa",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e7e8e9",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#ff9f83",
+                    "on-surface": "#191c1d",
+                    "on-primary-fixed": "#000d60",
+                    "on-primary-container": "#a9b3ff",
+                    "primary-container": "#2036bd",
+                    "inverse-primary": "#bcc3ff",
+                    "on-secondary-fixed": "#000d60",
+                    "surface-tint": "#3b4fd3",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "surface-dim": "#d9dadb",
+                    "secondary-fixed": "#dfe0ff",
+                    "inverse-surface": "#2e3132",
+                    "on-primary": "#ffffff",
+                    "secondary": "#384dd0",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#5467ea",
+                    "surface-container-highest": "#e1e3e4",
+                    "outline": "#757686"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #c5c5d7; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 dark:bg-slate-900 flex flex-col py-6 px-4 shadow-[inset_-1px_0_0_0_rgba(0,0,0,0.05)] z-40">
+<div class="mb-10 px-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 signature-gradient rounded-lg"></div>
+<div>
+<h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">The Ledger</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Architectural Finance</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80 rounded-md" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-sm font-medium">GST Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-blue-700 dark:text-blue-400 font-semibold border-r-2 border-blue-700 dark:border-blue-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80 rounded-md" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-sm font-medium">Reporting</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80 rounded-md" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-sm font-medium">Budgeting</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80 rounded-md" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="text-sm font-medium">Bank Reconciliation</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80 rounded-md" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-sm font-medium">Inventory</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80 rounded-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80 rounded-md" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-sm font-medium">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 w-[calc(100%-16rem)] ml-64 flex justify-between items-center px-8 h-16 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl">
+<div class="flex items-center gap-8">
+<span class="text-base font-black uppercase tracking-widest text-slate-900 dark:text-white">Finance &amp; Operations</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 pb-1 font-['Public_Sans'] text-sm tracking-wide hover:text-blue-600 dark:hover:text-blue-300 transition-all cursor-pointer" href="#">Dashboard</a>
+<a class="text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-1 font-['Public_Sans'] text-sm tracking-wide transition-all cursor-pointer" href="#">Reporting</a>
+<a class="text-slate-500 dark:text-slate-400 pb-1 font-['Public_Sans'] text-sm tracking-wide hover:text-blue-600 dark:hover:text-blue-300 transition-all cursor-pointer" href="#">Entities</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-sm">search</span>
+<input class="bg-surface-container-low border-none rounded-md pl-10 pr-4 py-1.5 text-sm focus:ring-2 focus:ring-primary w-64" placeholder="Search reports..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-slate-500 hover:bg-surface-container transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-surface-container transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="apps">apps</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img alt="Administrator" class="w-full h-full object-cover" data-alt="professional portrait of a high-end corporate executive in a crisp navy suit with a clean architectural background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEE_hwaY0i8n5yruHHPpqqfO2Mr9kFPzTOa_vSGzzxxj7ixcup7DNChE9NjNI852-CTZ0MGrrF5wmIHD5l7x1KvK9Kmhl9f93bkiI50ZMF5nqfXNDgoSIwNVjxeIfV4L3VC1Nwq7aQagwtAE89h3w2IHx7BZqR_wvyvnmynMAhcPC0RlTowMKVcUs9K7sChBtko6HNSIvG5B3aqfyUJHKpX0WRSFKLHE0tueVlUBuc_LNBOpGNeOwdpgY6_3debA6IVFtXPjGL0r4"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 p-12 max-w-[1440px]">
+<!-- Header Section with Scale Shift -->
+<header class="mb-12">
+<div class="flex items-end justify-between gap-6 mb-2">
+<h2 class="text-6xl md:text-8xl font-black tracking-tighter text-on-background leading-none">
+                    Reports.
+                </h2>
+<div class="mb-2 text-right">
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">System Latency</p>
+<p class="text-xl font-mono text-primary">0.04s</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="h-[1px] flex-1 bg-outline-variant opacity-20"></span>
+<p class="text-on-surface-variant max-w-md text-sm leading-relaxed">
+                    A centralized ledger of operational performance and financial integrity. Filter by module or use the structural search for precision retrieval.
+                </p>
+</div>
+</header>
+<!-- Pinned Reports: Bento Grid Style -->
+<section class="mb-16">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">push_pin</span>
+<h3 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Pinned Architectural Views</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Bento Card 1: Large -->
+<div class="md:col-span-2 group relative overflow-hidden bg-surface-container-lowest rounded-xl p-8 flex flex-col justify-between min-h-[320px] transition-all hover:bg-surface-bright border-none shadow-sm">
+<div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<div class="flex gap-2 mb-4">
+<span class="px-2 py-0.5 bg-primary-fixed text-on-primary-fixed text-[10px] font-bold rounded-full uppercase tracking-wider">Finance</span>
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-wider">Weekly</span>
+</div>
+<h4 class="text-4xl font-bold tracking-tight mb-2">Consolidated Ledger Summary</h4>
+<p class="text-on-surface-variant text-sm max-w-sm">Full reconciliation of accounts across all active regional entities for the current fiscal week.</p>
+</div>
+<div class="flex items-end justify-between">
+<div class="space-y-1">
+<p class="text-[10px] font-bold uppercase tracking-widest text-outline">Last Run</p>
+<p class="text-xs font-medium">Today, 08:45 AM</p>
+</div>
+<button class="signature-gradient text-white px-6 py-2 rounded-md font-bold text-sm hover:opacity-90 transition-opacity">
+                            Generate Report
+                        </button>
+</div>
+</div>
+<!-- Bento Card 2: Square -->
+<div class="bg-surface-container-low rounded-xl p-8 flex flex-col justify-between transition-all hover:bg-surface-container-high border-none">
+<div class="signature-gradient w-12 h-12 rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+</div>
+<div>
+<h4 class="text-xl font-bold tracking-tight mb-1">Asset Turnover</h4>
+<p class="text-on-surface-variant text-xs">Inventory flow analysis per SKU.</p>
+</div>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">v2.4 Stable</span>
+<span class="material-symbols-outlined text-primary" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Bento Card 3: Horizontal (below on mobile, grid on desktop) -->
+<div class="md:col-span-3 bg-surface-container-lowest rounded-xl p-6 flex flex-wrap items-center justify-between gap-6 transition-all hover:bg-surface-bright shadow-sm border-none">
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 bg-tertiary-fixed rounded-full flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+</div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Human Resources</p>
+<h4 class="text-lg font-bold tracking-tight">Staff Utilization Matrix</h4>
+</div>
+</div>
+<div class="hidden lg:flex gap-12">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-1">Data Source</p>
+<p class="text-xs font-medium">BambooHR / StepUp Core</p>
+</div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-1">Sensitivity</p>
+<p class="text-xs font-medium text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> Restricted
+                            </p>
+</div>
+</div>
+<button class="px-6 py-2 border-2 border-primary text-primary font-bold text-sm rounded-md hover:bg-primary-fixed transition-colors">
+                        View Details
+                    </button>
+</div>
+</div>
+</section>
+<!-- Directory Section -->
+<section>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div>
+<h3 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Master Directory</h3>
+<h2 class="text-4xl font-black tracking-tight">System Modules</h2>
+</div>
+<div class="flex items-center gap-2 bg-surface-container rounded-lg p-1">
+<button class="px-4 py-1.5 bg-surface-container-lowest shadow-sm rounded-md text-xs font-bold uppercase tracking-wider">All Modules</button>
+<button class="px-4 py-1.5 text-on-surface-variant text-xs font-bold uppercase tracking-wider hover:bg-surface-container-high rounded-md">Finance</button>
+<button class="px-4 py-1.5 text-on-surface-variant text-xs font-bold uppercase tracking-wider hover:bg-surface-container-high rounded-md">Operations</button>
+<button class="px-4 py-1.5 text-on-surface-variant text-xs font-bold uppercase tracking-wider hover:bg-surface-container-high rounded-md">HR</button>
+</div>
+</div>
+<!-- Report List: Modern Row Style -->
+<div class="space-y-1">
+<!-- Table Header -->
+<div class="grid grid-cols-12 px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-outline border-b border-outline-variant/10">
+<div class="col-span-5">Report Identity</div>
+<div class="col-span-2">Module</div>
+<div class="col-span-2">Status</div>
+<div class="col-span-2">Last Run</div>
+<div class="col-span-1 text-right">Action</div>
+</div>
+<!-- Report Row 1 -->
+<div class="grid grid-cols-12 px-6 py-5 items-center bg-surface-container-lowest hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="col-span-5 flex items-center gap-4">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="description">description</span>
+<div>
+<p class="font-bold text-sm tracking-tight">Tax Liability Forecast Q4</p>
+<p class="text-xs text-on-surface-variant/70">Projected tax obligations based on current revenue trends.</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold rounded-full">FINANCE</span>
+</div>
+<div class="col-span-2 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-medium">Ready</span>
+</div>
+<div class="col-span-2">
+<p class="text-xs text-on-surface-variant">2h ago</p>
+</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-outline hover:text-primary" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+<!-- Report Row 2 -->
+<div class="grid grid-cols-12 px-6 py-5 items-center bg-surface-container hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="col-span-5 flex items-center gap-4">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="local_shipping">local_shipping</span>
+<div>
+<p class="font-bold text-sm tracking-tight">Supply Chain Latency Audit</p>
+<p class="text-xs text-on-surface-variant/70">Logistics bottleneck identification across primary vendors.</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="px-2 py-0.5 bg-primary-fixed text-on-primary-fixed-variant text-[10px] font-bold rounded-full">OPERATIONS</span>
+</div>
+<div class="col-span-2 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span class="text-xs font-medium">Running</span>
+</div>
+<div class="col-span-2">
+<p class="text-xs text-on-surface-variant">Active</p>
+</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-outline hover:text-primary" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+<!-- Report Row 3 -->
+<div class="grid grid-cols-12 px-6 py-5 items-center bg-surface-container-lowest hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="col-span-5 flex items-center gap-4">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="person_search">person_search</span>
+<div>
+<p class="font-bold text-sm tracking-tight">Payroll Variance Analysis</p>
+<p class="text-xs text-on-surface-variant/70">Comparison of actual vs budgeted personnel costs.</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold rounded-full">HR</span>
+</div>
+<div class="col-span-2 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-medium">Ready</span>
+</div>
+<div class="col-span-2">
+<p class="text-xs text-on-surface-variant">Yesterday</p>
+</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-outline hover:text-primary" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+<!-- Report Row 4 -->
+<div class="grid grid-cols-12 px-6 py-5 items-center bg-surface-container hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="col-span-5 flex items-center gap-4">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="monitoring">monitoring</span>
+<div>
+<p class="font-bold text-sm tracking-tight">EBITDA Reconciliation</p>
+<p class="text-xs text-on-surface-variant/70">Adjusted earnings overview for stakeholder review.</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold rounded-full">FINANCE</span>
+</div>
+<div class="col-span-2 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+<span class="text-xs font-medium text-slate-400">Scheduled</span>
+</div>
+<div class="col-span-2">
+<p class="text-xs text-on-surface-variant">Mon, 04:00 AM</p>
+</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-outline hover:text-primary" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+<!-- Report Row 5 -->
+<div class="grid grid-cols-12 px-6 py-5 items-center bg-surface-container-lowest hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="col-span-5 flex items-center gap-4">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="inventory">inventory</span>
+<div>
+<p class="font-bold text-sm tracking-tight">Inventory Aging Profile</p>
+<p class="text-xs text-on-surface-variant/70">Identification of slow-moving and obsolete stock items.</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="px-2 py-0.5 bg-primary-fixed text-on-primary-fixed-variant text-[10px] font-bold rounded-full">OPERATIONS</span>
+</div>
+<div class="col-span-2 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-medium">Ready</span>
+</div>
+<div class="col-span-2">
+<p class="text-xs text-on-surface-variant">2 days ago</p>
+</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-outline hover:text-primary" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+</div>
+<!-- Footer Pagination -->
+<div class="mt-8 flex items-center justify-between">
+<p class="text-xs text-on-surface-variant">Showing 5 of 124 architectural reports</p>
+<div class="flex items-center gap-1">
+<button class="p-2 hover:bg-surface-container rounded-md transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="px-3 py-1 bg-primary text-white text-xs font-bold rounded-md">1</button>
+<button class="px-3 py-1 hover:bg-surface-container text-xs font-bold rounded-md">2</button>
+<button class="px-3 py-1 hover:bg-surface-container text-xs font-bold rounded-md">3</button>
+<button class="p-2 hover:bg-surface-container rounded-md transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+</body></html>

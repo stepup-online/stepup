@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp | Real-Time Collaboration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#7e3100",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "surface-variant": "#dae2fd",
+                    "surface-tint": "#3b4fd2",
+                    "surface-container-high": "#e2e7ff",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#d5e3fc",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-tertiary-fixed": "#351000",
+                    "tertiary-fixed": "#ffdbcc",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#757686",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c5c5d7",
+                    "secondary-container": "#d5e3fc",
+                    "background": "#faf8ff",
+                    "inverse-surface": "#283044",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "on-surface": "#131b2e",
+                    "primary-container": "#3e52d5",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#dfe0ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dae2fd",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "on-tertiary-container": "#ffd3bf",
+                    "tertiary-container": "#a44200",
+                    "secondary": "#515f74",
+                    "on-primary-container": "#d7daff",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "inverse-primary": "#bbc3ff",
+                    "on-surface-variant": "#454654",
+                    "on-secondary-container": "#57657a",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "on-background": "#131b2e",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#000d60",
+                    "surface-dim": "#d2d9f4",
+                    "surface-bright": "#faf8ff",
+                    "surface": "#faf8ff",
+                    "primary": "#2036bd",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f2f3ff",
+                    "surface-container": "#eaedff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans"],
+                    "body": ["DM Sans"],
+                    "label": ["DM Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .glass-header {
+            background: rgba(250, 248, 255, 0.8);
+            backdrop-filter: blur(24px);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">StepUp</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-sans text-sm tracking-tight" href="#">Product</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-sans text-sm tracking-tight" href="#">Blog</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-sans text-sm tracking-tight" href="#">Careers</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-sans text-sm tracking-tight" href="#">Docs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-600 cursor-pointer" data-icon="help_outline">help_outline</span>
+<button class="signature-gradient text-white px-5 py-2 rounded-lg text-sm font-medium transition-all hover:opacity-90">Get Started</button>
+</div>
+</div>
+</header>
+<main class="relative">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-6 pt-20 pb-32 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-[0.6875rem] font-bold uppercase tracking-widest text-primary">New: Chat-to-Task AI</span>
+</div>
+<h1 class="text-5xl md:text-7xl font-bold tracking-tight text-on-surface leading-[1.1]">
+                    The Ledger of <br/><span class="text-primary">Real-Time Flow</span>.
+                </h1>
+<p class="text-lg text-on-surface-variant max-w-lg leading-relaxed">
+                    Transform scattered conversations into architectural milestones. StepUp Chat combines enterprise-grade security with the fluid speed of modern messaging.
+                </p>
+<div class="flex items-center gap-4 pt-4">
+<button class="signature-gradient text-on-primary px-8 py-4 rounded-lg font-semibold text-base">Start Collaborating</button>
+<button class="bg-surface-container-high text-on-surface px-8 py-4 rounded-lg font-semibold text-base transition-colors hover:bg-surface-container-highest">Watch Demo</button>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary/5 rounded-[2rem] blur-2xl transition-all group-hover:bg-primary/10"></div>
+<div class="relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-2xl shadow-on-surface/5">
+<img alt="Software UI Interface" class="w-full aspect-[4/3] object-cover" data-alt="Modern workspace desktop setup with a clean software interface showing chat threads and architectural planning diagrams" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCwV3ZqHm6C9WVSm7QXjVXy_rAQG8x997yG963x-frgyUZ8UpdEZmbQYwzO-tMWaKoi6XLGj23vBcbxVNXu_94Hg6IIkWKGME9jICWshpm1inHTQlZExwC6-RcZLakNw-caI42a0KHvv7ZIMoy5yNuqcQn_FsvIlA3kg2Gl0haJMdp7Uya2g4eguJS1QpLGC-SBdV3WU-NdgfJnmHrBJ_MNflZHFAk5Jacu56ffTCSWwHQF-ApHBMlHTwU6sXtAOYy3aMQhgLCfOXF"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-transparent"></div>
+</div>
+<!-- Floating Mini-Card -->
+<div class="absolute -bottom-8 -left-8 bg-surface-bright/90 backdrop-blur-xl p-6 rounded-xl shadow-xl max-w-xs border border-outline-variant/15">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="task_alt">task_alt</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Instant Conversion</p>
+<p class="text-sm font-semibold">Thread → Jira Task</p>
+</div>
+</div>
+<div class="h-1.5 w-full bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full w-2/3 bg-primary"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Bento Grid -->
+<section class="bg-surface-container-low py-32">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center max-w-2xl mx-auto mb-20">
+<h2 class="text-3xl font-semibold tracking-tight mb-4">Precision Channel Architecture</h2>
+<p class="text-on-surface-variant">Designed for the complexities of modern enterprise environments where security and clarity are non-negotiable.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 h-auto md:h-[600px]">
+<!-- Public Channels -->
+<div class="md:row-span-2 bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between group">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="public">public</span>
+<h3 class="text-xl font-semibold mb-3">Public Discovery</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Foster cross-departmental transparency. Open knowledge bases that auto-archive into searchable documentation.</p>
+</div>
+<img class="rounded-lg mt-8 h-48 object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Minimalist abstract architectural lines suggesting transparency and openness with light blue tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV8aW8TvCzHVs87jMQKfXn7bUeNwZQKh439w842u3sP2XYOXa8QQhLuEhBG8b5Wo5QTh4riq7BEjZv-TxEhOHOVbqgTLxJ8CyVbsetJUzOUUFhzK4lmdO_XVcpaPHkrRu6GXiuS28jMvnCKFyrAeFBTk_fV-438jDNdvLF-tFzeveg_E3tROy3oTxv6hV9rdlsV1tNGYxXTDApyGWnEpe1xONgkBQmwindi-LF-3zF7zj2Ro74ZmX9o7KaxeNC3wlh-fYNrR4wKeLV"/>
+</div>
+<!-- Private Channels -->
+<div class="bg-surface-container-lowest p-8 rounded-xl group">
+<div class="flex items-start justify-between">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="lock">lock</span>
+<h3 class="text-xl font-semibold mb-3">Secure Private</h3>
+<p class="text-on-surface-variant text-sm">End-to-end encrypted rooms for executive planning and sensitive data handling.</p>
+</div>
+</div>
+</div>
+<!-- External Channels -->
+<div class="bg-surface-container-lowest p-8 rounded-xl group">
+<div class="flex items-start justify-between">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="hub">hub</span>
+<h3 class="text-xl font-semibold mb-3">External Bridging</h3>
+<p class="text-on-surface-variant text-sm">Connect with vendors and partners securely without leaving the StepUp ecosystem.</p>
+</div>
+</div>
+</div>
+<!-- Compliance Feature -->
+<div class="md:col-span-2 bg-inverse-surface p-8 rounded-xl flex items-center gap-8 overflow-hidden relative">
+<div class="relative z-10 max-w-md">
+<h3 class="text-xl font-semibold text-inverse-on-surface mb-3">Military-Grade Compliance</h3>
+<p class="text-slate-400 text-sm mb-6">HIPAA, SOC2 Type II, and GDPR compliant by default. Every thread is audited, every file is scanned.</p>
+<div class="flex gap-4">
+<div class="bg-white/10 px-3 py-1 rounded text-[10px] text-white uppercase font-bold tracking-widest border border-white/10">SOC2</div>
+<div class="bg-white/10 px-3 py-1 rounded text-[10px] text-white uppercase font-bold tracking-widest border border-white/10">GDPR</div>
+<div class="bg-white/10 px-3 py-1 rounded text-[10px] text-white uppercase font-bold tracking-widest border border-white/10">HIPAA</div>
+</div>
+</div>
+<div class="absolute right-[-10%] top-[-10%] opacity-10">
+<span class="material-symbols-outlined text-[300px]" data-icon="verified_user">verified_user</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Conversational CTA -->
+<section class="py-32 max-w-5xl mx-auto px-6 text-center">
+<h2 class="text-4xl font-bold tracking-tighter mb-8 leading-tight">Conversation is the starting point. <br/>Action is the destination.</h2>
+<div class="inline-grid grid-cols-1 md:grid-cols-3 gap-12 text-left mb-16">
+<div class="space-y-2">
+<div class="text-primary font-bold text-2xl">0.2s</div>
+<p class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant">Real-time Latency</p>
+</div>
+<div class="space-y-2">
+<div class="text-primary font-bold text-2xl">99.99%</div>
+<p class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant">Uptime Guarantee</p>
+</div>
+<div class="space-y-2">
+<div class="text-primary font-bold text-2xl">∞</div>
+<p class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant">Searchable History</p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="signature-gradient text-on-primary px-10 py-5 rounded-lg font-bold text-lg shadow-lg shadow-primary/20">Claim Your Workspace</button>
+<button class="border-2 border-outline-variant/30 text-on-surface px-10 py-5 rounded-lg font-bold text-lg hover:bg-surface-container-low transition-colors">Contact Enterprise</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
+<div class="grid grid-cols-1 md:grid-cols-2 max-w-7xl mx-auto px-8 gap-8">
+<div class="space-y-4">
+<span class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">StepUp</span>
+<p class="text-slate-500 dark:text-slate-400 text-xs max-w-xs">
+                    © 2024 StepUp Architectural Ledger. All rights reserved. Precision software for those who build the future.
+                </p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4 items-center md:justify-end">
+<a class="text-sans text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Privacy Policy</a>
+<a class="text-sans text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Terms of Service</a>
+<a class="text-sans text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Cookie Settings</a>
+<a class="text-sans text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Security</a>
+<a class="text-sans text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Accessibility</a>
+</div>
+</div>
+</footer>
+</body></html>

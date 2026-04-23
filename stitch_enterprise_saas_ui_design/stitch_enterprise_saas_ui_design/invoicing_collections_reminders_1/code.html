@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp | Collections &amp; Reminder Ops</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed": "#000d60",
+                        "surface-container": "#edeeef",
+                        "secondary-container": "#5467ea",
+                        "surface-dim": "#d9dadb",
+                        "inverse-primary": "#bcc3ff",
+                        "on-primary-container": "#a9b3ff",
+                        "tertiary": "#621700",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "on-background": "#191c1d",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#fffbff",
+                        "tertiary-container": "#892400",
+                        "secondary": "#384dd0",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary-fixed": "#dfe0ff",
+                        "primary": "#001c9d",
+                        "on-tertiary-container": "#ff9f83",
+                        "outline-variant": "#c5c5d7",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "surface": "#f8f9fa",
+                        "surface-container-low": "#f3f4f5",
+                        "outline": "#757686",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-surface": "#2e3132",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "surface-tint": "#3b4fd3",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-primary-fixed": "#000d60",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#2036bd",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-surface-variant": "#454654",
+                        "secondary-fixed": "#dfe0ff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    fontFamily: {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Shared SideNavBar -->
+<aside class="h-screen w-64 flex flex-col fixed left-0 top-0 z-50 bg-slate-100 dark:bg-slate-950 flex flex-col py-6 px-4 gap-2 transition-all duration-300 ease-in-out tonal shift against surface background">
+<div class="mb-8 px-4">
+<h1 class="text-xl font-bold tracking-tighter text-primary">StepUp</h1>
+<p class="text-[10px] font-medium uppercase tracking-widest text-on-surface-variant opacity-70">Architectural Ledger</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 font-bold shadow-sm rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="font-label text-xs uppercase tracking-widest">Ledger</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span class="font-label text-xs uppercase tracking-widest">Mail</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="font-label text-xs uppercase tracking-widest">Chat</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label text-xs uppercase tracking-widest">Finance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label text-xs uppercase tracking-widest">HR</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label text-xs uppercase tracking-widest">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-label text-xs uppercase tracking-widest">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- Shared TopNavBar -->
+<header class="bg-slate-50/70 dark:bg-slate-900/70 backdrop-blur-md sticky top-0 z-40 flex justify-between items-center w-full px-8 h-14 font-public-sans tracking-tight text-sm no borders tonal layering with surface-container-low">
+<div class="flex items-center gap-8">
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-1.5 text-xs w-64 focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search ledgers..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="help">help</span></button>
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" data-alt="Close up portrait of a professional man in a light blue shirt with a clean minimalist office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdfCnFDi5d-YVZLAcg6rfC1YW6mkeovGPwqD-c0RKLaDwwfXaKeMGqE2q6hMpyaVK4oVvIl6TUH3zVyb2osAJ0IK20ouvRPbx0TNJJhkgTkpsk6MaGlN1_KgNjEgMzp6EIKG2KWKu0q46mzDDeBwTOkHZ1kHlAPddjHHu4c5EG0UhR9zIWi7K8gCpiExd1aiaTWK8a419HNe9RPIKcGivITCg5SdYn41nRgodLmHEQJK6dH7uCfxbVt49OcX-dVDj339mRgem8sCs"/>
+</div>
+</div>
+</header>
+<!-- Command Center Content -->
+<div class="p-8 max-w-7xl mx-auto">
+<!-- Hero Header Section -->
+<section class="mb-12 flex flex-col md:flex-row justify-between items-end gap-6">
+<div>
+<span class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase mb-2 block">Collections Command</span>
+<h2 class="text-5xl font-extrabold tracking-tighter text-on-surface mb-2">Reminder Ops</h2>
+<p class="text-on-surface-variant text-sm max-w-md">Orchestrate automated follow-ups and prioritize high-value overdue accounts across the architectural portfolio.</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">TOTAL OVERDUE</span>
+<span class="text-4xl font-light text-on-surface tracking-tighter">$1,284,500.00</span>
+</div>
+</section>
+<!-- Bento Grid: Stats & Aging -->
+<section class="grid grid-cols-12 gap-6 mb-12">
+<!-- Aging Buckets Card -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-8 rounded-xl shadow-[0_32px_64px_-12px_rgba(0,0,0,0.06)] flex flex-col justify-between border-l-4 border-primary">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-lg font-bold tracking-tight">Aging Buckets</h3>
+<p class="text-xs text-on-surface-variant">Asset distribution by overdue duration</p>
+</div>
+<button class="text-xs font-bold text-primary flex items-center gap-1">
+                            VIEW FULL REPORT <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="flex items-end gap-3 h-48">
+<!-- Bucket 1 -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<span class="text-[10px] font-bold text-on-surface-variant">0-30 DAYS</span>
+<div class="w-full bg-primary/10 rounded-t-sm relative group cursor-pointer" style="height: 60%;">
+<div class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$450K (32 Invoices)</div>
+</div>
+</div>
+<!-- Bucket 2 -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<span class="text-[10px] font-bold text-on-surface-variant">31-60 DAYS</span>
+<div class="w-full bg-primary/20 rounded-t-sm relative group cursor-pointer" style="height: 85%;">
+<div class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$620K (18 Invoices)</div>
+</div>
+</div>
+<!-- Bucket 3 -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<span class="text-[10px] font-bold text-on-surface-variant">61-90 DAYS</span>
+<div class="w-full bg-secondary-container/40 rounded-t-sm relative group cursor-pointer" style="height: 40%;">
+<div class="absolute inset-0 bg-secondary-container opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$180K (9 Invoices)</div>
+</div>
+</div>
+<!-- Bucket 4 -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<span class="text-[10px] font-bold text-on-surface-variant">90+ DAYS</span>
+<div class="w-full bg-error/20 rounded-t-sm relative group cursor-pointer" style="height: 15%;">
+<div class="absolute inset-0 bg-error opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$34K (4 Invoices)</div>
+</div>
+</div>
+</div>
+</div>
+<!-- DSO Card -->
+<div class="col-span-12 lg:col-span-4 bg-secondary text-on-secondary p-8 rounded-xl flex flex-col justify-between overflow-hidden relative">
+<div class="absolute -right-8 -top-8 opacity-10">
+<span class="material-symbols-outlined text-[160px]" data-icon="avg_time">avg_time</span>
+</div>
+<div>
+<h3 class="text-lg font-bold tracking-tight mb-1">DSO Metrics</h3>
+<p class="text-xs opacity-70">Days Sales Outstanding</p>
+</div>
+<div class="mt-8">
+<div class="text-6xl font-extrabold tracking-tighter">42.4</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-sm text-green-400" data-icon="trending_down">trending_down</span>
+<span class="text-xs font-bold">-2.1 days from last month</span>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-white/10 flex justify-between text-[10px] font-bold tracking-widest">
+<span>TARGET: 38.0</span>
+<span>HEALTH: OPTIMAL</span>
+</div>
+</div>
+</section>
+<!-- Main Queue Section -->
+<section class="bg-surface-container p-1 rounded-xl mb-12">
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden">
+<!-- Table Header/Filter Bar -->
+<div class="px-6 py-5 flex flex-wrap justify-between items-center gap-4 bg-surface-container-low">
+<div class="flex items-center gap-6">
+<h3 class="text-sm font-bold tracking-tight">Follow-up Required Queue</h3>
+<div class="flex gap-2">
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] px-2 py-0.5 rounded-full font-bold">24 ITEMS</span>
+<span class="bg-error-container text-on-error-container text-[10px] px-2 py-0.5 rounded-full font-bold">5 CRITICAL</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 text-[10px] font-bold border border-outline-variant rounded hover:bg-surface transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span> FILTER
+                            </button>
+<button class="px-3 py-1.5 text-[10px] font-bold border border-outline-variant rounded hover:bg-surface transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="sort">sort</span> SORT BY VALUE
+                            </button>
+</div>
+</div>
+<!-- Dense ERP List -->
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-high text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">
+<tr>
+<th class="pl-6 py-3 w-10"><input class="rounded border-outline-variant focus:ring-primary text-primary" type="checkbox"/></th>
+<th class="py-3 px-4">Client Entity</th>
+<th class="py-3 px-4">Invoice ID</th>
+<th class="py-3 px-4">Amount</th>
+<th class="py-3 px-4">Aging</th>
+<th class="py-3 px-4">Last Touch</th>
+<th class="py-3 px-4 text-right pr-6">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer">
+<td class="pl-6 py-4"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">Atelier Nord-Sud Gmbh</span>
+<span class="text-[10px] text-on-surface-variant">Commercial • Berlin, DE</span>
+</div>
+</td>
+<td class="py-4 px-4 text-xs font-mono">#INV-2024-089</td>
+<td class="py-4 px-4 text-xs font-bold">$142,500.00</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-error h-full" style="width: 85%"></div>
+</div>
+<span class="text-[10px] font-bold text-error">42 Days</span>
+</div>
+</td>
+<td class="py-4 px-4 text-[10px] text-on-surface-variant">3 days ago (Email)</td>
+<td class="py-4 px-4 text-right pr-6">
+<span class="bg-error-container text-on-error-container text-[10px] px-2 py-1 rounded font-bold">ESCALATION NEEDED</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors group cursor-pointer">
+<td class="pl-6 py-4"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">Skyline Urban Planning</span>
+<span class="text-[10px] text-on-surface-variant">Public Sector • Chicago, US</span>
+</div>
+</td>
+<td class="py-4 px-4 text-xs font-mono">#INV-2024-112</td>
+<td class="py-4 px-4 text-xs font-bold">$84,000.00</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 45%"></div>
+</div>
+<span class="text-[10px] font-bold text-primary">12 Days</span>
+</div>
+</td>
+<td class="py-4 px-4 text-[10px] text-on-surface-variant">Never</td>
+<td class="py-4 px-4 text-right pr-6">
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] px-2 py-1 rounded font-bold">READY TO REMIND</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group cursor-pointer">
+<td class="pl-6 py-4"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">Vanguard Residential Group</span>
+<span class="text-[10px] text-on-surface-variant">Residential • London, UK</span>
+</div>
+</td>
+<td class="py-4 px-4 text-xs font-mono">#INV-2024-045</td>
+<td class="py-4 px-4 text-xs font-bold">$210,000.00</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full" style="width: 65%"></div>
+</div>
+<span class="text-[10px] font-bold text-secondary-container">28 Days</span>
+</div>
+</td>
+<td class="py-4 px-4 text-[10px] text-on-surface-variant">10 days ago (Portal)</td>
+<td class="py-4 px-4 text-right pr-6">
+<span class="bg-surface-container-highest text-on-surface-variant text-[10px] px-2 py-1 rounded font-bold">WAITING FOR CLIENT</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors group cursor-pointer">
+<td class="pl-6 py-4"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">TerraForma Landscapes</span>
+<span class="text-[10px] text-on-surface-variant">Private Sector • Tokyo, JP</span>
+</div>
+</td>
+<td class="py-4 px-4 text-xs font-mono">#INV-2024-201</td>
+<td class="py-4 px-4 text-xs font-bold">$12,400.00</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-error h-full" style="width: 95%"></div>
+</div>
+<span class="text-[10px] font-bold text-error">94 Days</span>
+</div>
+</td>
+<td class="py-4 px-4 text-[10px] text-on-surface-variant">14 days ago (Call)</td>
+<td class="py-4 px-4 text-right pr-6">
+<span class="bg-error-container text-on-error-container text-[10px] px-2 py-1 rounded font-bold">CRITICAL DEBT</span>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-6 py-4 flex justify-between items-center bg-surface-container-low border-t border-outline-variant/10">
+<span class="text-[10px] font-bold text-on-surface-variant">SHOWING 4 OF 24 INVOICES</span>
+<div class="flex gap-2">
+<button class="p-1.5 border border-outline-variant rounded hover:bg-surface"><span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span></button>
+<button class="p-1.5 border border-outline-variant rounded hover:bg-surface"><span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- Summary Analysis Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
+<div class="bg-surface-container-low p-6 rounded-lg">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+<h4 class="text-xs font-bold uppercase tracking-widest">Smart Suggestion</h4>
+</div>
+<p class="text-xs leading-relaxed text-on-surface-variant">Based on historical payment behavior, <strong>Atelier Nord-Sud</strong> is 85% likely to pay if a direct phone call is made instead of an automated email reminder.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+<h4 class="text-xs font-bold uppercase tracking-widest">Workflow Velocity</h4>
+</div>
+<p class="text-xs leading-relaxed text-on-surface-variant">Reminder automation has reduced manual effort by <strong>14.2 hours</strong> this week. Focus on the 'Critical Debt' items to maximize recovery rate.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+<h4 class="text-xs font-bold uppercase tracking-widest">Projection</h4>
+</div>
+<p class="text-xs leading-relaxed text-on-surface-variant">Estimated recovery for the next 7 days: <strong>$245,000</strong>. This will bring DSO down to the target 38.0 threshold.</p>
+</div>
+</section>
+</div>
+<!-- Sticky Bulk Action Bar (Glassmorphism) -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 w-full max-w-2xl px-6 z-50">
+<div class="glass-panel border border-white/40 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.15)] rounded-full px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-primary text-white h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold">2</div>
+<span class="text-xs font-bold tracking-tight">Items selected for action</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-surface-container-highest text-primary text-[10px] font-bold px-4 py-2 rounded-full hover:bg-surface-variant transition-colors">ESCALATE CASE</button>
+<button class="signature-gradient text-white text-[10px] font-bold px-6 py-2 rounded-full flex items-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm" data-icon="send">send</span> SEND REMINDERS
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

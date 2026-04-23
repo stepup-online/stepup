@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Enterprise | Job Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#d9dadb",
+                    "inverse-primary": "#bcc3ff",
+                    "tertiary": "#621700",
+                    "on-primary-container": "#a9b3ff",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "on-background": "#191c1d",
+                    "on-surface": "#191c1d",
+                    "surface-container": "#edeeef",
+                    "on-secondary-fixed": "#000d60",
+                    "secondary-container": "#5467ea",
+                    "tertiary-container": "#892400",
+                    "secondary": "#384dd0",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed": "#dfe0ff",
+                    "primary": "#001c9d",
+                    "on-tertiary-container": "#ff9f83",
+                    "outline-variant": "#c5c5d7",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-secondary-container": "#fffbff",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e7e8e9",
+                    "inverse-surface": "#2e3132",
+                    "outline": "#757686",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "surface": "#f8f9fa",
+                    "surface-container-low": "#f3f4f5",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#2036bd",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#e1e3e4",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#dfe0ff",
+                    "on-surface-variant": "#454654",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "surface-tint": "#3b4fd3",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "background": "#f8f9fa",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-primary-fixed": "#000d60"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl flex items-center justify-between px-8 h-16 w-full shadow-xl shadow-slate-200/50">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900">StepUp Enterprise</span>
+<nav class="hidden md:flex gap-6 items-center font-['Public_Sans'] text-sm tracking-tight">
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Ledger</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Finance</a>
+<a class="text-[#2036BD] font-semibold border-b-2 border-[#2036BD]" href="#">Operations</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400">search</span>
+<input class="bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-2 focus:ring-primary/20" placeholder="Search operations..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover ml-2" data-alt="professional male executive headshot with neutral background and soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNVQFraK5nFrBVXJDh2yveVYrKd6z-u_mYrw7sbSk13wBbdI-e4yItP0P-6XGxFMad_29zaWQGZhz4Ws9j68FVPT5PtKyahRuDcGCD_5u6hEy9E0IiIxM3ok3Z6gM3t5lM4GC2w2S675IKf41Rns3EWSm4LOONYkXdMYFrB3JfSlby5ldQ2N4lPP_7y21a0LvwWi0shOxy8NWnPWdt4-0a66UilE8UXC9lm21UoLgbEsLavPm4vl260xJTfJ2SL4WBmFmRxqDC-Hk"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 h-full w-64 pt-16 z-40 bg-[#f3f4f5] flex flex-col py-6 px-4 gap-2">
+<div class="mb-6 px-4">
+<p class="font-['Public_Sans'] text-xs font-medium uppercase tracking-[0.05em] text-slate-500 mb-1">Organization</p>
+<h2 class="text-lg font-black text-slate-900">StepUp Suite</h2>
+<p class="text-[10px] text-slate-400 uppercase tracking-widest">Enterprise Admin</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:translate-x-1 transition-transform duration-200 rounded-r-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_balance</span>
+<span class="font-['Public_Sans'] text-xs font-medium uppercase tracking-[0.05em]">Ledger</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:translate-x-1 transition-transform duration-200 rounded-r-lg" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="font-['Public_Sans'] text-xs font-medium uppercase tracking-[0.05em]">Mail</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:translate-x-1 transition-transform duration-200 rounded-r-lg" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-['Public_Sans'] text-xs font-medium uppercase tracking-[0.05em]">Chat</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:translate-x-1 transition-transform duration-200 rounded-r-lg" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-['Public_Sans'] text-xs font-medium uppercase tracking-[0.05em]">Finance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#2036BD] bg-white shadow-sm rounded-r-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-['Public_Sans'] text-xs font-medium uppercase tracking-[0.05em]">HR</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:translate-x-1 transition-transform duration-200 rounded-r-lg" href="#">
+<span class="material-symbols-outlined">settings_applications</span>
+<span class="font-['Public_Sans'] text-xs font-medium uppercase tracking-[0.05em]">Operations</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-200/50">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-['Public_Sans'] text-xs font-medium uppercase tracking-[0.05em]">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span class="font-['Public_Sans'] text-xs font-medium uppercase tracking-[0.05em]">Account</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pl-64 pt-16 min-h-screen flex">
+<!-- Left Panel: Job Detail -->
+<section class="w-2/5 bg-surface p-10 flex flex-col gap-8 overflow-y-auto">
+<header>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-widest rounded-full">Active Role</span>
+<span class="text-on-surface-variant text-[10px] font-medium uppercase tracking-widest">ID: SR-ARCH-2024</span>
+</div>
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">Lead Systems Architect</h1>
+<p class="text-on-surface-variant leading-relaxed">Infrastructure &amp; Scalability Division</p>
+</header>
+<div class="grid grid-cols-2 gap-x-12 gap-y-6">
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-[0.1em] mb-1">TOTAL APPLICANTS</p>
+<p class="text-3xl font-light text-primary tracking-tighter">1,248</p>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-[0.1em] mb-1">TIME TO HIRE</p>
+<p class="text-3xl font-light text-primary tracking-tighter">18d <span class="text-xs text-on-surface-variant">avg</span></p>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-[0.1em] mb-1">BUDGET RANGE</p>
+<p class="text-lg font-semibold text-on-surface">$180k - $240k</p>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-[0.1em] mb-1">PRIORITY</p>
+<div class="flex gap-1 mt-1">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<div class="w-3 h-3 rounded-full bg-surface-container-high"></div>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h3 class="text-sm font-bold uppercase tracking-wider text-on-surface mb-4">Job Description Summary</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-4">
+                        We are seeking a Lead Systems Architect to spearhead the evolution of our high-frequency trading ledger systems. The ideal candidate will bridge the gap between technical complexity and business strategy, ensuring our architectural foundations support 10x scale.
+                    </p>
+<ul class="space-y-2">
+<li class="flex items-start gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-sm mt-0.5">check_circle</span>
+                            Define multi-region cloud strategy (AWS/Azure)
+                        </li>
+<li class="flex items-start gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-sm mt-0.5">check_circle</span>
+                            Mentor a team of 15 senior staff engineers
+                        </li>
+</ul>
+</div>
+<div class="p-6 border-l-2 border-primary-container bg-surface-container-lowest shadow-sm rounded-r-xl">
+<h3 class="text-sm font-bold uppercase tracking-wider text-on-surface mb-2">Hiring Manager</h3>
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="professional female director in a bright office setting, warm afternoon light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc_-OWuyb_TTI3Cv5Gp9PSwKlzsXZELDLUr-BdXLpoGXDQtTrnmdm0lifnAjt4nix5H5EosuZoG5WuljcaA4ZZyW0DSday0XL8e-E1f7o8rgzlTT7zPSMvwkxOWvz6fDbcrwa7GbiZvGbFbWDw05HBYAh-bJLVw_x2ir8eI-C8zsBnW1sxx47qwyFyX5Jy_9RZPfZBdGYwN_xJsJ5K3q6OudtHpqC5wQN0VIp1ZeQyk8WBeL73X_TZnYSbsnS_qarCLG9g3KBfvKM"/>
+<div>
+<p class="text-sm font-semibold">Sarah Jenkins</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">VP of Engineering</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Applicant List -->
+<section class="flex-1 bg-surface-container-low p-8 flex flex-col gap-6 overflow-hidden">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-2xl font-bold tracking-tight">Active Applicants</h2>
+<p class="text-xs text-on-surface-variant font-medium uppercase tracking-widest mt-1">Sourced from LinkedIn, Referral, Inbound</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-surface-container-lowest text-on-surface-variant px-4 py-2 text-xs font-bold uppercase tracking-widest rounded shadow-sm hover:bg-surface-bright transition-colors">Export Ledger</button>
+<button class="bg-gradient-to-br from-primary-container to-secondary-container text-on-primary px-4 py-2 text-xs font-bold uppercase tracking-widest rounded shadow-md hover:opacity-90 transition-opacity">Post New Role</button>
+</div>
+</div>
+<!-- ERP Table View -->
+<div class="flex-1 overflow-y-auto pr-2">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-high sticky top-0 z-10">
+<tr>
+<th class="py-4 px-6 text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.1em]">Candidate</th>
+<th class="py-4 px-6 text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.1em]">Assessment Score</th>
+<th class="py-4 px-6 text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.1em]">Current Stage</th>
+<th class="py-4 px-6 text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.1em]">Applied</th>
+<th class="py-4 px-6 text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.1em]">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Applicant 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-fixed text-primary rounded-lg flex items-center justify-center font-bold text-lg">DK</div>
+<div>
+<p class="text-sm font-semibold">David Kalu</p>
+<p class="text-[10px] text-on-surface-variant">Ex-Google • 12y Exp</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden max-w-[80px]">
+<div class="bg-primary h-full w-[94%]"></div>
+</div>
+<span class="text-xs font-bold">94%</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold uppercase tracking-widest rounded-full">Interview 2</span>
+</td>
+<td class="py-4 px-6 text-xs text-on-surface-variant">2d ago</td>
+<td class="py-4 px-6">
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-white rounded shadow-sm text-primary" title="Schedule Interview">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+</button>
+<button class="p-1.5 hover:bg-white rounded shadow-sm text-on-surface-variant" title="Move Stage">
+<span class="material-symbols-outlined text-sm">move_item</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Applicant 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-secondary-fixed text-secondary rounded-lg flex items-center justify-center font-bold text-lg">AM</div>
+<div>
+<p class="text-sm font-semibold">Alice Moretti</p>
+<p class="text-[10px] text-on-surface-variant">FinTech Lead • 8y Exp</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden max-w-[80px]">
+<div class="bg-primary h-full w-[88%]"></div>
+</div>
+<span class="text-xs font-bold">88%</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed-variant text-[10px] font-bold uppercase tracking-widest rounded-full">Technical Test</span>
+</td>
+<td class="py-4 px-6 text-xs text-on-surface-variant">4d ago</td>
+<td class="py-4 px-6">
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-white rounded shadow-sm text-primary" title="Schedule Interview">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+</button>
+<button class="p-1.5 hover:bg-white rounded shadow-sm text-on-surface-variant" title="Move Stage">
+<span class="material-symbols-outlined text-sm">move_item</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Applicant 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container text-on-surface-variant rounded-lg flex items-center justify-center font-bold text-lg">JW</div>
+<div>
+<p class="text-sm font-semibold">James Wu</p>
+<p class="text-[10px] text-on-surface-variant">Open Source Contrib • 15y Exp</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden max-w-[80px]">
+<div class="bg-primary h-full w-[82%]"></div>
+</div>
+<span class="text-xs font-bold">82%</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant text-[10px] font-bold uppercase tracking-widest rounded-full">Review</span>
+</td>
+<td class="py-4 px-6 text-xs text-on-surface-variant">1w ago</td>
+<td class="py-4 px-6">
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-white rounded shadow-sm text-primary" title="Schedule Interview">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+</button>
+<button class="p-1.5 hover:bg-white rounded shadow-sm text-on-surface-variant" title="Move Stage">
+<span class="material-symbols-outlined text-sm">move_item</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Applicant 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover" data-alt="young professional woman smiling in urban setting with natural sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqNYNB289A8_DyvIg-bv_qq-u8CVVHW_2Cva2Mk6HDBkQjHKYisRE7pui3Bqh9sExYv3J17_jK1GI5jNn453fiKX8heHlmd3YQcu7t9QkWUDLurFZGC6mi1oo9pfGPlXe5evKB12BwwzTrCj5ZNoukhsRBeZIjs1VmSFYSP87POHo1H_9f0esVtgEec0A6mLOzCbKGlD_W4wygNNa1UON81o871FNKhvLacbYEzsfcJ_4L5StJU80N1iKTTQDzQFxK6_EcfePLkPo"/>
+<div>
+<p class="text-sm font-semibold">Elena Rodriguez</p>
+<p class="text-[10px] text-on-surface-variant">Senior Staff @ Meta</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden max-w-[80px]">
+<div class="bg-primary h-full w-[96%]"></div>
+</div>
+<span class="text-xs font-bold">96%</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold uppercase tracking-widest rounded-full">Final Loop</span>
+</td>
+<td class="py-4 px-6 text-xs text-on-surface-variant">3h ago</td>
+<td class="py-4 px-6">
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-white rounded shadow-sm text-primary" title="Schedule Interview">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+</button>
+<button class="p-1.5 hover:bg-white rounded shadow-sm text-on-surface-variant" title="Move Stage">
+<span class="material-symbols-outlined text-sm">move_item</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Applicant 5 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-fixed text-primary rounded-lg flex items-center justify-center font-bold text-lg">TH</div>
+<div>
+<p class="text-sm font-semibold">Thomas H.</p>
+<p class="text-[10px] text-on-surface-variant">Internal Referral</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden max-w-[80px]">
+<div class="bg-primary h-full w-[78%]"></div>
+</div>
+<span class="text-xs font-bold">78%</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant text-[10px] font-bold uppercase tracking-widest rounded-full">Sourcing</span>
+</td>
+<td class="py-4 px-6 text-xs text-on-surface-variant">5d ago</td>
+<td class="py-4 px-6">
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-white rounded shadow-sm text-primary" title="Schedule Interview">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+</button>
+<button class="p-1.5 hover:bg-white rounded shadow-sm text-on-surface-variant" title="Move Stage">
+<span class="material-symbols-outlined text-sm">move_item</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Focus Card: Selected Candidate Quick Actions -->
+<div class="bg-white/80 backdrop-blur-md p-6 rounded-2xl shadow-xl shadow-slate-300/40 border-l-4 border-primary">
+<div class="flex items-start justify-between">
+<div class="flex gap-4">
+<img class="w-12 h-12 rounded-full border-2 border-white" data-alt="close up of a confident professional woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh4J34UFXNvn8rEAA4mzsYd79PQnRz8uEIwAkwpJDRJ0UygBv6xu9Es1sGEUoqmsRPAd1yuCCejG5bc3cQjjp-0h0a_h5sNUYOfQ9qkONOuO54imjKaoUz4ymFrKCoXWLArLCrUR31GVD5NAIpL5_qsq1CQ2HJ5Xn9Kl1MRMOBTo2EnfmVsIb64HLutqFibElUbO9d4ugvUM_tSdVw5xA9L5IxOJPzJg8reqGGOmlheLtXqk_yOw7G7kSknU1SYMK-ZZZL7ZWdwzY"/>
+<div>
+<h4 class="text-lg font-bold">Elena Rodriguez <span class="text-xs text-primary font-bold ml-2 uppercase tracking-tighter">Candidate Spotlight</span></h4>
+<p class="text-xs text-on-surface-variant mb-3">Next Action: Schedule Leadership Sync with VP Engineering</p>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-primary hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined text-sm">mail</span>
+                                    Email Elena
+                                </button>
+<button class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-sm">description</span>
+                                    View Full Dossier
+                                </button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<button class="bg-primary text-on-primary text-[10px] font-bold uppercase tracking-widest px-6 py-2.5 rounded-lg shadow-lg hover:shadow-primary/30 transition-all">Schedule Interview</button>
+<button class="bg-surface-container-high text-on-surface text-[10px] font-bold uppercase tracking-widest px-6 py-2.5 rounded-lg hover:bg-surface-dim transition-all">Move to Offer</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Architectural Ledger - Work Orders Board</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#bcc3ff",
+                        "on-background": "#191c1d",
+                        "secondary-fixed": "#dfe0ff",
+                        "surface-dim": "#d9dadb",
+                        "primary": "#001c9d",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-container": "#ff9f83",
+                        "on-surface": "#191c1d",
+                        "outline-variant": "#c5c5d7",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dfe0ff",
+                        "surface-container": "#edeeef",
+                        "primary-container": "#2036bd",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#621700",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "secondary-container": "#5467ea",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "on-secondary-fixed": "#000d60",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-surface-variant": "#454654",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "outline": "#757686",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#3b4fd3",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary-container": "#892400",
+                        "secondary": "#384dd0",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "on-primary-container": "#a9b3ff",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary-fixed": "#000d60",
+                        "tertiary-fixed": "#ffdbd1",
+                        "background": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-bright": "#f8f9fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Public Sans', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="flex min-h-screen text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 left-0 sticky bg-[#f3f4f5] dark:bg-slate-900 flex flex-col py-6">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg signature-gradient flex items-center justify-center text-white">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<div>
+<div class="text-lg font-black text-[#191c1d] dark:text-white">Architectural Ledger</div>
+<div class="font-['Public_Sans'] text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">Enterprise Suite</div>
+</div>
+</div>
+<div class="px-4 mb-4">
+<button class="w-full flex items-center justify-center gap-2 signature-gradient text-on-primary py-3 rounded-lg font-bold text-sm transition-all active:scale-95 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Entry
+            </button>
+</div>
+<nav class="flex-1 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 text-[#454654] dark:text-slate-400 px-6 py-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">mail</span> Mail
+            </a>
+<a class="flex items-center gap-3 text-[#454654] dark:text-slate-400 px-6 py-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">forum</span> Chat
+            </a>
+<a class="flex items-center gap-3 text-[#454654] dark:text-slate-400 px-6 py-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">calendar_today</span> Calendar
+            </a>
+<a class="flex items-center gap-3 text-[#454654] dark:text-slate-400 px-6 py-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">payments</span> Finance
+            </a>
+<a class="bg-[#ffffff] dark:bg-slate-800 text-[#2036BD] dark:text-white rounded-l-lg ml-2 shadow-sm flex items-center gap-3 px-6 py-3 transition-all font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">settings_applications</span> Operations
+            </a>
+<a class="flex items-center gap-3 text-[#454654] dark:text-slate-400 px-6 py-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">groups</span> HR
+            </a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/10 pt-4">
+<a class="flex items-center gap-3 text-[#454654] px-6 py-2 hover:text-primary transition-colors font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-sm">settings</span> Settings
+            </a>
+<a class="flex items-center gap-3 text-[#454654] px-6 py-2 hover:text-primary transition-colors font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-sm">help</span> Support
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden bg-surface">
+<!-- TopNavBar Shell -->
+<header class="w-full top-0 sticky z-50 flex justify-between items-center px-6 py-3 bg-[#f8f9fa] dark:bg-slate-950">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#191c1d] dark:text-slate-100">StepUp Enterprise</span>
+<nav class="hidden md:flex gap-6 font-['Public_Sans'] text-sm tracking-tight">
+<a class="text-[#454654] dark:text-slate-400 hover:text-[#191c1d]" href="#">Modules</a>
+<a class="text-[#2036BD] dark:text-[#5467ea] border-b-2 border-[#2036BD] pb-1" href="#">Reports</a>
+<a class="text-[#454654] dark:text-slate-400 hover:text-[#191c1d]" href="#">Directory</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="bg-surface-container-lowest border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 ring-primary/20 w-64 transition-all" placeholder="Global Search..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-[#f3f4f5] transition-colors"><span class="material-symbols-outlined">mail</span></button>
+<button class="p-2 rounded-full hover:bg-[#f3f4f5] transition-colors"><span class="material-symbols-outlined">chat</span></button>
+<button class="p-2 rounded-full hover:bg-[#f3f4f5] transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+</div>
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container" data-alt="Close up portrait of a professional male engineer in business casual attire with a soft confident smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDELEHCdL8pEfVkMqzEVG7_G2FfFcoac0lRzfrms-ckqbqigMy-cnCANoId_DYL9oISbQ9JqHY7ceA8VGbPo7KBZg-8_u4lVncbXuNDQVGQJNAOIfNVHRqYV8SRQJbLSZCYHQ3Q0uUy-LuJRI21cMjgPwuA9X-7Bnt-M1UfNz7553QmDz-j0JR-gHshRlUR0PfbgcMg9zdBZnb_G-5Z49HtwT-z1du5f9lYdd4rxFcGNfjjFS334WJ3EMhVvHj4Ufjr4z-d_L4YCCY"/>
+</div>
+</header>
+<!-- Kanban Board Area -->
+<section class="flex-1 overflow-x-auto p-8 bg-surface-container-low">
+<div class="mb-8">
+<h1 class="text-4xl font-black tracking-tight text-on-surface uppercase italic">Production Floor</h1>
+<p class="text-on-surface-variant font-['Public_Sans'] text-sm tracking-widest mt-1">REAL-TIME WORK ORDER LIFECYCLE MONITORING</p>
+</div>
+<!-- Kanban Grid -->
+<div class="flex gap-6 h-full items-start min-w-[1200px]">
+<!-- Planned Column -->
+<div class="flex-1 min-w-[300px] flex flex-col h-full">
+<div class="mb-4 flex justify-between items-center">
+<h2 class="text-xs font-black tracking-widest text-on-surface-variant uppercase flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline"></span> Planned
+                        </h2>
+<span class="bg-surface-container-high px-2 py-0.5 rounded-full text-[10px] font-bold">12</span>
+</div>
+<div class="space-y-4 overflow-y-auto pr-2 pb-24">
+<!-- Work Order Card -->
+<div class="bg-surface-container-lowest p-5 rounded-lg shadow-sm border-l-4 border-outline transition-all hover:scale-[1.02] cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-tighter">WO-2048</span>
+<span class="material-symbols-outlined text-outline text-lg">more_horiz</span>
+</div>
+<h3 class="font-bold text-lg leading-tight mb-2">High-Precision Optical Housing</h3>
+<div class="space-y-3">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">precision_manufacturing</span>
+<span class="text-xs font-medium">Milling Section A</span>
+</div>
+<div class="flex items-center justify-between mt-4 pt-4 border-t border-outline-variant/20">
+<div class="flex -space-x-2">
+<img class="w-6 h-6 rounded-full border-2 border-white object-cover" data-alt="Portrait of a focused female assembly line worker in a professional manufacturing setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClnrviCc-SANHwR-ci8ad3M1iKnTbbH6bBkYMcDYTybdSXXXMmuZUu3gSkEsS65eVo7ZJHI7u8VWlGPMuBJmfVHdUA_ZWXbRnrOLwFAg72aikyYDug-O3foNwYwKK29q9LsD4ZwIiW9ka8ddKbOu9KKZn0FZ4jGO1wn94QmJU1IoAXQ5CjkE9w4oLn1_yB0L52HqLQVz8nUNW_ZL6s_PP9k4QyB_BsMcSC5lhIR61_RFrgRkWshhdAeIExOM6ZRC2A4Bfds-qDX0c"/>
+<div class="w-6 h-6 rounded-full bg-surface-container-high border-2 border-white flex items-center justify-center text-[8px] font-bold">+2</div>
+</div>
+<div class="text-[10px] font-black text-on-surface-variant">DUE: OCT 12</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-lg shadow-sm border-l-4 border-outline transition-all hover:scale-[1.02] cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-tighter">WO-2051</span>
+<span class="material-symbols-outlined text-outline text-lg">more_horiz</span>
+</div>
+<h3 class="font-bold text-lg leading-tight mb-2">Titanium Structural Brace</h3>
+<div class="space-y-3">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">precision_manufacturing</span>
+<span class="text-xs font-medium">Anodizing Lab</span>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/20 flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-6 h-6 rounded-full border-2 border-white object-cover" data-alt="Close up profile of a male technician with glasses working in a clean high-tech facility" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9FZaXQR6D55GKM72w81ioydzklYlWJWTLD-SdadUJHGXrGQ1VZJVzm7_JR0AzdIdqroZc8h9pCipaU_-cP7o4WHjxeW9taZthJdZI4QogWZmkR_FxiQKzHiD4cBwtre_hf9fO2ujBzBppIGp0N7RfJ4mEv6StxkwuUJ0xCqOhD_bThnpuZ8MFIcjv4Fqmg39T7dtgXOOqR_mMTUtkHt1Y4nPcSfEV79BxwDFwWhFzSEkA1soAcwH8tDSyujHk_exvMIY0lxVVuuM"/>
+</div>
+<div class="text-[10px] font-black text-on-surface-variant">DUE: OCT 14</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- In-Progress Column -->
+<div class="flex-1 min-w-[300px] flex flex-col h-full">
+<div class="mb-4 flex justify-between items-center">
+<h2 class="text-xs font-black tracking-widest text-primary uppercase flex items-center gap-2">
+<span class="w-2 h-2 rounded-full signature-gradient"></span> In-Progress
+                        </h2>
+<span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full text-[10px] font-bold">4</span>
+</div>
+<div class="space-y-4 overflow-y-auto pr-2 pb-24">
+<div class="bg-surface-container-lowest p-5 rounded-lg shadow-lg shadow-primary/5 border-l-4 border-primary transition-all hover:scale-[1.02] cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-primary-container text-on-primary-container text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-tighter">WO-2012</span>
+<span class="material-symbols-outlined text-primary text-lg">sync</span>
+</div>
+<h3 class="font-bold text-lg leading-tight mb-2">Coolant Manifold v4</h3>
+<div class="mb-4">
+<div class="flex justify-between text-[10px] font-bold mb-1">
+<span>PHASE: ASSEMBLY</span>
+<span>72%</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full signature-gradient w-[72%]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/20">
+<div class="flex -space-x-2">
+<img class="w-6 h-6 rounded-full border-2 border-white object-cover" data-alt="Portrait of a young professional woman in a modern office or production space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB47EOGbGT-fwueBXUbD-KmDuIyEGC5_j2J5_RhQaYigw0FMna85Bp1CAeSb65FgYPadiH2KI3alDWhNSyWQeDTWiFQA_wDzneV6Iy4F254JZTKeW8_TQc89gVnT8u3YC2ku1S-6-CPjC_zmPpdiwHm99FLXYDhe8yGzE54hvWbR360UgOHQRUNRKsK0uOk3udE2aN14eP5TXdL_IQoduq3gPnBnpLLOazEzrqtAZQjypcsWSnFN4LxOabroDPDQjZL44CuHh0b8ho"/>
+<img class="w-6 h-6 rounded-full border-2 border-white object-cover" data-alt="Candid street style portrait of a man looking thoughtful in industrial setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV5N3HzviHtb6nQFtw11RJzBHoOEy-JOQ6tyMHCbpMySzv7GwKIUokzgx8uhgdZl4xQTHlak18E71R_EaYBLImQsIPmbShU-t5zIURxI_lq1tsrJGJIJuXhAIhxaD9r_QRx-O_WEhl-vK4_Ut9-3cvJPXj9SPrjuypxHMZqdIaNJLMoBfvqvz_B1K_xecQ-WAZ-5BY32AX7L29E9QmnMcWgVE8sDR-pvEkoTr_xH1t--xeRxEakrpsv3i5xGMDndz3tamlgXYqwcQ"/>
+</div>
+<div class="text-[10px] font-black text-primary">DUE TODAY</div>
+</div>
+</div>
+<!-- Card with Visual Asset -->
+<div class="bg-surface-container-lowest overflow-hidden rounded-lg shadow-lg shadow-primary/5 border-l-4 border-primary transition-all hover:scale-[1.02] cursor-pointer">
+<div class="h-24 w-full bg-cover bg-center" data-alt="High-tech robotic arm manufacturing specialized metal parts in a sterile factory environment" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDgcTvgJZxBkyVoqdSnb6B_DGSzjryD4GfLDiB2bT6lv4pznDUEd--UliMKYH9dXb7JxkEDZMbBcdDXVx5i4FWHRQwQQecvRtKdipY2te61C4PRvk9FmeAGOqjKepiekCWwDgylFnWMe4QtJyu23bT5N2AF1aBoRhQT6VsPD-trGhNKctEWg9IA7gZTEcEvO-wN70scjujBsEArHXZgmb3ztRneGdT9hKInitFcOPrVg5XKHHymjrOzTUL0jfp0LzLmnnMxoLpA_0s')"></div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-primary-container text-on-primary-container text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-tighter">WO-1988</span>
+<span class="material-symbols-outlined text-primary text-lg">sync</span>
+</div>
+<h3 class="font-bold text-lg leading-tight mb-2">Automated Gearbox Assembly</h3>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden mb-4">
+<div class="h-full signature-gradient w-[45%]"></div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-on-surface-variant">timer</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">RUNNING: 4.2H</span>
+</div>
+<div class="text-[10px] font-black text-on-surface-variant">DUE: OCT 08</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- QC Column -->
+<div class="flex-1 min-w-[300px] flex flex-col h-full">
+<div class="mb-4 flex justify-between items-center">
+<h2 class="text-xs font-black tracking-widest text-tertiary uppercase flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> QC / Review
+                        </h2>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded-full text-[10px] font-bold">2</span>
+</div>
+<div class="space-y-4 overflow-y-auto pr-2 pb-24">
+<div class="bg-surface-container-lowest p-5 rounded-lg shadow-sm border-l-4 border-tertiary transition-all hover:scale-[1.02] cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-tertiary-container text-on-tertiary text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-tighter">WO-2005</span>
+<span class="material-symbols-outlined text-tertiary text-lg">magnification_small</span>
+</div>
+<h3 class="font-bold text-lg leading-tight mb-2">Mainframe Bracket</h3>
+<div class="p-3 bg-error-container/30 rounded-lg border border-error/10 mb-4">
+<div class="flex items-center gap-2 text-error mb-1">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span class="text-[10px] font-bold uppercase">Tolerance Issue</span>
+</div>
+<p class="text-[10px] text-on-surface-variant">Measurement off by +0.02mm in Z-axis. Requires supervisor override.</p>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/20">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Portrait of a senior manufacturing director with grey hair in a professional setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANMpKl_CdSd9_V6Vo3XvRbHxuBGHxs6SDyXynwk2OKfK1F36K-moZTuOKMKyWdX3eiB1iCw9ZOC17Fo0G6eH-m3ckoSfE6YUx56mSWLPB3hyZxHFpBM-j7zLVSneclFxsNvXBIIIyCjXha3S5GrxRD4uc3tPZaOb-QN_xa9rZhU-REH_FPEUdrDbkTP-4dN7sN3r8XF7UMZJkm4tOXE45oF6tvI5Tc1PdqCLfrq6paVrnpBNoCEPLBcG8py9Xmo9s_8X53En_sQ08"/>
+<div class="text-[10px] font-black text-error">URGENT ACTION</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Complete Column -->
+<div class="flex-1 min-w-[300px] flex flex-col h-full">
+<div class="mb-4 flex justify-between items-center">
+<h2 class="text-xs font-black tracking-widest text-[#2e7d32] uppercase flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#2e7d32]"></span> Completed
+                        </h2>
+<span class="bg-[#e8f5e9] text-[#2e7d32] px-2 py-0.5 rounded-full text-[10px] font-bold">48</span>
+</div>
+<div class="space-y-4 overflow-y-auto pr-2 pb-24 opacity-60">
+<div class="bg-surface-container-lowest p-5 rounded-lg shadow-sm border-l-4 border-[#2e7d32]">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-[#c8e6c9] text-[#2e7d32] text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-tighter">WO-1972</span>
+<span class="material-symbols-outlined text-[#2e7d32] text-lg">check_circle</span>
+</div>
+<h3 class="font-bold text-lg leading-tight mb-2">Carbon Fiber Shell</h3>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/20">
+<div class="text-[10px] font-bold text-on-surface-variant uppercase">FINISHED: 2H AGO</div>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">local_shipping</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Floating Analytics Bar (Glassmorphism) -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 glass-header border border-white/40 shadow-2xl rounded-full px-8 py-4 flex items-center gap-12 z-50">
+<div class="flex flex-col">
+<span class="text-[10px] font-black tracking-widest text-on-surface-variant uppercase">Yield Rate</span>
+<span class="text-2xl font-black text-primary">98.4%</span>
+</div>
+<div class="h-8 w-px bg-outline-variant/30"></div>
+<div class="flex flex-col">
+<span class="text-[10px] font-black tracking-widest text-on-surface-variant uppercase">Cycle Time</span>
+<span class="text-2xl font-black text-primary">12.2m</span>
+</div>
+<div class="h-8 w-px bg-outline-variant/30"></div>
+<div class="flex flex-col">
+<span class="text-[10px] font-black tracking-widest text-on-surface-variant uppercase">Active Units</span>
+<span class="text-2xl font-black text-primary">142</span>
+</div>
+<button class="signature-gradient h-12 w-12 rounded-full flex items-center justify-center text-white shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined">analytics</span>
+</button>
+</div>
+</main>
+</body></html>

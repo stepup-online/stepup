@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About StepUp | The Architectural Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "tertiary-fixed-dim": "#ffb694",
+                "inverse-surface": "#283044",
+                "background": "#faf8ff",
+                "primary": "#2036bd",
+                "outline-variant": "#c5c5d7",
+                "on-error": "#ffffff",
+                "secondary-container": "#d5e3fc",
+                "primary-fixed": "#dfe0ff",
+                "on-tertiary-fixed": "#351000",
+                "on-secondary-fixed-variant": "#3a485b",
+                "error": "#ba1a1a",
+                "on-surface-variant": "#454654",
+                "tertiary-fixed": "#ffdbcc",
+                "on-tertiary": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "surface-dim": "#d2d9f4",
+                "surface": "#faf8ff",
+                "primary-container": "#3e52d5",
+                "tertiary-container": "#a44200",
+                "on-primary-container": "#d7daff",
+                "error-container": "#ffdad6",
+                "on-tertiary-container": "#ffd3bf",
+                "surface-bright": "#faf8ff",
+                "tertiary": "#7e3100",
+                "surface-container-high": "#e2e7ff",
+                "on-primary-fixed-variant": "#1d34ba",
+                "secondary": "#515f74",
+                "on-error-container": "#93000a",
+                "on-primary-fixed": "#000d60",
+                "surface-tint": "#3b4fd2",
+                "on-surface": "#131b2e",
+                "surface-container-highest": "#dae2fd",
+                "primary-fixed-dim": "#bbc3ff",
+                "on-background": "#131b2e",
+                "inverse-on-surface": "#eef0ff",
+                "surface-container": "#eaedff",
+                "on-secondary-fixed": "#0d1c2e",
+                "secondary-fixed-dim": "#b9c7df",
+                "on-secondary": "#ffffff",
+                "on-secondary-container": "#57657a",
+                "outline": "#757686"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Inter", "sans-serif"],
+                "body": ["Inter", "sans-serif"],
+                "label": ["DM Sans", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(250, 248, 255, 0.8);
+            backdrop-filter: blur(24px);
+        }
+        body {
+            background-color: #faf8ff;
+            color: #131b2e;
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary selection:text-white">
+<!-- TopNavBar (Shared Component Execution) -->
+<header class="fixed top-0 w-full z-50 bg-[#faf8ff] dark:bg-slate-950 backdrop-blur-md bg-opacity-80">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-16">
+<div class="text-2xl font-bold tracking-tighter text-[#2036bd] dark:text-[#3E52D5]">StepUp</div>
+<nav class="hidden md:flex items-center space-x-8 font-['Inter'] text-sm font-medium tracking-tight">
+<a class="text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-colors" href="#">Product</a>
+<a class="text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-colors" href="#">Solutions</a>
+<a class="text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-colors" href="#">Pricing</a>
+<a class="text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-colors" href="#">Resources</a>
+</nav>
+<div class="flex items-center space-x-4">
+<button class="px-4 py-2 text-[#3E52D5] font-semibold text-sm hover:bg-[#f2f3ff] transition-all duration-200">Log In</button>
+<button class="px-5 py-2 bg-gradient-to-br from-[#2036bd] to-[#3e52d5] text-white rounded-lg text-sm font-semibold active:scale-95 transition-transform">Sign Up</button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-24">
+<!-- Hero: The Architectural Vision -->
+<section class="max-w-7xl mx-auto px-6 mb-32">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+<div class="lg:col-span-8">
+<span class="label-sm text-primary tracking-[0.2em] font-bold uppercase mb-6 block">Our Identity</span>
+<h1 class="text-6xl md:text-8xl font-black tracking-tighter text-on-surface leading-[0.9] mb-8">
+                        The Architectural <br/> Ledger.
+                    </h1>
+<p class="text-xl md:text-2xl text-on-surface-variant max-w-2xl leading-relaxed font-light">
+                        StepUp is redefining enterprise productivity through editorial precision and structural depth. We build digital workspaces for those who value quiet efficiency over loud complexity.
+                    </p>
+</div>
+<div class="lg:col-span-4 hidden lg:block">
+<div class="aspect-[4/5] bg-surface-container-low rounded-xl overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 transition-all duration-700" data-alt="Modern architectural interior with clean lines, high ceilings, and minimalist white furniture bathed in soft natural morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsygLTFCOSZX6d28vHGFKly1CRp1jCGnANzlf_4T07yfsiHPKrr-pGcms1Xr-UENCdZI2eLfB4eEoWkgNBS8uDYPIVILlW4FJ8AjtuNpvk7FDg00_74FO-VY6Jzc7jgkdWDaviP97ayvCOXWoAuRtp_0T5u3Bw3XLSOmOlkDq5695QdCXDwL2l8L2zLTgljOdN3At54l8aWiVuxI2yuVl5fR8AbqiihQYzKOztZwyYBPDB2a8OgdByh7Hpg6lP-46M3CxuVZfEMMnD"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Company Narrative: Tonal Stacking Layout -->
+<section class="bg-surface-container-low py-32 overflow-hidden">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+<div class="relative">
+<div class="absolute -top-12 -left-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-2xl shadow-on-surface/5 relative z-10 border border-outline-variant/15">
+<h3 class="text-3xl font-bold tracking-tight mb-6">Our Narrative</h3>
+<p class="text-on-surface-variant mb-6 leading-relaxed">
+                                Founded in 2024, StepUp was born from a singular observation: business software had become too noisy. Tools meant to increase focus were instead creating infinite loops of distraction.
+                            </p>
+<p class="text-on-surface-variant leading-relaxed">
+                                We set out to build a platform that feels like a physical ledger—heavy with purpose, yet light in its execution. A place where every pixel is a deliberate architectural choice.
+                            </p>
+</div>
+</div>
+<div>
+<div class="space-y-12">
+<div>
+<div class="text-primary font-black text-5xl mb-2">99.9%</div>
+<div class="text-sm font-bold tracking-widest uppercase text-on-surface-variant">Uptime Precision</div>
+</div>
+<div>
+<div class="text-primary font-black text-5xl mb-2">12ms</div>
+<div class="text-sm font-bold tracking-widest uppercase text-on-surface-variant">Latency Threshold</div>
+</div>
+<div>
+<div class="text-primary font-black text-5xl mb-2">400+</div>
+<div class="text-sm font-bold tracking-widest uppercase text-on-surface-variant">Enterprise Partners</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Philosophy: The Ledger System -->
+<section class="max-w-7xl mx-auto px-6 py-32">
+<div class="text-center mb-24">
+<span class="label-sm text-primary tracking-[0.2em] font-bold uppercase mb-4 block">Philosophy</span>
+<h2 class="text-4xl md:text-5xl font-bold tracking-tight">The Architectural Ledger</h2>
+<div class="w-24 h-1 bg-primary mx-auto mt-8"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Pillar 1 -->
+<div class="group p-8 bg-surface-container-lowest rounded-xl border border-outline-variant/15 hover:bg-surface-container-high transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="architecture">architecture</span>
+<h4 class="text-xl font-bold mb-4">Structural Clarity</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">We replace borders with tonal shifts. Hierarchy is defined by atmospheric perspective rather than graphic noise.</p>
+</div>
+<!-- Pillar 2 -->
+<div class="group p-8 bg-surface-container-lowest rounded-xl border border-outline-variant/15 hover:bg-surface-container-high transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="menu_book">menu_book</span>
+<h4 class="text-xl font-bold mb-4">Editorial Intent</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Information density is treated with the care of a premium publication. Reading should feel like breathing.</p>
+</div>
+<!-- Pillar 3 -->
+<div class="group p-8 bg-surface-container-lowest rounded-xl border border-outline-variant/15 hover:bg-surface-container-high transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="layers">layers</span>
+<h4 class="text-xl font-bold mb-4">Layered Depth</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Every action has a consequence that ripples through the ledger. Nothing is hidden; everything is tiered.</p>
+</div>
+</div>
+</section>
+<!-- Team: Asymmetric Bento Grid -->
+<section class="bg-surface-container-highest py-32">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<h2 class="text-4xl md:text-5xl font-bold tracking-tight max-w-lg">The minds behind the Ledger.</h2>
+<p class="text-on-surface-variant max-w-sm">Built by architects, designers, and engineers who believe in the beauty of structured information.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Leader 1 -->
+<div class="md:col-span-2 md:row-span-2 group relative overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant/15">
+<img class="w-full h-full object-cover aspect-[4/5] grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Portrait of a male tech executive with a confident expression in a minimalist studio setting with soft directional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeF6PYgv5vwGPjlVKXGFWoOAs-uZHrNpyOwhyiFTpjWXku5b-D4m_x8kGhRVvu0W7Esmd7vsNt7baAHzWU3XQiGqQ5ND53AwrYJSllaVSILqFBsAzLfaSD15jfUNwmyTYTJNuKvXsNNefNFH8oBxrGlQFY_daHquZ5SEKv-7AebRRXHP0jIwSBXqnlzgrVPmID9ErV4OkUeCelFKSf7zJUK7oUnw4Zurbx2Y_sDxPtKGhWyYAmbHBhBLXpWQE9jmVqQeIGD220aoXH"/>
+<div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent text-white translate-y-4 group-hover:translate-y-0 transition-transform">
+<h5 class="text-2xl font-bold">Marcus Chen</h5>
+<p class="text-sm opacity-80">Founder &amp; CEO</p>
+</div>
+</div>
+<!-- Leader 2 -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant/15">
+<img class="w-full h-full object-cover aspect-square grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Portrait of a female design lead looking thoughtfully away from the camera in a modern bright office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFe97nzqCJW6EpQ76r3fjJ98moqGQhp3KyRaMwdcBO0irG1XQQytKRfYQVlEDKSmjTbMLtxOk5KpzQujAHJ4vmwIgwJcVHIrwNgHQAPqCuT_YjULLLo6CiycCYFg4rT5iZmOmU3fGbta3n68XUIHBEWW3pHsEoMbCYoNRVqVL3CBHLVya9JfJRv-3EJMa0l3b3fXzaWiOk8rjttZ1haZdKo_wvK8LBS4C2YH6CdfxOSv4xYnCQGU_dxU8ptJYBxbHx5gr44kYHvLHQ"/>
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white opacity-0 group-hover:opacity-100 transition-opacity">
+<h5 class="text-lg font-bold">Elena Vance</h5>
+<p class="text-xs opacity-80">Head of Design</p>
+</div>
+</div>
+<!-- Leader 3 -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant/15">
+<img class="w-full h-full object-cover aspect-square grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Portrait of a male engineering lead in a sleek professional setting with subtle blue backlighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3lhJspIWpKa94TohtSBz20XTRWd2aFnWy9R82AcLtEreN66JP7FFn9J3eu6k6a88ky4USVSrtqluxU9c1KboGMq1O3bZCd1cOQ3gPEqQsSlnNd_blj5eSCWHCnMmoNHKkmxM332xgNq2OO0FhIJQIJNA6Rzg6gi_f0Qz5HE4WCBiSN3PpCoTp6E6g9xxtBeoHU7T8R1M5SBy9uYHcutSHJ6to5gpEVjzFQUULe6qEH68g1awh_RLWddIeWOc9V_3IS-C4amcNLAY8"/>
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white opacity-0 group-hover:opacity-100 transition-opacity">
+<h5 class="text-lg font-bold">Julian Rossi</h5>
+<p class="text-xs opacity-80">CTO</p>
+</div>
+</div>
+<!-- Leader 4 -->
+<div class="md:col-span-2 group relative overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant/15 h-64">
+<div class="absolute inset-0 bg-primary/90 p-8 flex flex-col justify-end text-white">
+<h5 class="text-2xl font-bold">Building the Future</h5>
+<p class="text-sm opacity-80 max-w-md mt-2">Our team is a collective of diverse thinkers united by a passion for structural elegance.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Cluster: Dual Intent -->
+<section class="max-w-7xl mx-auto px-6 py-32">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Hiring CTA -->
+<div class="bg-surface-container-low p-12 rounded-xl flex flex-col justify-between hover:bg-surface-container-high transition-colors group">
+<div>
+<h3 class="text-3xl font-bold mb-4 tracking-tight">Come Build with Us</h3>
+<p class="text-on-surface-variant max-w-sm mb-8 leading-relaxed">We are always looking for intentional creators who want to push the boundaries of productivity design.</p>
+</div>
+<a class="inline-flex items-center text-primary font-bold tracking-tight" href="#">
+                        Explore Careers
+                        <span class="material-symbols-outlined ml-2 group-hover:translate-x-2 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<!-- Contact CTA -->
+<div class="bg-primary p-12 rounded-xl flex flex-col justify-between text-white group">
+<div>
+<h3 class="text-3xl font-bold mb-4 tracking-tight">Connect with StepUp</h3>
+<p class="text-primary-fixed/80 max-w-sm mb-8 leading-relaxed">Interested in implementing StepUp within your organization? Let's discuss your architectural needs.</p>
+</div>
+<a class="inline-flex items-center text-white font-bold tracking-tight" href="#">
+                        Contact Sales
+                        <span class="material-symbols-outlined ml-2 group-hover:translate-x-2 transition-transform" data-icon="mail">mail</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component Execution) -->
+<footer class="w-full border-t border-[#c5c5d7] border-opacity-15 bg-[#f2f3ff] dark:bg-slate-900">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto px-8 py-12">
+<div class="space-y-4">
+<div class="text-lg font-black text-[#2036bd] dark:text-[#3E52D5]">StepUp</div>
+<p class="font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400">
+                    Designing the future of structured productivity.
+                </p>
+</div>
+<div class="space-y-4">
+<h4 class="text-xs font-bold uppercase tracking-widest text-[#131b2e] dark:text-white">Product</h4>
+<ul class="space-y-2 font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400">
+<li><a class="hover:text-[#2036bd] transition-all hover:underline" href="#">Features</a></li>
+<li><a class="hover:text-[#2036bd] transition-all hover:underline" href="#">Integrations</a></li>
+<li><a class="hover:text-[#2036bd] transition-all hover:underline" href="#">Security</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="text-xs font-bold uppercase tracking-widest text-[#131b2e] dark:text-white">Legal</h4>
+<ul class="space-y-2 font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400">
+<li><a class="hover:text-[#2036bd] transition-all hover:underline" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-[#2036bd] transition-all hover:underline" href="#">Terms of Service</a></li>
+<li><a class="hover:text-[#2036bd] transition-all hover:underline" href="#">Security</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="text-xs font-bold uppercase tracking-widest text-[#131b2e] dark:text-white">Support</h4>
+<ul class="space-y-2 font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400">
+<li><a class="hover:text-[#2036bd] transition-all hover:underline" href="#">Status</a></li>
+<li><a class="hover:text-[#2036bd] transition-all hover:underline" href="#">Contact</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 pb-12 border-t border-outline-variant/10 pt-8 flex justify-between items-center">
+<span class="font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400">© 2024 StepUp Technologies Inc. All rights reserved.</span>
+<div class="flex space-x-4">
+<a class="text-[#454654] hover:text-[#2036bd]" href="#"><span class="material-symbols-outlined" data-icon="public">public</span></a>
+<a class="text-[#454654] hover:text-[#2036bd]" href="#"><span class="material-symbols-outlined" data-icon="share">share</span></a>
+</div>
+</div>
+</footer>
+</body></html>

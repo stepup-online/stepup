@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moderation &amp; Ops Queue | StepUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#862300",
+                        "surface": "#f8f9fa",
+                        "primary-container": "#2036bd",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdbd1",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#bcc3ff",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "secondary": "#384dd0",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9fa",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "on-background": "#191c1d",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#454654",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "outline-variant": "#c5c5d7",
+                        "tertiary-container": "#892400",
+                        "surface-tint": "#3b4fd3",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "primary-fixed": "#dfe0ff",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "surface-container-high": "#e7e8e9",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#dfe0ff",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-fixed": "#000d60",
+                        "on-primary-container": "#a9b3ff",
+                        "outline": "#757686",
+                        "tertiary": "#621700",
+                        "on-primary-fixed": "#000d60",
+                        "secondary-container": "#5467ea",
+                        "primary": "#001c9d",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#edeeef",
+                        "on-tertiary-container": "#ff9f83"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- SideNavBar (Execution from JSON) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 bg-slate-100 dark:bg-slate-950 w-64 border-r border-transparent z-50">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-1">
+<img alt="Organization Logo" class="w-8 h-8 rounded-lg" data-alt="minimalist geometric logo for a tech enterprise software with blue and slate accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2nzKMAtjcfHu86E3RLbaMRcmioyviTaspdqLJJPbu9dR4nK7lFXn50iNp8tyx0d23fSR6wTXeNi2M36Ncfcz_w11paddtqnUdpXT5MOp-AxtPnXCnal11DNq-WrMEyW8UiN_cfEBbzFrvg9XgdXFD0FNYE8h1dIGzWiucs6-lVlqmHT8wiSwaRsilRi2IzSlh0Twm59Boi6sPZbqhZ0knpHl2yxMdOvuIgUA-iU2lWyNP9pBMkWevfR3ypDAzwSzBASzL4JXXKxk"/>
+<span class="text-lg font-black text-slate-900 dark:text-slate-100">StepUp Enterprise</span>
+</div>
+<p class="font-sans text-xs font-semibold tracking-widest uppercase text-slate-500">Architectural Ledger</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-sans text-xs font-semibold tracking-widest uppercase hover:bg-slate-200/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="payments">payments</span> Finance
+            </div>
+<!-- Active State: Operations (Moderation context) -->
+<div class="flex items-center gap-3 px-4 py-3 text-blue-700 dark:text-blue-400 bg-white dark:bg-slate-900 rounded-l-lg ml-2 shadow-sm font-sans text-xs font-semibold tracking-widest uppercase cursor-default">
+<span class="material-symbols-outlined" data-icon="settings_applications" style="font-variation-settings: 'FILL' 1;">settings_applications</span> Operations
+            </div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-sans text-xs font-semibold tracking-widest uppercase hover:bg-slate-200/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="groups">groups</span> HR
+            </div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-sans text-xs font-semibold tracking-widest uppercase hover:bg-slate-200/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span> Support
+            </div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-sans text-xs font-semibold tracking-widest uppercase hover:bg-slate-200/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span> Marketing
+            </div>
+</nav>
+<div class="mt-auto border-t border-slate-200/30 pt-4">
+<div class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-sans text-xs font-semibold tracking-widest uppercase hover:bg-slate-200/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span> Help Center
+            </div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-sans text-xs font-semibold tracking-widest uppercase hover:bg-slate-200/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span> Account
+            </div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 min-h-screen">
+<!-- TopAppBar (Execution from JSON) -->
+<header class="bg-slate-50/80 backdrop-blur-xl fixed top-0 right-0 left-64 z-40 px-8 py-4 flex justify-between items-center border-b border-transparent">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-bold tracking-tighter text-blue-800">Queue Management</h1>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 font-sans text-sm tracking-tight hover:text-blue-600 transition-colors" href="#">Dashboard</a>
+<a class="text-blue-700 border-b-2 border-blue-700 pb-1 font-sans text-sm tracking-tight" href="#">Reports</a>
+<a class="text-slate-500 font-sans text-sm tracking-tight hover:text-blue-600 transition-colors" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-surface-container rounded-full px-4 py-1.5 gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm p-0 w-48" placeholder="Search queue..." type="text"/>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<button class="material-symbols-outlined hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined hover:text-primary transition-colors" data-icon="help">help</button>
+<img alt="User profile" class="w-8 h-8 rounded-full bg-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-_G-6IPNOHqNO0ouKcsF4ixDplZQgFcCzKiusqKqPQRW7RjlY1cEntF345xUWAloFLF9IRVR5I-sw8TYOubNQcrbUaAb6k7WxZ43oxCwr8IDFs3sKw7CGH7dcLeEGmuJyQJAkZ8IGWjrpxBIki5CMib67msJEMivabcAOsUzZKPO4vfbfASvhnCDqL2-TES9ZXSWeJUbPXL4F0dZdT1r9zKxs3SJT1KmOQpI_WWX3req2UBNtbhA3qTs0ZiJvJoGB4UT1B91uD9g"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="pt-24 pb-12 px-8 space-y-8">
+<!-- Hero Stats / Asymmetric Summary -->
+<section class="grid grid-cols-12 gap-6">
+<div class="col-span-8 bg-gradient-to-br from-primary-container to-secondary-container rounded-xl p-8 text-on-primary-container relative overflow-hidden flex flex-col justify-between h-64">
+<div class="z-10">
+<p class="text-xs font-semibold tracking-widest uppercase opacity-80 mb-2">SYSTEM STATUS: OPTIMAL</p>
+<h2 class="text-4xl font-extrabold tracking-tighter mb-4">Live Moderation Queue</h2>
+</div>
+<div class="z-10 flex gap-12">
+<div>
+<span class="text-5xl font-black block">128</span>
+<span class="text-xs font-semibold tracking-widest uppercase opacity-70">PENDING TICKETS</span>
+</div>
+<div>
+<span class="text-5xl font-black block">12<span class="text-2xl font-medium">m</span></span>
+<span class="text-xs font-semibold tracking-widest uppercase opacity-70">AVG RESPONSE TIME</span>
+</div>
+<div>
+<span class="text-5xl font-black block">94%</span>
+<span class="text-xs font-semibold tracking-widest uppercase opacity-70">SLA COMPLIANCE</span>
+</div>
+</div>
+<!-- Decorative architectural element -->
+<div class="absolute right-[-10%] top-[-10%] w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
+</div>
+<div class="col-span-4 bg-surface-container-lowest border-l-4 border-error p-6 flex flex-col justify-between">
+<div>
+<h3 class="text-xs font-semibold tracking-widest uppercase text-on-surface-variant mb-4">CRITICAL ALERTS</h3>
+<div class="space-y-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error" data-icon="emergency" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<div>
+<p class="text-sm font-bold">Mass Report Trigger</p>
+<p class="text-xs text-on-surface-variant">User @crypt_king reported by 42 accounts in 5m.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<div>
+<p class="text-sm font-bold">Bot Pattern Detected</p>
+<p class="text-xs text-on-surface-variant">Cluster 7B exhibiting non-human behavior.</p>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full py-2 bg-error text-white text-xs font-bold rounded-md tracking-wider">VIEW URGENT QUEUE</button>
+</div>
+</section>
+<!-- Filter & Action Row -->
+<div class="flex items-center justify-between bg-surface-container-low p-2 rounded-xl">
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-lowest rounded-lg text-xs font-bold shadow-sm">ALL QUEUES</button>
+<button class="px-4 py-2 text-on-surface-variant hover:bg-surface-container-highest rounded-lg text-xs font-bold transition-all">FLAGGED CONTENT</button>
+<button class="px-4 py-2 text-on-surface-variant hover:bg-surface-container-highest rounded-lg text-xs font-bold transition-all">USER APPEALS</button>
+<button class="px-4 py-2 text-on-surface-variant hover:bg-surface-container-highest rounded-lg text-xs font-bold transition-all">SPAM DETECTION</button>
+</div>
+<div class="flex gap-4 items-center pr-4">
+<span class="text-xs text-on-surface-variant font-medium">SORT BY: <span class="text-primary font-bold">NEWEST FIRST</span></span>
+<button class="material-symbols-outlined text-on-surface-variant" data-icon="filter_list">filter_list</button>
+</div>
+</div>
+<!-- Main Queue Table / Ledger View -->
+<div class="bg-surface-container-lowest overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant">
+<th class="px-6 py-4 text-xs font-semibold tracking-widest uppercase">TIMESTAMP</th>
+<th class="px-6 py-4 text-xs font-semibold tracking-widest uppercase">SUBJECT &amp; CONTEXT</th>
+<th class="px-6 py-4 text-xs font-semibold tracking-widest uppercase">REASON</th>
+<th class="px-6 py-4 text-xs font-semibold tracking-widest uppercase">RISK SCORE</th>
+<th class="px-6 py-4 text-xs font-semibold tracking-widest uppercase text-right">ACTIONS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-6">
+<div class="flex flex-col">
+<span class="text-sm font-bold">14:22:01</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Oct 24, 2023</span>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center gap-3">
+<img alt="Avatar" class="w-10 h-10 rounded-lg" data-alt="portrait of a stylized digital avatar with vibrant neon lighting and soft focus background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvYcXbgRJcA0Ce935Ij0zuMilPz_SoJBiKmbqGD5ElTsLSj_XMzylgJOAMpXdJpToTY_KqH8CMNstIfLr5fM_X0_cen1bg3hShkIP2xFMUEpn2wjwdCneu_AANUwcSjG1M_WXZQNIuzbdv1ArPNOp99W9PZKnQAhBkeXvUIbEPFH91KyM-Sxhji1ZscYq8eDzwz_ipKA2VNpXPWUOKHoJg4TiEg_Ladce6cOh6aTVr1S151pnLG34uEp9ibuWt3BsCJDHC-KjV8uU"/>
+<div>
+<p class="text-sm font-bold">Alex_Ironside</p>
+<p class="text-xs text-on-surface-variant truncate w-64 italic">"This is absolute garbage, nobody should ever buy this..."</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-6">
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed-variant rounded-full text-[10px] font-bold uppercase tracking-widest">Harrassment</span>
+</td>
+<td class="px-6 py-6">
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+<div class="bg-error w-[82%] h-full"></div>
+</div>
+<span class="text-[10px] font-bold mt-1 block">82% HIGH</span>
+</td>
+<td class="px-6 py-6 text-right">
+<div class="flex justify-end gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-md bg-surface-container text-on-surface-variant hover:bg-error hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="block">block</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md bg-surface-container text-on-surface-variant hover:bg-secondary-container hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md bg-primary-container text-white hover:opacity-90 transition-all shadow-md">
+<span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-6">
+<div class="flex flex-col">
+<span class="text-sm font-bold">14:18:45</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Oct 24, 2023</span>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="image">image</span>
+</div>
+<div>
+<p class="text-sm font-bold">Media Upload ID: 99281</p>
+<p class="text-xs text-on-surface-variant truncate w-64">Channel: #general-market</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-6">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded-full text-[10px] font-bold uppercase tracking-widest">Spam/Ad</span>
+</td>
+<td class="px-6 py-6">
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+<div class="bg-primary w-[34%] h-full"></div>
+</div>
+<span class="text-[10px] font-bold mt-1 block">34% LOW</span>
+</td>
+<td class="px-6 py-6 text-right">
+<div class="flex justify-end gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-md bg-surface-container text-on-surface-variant hover:bg-error hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md bg-surface-container text-on-surface-variant hover:bg-secondary-container hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="info">info</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md bg-primary-container text-white hover:opacity-90 transition-all shadow-md">
+<span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-6">
+<div class="flex flex-col">
+<span class="text-sm font-bold">14:15:12</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Oct 24, 2023</span>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center gap-3">
+<img alt="Avatar" class="w-10 h-10 rounded-lg" data-alt="professional corporate headshot of a mature woman in a modern architectural office setting with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1mdWeySmz7xQ1YCv6NRXF6n9PsvsoQyv2Km1Rv-8NZFMQg60wLvd1vCiUTV-e5oCQ9VcoUDjAX6zehRXORwalcuW75g9vjOYltcmpmL1_zzWuwDcFNqO_L7JkaUEiugSAak7Kgzj8DIWUzUvJZojBvt_thXoqr-OsLJbwsIobSqAta9UlON7BTCp1UqWX9rcWSQ1lMjFECt9WPku1XtbNlkZGRex_QX7XXdnQ9wGfMfrchWgSg8vUKDKL1swuDgdH69ewbcrTGLc"/>
+<div>
+<p class="text-sm font-bold">Sarah_Vera</p>
+<p class="text-xs text-on-surface-variant truncate w-64 italic">"Please help, my account has been compromised by..."</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-6">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-[10px] font-bold uppercase tracking-widest">Urgent Help</span>
+</td>
+<td class="px-6 py-6">
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+<div class="bg-error w-[95%] h-full"></div>
+</div>
+<span class="text-[10px] font-bold mt-1 block">95% CRITICAL</span>
+</td>
+<td class="px-6 py-6 text-right">
+<div class="flex justify-end gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-md bg-surface-container text-on-surface-variant hover:bg-error hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="flag">flag</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md bg-surface-container text-on-surface-variant hover:bg-secondary-container hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="support">support</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md bg-primary-container text-white hover:opacity-90 transition-all shadow-md">
+<span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Bottom Bento Grid for Insights -->
+<section class="grid grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-6 rounded-xl border-t-2 border-primary">
+<h4 class="text-xs font-semibold tracking-widest uppercase text-on-surface-variant mb-4">QUEUE VELOCITY</h4>
+<div class="flex items-end gap-1 h-24 mb-4">
+<div class="bg-primary/20 w-full h-[40%] rounded-t-sm"></div>
+<div class="bg-primary/20 w-full h-[60%] rounded-t-sm"></div>
+<div class="bg-primary/20 w-full h-[30%] rounded-t-sm"></div>
+<div class="bg-primary/40 w-full h-[70%] rounded-t-sm"></div>
+<div class="bg-primary/60 w-full h-[90%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[50%] rounded-t-sm"></div>
+<div class="bg-primary/80 w-full h-[80%] rounded-t-sm"></div>
+</div>
+<p class="text-xs text-on-surface-variant">Incoming reports peaked at <span class="font-bold text-on-surface">14:00</span> today.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col justify-between">
+<div>
+<h4 class="text-xs font-semibold tracking-widest uppercase text-on-surface-variant mb-2">OPERATOR ACTIVITY</h4>
+<div class="flex -space-x-2">
+<img alt="Op" class="w-8 h-8 rounded-full border-2 border-white" data-alt="avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqaXkcXKwl6byvshJ4Yj0it-M2VQ5LN8os3itrOzTj0QwURX73eGSfL6w272PyMCbteyUqjh5twGwDSn2lzItK9VFq2z4ezVX-zz6vnhqs06xOToxC4dcLRpnFtDEJyEqkpXHcwkdj2E4NoFcnK1UoqLpDz3GVurjLSKE2GAlHYdXsyZuan1KLzJ0DWl9dXQC8iwpQrBqQ5d1YzqSM3EzYSOMAN2ga1_vudLIo9WfKap19U2M6TohtFWBjRMSMk8hIoQ57X2t6SEU"/>
+<img alt="Op" class="w-8 h-8 rounded-full border-2 border-white" data-alt="avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8mJeagJWIqBtrxlBc01jypdPMcOqdtPRwzeVgQNWepLlfAW12q_8vGGf8IgxoNey98DtWGXODs3RJqPCUt1M8baVXEJ220Ws3vi6uGIxYrYIclCkar21d-Jm8TOYsXPdrRBH8OYbXdLtvgmSqUexHZK5q8Qkn5wxHE-zHDKcDDhjnZW45yimVITT1rlM6VuhwE5FTB46trG9-xffKrHANx_HGse3_2Jm8uyyYelG5_hSdxPl2lreC1u8Ough8vkWdDXz6y-zPfNA"/>
+<img alt="Op" class="w-8 h-8 rounded-full border-2 border-white" data-alt="avatar 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPM_vCDtpbSaQaz34XZ1O22iBbZCp3DXZ7cq5cZT_SYaBnZgAKfplY4OnrARRtBk4cfIMQr7gmAUHoSpNy1dcr6geGtJ1OXSZY3M4a8DkMKz6qtK0sZV6oYKdGdQLQp3jJ2yLf6c8uXxXvVhB1RXgmGJprPOfunGO5jz4b4znixAUplo6tmnCt2BRCc3rUQgodMSNWNwgxOtqWoPB1-RQWOPLCc1BmfPD5ecuT9VuhIUDxL857r7CoR15eJhRioy7jW2WwNnYf_e8"/>
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-[10px] font-bold border-2 border-white">+8</div>
+</div>
+</div>
+<p class="text-[10px] font-medium leading-relaxed">
+                        Currently <span class="text-secondary font-bold">11 active operators</span> processing queue. Target SLA met for all high-risk items.
+                    </p>
+</div>
+<div class="bg-surface-container-high p-6 rounded-xl flex items-center justify-center text-center">
+<div>
+<span class="material-symbols-outlined text-4xl text-primary-container mb-2" data-icon="auto_awesome">auto_awesome</span>
+<h4 class="text-sm font-bold mb-1">AI Assist Ready</h4>
+<p class="text-xs text-on-surface-variant mb-4">Auto-resolve 42 spam flags?</p>
+<button class="px-6 py-2 bg-primary-container text-white text-xs font-bold rounded-lg hover:shadow-lg transition-all">APPROVE BULK</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

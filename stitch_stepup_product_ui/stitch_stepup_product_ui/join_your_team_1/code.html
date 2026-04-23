@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#515f74",
+                    "inverse-surface": "#283044",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-container-highest": "#dae2fd",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "on-surface": "#131b2e",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#bbc3ff",
+                    "surface": "#faf8ff",
+                    "on-secondary-container": "#57657a",
+                    "surface-dim": "#d2d9f4",
+                    "primary-container": "#3e52d5",
+                    "primary": "#2036bd",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "outline-variant": "#c5c5d7",
+                    "secondary-container": "#d5e3fc",
+                    "surface-container-low": "#f2f3ff",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "tertiary-container": "#a44200",
+                    "tertiary-fixed": "#ffdbcc",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "on-surface-variant": "#454654",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#3b4fd2",
+                    "surface-bright": "#faf8ff",
+                    "on-background": "#131b2e",
+                    "on-tertiary-container": "#ffd3bf",
+                    "surface-container-high": "#e2e7ff",
+                    "tertiary": "#7e3100",
+                    "on-primary-fixed": "#000d60",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#dfe0ff",
+                    "error-container": "#ffdad6",
+                    "background": "#faf8ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#eaedff",
+                    "secondary-fixed": "#d5e3fc",
+                    "surface-variant": "#dae2fd",
+                    "on-error": "#ffffff",
+                    "outline": "#757686",
+                    "on-primary-container": "#d7daff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans"],
+                    "body": ["DM Sans"],
+                    "label": ["DM Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .architectural-bg {
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(62, 82, 213, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(126, 49, 0, 0.03) 0px, transparent 50%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col architectural-bg overflow-x-hidden">
+<!-- TopNavBar Suppression: Onboarding/Transactional screen as per Shell Visibility Rules -->
+<main class="flex-grow flex items-center justify-center px-6 py-12 md:py-24 relative">
+<!-- Background Architectural Elements -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+<div class="absolute top-[-10%] left-[-5%] w-[40%] h-[60%] border-l border-t border-outline-variant rounded-tl-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-5%] w-[30%] h-[50%] border-r border-b border-outline-variant rounded-br-[80px]"></div>
+<div class="absolute top-1/4 right-[10%] w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+</div>
+<div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-12 gap-0 shadow-2xl rounded-xl overflow-hidden glass-panel border-0">
+<!-- Left Column: Invite Context (Tonal Layering) -->
+<div class="md:col-span-7 p-8 md:p-16 flex flex-col justify-center bg-surface-container-lowest">
+<div class="mb-12">
+<span class="inline-block px-4 py-1 rounded-full bg-secondary-container text-on-secondary-fixed text-xs font-bold tracking-widest uppercase mb-6">
+                        Invitation Pending
+                    </span>
+<h1 class="text-4xl md:text-5xl font-bold text-on-surface tracking-tighter leading-tight mb-6">
+                        Step into the <br/><span class="text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary-container">StepUp Ecosystem</span>
+</h1>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-md">
+                        You've been invited to collaborate in a high-precision workspace engineered for enterprise excellence.
+                    </p>
+</div>
+<!-- Inviter Profile -->
+<div class="flex items-center space-x-4 mb-12 p-4 rounded-xl bg-surface-container-low transition-all hover:bg-surface-container duration-300">
+<div class="relative">
+<img alt="Inviter Avatar" class="w-16 h-16 rounded-xl object-cover" data-alt="Close-up professional headshot of a smiling man in a modern office setting with warm natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj1r5lF61kbtVSCQIPf_M3rn7hktSiP9OCxQUA7nkuMFZxU0CIpEKTMrFZLlw_j345Lr_dj63tADRwKkhbYdnZj-XwJZiaO1Y_VbvtFSRan6fKMmOfdWl3l72i0mFa4CSmM-EzawMzvu4LuQ94lClS7BX2dPUTqP8jeg824ttQtAzDOtpX_yEg_6tn1t6TlVck1yW9QyiVQiOlu8wuEcGSyvmwM8wCJtFSjvTntTzOInzbE88UI_kan_lzfpwDmvFOxDvx-EYNan6F"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-primary rounded-full border-2 border-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-white" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div>
+<p class="text-xs font-bold text-outline uppercase tracking-widest">Invited By</p>
+<h3 class="text-lg font-bold text-on-surface">Alex Strathmore</h3>
+<p class="text-sm text-on-surface-variant">Director of Engineering</p>
+</div>
+</div>
+<!-- Primary CTA -->
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="px-8 py-4 rounded-lg bg-gradient-to-br from-primary to-primary-container text-white font-bold text-base shadow-lg active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+                        Join Workspace
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="px-8 py-4 rounded-lg bg-surface-container-high text-on-surface font-bold text-base transition-colors hover:bg-surface-container-highest active:scale-95 duration-200">
+                        View Details
+                    </button>
+</div>
+</div>
+<!-- Right Column: Trust & Security (Asymmetric/Architectural) -->
+<div class="md:col-span-5 bg-surface-container-low p-8 md:p-12 flex flex-col justify-center border-l-0">
+<div class="space-y-10">
+<!-- Data Sovereignty Section -->
+<div class="group">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-4 transition-transform group-hover:scale-110 duration-300">
+<span class="material-symbols-outlined text-primary" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<h4 class="text-xl font-bold text-on-surface mb-2">Data Sovereignty</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                            Your intellectual property remains exclusively yours. We provide the infrastructure; you retain absolute control over every byte of information.
+                        </p>
+</div>
+<!-- Privacy First Section -->
+<div class="group">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center mb-4 transition-transform group-hover:scale-110 duration-300">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="shield_lock" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+</div>
+<h4 class="text-xl font-bold text-on-surface mb-2">Privacy First</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                            Zero-knowledge architecture ensures that even we cannot access your workspace data. Built on a foundation of end-to-end encrypted protocols.
+                        </p>
+</div>
+<!-- Micro-Stat Ledger -->
+<div class="pt-10 border-t border-outline-variant/30">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-2xl font-black text-on-surface tracking-tighter">99.9%</p>
+<p class="text-[10px] uppercase font-bold text-outline tracking-widest">Uptime SLA</p>
+</div>
+<div>
+<p class="text-2xl font-black text-on-surface tracking-tighter">AES-256</p>
+<p class="text-[10px] uppercase font-bold text-outline tracking-widest">Encryption</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer: Semantic Mapping from JSON -->
+<footer class="grid grid-cols-1 md:grid-cols-2 gap-8 px-12 py-16 w-full mt-auto bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800">
+<div class="flex flex-col space-y-4">
+<span class="text-sm font-black text-slate-900 dark:text-white">StepUp Ecosystem</span>
+<p class="font-['DM_Sans'] text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-600">
+                © 2024 StepUp Platform. Precision Engineering for Enterprise.
+            </p>
+</div>
+<div class="flex flex-wrap md:justify-end gap-x-8 gap-y-4">
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors opacity-80 hover:opacity-100" href="#">Privacy</a>
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors opacity-80 hover:opacity-100" href="#">Terms</a>
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors opacity-80 hover:opacity-100" href="#">Security</a>
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors opacity-80 hover:opacity-100" href="#">Status</a>
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors opacity-80 hover:opacity-100" href="#">API</a>
+</div>
+</footer>
+</body></html>

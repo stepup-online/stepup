@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Mail - Precision Communication</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#7e3100",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "surface-variant": "#dae2fd",
+                    "surface-tint": "#3b4fd2",
+                    "surface-container-high": "#e2e7ff",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#d5e3fc",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-tertiary-fixed": "#351000",
+                    "tertiary-fixed": "#ffdbcc",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#757686",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c5c5d7",
+                    "secondary-container": "#d5e3fc",
+                    "background": "#faf8ff",
+                    "inverse-surface": "#283044",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "on-surface": "#131b2e",
+                    "primary-container": "#3e52d5",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#dfe0ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dae2fd",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "on-tertiary-container": "#ffd3bf",
+                    "tertiary-container": "#a44200",
+                    "secondary": "#515f74",
+                    "on-primary-container": "#d7daff",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "inverse-primary": "#bbc3ff",
+                    "on-surface-variant": "#454654",
+                    "on-secondary-container": "#57657a",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "on-background": "#131b2e",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#000d60",
+                    "surface-dim": "#d2d9f4",
+                    "surface-bright": "#faf8ff",
+                    "surface": "#faf8ff",
+                    "primary": "#2036bd",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f2f3ff",
+                    "surface-container": "#eaedff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans", "sans-serif"],
+                    "body": ["DM Sans", "sans-serif"],
+                    "label": ["DM Sans", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+        }
+        .glass-header {
+            background-color: rgba(218, 226, 253, 0.8);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="sticky top-0 z-50 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">StepUp</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-sans text-sm tracking-tight" href="#">Product</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-sans text-sm tracking-tight" href="#">Blog</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-sans text-sm tracking-tight" href="#">Careers</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-sans text-sm tracking-tight" href="#">Docs</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400 cursor-pointer" data-icon="help_outline">help_outline</span>
+<button class="signature-gradient text-white px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ease-in-out hover:opacity-90">Get Started</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-24 pb-32 overflow-hidden">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<span class="inline-block px-4 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[11px] font-bold tracking-widest uppercase mb-6">Precision Communication</span>
+<h1 class="text-[3.5rem] leading-[1.1] font-bold text-on-surface tracking-tight mb-8">
+                            The Architectural <br/><span class="text-primary">Ledger for Mail.</span>
+</h1>
+<p class="text-lg text-on-surface-variant leading-relaxed max-w-lg mb-10">
+                            Experience a workspace where communication isn't just data—it's infrastructure. StepUp Mail integrates your fragmented channels into a single, high-fidelity stream.
+                        </p>
+<div class="flex items-center gap-4">
+<button class="signature-gradient text-white px-8 py-4 rounded-lg font-semibold transition-all">Launch Ecosystem</button>
+<button class="bg-surface-container-high text-on-surface px-8 py-4 rounded-lg font-semibold transition-all">Watch Protocol</button>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-square rounded-full bg-primary/5 absolute -top-12 -right-12 blur-3xl w-96 h-96"></div>
+<div class="relative bg-surface-container-lowest rounded-xl shadow-[0_32px_64px_-12px_rgba(19,27,46,0.06)] overflow-hidden">
+<img class="w-full h-full object-cover opacity-90 mix-blend-multiply" data-alt="Abstract architectural composition of blue and white geometric planes with soft shadows and professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfDHiMS1bDHXIulVMarCqK02MQKs-b5Sy9SB6ikbJ7XSdWVKcj91hJig4fihW85t-0XCDjrSD2gSsvIN-KdxnI176N51MyuzWonb2LzOK9sbB-4DN2R4pQp1zhTozG8_8JoPlFaV5dhw1oZWvf9JnXQfcKB4ejlq_-giGH-0URa8HIeBtsnySoZYfX2SLMatVQLAlVpr-mZWRndpm-_SF2VNmahgAdOklXUifMK-PqL6uf2zb4FNg9JSdW8aE6CJIZOM9fqGlOuqSN"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div>
+<div class="absolute bottom-8 left-8 right-8 bg-surface-container-highest/80 backdrop-blur-xl p-6 rounded-lg border border-white/20">
+<div class="flex items-center justify-between mb-4">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-error/40"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary/40"></div>
+<div class="w-3 h-3 rounded-full bg-primary/40"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Protocol: Active</span>
+</div>
+<div class="space-y-3">
+<div class="h-4 bg-white/40 rounded w-3/4"></div>
+<div class="h-4 bg-white/40 rounded w-1/2"></div>
+<div class="h-4 bg-white/40 rounded w-5/6"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Features -->
+<section class="bg-surface-container-low py-32">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-20">
+<h2 class="text-[1.75rem] font-bold text-on-surface mb-4">Core Ecosystem Infrastructure</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Precision-engineered tools to manage high-volume communication without the noise.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-[700px]">
+<!-- Large Feature: AI Prioritization -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-10 flex flex-col justify-between overflow-hidden relative group">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="auto_awesome">auto_awesome</span>
+<h3 class="text-2xl font-bold mb-4">AI-Powered Ledger Sorting</h3>
+<p class="text-on-surface-variant max-w-md">Our neural engine analyzes thread velocity and sender authority to surface what matters before you even search for it.</p>
+</div>
+<div class="absolute bottom-0 right-0 w-2/3 h-2/3 translate-y-12 translate-x-12 opacity-40 group-hover:translate-y-8 transition-transform duration-700">
+<img class="w-full h-full object-cover rounded-tl-3xl" data-alt="Close-up of high-tech circuit board with blue neon lights and futuristic data processing aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFOcFuh8V9J5BWt8nBPsFuSESEiNyMGzjJwTJTyd-CudWNf6R-fvQq1aluQy3F-XRMXrh_HazbclqVmqAyhDybF42zHPK7tPdxybi2w6woJzhawtMVbKemMJT04EE8ZFLN9pTHhyBee5hg6c-DpYs2EufTWOye1CgAqgU05AOQ8yhIgGait_6N-BzjhUmYjDR8O5Wm8dcETmhmRZ6F-5JMpExF9k7Zrrtz2GpmVsDK7GYBlopTs3_6chM_hMH9HzuJO1PduaQt4fPo"/>
+</div>
+</div>
+<!-- Small Feature: Connectivity -->
+<div class="md:col-span-4 bg-surface-container-highest rounded-xl p-8 flex flex-col justify-center text-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="hub">hub</span>
+<h3 class="text-xl font-bold mb-2">Omni-Link Sync</h3>
+<p class="text-sm text-on-surface-variant">Connect Gmail, Outlook, and IMAP with zero-latency synchronization.</p>
+</div>
+<!-- Small Feature: Security -->
+<div class="md:col-span-4 bg-primary text-white rounded-xl p-8 flex flex-col items-start">
+<span class="material-symbols-outlined text-primary-fixed text-4xl mb-6" data-icon="security">security</span>
+<h3 class="text-xl font-bold mb-2">Shield Protocol</h3>
+<p class="text-sm opacity-80">End-to-end encrypted threads with automatic leak detection and biometric auth.</p>
+</div>
+<!-- Medium Feature: Thread Management -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-10 flex items-center gap-12 overflow-hidden">
+<div class="flex-1">
+<h3 class="text-2xl font-bold mb-4">Thread Architect</h3>
+<p class="text-on-surface-variant">Visualize complex conversations as structured trees. Never lose the context of a long-form decision ever again.</p>
+</div>
+<div class="w-48 flex flex-col gap-2">
+<div class="h-1 bg-primary/20 w-full rounded"></div>
+<div class="h-1 bg-primary/40 w-5/6 rounded"></div>
+<div class="h-1 bg-primary/60 w-3/4 rounded"></div>
+<div class="h-1 bg-primary w-2/3 rounded"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Connectivity Illustration -->
+<section class="py-32 overflow-hidden">
+<div class="max-w-7xl mx-auto px-6">
+<div class="bg-surface-container-lowest rounded-xl p-16 flex flex-col md:flex-row items-center gap-16 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary/0 via-primary/40 to-primary/0"></div>
+<div class="flex-1 relative z-10">
+<h2 class="text-[2.5rem] font-bold tracking-tight text-on-surface mb-6">Every Node, Connected.</h2>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="cloud_sync">cloud_sync</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Universal Ingress</h4>
+<p class="text-sm text-on-surface-variant">Pull data from 50+ enterprise integrations directly into your mail flow.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="insights">insights</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Contextual Analytics</h4>
+<p class="text-sm text-on-surface-variant">Understand your team's response velocity with granular health metrics.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 relative">
+<div class="grid grid-cols-3 gap-4">
+<div class="aspect-square bg-surface-container-low rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl opacity-40" data-icon="mail">mail</span>
+</div>
+<div class="aspect-square bg-surface-container-low rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl opacity-40" data-icon="chat">chat</span>
+</div>
+<div class="aspect-square signature-gradient rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="step">step</span>
+</div>
+<div class="aspect-square bg-surface-container-low rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl opacity-40" data-icon="calendar_today">calendar_today</span>
+</div>
+<div class="aspect-square bg-surface-container-low rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl opacity-40" data-icon="description">description</span>
+</div>
+<div class="aspect-square bg-surface-container-low rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl opacity-40" data-icon="folder">folder</span>
+</div>
+</div>
+<!-- Ghost lines connection decoration -->
+<div class="absolute -inset-8 pointer-events-none opacity-20 border-2 border-dashed border-primary/20 rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
+<div class="grid grid-cols-1 md:grid-cols-2 max-w-7xl mx-auto px-8 gap-8">
+<div>
+<span class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-[0.2em] mb-4 block">StepUp</span>
+<p class="text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 mb-8">© 2024 StepUp Architectural Ledger. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4 md:justify-end">
+<a class="text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Privacy Policy</a>
+<a class="text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Terms of Service</a>
+<a class="text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Cookie Settings</a>
+<a class="text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Security</a>
+<a class="text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-opacity" href="#">Accessibility</a>
+</div>
+</div>
+</footer>
+</body></html>

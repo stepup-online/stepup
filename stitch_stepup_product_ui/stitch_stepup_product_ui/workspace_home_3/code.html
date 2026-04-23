@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Workspace | Architectural Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c5c5d7",
+                    "on-tertiary-container": "#ffd3bf",
+                    "on-secondary-container": "#57657a",
+                    "secondary-container": "#d5e3fc",
+                    "primary": "#2036bd",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "on-error-container": "#93000a",
+                    "background": "#faf8ff",
+                    "surface-bright": "#faf8ff",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "surface-container-low": "#f2f3ff",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "surface-variant": "#dae2fd",
+                    "primary-fixed": "#dfe0ff",
+                    "inverse-on-surface": "#eef0ff",
+                    "error": "#ba1a1a",
+                    "tertiary": "#7e3100",
+                    "tertiary-fixed": "#ffdbcc",
+                    "on-tertiary-fixed": "#351000",
+                    "outline": "#757686",
+                    "on-primary": "#ffffff",
+                    "on-background": "#131b2e",
+                    "surface-container": "#eaedff",
+                    "surface": "#faf8ff",
+                    "on-primary-fixed": "#000d60",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#dae2fd",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "surface-tint": "#3b4fd2",
+                    "inverse-surface": "#283044",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#bbc3ff",
+                    "surface-dim": "#d2d9f4",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#515f74",
+                    "on-primary-container": "#d7daff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#a44200",
+                    "on-surface": "#131b2e",
+                    "primary-container": "#3e52d5",
+                    "secondary-fixed": "#d5e3fc",
+                    "surface-container-high": "#e2e7ff",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "on-surface-variant": "#454654"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans"],
+                    "body": ["DM Sans"],
+                    "label": ["DM Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(250, 248, 255, 0.8);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background flex h-screen overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="flex flex-col h-full py-6 px-4 bg-slate-50 dark:bg-slate-900 h-screen w-64 border-r-0 font-dm-sans tracking-tight">
+<div class="flex items-center gap-3 mb-10 px-2">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-bold tracking-tighter text-indigo-700 dark:text-indigo-300">StepUp</span>
+<span class="text-[10px] uppercase tracking-widest text-slate-400">Architectural Workspace</span>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active Tab: Workspace Home (Implied context) -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-indigo-700 dark:text-indigo-300 font-semibold bg-indigo-50 dark:bg-indigo-900/20 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm">Workspace</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="text-sm">Mail</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="text-sm">Chat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-sm">Finance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings_applications</span>
+<span class="text-sm">Ops</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 border-t border-slate-100 pt-6">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-sm">Help</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- TopNavBar Component -->
+<header class="flex justify-between items-center px-8 w-full w-full h-16 sticky top-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800/50 transition-all duration-300">
+<div class="flex items-center gap-6 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search workspace, files, or actions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-indigo-600 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:text-indigo-600 transition-colors">
+<span class="material-symbols-outlined">apps</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-100 mx-2"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right">
+<p class="text-xs font-bold text-on-background leading-none">Alex Sterling</p>
+<p class="text-[10px] text-on-surface-variant mt-1">Admin Access</p>
+</div>
+<img alt="User Profile" class="w-9 h-9 rounded-full object-cover border border-outline-variant/20" data-alt="portrait of a professional man in a dark suit with a neutral confident expression in a bright modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEmmkdaYaCeKnoNpRMTUT7opwYtAQCbi9mATdQeo9fK155Hw8WA0qaUwQkssChGjDpbljyZ3ucwqKeUj0LskM-3QpZfXVIgna7fwoFp_hAsPZAh8VhfMR0npl8LRpsRoBdnELWfdXPHmF-5VLl-12y1M9TnmzTthrXldaYdEp4rBHDXrUaGauiW12JZUNrvCAiYop_DQKugDs8BxLRWpdW0dOQxBPAxgC5PZuDZ388OoPYEgufqTQZKG-xCIQLJH7SywLa4xIeAmdM"/>
+</div>
+</div>
+</header>
+<!-- Canvas Area -->
+<div class="flex-1 overflow-y-auto p-8 space-y-10">
+<!-- Welcome & Quick Actions -->
+<section class="flex flex-col md:flex-row justify-between items-end gap-6">
+<div>
+<h1 class="text-3xl font-bold tracking-tight text-on-background">Morning, Alex.</h1>
+<p class="text-on-surface-variant mt-1">Here is what's happening across your architectural ledger today.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 rounded-lg bg-surface-container-high text-on-surface font-medium text-sm flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+                        New Entry
+                    </button>
+<button class="px-5 py-2.5 rounded-lg bg-gradient-to-br from-primary to-primary-container text-white font-medium text-sm flex items-center gap-2 shadow-lg shadow-primary/10 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+                        Create Report
+                    </button>
+</div>
+</section>
+<!-- Metrics Layer (Asymmetric Grid) -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="md:col-span-1 bg-surface-container-lowest p-6 rounded-xl space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Total Revenue</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<p class="text-2xl font-bold text-on-background">$284,592.00</p>
+<div class="flex items-center gap-2 text-[11px] text-green-600 font-bold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                        +12.4% vs last month
+                    </div>
+</div>
+<div class="md:col-span-1 bg-surface-container-lowest p-6 rounded-xl space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Pending Approvals</span>
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<p class="text-2xl font-bold text-on-background">14</p>
+<div class="flex items-center gap-2 text-[11px] text-tertiary font-bold">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+                        4 urgent requests
+                    </div>
+</div>
+<div class="md:col-span-2 bg-surface-container-low p-6 rounded-xl flex items-center gap-6 overflow-hidden relative group">
+<div class="z-10 flex-1">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-secondary-container">System Health</span>
+<p class="text-lg font-semibold text-on-background mt-2">All instances operational</p>
+<p class="text-xs text-on-surface-variant mt-1">Next maintenance scheduled in 4 days.</p>
+</div>
+<div class="z-10 flex gap-1 items-end h-12">
+<div class="w-1.5 h-6 bg-primary/20 rounded-full"></div>
+<div class="w-1.5 h-8 bg-primary/30 rounded-full"></div>
+<div class="w-1.5 h-10 bg-primary/40 rounded-full"></div>
+<div class="w-1.5 h-12 bg-primary rounded-full"></div>
+<div class="w-1.5 h-7 bg-primary/40 rounded-full"></div>
+<div class="w-1.5 h-9 bg-primary/50 rounded-full"></div>
+</div>
+<!-- Subtle background decoration -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-all duration-500"></div>
+</div>
+</section>
+<!-- App Launcher (High Fidelity Cards) -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold tracking-tight text-on-background">App Launcher</h2>
+<button class="text-primary text-xs font-semibold hover:underline">Customize Grid</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Mail Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-transparent hover:border-primary/10 transition-all duration-300 group cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-indigo-50 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">mail</span>
+</div>
+<h3 class="font-bold text-on-background">Mail</h3>
+<p class="text-xs text-on-surface-variant mt-1">3 unread from Architecture Group</p>
+<div class="mt-6 flex justify-end">
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Chat Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-transparent hover:border-primary/10 transition-all duration-300 group cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">forum</span>
+</div>
+<h3 class="font-bold text-on-background">Chat</h3>
+<p class="text-xs text-on-surface-variant mt-1">24 active threads today</p>
+<div class="mt-6 flex justify-end">
+<span class="material-symbols-outlined text-slate-300 group-hover:text-blue-600 transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Finance Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-transparent hover:border-primary/10 transition-all duration-300 group cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600 mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">account_balance_wallet</span>
+</div>
+<h3 class="font-bold text-on-background">Finance</h3>
+<p class="text-xs text-on-surface-variant mt-1">Ledger reconciled 2h ago</p>
+<div class="mt-6 flex justify-end">
+<span class="material-symbols-outlined text-slate-300 group-hover:text-amber-600 transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Ops Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-transparent hover:border-primary/10 transition-all duration-300 group cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">settings_input_component</span>
+</div>
+<h3 class="font-bold text-on-background">Ops</h3>
+<p class="text-xs text-on-surface-variant mt-1">8 active deployment pipelines</p>
+<div class="mt-6 flex justify-end">
+<span class="material-symbols-outlined text-slate-300 group-hover:text-emerald-600 transition-colors">arrow_forward</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Layout: Activity Feed & Pinned Apps -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Activity Feed -->
+<div class="lg:col-span-2 space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold tracking-tight text-on-background">Cross-App Activity</h2>
+<button class="text-on-surface-variant text-xs hover:text-primary transition-colors">View All History</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden">
+<div class="divide-y divide-slate-50">
+<!-- Activity Item 1 -->
+<div class="p-4 flex items-start gap-4 hover:bg-surface-container-low transition-colors group">
+<div class="w-8 h-8 rounded bg-indigo-50 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-sm">mail</span>
+</div>
+<div class="flex-1">
+<p class="text-sm text-on-background">
+<span class="font-semibold">Sarah Jenkins</span> sent a contract via Mail
+                                    </p>
+<p class="text-[11px] text-on-surface-variant mt-0.5">Project: Hudson Yards Redevelopment • 12m ago</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary opacity-0 group-hover:opacity-100 transition-all">chevron_right</span>
+</div>
+<!-- Activity Item 2 -->
+<div class="p-4 flex items-start gap-4 hover:bg-surface-container-low transition-colors group">
+<div class="w-8 h-8 rounded bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-sm">payments</span>
+</div>
+<div class="flex-1">
+<p class="text-sm text-on-background">
+                                        New invoice <span class="font-semibold">#INV-9902</span> generated in Finance
+                                    </p>
+<p class="text-[11px] text-on-surface-variant mt-0.5">Amount: $12,400.00 • 1h ago</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary opacity-0 group-hover:opacity-100 transition-all">chevron_right</span>
+</div>
+<!-- Activity Item 3 -->
+<div class="p-4 flex items-start gap-4 hover:bg-surface-container-low transition-colors group">
+<div class="w-8 h-8 rounded bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-sm">terminal</span>
+</div>
+<div class="flex-1">
+<p class="text-sm text-on-background">
+                                        Automation <span class="font-semibold">Weekly Ledger Sync</span> completed in Ops
+                                    </p>
+<p class="text-[11px] text-on-surface-variant mt-0.5">Success Rate: 100% • 3h ago</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary opacity-0 group-hover:opacity-100 transition-all">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pinned & Recently Used -->
+<div class="space-y-6">
+<h2 class="text-lg font-bold tracking-tight text-on-background">Pinned</h2>
+<div class="bg-surface-container-high rounded-xl p-6 space-y-4">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-lowest shadow-sm cursor-pointer hover:translate-x-1 transition-transform">
+<div class="w-10 h-10 rounded-lg overflow-hidden shrink-0">
+<img alt="Project Thumbnail" class="w-full h-full object-cover" data-alt="abstract architectural sketch of a modern minimalist building with sharp lines and glass facade" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqbXDo4Uks9JX0lh_bfFpCtFwa2G-aJl63IjTZlFTIjmorqFjwbAMk_ceR-qX-e1rj5Ivl9EvIBZslNipIjP07RGsgKnA1aXeUSnEXJbLGINfj3rsyUipjhLHttZ6COdEVvFup7-KLNfVRn9HWHdM_Vn-RtMgWCCpAWAyRnZsS_OP1eWSAVsTosjbS8JBdQKpPkehQXTBmjEyfWYn7pFdS23N6BwqrJafxBg7MZJJnGvlUJ5z8jyJdoIMOYm879I-iwFcBZMl1C4UC"/>
+</div>
+<div>
+<p class="text-xs font-bold text-on-background leading-tight">Q4 Budget Sheet</p>
+<p class="text-[10px] text-on-surface-variant">Finance Ledger</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-lowest shadow-sm cursor-pointer hover:translate-x-1 transition-transform">
+<div class="w-10 h-10 rounded-lg overflow-hidden shrink-0">
+<img alt="Project Thumbnail" class="w-full h-full object-cover" data-alt="closeup of high-end office furniture architectural detail with wood and metal textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbxR_lVeZ8PffhTkKCEqS6NP75FLJKCOR3MIyKHFtt6dEk7MCga-EduftaiuCO8U_Ot03HHG7znKaqQzRs5gU3Uqf9Bd0yiOjhcFDIXHTRFkVbL8JyP2nZNbIZvQpaqVR7u8H0JJEXaRVUiWuAon7S3nJ-8mLztditTXYYK8RzXTTqgSbaj7hIJ6vVeNRqnLdAbMrvvO-feNJ183OJn8qWzJFsIfb0aT8sVdSJALHl0fEh-6alGEeR5F-OT5oBCpdE5Yrf_swmdrrd"/>
+</div>
+<div>
+<p class="text-xs font-bold text-on-background leading-tight">Vendor Onboarding</p>
+<p class="text-[10px] text-on-surface-variant">Operations</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-lowest shadow-sm cursor-pointer hover:translate-x-1 transition-transform">
+<div class="w-10 h-10 rounded-lg overflow-hidden shrink-0">
+<img alt="Project Thumbnail" class="w-full h-full object-cover" data-alt="modern minimalist conference room with large windows and neutral color palette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC878EIc0SCZqMgZBqEFE0ol_FmHj9e0x8zEX6-XNMb-HKG72mo6uQTGsUZO1W_acpaBCZhwZGqKeE-9D2d9-7CCUI_Q5rBjUw7Iaasq1nLorI0HNFqEiFZ1rpes8cDhwDYfQWJ-aLmr9z8Utve-SUOuKRpTBc52J3GnkV9E37o19UwSkTHLA6qnWuEJ_aGN0cCPBw8H7pinChW-sBgwBwnFKLQJeR-N4cSyLhgOL8gVxTZt9RuiPYalKbHiPdo3aC7BrwcKwp78cCC"/>
+</div>
+<div>
+<p class="text-xs font-bold text-on-background leading-tight">Team Guidelines</p>
+<p class="text-[10px] text-on-surface-variant">Chat Library</p>
+</div>
+</div>
+<button class="w-full py-3 rounded-lg border-2 border-dashed border-outline-variant/30 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant hover:bg-white/50 transition-colors">
+                            + Pin New Item
+                        </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Button (Supressed as per logic for Home/Dashboard) -->
+<!-- Not rendering FAB on detail/transaction screens, but Home is appropriate for high-level "New Action" -->
+<div class="fixed bottom-8 right-8 z-40 hidden md:block">
+<button class="w-14 h-14 rounded-full bg-primary text-white shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl">magic_button</span>
+</button>
+</div>
+</body></html>

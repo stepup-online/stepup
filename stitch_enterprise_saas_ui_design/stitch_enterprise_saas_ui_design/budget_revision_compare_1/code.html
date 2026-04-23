@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Budget Revision &amp; Version Compare - StepUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#384dd0",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "on-primary-fixed": "#000d60",
+                        "outline-variant": "#c5c5d7",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-container": "#a9b3ff",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#dfe0ff",
+                        "on-surface": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "tertiary-container": "#892400",
+                        "primary": "#001c9d",
+                        "on-secondary-fixed": "#000d60",
+                        "surface-container-low": "#f3f4f5",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "surface": "#f8f9fa",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#5467ea",
+                        "primary-container": "#2036bd",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "background": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "surface-bright": "#f8f9fa",
+                        "outline": "#757686",
+                        "tertiary": "#621700",
+                        "surface-dim": "#d9dadb",
+                        "inverse-primary": "#bcc3ff",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "on-background": "#191c1d",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#ff9f83",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#3b4fd3",
+                        "primary-fixed": "#dfe0ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#454654"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-slate-100 dark:bg-slate-900 flex flex-col h-full py-6 px-4 border-r border-slate-200/20 dark:border-slate-800/20 z-50">
+<div class="mb-10 px-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 signature-gradient rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" data-icon="architecture">architecture</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-slate-900 dark:text-white uppercase leading-none">StepUp</h1>
+<p class="text-[10px] font-bold uppercase tracking-[0.05em] text-slate-500">Architectural Ledger</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="menu_book">menu_book</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold">Books</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="receipt_long">receipt_long</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold">GST</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="description">description</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold">Invoicing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="analytics">analytics</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 shadow-sm rounded-lg active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold">Budgets</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-900 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="help">help</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-900 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="logout">logout</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-40 bg-slate-50/70 dark:bg-slate-950/70 backdrop-blur-xl flex justify-between items-center px-8 h-16 w-full ml-64 transition-opacity">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50">Budget Comparison</span>
+<div class="h-4 w-[1px] bg-outline-variant/30 mx-2"></div>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded-full">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Project:</span>
+<span class="text-xs font-semibold text-primary">Skyline Residency Phase II</span>
+</div>
+</div>
+<div class="flex items-center gap-6 pr-64">
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-slate-200/50 transition-colors text-slate-500">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-200/50 transition-colors text-slate-500">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<img alt="User Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-white" data-alt="Professional headshot of a business executive in a well-lit modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0CgZiKvPmky_4wOAWnmkpKvXvJtRriMd4aF_CVbjwKHJR8136sOcumc0LEV_UDAmVfhPhsXm3wCCM_T7gGErxvkHnkh9LwQY517PDbgWa9TNObyYvZfBfVwbW1IbqZw0-SdO3GWnV0FGg5RTmSrk_o23Erf5TptNm56ryqAb8acNrZpXzT_G73_x_nY3pX6C9oL8_WYaNzeLGLRvJPTNJkd7TdsbtuCsBlgwzojQgOZBQHn71oeKVFogFKxT8ozyp9LaiAALv7RI"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-16 min-h-screen bg-surface">
+<div class="p-10 max-w-[1600px] mx-auto">
+<!-- Comparison Header Card -->
+<div class="grid grid-cols-12 gap-6 mb-8">
+<div class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-secondary-fixed text-on-secondary-fixed px-3 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase">Active Comparison</span>
+</div>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface mb-1">Draft v2 <span class="text-outline mx-2 font-normal">vs</span> Approved FY25</h2>
+<p class="text-on-surface-variant text-sm font-medium">Last updated Oct 24, 2024 by Marcus Aurelius</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 bg-surface-container-highest text-primary font-bold text-xs uppercase tracking-widest rounded-md hover:bg-slate-200 transition-colors">
+                                Change Versions
+                            </button>
+<button class="px-6 py-2.5 signature-gradient text-white font-bold text-xs uppercase tracking-widest rounded-md shadow-lg shadow-primary/20 active:opacity-80 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                                Export Delta
+                            </button>
+</div>
+</div>
+</div>
+<!-- Variance Quick Stats Bento -->
+<div class="col-span-12 lg:col-span-4 grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-error">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Net Variance</p>
+<p class="text-2xl font-bold text-on-surface">+$142,500</p>
+<div class="flex items-center gap-1 text-error text-xs font-bold mt-2">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                            8.4% Over Budget
+                        </div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-secondary">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Risk Exposure</p>
+<p class="text-2xl font-bold text-on-surface">Moderate</p>
+<div class="flex items-center gap-1 text-secondary text-xs font-bold mt-2">
+<span class="material-symbols-outlined text-sm" data-icon="security">security</span>
+                            3 Alerts Flagged
+                        </div>
+</div>
+</div>
+</div>
+<!-- Detailed Comparison Table Area -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Main Comparison Table (Asymmetric Layout) -->
+<div class="col-span-12 xl:col-span-9">
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden">
+<!-- Table Toolbar -->
+<div class="px-8 py-6 bg-surface-container-high/40 flex justify-between items-center border-b border-outline-variant/10">
+<div class="flex gap-8">
+<button class="text-[10px] font-black uppercase tracking-[0.1em] text-primary border-b-2 border-primary pb-1">Operational</button>
+<button class="text-[10px] font-black uppercase tracking-[0.1em] text-on-surface-variant hover:text-primary transition-colors pb-1">Capital Expenditure</button>
+<button class="text-[10px] font-black uppercase tracking-[0.1em] text-on-surface-variant hover:text-primary transition-colors pb-1">Payroll &amp; R&amp;D</button>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border-none rounded-full text-xs w-48 focus:ring-1 focus:ring-primary" placeholder="Filter line items..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Side-by-Side Delta Table -->
+<div class="p-0">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant">
+<th class="py-5 px-8 w-1/3">Line Item Description</th>
+<th class="py-5 px-4 text-right">Approved FY25</th>
+<th class="py-5 px-4 text-right">Draft v2</th>
+<th class="py-5 px-8 text-right bg-surface-container">Variance (Δ)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-6 px-8">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Structural Steel Procurement</span>
+<span class="text-[10px] font-medium text-on-surface-variant uppercase tracking-wider">Acct: #4050-B2</span>
+</div>
+</td>
+<td class="py-6 px-4 text-right font-medium text-on-surface">$1,250,000</td>
+<td class="py-6 px-4 text-right font-medium text-on-surface">$1,380,000</td>
+<td class="py-6 px-8 text-right bg-surface-container/30">
+<div class="flex flex-col items-end">
+<span class="text-sm font-black text-error">+$130,000</span>
+<span class="text-[10px] font-bold text-error/70 uppercase tracking-tighter">↑ 10.4%</span>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-6 px-8">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Architectural Consultation</span>
+<span class="text-[10px] font-medium text-on-surface-variant uppercase tracking-wider">Acct: #5100-A1</span>
+</div>
+</td>
+<td class="py-6 px-4 text-right font-medium text-on-surface">$420,000</td>
+<td class="py-6 px-4 text-right font-medium text-on-surface">$395,000</td>
+<td class="py-6 px-8 text-right bg-surface-container/30">
+<div class="flex flex-col items-end">
+<span class="text-sm font-black text-secondary">-$25,000</span>
+<span class="text-[10px] font-bold text-secondary/70 uppercase tracking-tighter">↓ 6.0%</span>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-6 px-8">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-on-surface">Permit &amp; Regulatory Fees</span>
+<span class="material-symbols-outlined text-sm text-tertiary" data-icon="comment" style="font-variation-settings: 'FILL' 1;">comment</span>
+</div>
+<span class="text-[10px] font-medium text-on-surface-variant uppercase tracking-wider">Acct: #6000-Z</span>
+</div>
+</td>
+<td class="py-6 px-4 text-right font-medium text-on-surface">$85,000</td>
+<td class="py-6 px-4 text-right font-medium text-on-surface">$122,500</td>
+<td class="py-6 px-8 text-right bg-surface-container/30">
+<div class="flex flex-col items-end">
+<span class="text-sm font-black text-error">+$37,500</span>
+<span class="text-[10px] font-bold text-error/70 uppercase tracking-tighter">↑ 44.1%</span>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-6 px-8">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Site Excavation &amp; Clearing</span>
+<span class="text-[10px] font-medium text-on-surface-variant uppercase tracking-wider">Acct: #4010-C</span>
+</div>
+</td>
+<td class="py-6 px-4 text-right font-medium text-on-surface">$310,000</td>
+<td class="py-6 px-4 text-right font-medium text-on-surface">$310,000</td>
+<td class="py-6 px-8 text-right bg-surface-container/30">
+<div class="flex flex-col items-end">
+<span class="text-sm font-black text-on-surface-variant">—</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">0.0%</span>
+</div>
+</td>
+</tr>
+</tbody>
+<tfoot>
+<tr class="bg-surface-container-highest/30">
+<td class="py-8 px-8 text-sm font-black uppercase tracking-widest text-on-surface">Total Comparative Value</td>
+<td class="py-8 px-4 text-right text-lg font-bold text-on-surface-variant">$2,065,000</td>
+<td class="py-8 px-4 text-right text-lg font-bold text-on-surface">$2,207,500</td>
+<td class="py-8 px-8 text-right bg-surface-container">
+<div class="flex flex-col items-end">
+<span class="text-xl font-black text-error">+$142,500</span>
+<span class="text-xs font-bold text-error/70 uppercase tracking-widest">+6.9% Net Δ</span>
+</div>
+</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Commentary Panel (Floating Style) -->
+<div class="col-span-12 xl:col-span-3">
+<div class="bg-surface-container-low/50 p-1 rounded-xl sticky top-24">
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-[10px] font-black uppercase tracking-[0.2em] text-on-surface">Revision Notes</h3>
+<button class="text-primary hover:bg-primary/5 p-1 rounded-md transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="add_comment">add_comment</span>
+</button>
+</div>
+<!-- Timeline of comments -->
+<div class="space-y-6">
+<div class="relative pl-6 border-l-2 border-outline-variant/30">
+<div class="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-primary"></div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] font-bold text-primary uppercase">Sarah Chen • CFO</span>
+<span class="text-[10px] text-on-surface-variant">2h ago</span>
+</div>
+<p class="text-xs leading-relaxed text-on-surface">Structural steel delta is driven by the Q3 price index increase. We need to secure the supply line by next Tuesday to lock in the v2 rates.</p>
+</div>
+<div class="relative pl-6 border-l-2 border-outline-variant/30">
+<div class="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-outline"></div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] font-bold text-on-surface uppercase">James Miller • PM</span>
+<span class="text-[10px] text-on-surface-variant">5h ago</span>
+</div>
+<p class="text-xs leading-relaxed text-on-surface">Increased permit costs reflect the new environmental surcharge for Phase II wetlands protection.</p>
+</div>
+<div class="relative pl-6 border-l-2 border-outline-variant/30">
+<div class="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-outline"></div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] font-bold text-on-surface uppercase">System Audit</span>
+<span class="text-[10px] text-on-surface-variant">1d ago</span>
+</div>
+<p class="text-xs leading-relaxed italic text-on-surface-variant">Version Draft v2 created from Approved FY25 snapshot.</p>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/10">
+<label class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant block mb-3">Quick Note</label>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-container border-none text-xs rounded-md py-2 px-3 focus:ring-1 focus:ring-primary" placeholder="Add a thought..." type="text"/>
+<button class="bg-primary text-white p-2 rounded-md hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Mini Context Card -->
+<div class="mt-4 p-6 bg-tertiary-fixed text-on-tertiary-fixed rounded-lg">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="text-xs font-bold uppercase tracking-widest">Variance Alert</span>
+</div>
+<p class="text-[11px] leading-tight font-medium opacity-90">Permit &amp; Regulatory line item exceeds the variance threshold by 34.1%. Board approval required for revisions &gt; 15%.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Visualization Section -->
+<div class="mt-12">
+<h3 class="text-xl font-bold tracking-tight mb-6">Variance Distribution by Category</h3>
+<div class="grid grid-cols-12 gap-6">
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest p-8 rounded-xl min-h-[300px] flex flex-col justify-center items-center">
+<div class="relative w-48 h-48 mb-6">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="100, 100" stroke-width="3"></path>
+<path class="text-error" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="65, 100" stroke-linecap="round" stroke-width="3"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="25, 100" stroke-dashoffset="-65" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-black text-on-surface">6.9%</span>
+<span class="text-[8px] font-black uppercase tracking-[0.2em] text-on-surface-variant">Net Delta</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-x-8 gap-y-2">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Increase</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Decrease</span>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-8 rounded-xl">
+<div class="space-y-8">
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs font-bold text-on-surface">Procurement &amp; Materials</span>
+<span class="text-xs font-black text-error">+$130k</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error w-3/4 rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs font-bold text-on-surface">Consultancy &amp; Design</span>
+<span class="text-xs font-black text-secondary">-$25k</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-1/4 rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs font-bold text-on-surface">Compliance &amp; Regulatory</span>
+<span class="text-xs font-black text-error">+$37k</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error w-2/5 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Only for main screens) -->
+<button class="fixed bottom-8 right-8 signature-gradient text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-2xl" data-icon="edit_square">edit_square</span>
+</button>
+</body></html>

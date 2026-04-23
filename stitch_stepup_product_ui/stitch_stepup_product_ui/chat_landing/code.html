@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp | Real-time Architecture</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-primary-container": "#d7daff",
+                "outline": "#757686",
+                "surface-container": "#eaedff",
+                "primary-fixed": "#dfe0ff",
+                "on-error-container": "#93000a",
+                "on-primary-fixed-variant": "#1d34ba",
+                "surface-container-high": "#e2e7ff",
+                "surface-dim": "#d2d9f4",
+                "on-tertiary": "#ffffff",
+                "on-surface-variant": "#454654",
+                "on-secondary-fixed-variant": "#3a485b",
+                "inverse-primary": "#bbc3ff",
+                "secondary-fixed": "#d5e3fc",
+                "on-secondary": "#ffffff",
+                "surface-container-low": "#f2f3ff",
+                "surface-bright": "#faf8ff",
+                "secondary-fixed-dim": "#b9c7df",
+                "inverse-on-surface": "#eef0ff",
+                "on-primary-fixed": "#000d60",
+                "tertiary-fixed-dim": "#ffb694",
+                "on-tertiary-fixed-variant": "#7a2f00",
+                "surface": "#faf8ff",
+                "on-background": "#131b2e",
+                "outline-variant": "#c5c5d7",
+                "error-container": "#ffdad6",
+                "on-secondary-fixed": "#0d1c2e",
+                "on-primary": "#ffffff",
+                "primary-fixed-dim": "#bbc3ff",
+                "tertiary-fixed": "#ffdbcc",
+                "tertiary-container": "#a44200",
+                "primary-container": "#3e52d5",
+                "surface-tint": "#3b4fd2",
+                "background": "#faf8ff",
+                "secondary": "#515f74",
+                "error": "#ba1a1a",
+                "surface-container-lowest": "#ffffff",
+                "surface-variant": "#dae2fd",
+                "surface-container-highest": "#dae2fd",
+                "primary": "#2036bd",
+                "on-error": "#ffffff",
+                "on-tertiary-fixed": "#351000",
+                "on-tertiary-container": "#ffd3bf",
+                "inverse-surface": "#283044",
+                "secondary-container": "#d5e3fc",
+                "tertiary": "#7e3100",
+                "on-secondary-container": "#57657a",
+                "on-surface": "#131b2e"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Dm Sans"],
+                "body": ["Dm Sans"],
+                "label": ["Dm Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl dark:bg-slate-950/80">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-100">StepUp</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-['DM_SANS'] text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors" href="#">Product</a>
+<a class="font-['DM_SANS'] text-sm font-medium tracking-tight text-indigo-700 dark:text-indigo-400 font-semibold border-b-2 border-indigo-600" href="#">Solutions</a>
+<a class="font-['DM_SANS'] text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors" href="#">Resources</a>
+<a class="font-['DM_SANS'] text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors" href="#">Pricing</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors">Sign In</button>
+<button class="signature-gradient text-white px-5 py-2.5 rounded-md text-sm font-semibold shadow-sm hover:opacity-90 active:scale-95 transition-all">Get Started</button>
+</div>
+</div>
+</nav>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative px-8 py-20 max-w-screen-2xl mx-auto overflow-hidden">
+<div class="flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-1/2 relative z-10">
+<span class="inline-block bg-surface-container text-primary font-bold text-[0.6875rem] uppercase tracking-widest px-3 py-1 rounded-full mb-6">Messaging Infrastructure</span>
+<h1 class="text-6xl font-bold tracking-tighter text-on-background mb-6 leading-[1.1]">
+                        Real-time <br/><span class="text-primary">Architecture</span>
+</h1>
+<p class="text-lg text-on-surface-variant mb-10 max-w-lg leading-relaxed">
+                        StepUp transforms enterprise communication into a high-performance ledger. Every message is a structural unit of work, built on a foundation of low-latency precision and absolute security.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="signature-gradient text-white px-8 py-4 rounded-lg font-bold flex items-center gap-2 group transition-all">
+                            Open Workspace
+                            <span class="material-symbols-outlined text-xl transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="bg-surface-container-high text-on-surface px-8 py-4 rounded-lg font-bold hover:bg-surface-container-highest transition-colors">
+                            Technical Docs
+                        </button>
+</div>
+</div>
+<!-- Abstract Data Flow Visual -->
+<div class="w-full md:w-1/2 relative min-h-[500px]">
+<div class="absolute inset-0 bg-surface-container-low rounded-[2rem] overflow-hidden">
+<div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 2px 2px, #3e52d5 1px, transparent 0); background-size: 32px 32px;"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full flex items-center justify-center">
+<div class="relative w-72 h-72">
+<!-- Central Node -->
+<div class="absolute inset-0 signature-gradient rounded-full blur-3xl opacity-20"></div>
+<div class="absolute inset-4 bg-white/40 backdrop-blur-2xl rounded-3xl shadow-2xl flex items-center justify-center p-8">
+<div class="w-full h-full rounded-2xl bg-surface-container-lowest shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl text-primary" data-icon="dynamic_feed">dynamic_feed</span>
+</div>
+</div>
+<!-- Floating Data Points -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-white/60 backdrop-blur-xl rounded-2xl shadow-xl flex flex-col p-4 gap-2">
+<div class="h-2 w-12 bg-primary/20 rounded-full"></div>
+<div class="h-2 w-20 bg-primary/40 rounded-full"></div>
+<div class="mt-auto flex justify-between items-center">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="text-[10px] font-bold text-primary">SECURE</span>
+</div>
+</div>
+<div class="absolute -bottom-8 -left-16 w-40 h-24 bg-white/60 backdrop-blur-xl rounded-2xl shadow-xl p-4">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-full bg-surface-container"></div>
+<div class="flex-1 space-y-1">
+<div class="h-1.5 w-12 bg-on-surface-variant/20 rounded-full"></div>
+<div class="h-1.5 w-8 bg-on-surface-variant/10 rounded-full"></div>
+</div>
+</div>
+<div class="flex gap-1">
+<div class="h-1 w-full bg-primary/60 rounded-full"></div>
+<div class="h-1 w-full bg-primary/20 rounded-full"></div>
+<div class="h-1 w-full bg-primary/10 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<img alt="" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-30 grayscale" data-alt="abstract tech visualization with light trails and blue server nodes representing digital architecture and high speed data flow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg55yWb4CUMHxo3ItFnr7dVV8lKprTg5QxWQq_T0PaQVoDd2sM9GGa1e_ChndA-zQg-EzDz1iNILIwalgt68yrEUWzvijgSzBrqpN4xI4DNTjaUEZTQdziFucoS40dog2hRnsmIf0hErqeekEWGAsor00hJ1BYpKR4OIrwRtIm2JSb3egwGstrFA0bAAd8_lsDb8ICw5oiWDQpW2lN57l9W8N9VsKucUZ3XBm-OLtpXx7mcdWO0HL5taJf5MA9UB2b1uHFiHbZTsVc"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Room Types & Security Story Bento -->
+<section class="px-8 py-24 max-w-screen-2xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Room Types Explanation -->
+<div class="md:col-span-8 bg-surface-container-low rounded-3xl p-10 flex flex-col justify-between overflow-hidden relative">
+<div class="relative z-10">
+<span class="text-primary font-bold text-[0.6875rem] uppercase tracking-widest mb-4 block">Workspace Taxonomy</span>
+<h2 class="text-3xl font-bold tracking-tight mb-6">Engineered Conversation Rooms</h2>
+<p class="text-on-surface-variant max-w-md mb-12">StepUp categorizes communication into specialized environments designed for architectural precision.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+<div class="group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-lowest flex items-center justify-center mb-4 shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</div>
+<h3 class="font-bold mb-2">Core Channels</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Permanent architectural hubs for long-term project planning and vertical alignment.</p>
+</div>
+<div class="group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-lowest flex items-center justify-center mb-4 shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<h3 class="font-bold mb-2">Sprint Cells</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Ephemeral rooms that auto-archive upon objective completion. High-intensity focus.</p>
+</div>
+</div>
+</div>
+<div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-surface-container to-transparent hidden lg:block">
+<img alt="" class="w-full h-full object-cover opacity-10 mix-blend-multiply" data-alt="minimalist architectural model showing interconnected glass cubes and nodes representing organized digital workspaces" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCifcgCBKZgTTCk1ihQyKmgTCqUp3UOLdJS_XAHVJ5IR_vU1q8o7gNj-HgXvMQ4vSEi9R7oVLV82d6RnkX21Eyblcd1yQ7zbspW7KU1yNMDmuv7JTjKGX7HK4oi2QGH3Ql7KB1PRX75TbJ1r8IFo3T-0Mn3atDrZvoCioF7jKpUjad0IU7yN04rVhBcDWfDE2ycXJyNVWB0JjTYu7djWqx3Dacy4T9nZgbr2iQ0eo6yVSeq9EA_MlIYJbWITP5k8ZQDlDBLTDGAEt-y"/>
+</div>
+</div>
+<!-- Security Story -->
+<div class="md:col-span-4 signature-gradient rounded-3xl p-10 text-white flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center mb-6">
+<span class="material-symbols-outlined" data-icon="encrypted" style="font-variation-settings: 'FILL' 1;">encrypted</span>
+</div>
+<h2 class="text-2xl font-bold mb-4">Immutable Trust</h2>
+<p class="text-on-primary-container text-sm leading-relaxed opacity-90">
+                            Our proprietary Kinetic Ledger technology ensures every message is cryptographically signed and stored with 100% auditability. No shadow messages, no unlogged changes.
+                        </p>
+</div>
+<div class="mt-12 space-y-4">
+<div class="flex items-center gap-3 text-xs font-bold tracking-widest uppercase text-on-primary-container/60">
+<span class="h-px flex-1 bg-on-primary-container/20"></span>
+                            Security Standards
+                        </div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-white/10 text-[10px] font-bold">SOC2 TYPE II</span>
+<span class="px-3 py-1 rounded-full bg-white/10 text-[10px] font-bold">AES-256</span>
+<span class="px-3 py-1 rounded-full bg-white/10 text-[10px] font-bold">ISO 27001</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Channel Preview / UI Reveal -->
+<section class="px-8 py-24 bg-surface-container-low overflow-hidden">
+<div class="max-w-screen-2xl mx-auto">
+<div class="flex flex-col md:flex-row items-end justify-between mb-16 gap-6">
+<div class="max-w-2xl">
+<span class="text-primary font-bold text-[0.6875rem] uppercase tracking-widest mb-4 block">Visual Interface</span>
+<h2 class="text-4xl font-bold tracking-tight text-on-background leading-tight">
+                            A workspace designed for <br/>deep cognitive flow.
+                        </h2>
+</div>
+<p class="text-on-surface-variant max-w-sm mb-2">
+                        We stripped away the clutter of traditional chat apps to prioritize information scent and structural clarity.
+                    </p>
+</div>
+<div class="relative">
+<!-- UI Mockup -->
+<div class="bg-surface-container-lowest rounded-t-[2.5rem] shadow-2xl border border-outline-variant/10 min-h-[600px] flex overflow-hidden">
+<!-- Sidebar Fragment -->
+<div class="w-72 bg-surface-container-low border-r border-outline-variant/10 p-6 hidden lg:flex flex-col">
+<div class="flex items-center gap-3 mb-10">
+<div class="w-8 h-8 rounded-lg signature-gradient"></div>
+<span class="font-bold tracking-tighter">StepUp Admin</span>
+</div>
+<div class="space-y-6">
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant/60 uppercase tracking-widest mb-4">Channels</p>
+<div class="space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 bg-white rounded-lg shadow-sm text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-lg" data-icon="tag">tag</span>
+                                            system-architecture
+                                        </div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-lg" data-icon="tag">tag</span>
+                                            security-audit
+                                        </div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-lg" data-icon="tag">tag</span>
+                                            deployment-ledger
+                                        </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Chat Fragment -->
+<div class="flex-1 flex flex-col p-8 md:p-12">
+<div class="flex items-center justify-between mb-12">
+<div class="flex items-center gap-4">
+<h3 class="text-xl font-bold"># system-architecture</h3>
+<span class="bg-surface-container px-2 py-0.5 rounded text-[10px] font-bold text-primary">CORE</span>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</div>
+</div>
+<div class="space-y-10 flex-1">
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-200"></div>
+<div class="space-y-2 max-w-xl">
+<div class="flex items-center gap-2">
+<span class="font-bold text-sm">Marcus Chen</span>
+<span class="text-[10px] text-on-surface-variant/60">10:24 AM</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                                            The proposed data flow for the new ledger service needs to maintain sub-10ms latency. Have we checked the regional sharding configuration?
+                                        </p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-indigo-100"></div>
+<div class="space-y-2 max-w-xl">
+<div class="flex items-center gap-2">
+<span class="font-bold text-sm">Sarah Miller</span>
+<span class="text-[10px] text-on-surface-variant/60">10:26 AM</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                                            Reviewing the specs now. The <span class="text-primary font-medium">@infra-team</span> has confirmed the edge nodes are optimized for the Asia-Pacific route.
+                                        </p>
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center gap-4 border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+<div class="flex-1">
+<p class="text-xs font-bold">Latency_Report_Q4.pdf</p>
+<p class="text-[10px] text-on-surface-variant/60">2.4 MB • Signature Verified</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="download">download</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12">
+<div class="bg-surface-container-low p-4 rounded-2xl flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="add_circle">add_circle</span>
+<div class="flex-1 text-on-surface-variant/40 text-sm">Message #system-architecture...</div>
+<span class="material-symbols-outlined text-primary" data-icon="send">send</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="px-8 py-32 text-center max-w-4xl mx-auto">
+<h2 class="text-5xl font-bold tracking-tighter mb-8 leading-[1.1]">The future of enterprise chat is architectural.</h2>
+<p class="text-lg text-on-surface-variant mb-12 leading-relaxed">
+                Experience the clarity of a workspace that scales with your ambition. No noise, just high-fidelity communication.
+            </p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="signature-gradient text-white px-10 py-5 rounded-xl font-bold text-lg shadow-xl hover:scale-105 transition-all">
+                    Launch StepUp Workspace
+                </button>
+<button class="bg-surface-container-low text-on-surface px-10 py-5 rounded-xl font-bold text-lg hover:bg-surface-container-high transition-colors">
+                    Talk to Sales
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-[#faf8ff] dark:bg-slate-950 border-t border-slate-200/20 dark:border-slate-800/20">
+<div class="w-full max-w-7xl mx-auto px-8 py-12 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex flex-col md:flex-row items-center gap-8">
+<span class="font-bold text-slate-900 dark:text-white text-lg">StepUp</span>
+<span class="font-['DM_SANS'] text-xs text-slate-500">© 2024 StepUp Kinetic Ledger. Architectural Precision for Enterprise.</span>
+</div>
+<div class="flex gap-6">
+<a class="font-['DM_SANS'] text-xs text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Privacy Policy</a>
+<a class="font-['DM_SANS'] text-xs text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Terms of Service</a>
+<a class="font-['DM_SANS'] text-xs text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Security</a>
+<a class="font-['DM_SANS'] text-xs text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Status</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp | Room Settings &amp; Moderation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-container": "#ff9f83",
+                        "surface-container": "#edeeef",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#454654",
+                        "on-background": "#191c1d",
+                        "tertiary-container": "#892400",
+                        "on-primary-fixed": "#000d60",
+                        "surface-dim": "#d9dadb",
+                        "background": "#f8f9fa",
+                        "primary-fixed": "#dfe0ff",
+                        "primary": "#001c9d",
+                        "on-primary-container": "#a9b3ff",
+                        "surface-tint": "#3b4fd3",
+                        "inverse-on-surface": "#f0f1f2",
+                        "outline-variant": "#c5c5d7",
+                        "surface": "#f8f9fa",
+                        "primary-container": "#2036bd",
+                        "secondary-container": "#5467ea",
+                        "on-secondary-fixed": "#000d60",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary": "#384dd0",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdbd1",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "outline": "#757686",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#621700",
+                        "secondary-fixed": "#dfe0ff",
+                        "on-surface": "#191c1d",
+                        "inverse-primary": "#bcc3ff",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-high": "#e7e8e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar (Hidden on mobile) -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 dark:bg-slate-950 py-6 px-4 gap-2 z-50">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black text-slate-900 dark:text-slate-50 uppercase tracking-tighter">The Ledger</h1>
+<p class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest text-slate-500">Architectural Workspace</p>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Ledger</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Mail</span>
+</a>
+<a class="flex items-center gap-3 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-400 rounded-lg shadow-sm px-4 py-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Chat</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Finance</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Assets</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Team</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 border-t border-slate-200 dark:border-slate-800 pt-4">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Support</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Account</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 bg-surface min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-slate-50/70 dark:bg-slate-900/70 backdrop-blur-xl docked full-width top-0 sticky z-40 flex justify-between items-center w-full px-6 py-3">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50">StepUp</span>
+<div class="hidden lg:flex gap-6 items-center">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 font-['Public_Sans'] text-sm tracking-tight" href="#">Dashboard</a>
+<a class="text-indigo-700 dark:text-indigo-400 font-semibold border-b-2 border-indigo-700 font-['Public_Sans'] text-sm tracking-tight" href="#">Analytics</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 font-['Public_Sans'] text-sm tracking-tight" href="#">Reports</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors">
+<span class="material-symbols-outlined text-slate-500" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors">
+<span class="material-symbols-outlined text-slate-500" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a community moderator in soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC33ly-hlDvIJyU1xODBwM_pSbyaihmqkSFUnpllT9ZfqDRfQohCpY99g3jIWOEV-2zqkh9ZF2uLroX7xqC0bNxOfuIv1ff2x3Tznb6XBBlzGDZSLkL6BOpTNuIDi6DHfQPx9FSfFnJLFBEKIYxJRUrpizRAGzSERwdC2FDnqsjIe7KFMfmPYP7xdaCnEQC4zKd9MUZ4Ff6GG0deg7AlT5U8bddS8Ai_c-NlZqC7oJI8GMrGd4AY11c3Y7cjhY0XrH4fXhz5moQgoY"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-8 max-w-7xl mx-auto space-y-12">
+<!-- Hero Header Section -->
+<section class="flex flex-col md:flex-row justify-between items-end gap-6">
+<div>
+<span class="text-xs font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-2 block">Management Console</span>
+<h2 class="text-5xl font-extrabold tracking-tighter text-on-surface mb-2">Room Settings &amp; Moderation</h2>
+<p class="text-on-surface-variant max-w-md font-medium">Fine-tune your community architecture and maintain discourse integrity through automated and manual oversight.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2 bg-surface-container-highest text-primary font-bold rounded-md hover:opacity-80 transition-opacity text-sm">Discard Changes</button>
+<button class="px-6 py-2 signature-gradient text-on-primary font-bold rounded-md hover:opacity-90 transition-all text-sm shadow-lg">Save Configuration</button>
+</div>
+</section>
+<!-- Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- LEFT COLUMN: Settings & Roles (7/12) -->
+<div class="lg:col-span-7 space-y-8">
+<!-- General Settings Card -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary" data-icon="tune">tune</span>
+<h3 class="text-xl font-bold tracking-tight">Room General Settings</h3>
+</div>
+<div class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Room Name</label>
+<input class="w-full bg-surface-container-low border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary text-sm font-semibold" type="text" value="Alpha Architecture Hub"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Custom Link</label>
+<div class="flex">
+<span class="bg-surface-container-high px-3 py-3 text-xs font-bold text-on-surface-variant flex items-center rounded-l-md italic">stepup.io/r/</span>
+<input class="w-full bg-surface-container-low border-none rounded-r-md px-4 py-3 focus:ring-2 focus:ring-primary text-sm font-semibold" type="text" value="alpha-arch"/>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Room Description</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary text-sm" rows="3">Primary workspace for senior architects and lead developers to discuss structural integrity and system design for the StepUp ecosystem.</textarea>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase mb-3 block">Privacy Status</label>
+<div class="grid grid-cols-3 gap-4">
+<button class="flex flex-col items-center gap-2 p-4 rounded-xl border-2 border-primary bg-primary-fixed/30 transition-all">
+<span class="material-symbols-outlined text-primary" data-icon="public">public</span>
+<span class="text-xs font-bold">Public</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="lock">lock</span>
+<span class="text-xs font-bold">Private</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="visibility_off">visibility_off</span>
+<span class="text-xs font-bold">Secret</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Member Roles Ledger -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-8 border-b border-surface-container-low flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="admin_panel_settings">admin_panel_settings</span>
+<h3 class="text-xl font-bold tracking-tight">Member Roles &amp; Permissions</h3>
+</div>
+<button class="text-primary text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                                Create Role
+                            </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-8 py-4 text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Role Name</th>
+<th class="px-8 py-4 text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Users</th>
+<th class="px-8 py-4 text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Permissions</th>
+<th class="px-8 py-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="font-bold text-sm">Lead Architect</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant font-medium">3 members</td>
+<td class="px-8 py-5">
+<div class="flex gap-1">
+<span class="px-2 py-0.5 bg-secondary-fixed text-primary text-[10px] font-bold rounded-full uppercase">All Access</span>
+<span class="px-2 py-0.5 bg-secondary-fixed text-primary text-[10px] font-bold rounded-full uppercase">Moderation</span>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-on-surface-variant"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-bold text-sm">Contributor</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant font-medium">24 members</td>
+<td class="px-8 py-5">
+<div class="flex gap-1">
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded-full uppercase">Read/Write</span>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-on-surface-variant"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-slate-400"></div>
+<span class="font-bold text-sm">Guest Viewer</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant font-medium">112 members</td>
+<td class="px-8 py-5">
+<div class="flex gap-1">
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded-full uppercase">Read-Only</span>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-on-surface-variant"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Moderation Queue & Stats (5/12) -->
+<div class="lg:col-span-5 space-y-8">
+<!-- Stats Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-primary">
+<label class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase block mb-1">Avg Turnaround</label>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-extrabold tracking-tighter">12m</span>
+<span class="text-xs text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span> 4%
+                                </span>
+</div>
+<div class="mt-4 h-1 w-full bg-surface-container-low overflow-hidden rounded-full">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-secondary-container">
+<label class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase block mb-1">Activity Spike</label>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-extrabold tracking-tighter">High</span>
+<span class="text-xs text-green-600 font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span> Stable
+                                </span>
+</div>
+<div class="flex items-end gap-1 h-6 mt-4">
+<div class="w-full bg-surface-container-low h-2"></div>
+<div class="w-full bg-surface-container-low h-4"></div>
+<div class="w-full bg-secondary h-6"></div>
+<div class="w-full bg-surface-container-low h-3"></div>
+<div class="w-full bg-surface-container-low h-5"></div>
+</div>
+</div>
+</div>
+<!-- Moderation Queue -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm flex flex-col h-full">
+<div class="p-6 border-b border-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" data-icon="gavel">gavel</span>
+<h3 class="text-lg font-bold tracking-tight">Moderation Queue</h3>
+</div>
+<span class="px-2 py-1 bg-error-container text-on-error-container text-[10px] font-black rounded-full uppercase">4 Pending</span>
+</div>
+<div class="p-6 space-y-6">
+<!-- Flagged Item 1 -->
+<div class="bg-surface p-4 rounded-lg space-y-3">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="avatar of a flagged user with a concerned expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcGvaVntgo40HXhdy6fpkcOesiBs3NGTDgCeIUfDJJQuMpBQX3N5S2UstZbP_TmRV_TefVzahJ55D-1uu1GqC2aDq1WCaMWeti_6oqHh3J3HNFYRKU1zeJy1Sj4f-_1b5bfS4TiDm9Mh4PrRltWLQ166fcH5T-8UNNlO_JezTErGiTW3ULuOBfulWZ33qTlgs-pFj4B2ZQP24rW6fND5knLteK82TF5lXzwSe3eDbGBw__UFXT_0TWtZa2vB3e5agv2RYuflT9t_0"/>
+</div>
+<div>
+<p class="text-xs font-bold">@dev_chaos</p>
+<p class="text-[10px] text-on-surface-variant font-medium uppercase tracking-tight">Reported by: @system_bot • 2m ago</p>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-error-container text-error text-[10px] font-bold rounded uppercase">Spam</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded italic text-sm text-on-surface-variant border-l-2 border-error">
+                                    "Check out this crypto link for free 1000 tokens!! hxxp://scam-link.ru"
+                                </div>
+<div class="flex gap-2 pt-2">
+<button class="flex-1 py-2 bg-surface-container-high text-[10px] font-bold uppercase tracking-widest rounded hover:bg-surface-dim transition-colors">Keep</button>
+<button class="flex-1 py-2 bg-primary text-on-primary text-[10px] font-bold uppercase tracking-widest rounded hover:opacity-90 transition-opacity">Remove</button>
+<button class="flex-1 py-2 bg-error text-on-error text-[10px] font-bold uppercase tracking-widest rounded hover:opacity-90 transition-opacity">Ban User</button>
+</div>
+</div>
+<!-- Flagged Item 2 -->
+<div class="bg-surface p-4 rounded-lg space-y-3">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="avatar of a user being reported for verbal aggression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB14VupSw0U_QeIpiAp3xxdJNdUVJDM01vdWG3P3qsjeVHSCArJLPXSM_rzhDncnlf9L-X0ifqtUDFpBVCwdtoA46cvU003KdYtLFJOdOA-E_htkK8wD9dlgNaI7MdAKV2pn8F92yuf6IL-ny-4qArwXerQxTn3xYRgi7cmWjr2hu8awVkW4ymn2TZjdR5HOpZcVvMq_SHePC1DlVhNkbgRez-qF0worVJOi91EM5n5pHuR_dBfc3URCYrgKxGa_MnDHXr41MuEGyE"/>
+</div>
+<div>
+<p class="text-xs font-bold">@arch_purist</p>
+<p class="text-[10px] text-on-surface-variant font-medium uppercase tracking-tight">Reported by: @user_42 • 15m ago</p>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded uppercase">Harassment</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded italic text-sm text-on-surface-variant border-l-2 border-slate-300">
+                                    "Your structural logic is essentially a kindergarten drawing. Don't bother posting here."
+                                </div>
+<div class="flex gap-2 pt-2">
+<button class="flex-1 py-2 bg-surface-container-high text-[10px] font-bold uppercase tracking-widest rounded hover:bg-surface-dim transition-colors">Keep</button>
+<button class="flex-1 py-2 bg-primary text-on-primary text-[10px] font-bold uppercase tracking-widest rounded hover:opacity-90 transition-opacity">Remove</button>
+<button class="flex-1 py-2 bg-error text-on-error text-[10px] font-bold uppercase tracking-widest rounded hover:opacity-90 transition-opacity">Ban User</button>
+</div>
+</div>
+</div>
+<button class="mt-auto p-4 text-primary text-xs font-bold uppercase tracking-[0.2em] hover:bg-primary/5 transition-colors border-t border-surface-container-low">
+                            View Full Queue
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Only for mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 glass-panel border-t border-surface-container-high flex justify-around items-center py-3 px-6 z-50">
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Ledger</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Mail</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-indigo-700">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Chat</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Finance</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Account</span>
+</button>
+</nav>
+</body></html>

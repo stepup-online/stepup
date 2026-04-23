@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800;900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#bcc3ff",
+                    "on-background": "#191c1d",
+                    "secondary-fixed": "#dfe0ff",
+                    "surface-dim": "#d9dadb",
+                    "primary": "#001c9d",
+                    "inverse-surface": "#2e3132",
+                    "on-tertiary-container": "#ff9f83",
+                    "on-surface": "#191c1d",
+                    "outline-variant": "#c5c5d7",
+                    "surface-variant": "#e1e3e4",
+                    "on-secondary-container": "#fffbff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#dfe0ff",
+                    "surface-container": "#edeeef",
+                    "primary-container": "#2036bd",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#621700",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "secondary-container": "#5467ea",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-secondary-fixed": "#000d60",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-surface-variant": "#454654",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "outline": "#757686",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#3b4fd3",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary-container": "#892400",
+                    "secondary": "#384dd0",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "on-primary-container": "#a9b3ff",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-primary-fixed": "#000d60",
+                    "tertiary-fixed": "#ffdbd1",
+                    "background": "#f8f9fa",
+                    "surface": "#f8f9fa",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-bright": "#f8f9fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface flex overflow-hidden h-screen">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 left-0 sticky flex flex-col h-full py-6 bg-surface-container-low border-none">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 signature-gradient rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-on-surface leading-tight">Architectural Ledger</h1>
+<p class="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">Enterprise Suite</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1 pr-2">
+<!-- Navigation Items Mapping from JSON -->
+<div class="group cursor-pointer flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-all ease-in-out duration-200">
+<span class="material-symbols-outlined mr-3">mail</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Mail</span>
+</div>
+<div class="group cursor-pointer flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-all ease-in-out duration-200">
+<span class="material-symbols-outlined mr-3">forum</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Chat</span>
+</div>
+<div class="group cursor-pointer flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-all ease-in-out duration-200">
+<span class="material-symbols-outlined mr-3">calendar_today</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Calendar</span>
+</div>
+<div class="group cursor-pointer flex items-center bg-surface-container-lowest text-primary rounded-l-lg ml-2 shadow-sm px-4 py-3 transition-all ease-in-out duration-200">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Finance</span>
+</div>
+<div class="group cursor-pointer flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-all ease-in-out duration-200">
+<span class="material-symbols-outlined mr-3">settings_applications</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Operations</span>
+</div>
+<div class="group cursor-pointer flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-all ease-in-out duration-200">
+<span class="material-symbols-outlined mr-3">groups</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">HR</span>
+</div>
+</nav>
+<div class="px-6 mb-6">
+<button class="w-full signature-gradient text-on-primary font-semibold py-3 rounded-md flex items-center justify-center gap-2 shadow-sm active:opacity-80 transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+<span class="text-xs uppercase tracking-widest">New Entry</span>
+</button>
+</div>
+<div class="mt-auto border-t border-outline-variant/15 pt-4">
+<div class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Settings</span>
+</div>
+<div class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined mr-3">help</span>
+<span class="font-label text-xs font-semibold uppercase tracking-widest">Support</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-screen overflow-y-auto">
+<!-- TopNavBar Shell -->
+<header class="w-full top-0 sticky z-50 flex justify-between items-center w-full px-8 py-4 bg-surface/80 backdrop-blur-md">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-on-surface">StepUp Enterprise</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-label text-sm tracking-tight text-on-surface-variant hover:text-on-surface transition-colors" href="#">Modules</a>
+<a class="font-label text-sm tracking-tight text-primary border-b-2 border-primary pb-1" href="#">Reports</a>
+<a class="font-label text-sm tracking-tight text-on-surface-variant hover:text-on-surface transition-colors" href="#">Directory</a>
+</nav>
+</div>
+<div class="flex items-center gap-5">
+<div class="relative flex items-center bg-surface-container-low px-3 py-1.5 rounded-md">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-on-surface placeholder:text-on-surface-variant w-48" placeholder="Search accounts..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">mail</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">chat</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden cursor-pointer active:opacity-80 transition-all ml-2">
+<img class="w-full h-full object-cover" data-alt="professional corporate headshot of a senior executive with confident expression and soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu2tm7l9rbtkos_DgyMAXORx_f7ucMupgm2u4axRFXFTDz1TN9oJahHa31u5tqtNUKffjWXhrdXmQNCk0lc7KxlJZZeA-y7UJsAN0-qstwP6bR_VDyTbvxdww24hpcYZd1WfMQEpGSbDaaryZ-nHebJ9ZBhfe5bUKaLF6zuKBokoS3WuPGgT2X17jzMrDXDeqq-6WmW5J295YiVH2kLfiyAiTakifl97t8siM-mmsrE6OEiARtkJnT1eDOcD5i9Cxf4WceqNNSb78"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Body -->
+<div class="px-8 py-8 space-y-12">
+<!-- Hero Metrics / Bento Grid Header -->
+<section class="grid grid-cols-12 gap-6">
+<!-- Large Featured Metric -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="z-10">
+<span class="font-label text-xs font-semibold uppercase tracking-[0.2em] text-on-surface-variant">Capital Allocation Performance</span>
+<div class="flex items-baseline gap-4 mt-6">
+<h2 class="text-7xl font-extrabold tracking-tighter text-on-surface">$12.8M</h2>
+<span class="text-primary font-bold text-lg">↑ 14.2%</span>
+</div>
+<p class="mt-4 text-on-surface-variant max-w-sm text-sm leading-relaxed">Current quarterly spend reflects a consolidated efficiency increase across all departments compared to Q3 projection.</p>
+</div>
+<div class="absolute right-0 top-0 w-1/2 h-full opacity-10 pointer-events-none transition-transform group-hover:scale-105 duration-700">
+<img class="w-full h-full object-cover" data-alt="abstract architectural blueprint with glowing blue lines on a dark technical background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaWB6NQBhwcIDWBMXyY4BQurR_1gNt9pe4dekxyLIdHw8X5ID4bVcd494JxGcs_19k_dTQvHhkS8YsY-MzeVXsSjDvRYtWisezqExNt1jmL2uMEZ1NCDq7ivg-a7YzahqIfb6K1xxFiYoQmagFGQbUwLgvHtWm43yTfdDjb1CD5klLUcjKvY4JmUSW-DkfkRKzHZyrf_vIqMDvlYFSlZpJDQFcgqhcNNZxRd1JmbSFXezsxh3f2o0qwvdIa_LhcH4fEV-gbOeeBaI"/>
+</div>
+<div class="mt-12 flex gap-4 z-10">
+<div class="bg-surface-container px-4 py-2 rounded-full flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface">Budget Health: Optimal</span>
+</div>
+<div class="bg-surface-container px-4 py-2 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface">Export Ledger</span>
+</div>
+</div>
+</div>
+<!-- Secondary Metric Cards -->
+<div class="col-span-12 lg:col-span-5 grid grid-cols-2 gap-6">
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col justify-between">
+<span class="font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Active Requests</span>
+<p class="text-4xl font-bold mt-4">142</p>
+<div class="mt-8 h-1 w-full bg-outline-variant/30 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+<span class="text-[10px] font-medium text-on-surface-variant mt-2">75% Processing Capacity</span>
+</div>
+<div class="bg-secondary-container p-6 rounded-xl flex flex-col justify-between text-on-secondary-container">
+<span class="font-label text-[10px] font-bold uppercase tracking-widest opacity-80">Pending Audit</span>
+<p class="text-4xl font-bold mt-4">$412K</p>
+<div class="mt-8 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Action Required</span>
+</div>
+</div>
+<div class="col-span-2 bg-surface-container p-6 rounded-xl flex items-center justify-between">
+<div>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Vendors Managed</span>
+<p class="text-3xl font-bold mt-1">2,840</p>
+</div>
+<div class="flex -space-x-3">
+<img class="w-10 h-10 rounded-full border-2 border-surface" data-alt="portrait of a professional woman with a warm smile in an office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVBkKSjR6cL9kglxCl7Lh0hS_Yx8I9fqXIE6bQ40TkploNicfSdffbNwyL2Z1W3VvZhbdlNCEzyDK5EtVPk0sI8QG0rQgqiEb0FuZl1f5rpE0tQf3Lav5JeToWwba38c52DG0CAi3mBziVtj9yAWgKsOqCdF7OtshtsCOUPbMBn0nzF3yzh9gJsvtLtu6cQ0kzZtYjj6NFQIwAzryhu6mijtQD7eevWf6JVWedO1DVjfVLHH1DtvJdjTTNiFu2avwHjjkuvLSC838"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface" data-alt="man with beard in professional office attire smiling softly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiyeKlSCrgffILgJCLuBI-HEJpIqC0gMeO16heQ60w1OD5QM-vXutgzW09KDWCfzYeK4AIDT855HCb469cSl2fQEYou05xAkPc0FvU9t5bSR6qrqWUwd9aqRhnveYDQKZiRqEvMVop0mvNJFjQkDuagax2mupMHU0KH1JQVyCwtO2bHSLcpajCC5GaWkgkKlhqIGpOut22GVziH52GGhqoNl9_tyjXtnIl_f09lbx3SISKf_dNpHp_jeh3OMWC-W5TYpXoyr5yyWU"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface" data-alt="close-up of a young professional man in a white shirt and clean office lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsHLev62LJjZWzVOHu0GLy2GnujYbly6YucRVVs-0OwAQ0LgJLG0iHuQ1z25A2MF8195EZZvZ4_fZP2pLOPuDuTakdMlI1QNhOs_JNJHRqxFoJ-5KuD9fMGd4IFk1M3blT9n_m0na2B6ya2AXaejL-vTOGbNqiS_xWtq1h7EQVCW8XCfkvA0HKHQL1t4WtB6STwHgFdFmIYdzW5-msn5WBfKKiTtVnjFKBZuNbi2D6iN-kWUbY6EkpIKLaKUs46h1qBx9QgHAy2KU"/>
+<div class="w-10 h-10 rounded-full bg-on-surface text-surface text-[10px] font-bold flex items-center justify-center border-2 border-surface">+12</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Departmental Spend & Large Requests -->
+<section class="grid grid-cols-12 gap-8">
+<!-- Spend-to-Budget Chart Column -->
+<div class="col-span-12 xl:col-span-8 space-y-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-xl font-bold tracking-tight">Departmental Budget Allocation</h3>
+<div class="flex gap-2">
+<button class="bg-surface-container-high px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest">Monthly</button>
+<button class="bg-primary text-white px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest">Quarterly</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<!-- Simulated Editorial Table Layout -->
+<div class="grid grid-cols-12 bg-surface-container-low px-6 py-4 border-none">
+<div class="col-span-4 font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Department</div>
+<div class="col-span-4 font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Utilized vs Budget</div>
+<div class="col-span-2 font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Variance</div>
+<div class="col-span-2 text-right font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Status</div>
+</div>
+<div class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<div class="grid grid-cols-12 px-6 py-6 items-center hover:bg-surface transition-colors cursor-pointer">
+<div class="col-span-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded signature-gradient flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">architecture</span>
+</div>
+<span class="font-bold text-sm">Product Development</span>
+</div>
+<div class="col-span-4 pr-12">
+<div class="flex justify-between mb-1">
+<span class="text-[10px] font-bold">$2.4M / $3.0M</span>
+<span class="text-[10px] font-medium text-on-surface-variant">80%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[80%]"></div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="text-sm font-semibold text-error">-$200K</span>
+</div>
+<div class="col-span-2 text-right">
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Healthy</span>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 px-6 py-6 items-center hover:bg-surface transition-colors cursor-pointer">
+<div class="col-span-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">campaign</span>
+</div>
+<span class="font-bold text-sm">Marketing &amp; Growth</span>
+</div>
+<div class="col-span-4 pr-12">
+<div class="flex justify-between mb-1">
+<span class="text-[10px] font-bold">$1.1M / $1.2M</span>
+<span class="text-[10px] font-medium text-on-surface-variant">92%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[92%]"></div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="text-sm font-semibold text-primary">+$10K</span>
+</div>
+<div class="col-span-2 text-right">
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Review</span>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 px-6 py-6 items-center hover:bg-surface transition-colors cursor-pointer">
+<div class="col-span-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">engineering</span>
+</div>
+<span class="font-bold text-sm">Global Operations</span>
+</div>
+<div class="col-span-4 pr-12">
+<div class="flex justify-between mb-1">
+<span class="text-[10px] font-bold">$840K / $1.5M</span>
+<span class="text-[10px] font-medium text-on-surface-variant">56%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[56%]"></div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="text-sm font-semibold text-primary">+$660K</span>
+</div>
+<div class="col-span-2 text-right">
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Under</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Large Requests Sidebar -->
+<div class="col-span-12 xl:col-span-4 space-y-6">
+<h3 class="text-xl font-bold tracking-tight">Recent Large Requests</h3>
+<div class="space-y-4">
+<!-- Request Card 1 -->
+<div class="bg-surface-container-low p-5 rounded-xl border-l-4 border-primary">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="professional portrait of a middle-aged woman in business attire with neutral grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOiRl7ymLaoeLvWBLaN86Ku81LJn51AY0rNxG0MylkaIGtdQS5Sz_LcwRVeyEVFWyLYMEFwqJHckKVpwFn9S77aNZVtSlULLU_OiKtgugmeFLCKv_XXL_An_Kej7D3cdWFywIFQbBtfRjFZScxuP13iB7oKsqyGS042d1RO3kQWtl_L6BWKSZGdKe7-54mdBLoJIhgaYnp0p75NxRjemWU7i0XB6Zws-Z7GuKnWlJamF8WvU1EFwuWzRoAmCivzFShWHP4DDT7fKw"/>
+<div>
+<p class="font-bold text-sm">Azure Cloud Migration</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Sarah Jenkins • Engineering</p>
+</div>
+</div>
+<span class="text-lg font-bold text-on-surface">$124,500</span>
+</div>
+<div class="mt-6 flex justify-between items-center">
+<span class="bg-surface-container-lowest px-3 py-1 rounded text-[10px] font-bold text-on-surface-variant">PENDING EXEC APPROVAL</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-error-container text-error transition-all active:scale-90">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-primary text-white transition-all active:scale-90">
+<span class="material-symbols-outlined text-lg">check</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Request Card 2 -->
+<div class="bg-surface-container-low p-5 rounded-xl">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="young male professional with glasses smiling in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWwutN4mZ87wpvBTFxkv6unNycj8wYs5TTfT3VudjrC4jMqDwDO5FxyUkRK9T9VpZbU-RP_KDRMCh1s0FZpWJQcJ_43ec9IZC9LGTq8eGEfxJkQUr1s13yBQc78g09dMuy5VAGfmqOCesbb-gt9_7vQjZJ8dTwXrs5cx07Hr8Op6wzgcmc9K-Q6ThhHsuIk2JrsYxK9kz8txNjwd9Vw7_ilv34J4vU_aPL6zVgEHMb7l7u0qifd4R1r-o0BIiCUDC_7Gjj0l-hEdk"/>
+<div>
+<p class="font-bold text-sm">H1 Marketing Campaign</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">David Chen • Marketing</p>
+</div>
+</div>
+<span class="text-lg font-bold text-on-surface">$82,000</span>
+</div>
+<div class="mt-6 flex justify-between items-center">
+<span class="bg-surface-container-lowest px-3 py-1 rounded text-[10px] font-bold text-on-surface-variant">AUTO-APPROVED</span>
+<span class="material-symbols-outlined text-on-surface-variant">arrow_forward_ios</span>
+</div>
+</div>
+<!-- Request Card 3 -->
+<div class="bg-surface-container-low p-5 rounded-xl">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="close up of a person's hands typing on a laptop in a bright professional workspace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi3_Q1HGMCXjpHmb6Ezqm-C7hfuKUpvxbxoz_ADdyU17ZNp_4ZBu-xhtjwpuuHa8t3fsazTmHhiZCrBU0CsQQRwnudXJIzXth2SUzdtczgDdCo2aEIBWm3dHILKO7VeeGvWjwXdxTY9xl9DO7fLsGDn77s6KAra32KuOtU2MzmMUvHLSJyHoceAsdlXdyYZzrvHUjE2RJwLRYQaNqoWfcHChzMfnMWG8gGX1Q8KosGJ2rglHVhR4VsTfaAKaYwKxlxqTiGt9mLuIs"/>
+<div>
+<p class="font-bold text-sm">Office Lease Q4 - NYC</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Global Ops • Finance</p>
+</div>
+</div>
+<span class="text-lg font-bold text-on-surface">$245,000</span>
+</div>
+<div class="mt-6 flex justify-between items-center">
+<span class="bg-secondary-fixed px-3 py-1 rounded text-[10px] font-bold text-on-secondary-fixed">PAID • VERIFIED</span>
+<span class="material-symbols-outlined text-on-surface-variant">receipt_long</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Data Visualization Layer -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-12">
+<div class="glass-panel p-6 rounded-xl border border-white/40 flex items-center justify-between">
+<div>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Savings Target</span>
+<p class="text-2xl font-bold mt-1">$1.2M</p>
+</div>
+<div class="relative w-16 h-16">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175" stroke-dashoffset="40" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center text-[10px] font-black">75%</div>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl border border-white/40 flex items-center justify-between">
+<div>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Invoice Cycle</span>
+<p class="text-2xl font-bold mt-1">4.2 Days</p>
+</div>
+<div class="w-12 h-12 signature-gradient rounded-full flex items-center justify-center text-white">
+<span class="material-symbols-outlined">shutter_speed</span>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl border border-white/40 flex items-center justify-between">
+<div>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Policy Compliance</span>
+<p class="text-2xl font-bold mt-1">98.4%</p>
+</div>
+<div class="flex items-baseline gap-1 text-primary">
+<span class="material-symbols-outlined text-lg">trending_up</span>
+<span class="text-[10px] font-bold">+2%</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

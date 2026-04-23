@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdbd1",
+                    "surface": "#f8f9fa",
+                    "on-tertiary-container": "#ff9f83",
+                    "primary-container": "#2036bd",
+                    "on-surface": "#191c1d",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "primary": "#001c9d",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e1e3e4",
+                    "secondary-fixed": "#dfe0ff",
+                    "inverse-primary": "#bcc3ff",
+                    "on-primary-fixed": "#000d60",
+                    "on-background": "#191c1d",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#d9dadb",
+                    "secondary": "#384dd0",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "primary-fixed": "#dfe0ff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-secondary-container": "#fffbff",
+                    "surface-tint": "#3b4fd3",
+                    "surface-bright": "#f8f9fa",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#a9b3ff",
+                    "background": "#f8f9fa",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-surface-variant": "#454654",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "outline": "#757686",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#5467ea",
+                    "surface-container": "#edeeef",
+                    "tertiary-container": "#892400",
+                    "tertiary": "#621700",
+                    "on-secondary-fixed": "#000d60",
+                    "outline-variant": "#c5c5d7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-md shadow-sm shadow-slate-200/50 flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-indigo-900">StepUp</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 hover:text-indigo-600 transition-colors" href="#">Dashboard</a>
+<a class="text-indigo-700 font-semibold border-b-2 border-indigo-700 pb-1" href="#">Reports</a>
+<a class="text-slate-500 hover:text-indigo-600 transition-colors" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">search</span>
+<input class="bg-surface-container-low border-none rounded-xl pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-2 focus:ring-primary/20" placeholder="Search ledger..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-slate-500 p-2 hover:bg-slate-100/50 rounded-full">notifications</button>
+<button class="material-symbols-outlined text-slate-500 p-2 hover:bg-slate-100/50 rounded-full">help_outline</button>
+<div class="h-8 w-8 rounded-full overflow-hidden ml-2 ring-1 ring-outline-variant/30">
+<img alt="User Profile" data-alt="minimalist avatar of a professional business user in a blue suit against a soft grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOoa1cnwuDCMXldyINXYpapCDQvf4v6xgLoORkZPKIV4sYTgHnAJOD5ddtpP-DCaN5Hl_37Agjo010LuvEyRIq2tv2QfBFp8YjfSPjfbrAspsKywhuvU8rE_W8RRtbA8MP-UwIilvNbK2b6ANIJMG-aPT2IWZx8SQmZtACX2vkrE9AEH2I-17HlU3hrLo0BkqbbGYmVEaZOth9UMcm76ycdU6zdnSGXmOxEPRL5T63yuumIZfQ469Ixnunlfhvp_ZZRAC5wiFigXo"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 z-40 bg-slate-50 flex flex-col py-6 px-4 gap-2 font-public-sans text-sm font-medium">
+<div class="mb-8 px-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">account_balance</span>
+</div>
+<div>
+<p class="font-black text-indigo-900 uppercase tracking-widest text-[10px]">StepUp Enterprise</p>
+<p class="text-xs text-on-surface-variant font-normal">Global Ledger</p>
+</div>
+</div>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-white text-indigo-700 shadow-sm rounded-md transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Finance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-200/50 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span>Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-200/50 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="apps">apps</span>
+<span>Core Apps</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-200/50 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="insert_chart">insert_chart</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-200/50 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Team</span>
+</a>
+</div>
+<div class="mt-auto space-y-1">
+<button class="w-full bg-gradient-to-br from-primary-container to-secondary-container text-on-primary py-2.5 rounded-xl mb-4 shadow-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">upgrade</span>
+<span>Upgrade Plan</span>
+</button>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 mt-16 p-8 min-h-screen">
+<header class="mb-10">
+<div class="flex items-baseline gap-4 mb-2">
+<h1 class="text-4xl font-extrabold tracking-tighter text-on-surface">GST RECONCILIATION</h1>
+<span class="text-[10px] tracking-[0.2em] font-bold text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded uppercase">Period: Q3 FY24</span>
+</div>
+<p class="text-on-surface-variant max-w-2xl font-light">
+                Asymmetric audit of internal accounts versus government portal records. High-precision alignment of tax liabilities and input credits.
+            </p>
+</header>
+<!-- Stats Overview (Asymmetric Ledger Style) -->
+<div class="grid grid-cols-12 gap-6 mb-10">
+<div class="col-span-12 lg:col-span-8 grid grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<p class="text-[10px] font-bold text-on-surface-variant tracking-widest mb-1">TOTAL LIABILITIES</p>
+<p class="text-3xl font-bold tracking-tight text-primary">₹4,28,400</p>
+<div class="mt-2 flex items-center gap-2 text-[10px] text-green-600 font-semibold">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                        +12.4% vs prev. month
+                    </div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<p class="text-[10px] font-bold text-on-surface-variant tracking-widest mb-1">RECONCILIATION RATE</p>
+<p class="text-3xl font-bold tracking-tight text-on-surface">94.2%</p>
+<div class="w-full bg-surface-container-low h-1 rounded-full mt-3">
+<div class="bg-secondary-container h-full rounded-full w-[94.2%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-error">
+<p class="text-[10px] font-bold text-on-surface-variant tracking-widest mb-1">UNRESOLVED MISMATCH</p>
+<p class="text-3xl font-bold tracking-tight text-error">₹24,150</p>
+<p class="text-[10px] text-on-surface-variant mt-2">12 transactions pending action</p>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 bg-gradient-to-br from-primary-container to-secondary-container p-8 rounded-xl text-on-primary flex flex-col justify-between">
+<div>
+<h3 class="font-bold text-lg leading-tight mb-2">Automated Audit Sync</h3>
+<p class="text-on-primary-container text-sm font-light">Latest portal fetch: Today, 09:14 AM. All accounting records are current.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all">Manual Sync</button>
+<button class="bg-white text-primary px-4 py-2 rounded-lg text-sm font-bold shadow-lg shadow-black/10 transition-all">Bulk Reconcile</button>
+</div>
+</div>
+</div>
+<!-- High-Density Reconciliation Grid -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-sm">
+<div class="bg-surface-container-high px-6 py-4 flex justify-between items-center">
+<h2 class="text-sm font-bold tracking-tight uppercase text-on-surface-variant">Ledger Comparison View</h2>
+<div class="flex items-center gap-3">
+<button class="text-xs flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filter View
+                    </button>
+<button class="text-xs flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">download</span> Export Reports
+                    </button>
+</div>
+</div>
+<!-- Table Header -->
+<div class="grid grid-cols-12 px-6 py-3 border-b border-outline-variant/10 bg-surface-container-low text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">
+<div class="col-span-3">Transaction Details</div>
+<div class="col-span-3 border-x border-outline-variant/20 px-4 text-center">StepUp Ledger</div>
+<div class="col-span-3 border-r border-outline-variant/20 px-4 text-center">GST Portal Data</div>
+<div class="col-span-2 px-4">Status</div>
+<div class="col-span-1 text-right">Actions</div>
+</div>
+<!-- Table Rows -->
+<div class="divide-y divide-outline-variant/5">
+<!-- Row 1: Matched -->
+<div class="grid grid-cols-12 px-6 py-4 items-center bg-surface-container-lowest hover:bg-white transition-colors">
+<div class="col-span-3">
+<p class="text-xs font-bold text-on-surface">INV-2024-0012</p>
+<p class="text-[10px] text-on-surface-variant">Acme Corp • 12 Sep 2023</p>
+</div>
+<div class="col-span-3 border-x border-outline-variant/10 px-4 text-center">
+<p class="text-xs font-semibold">₹1,45,000</p>
+<p class="text-[10px] text-on-surface-variant">GST: ₹26,100</p>
+</div>
+<div class="col-span-3 border-r border-outline-variant/10 px-4 text-center">
+<p class="text-xs font-semibold">₹1,45,000</p>
+<p class="text-[10px] text-on-surface-variant">GST: ₹26,100</p>
+</div>
+<div class="col-span-2 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-green-50 text-green-700 text-[10px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> Matched
+                        </span>
+</div>
+<div class="col-span-1 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-indigo-600">more_vert</button>
+</div>
+</div>
+<!-- Row 2: Mismatch -->
+<div class="grid grid-cols-12 px-6 py-4 items-center bg-surface-container-low/50 hover:bg-white transition-colors">
+<div class="col-span-3">
+<p class="text-xs font-bold text-on-surface">INV-2024-0015</p>
+<p class="text-[10px] text-on-surface-variant">Starlight Retail • 14 Sep 2023</p>
+</div>
+<div class="col-span-3 border-x border-outline-variant/10 px-4 text-center">
+<p class="text-xs font-semibold">₹82,400</p>
+<p class="text-[10px] text-on-surface-variant">GST: ₹14,832</p>
+</div>
+<div class="col-span-3 border-r border-outline-variant/10 px-4 text-center">
+<p class="text-xs font-semibold text-error">₹84,200</p>
+<p class="text-[10px] text-error font-medium">Diff: ₹1,800</p>
+</div>
+<div class="col-span-2 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container/40 text-on-error-container text-[10px] font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-xs">warning</span> Mismatch
+                        </span>
+</div>
+<div class="col-span-1 text-right flex justify-end gap-2">
+<button class="material-symbols-outlined text-slate-400 hover:text-error text-lg" title="Ignore Discrepancy">visibility_off</button>
+<button class="material-symbols-outlined text-primary hover:text-indigo-900 text-lg" title="Fix Discrepancy">build</button>
+</div>
+</div>
+<!-- Row 3: Missing -->
+<div class="grid grid-cols-12 px-6 py-4 items-center bg-surface-container-lowest hover:bg-white transition-colors">
+<div class="col-span-3">
+<p class="text-xs font-bold text-on-surface">INV-2024-0019</p>
+<p class="text-[10px] text-on-surface-variant">Global Tech Hub • 18 Sep 2023</p>
+</div>
+<div class="col-span-3 border-x border-outline-variant/10 px-4 text-center">
+<p class="text-xs font-semibold">₹12,000</p>
+<p class="text-[10px] text-on-surface-variant">GST: ₹2,160</p>
+</div>
+<div class="col-span-3 border-r border-outline-variant/10 px-4 text-center">
+<p class="text-xs font-medium text-slate-300 italic">No record found</p>
+</div>
+<div class="col-span-2 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[10px] font-bold uppercase tracking-wider">
+                            Missing
+                        </span>
+</div>
+<div class="col-span-1 text-right">
+<button class="text-[10px] font-bold text-primary underline">UPLOAD PORTAL</button>
+</div>
+</div>
+<!-- Row 4: Matched -->
+<div class="grid grid-cols-12 px-6 py-4 items-center bg-surface-container-lowest hover:bg-white transition-colors">
+<div class="col-span-3">
+<p class="text-xs font-bold text-on-surface">INV-2024-0021</p>
+<p class="text-[10px] text-on-surface-variant">Design Studio LLC • 20 Sep 2023</p>
+</div>
+<div class="col-span-3 border-x border-outline-variant/10 px-4 text-center">
+<p class="text-xs font-semibold">₹2,10,000</p>
+<p class="text-[10px] text-on-surface-variant">GST: ₹37,800</p>
+</div>
+<div class="col-span-3 border-r border-outline-variant/10 px-4 text-center">
+<p class="text-xs font-semibold">₹2,10,000</p>
+<p class="text-[10px] text-on-surface-variant">GST: ₹37,800</p>
+</div>
+<div class="col-span-2 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-green-50 text-green-700 text-[10px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> Matched
+                        </span>
+</div>
+<div class="col-span-1 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-indigo-600">more_vert</button>
+</div>
+</div>
+<!-- Row 5: Mismatch (Accounting Error) -->
+<div class="grid grid-cols-12 px-6 py-4 items-center bg-surface-container-low/50 hover:bg-white transition-colors">
+<div class="col-span-3">
+<p class="text-xs font-bold text-on-surface">PUR-2024-088</p>
+<p class="text-[10px] text-on-surface-variant">Vendor Logistics • 22 Sep 2023</p>
+</div>
+<div class="col-span-3 border-x border-outline-variant/10 px-4 text-center">
+<p class="text-xs font-semibold text-error">₹5,000</p>
+<p class="text-[10px] text-error font-medium">GST: ₹900</p>
+</div>
+<div class="col-span-3 border-r border-outline-variant/10 px-4 text-center">
+<p class="text-xs font-semibold">₹5,500</p>
+<p class="text-[10px] text-on-surface-variant">GST: ₹990</p>
+</div>
+<div class="col-span-2 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container/40 text-on-error-container text-[10px] font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-xs">warning</span> Mismatch
+                        </span>
+</div>
+<div class="col-span-1 text-right flex justify-end gap-2">
+<button class="material-symbols-outlined text-slate-400 hover:text-error text-lg">visibility_off</button>
+<button class="material-symbols-outlined text-primary hover:text-indigo-900 text-lg">build</button>
+</div>
+</div>
+</div>
+<!-- Footer Pagination -->
+<div class="bg-surface-container-low px-6 py-3 flex justify-between items-center text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">
+<div>Showing 1 - 25 of 1,204 transactions</div>
+<div class="flex gap-4 items-center">
+<button class="hover:text-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">chevron_left</span> Previous
+                    </button>
+<div class="flex gap-2">
+<span class="text-primary px-2 py-0.5 bg-primary/10 rounded">01</span>
+<span class="px-2 py-0.5 hover:bg-surface-container-high rounded cursor-pointer transition-colors">02</span>
+<span class="px-2 py-0.5 hover:bg-surface-container-high rounded cursor-pointer transition-colors">03</span>
+</div>
+<button class="hover:text-primary transition-colors flex items-center gap-1">
+                        Next <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Asymmetric Detail View (Architectural Stack) -->
+<div class="mt-12 grid grid-cols-12 gap-8">
+<div class="col-span-12 lg:col-span-7">
+<div class="bg-surface-container-lowest p-8 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16"></div>
+<h3 class="text-xl font-bold tracking-tight mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                        Tax Reconciliation Intelligence
+                    </h3>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-indigo-600">auto_awesome</span>
+</div>
+<div>
+<p class="text-sm font-bold">Smart Pattern Matching</p>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">System identified 42 transactions where invoice numbering patterns match but amounts differ slightly due to rounding rules. Automated resolution suggested.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-indigo-600">account_tree</span>
+</div>
+<div>
+<p class="text-sm font-bold">Input Tax Credit (ITC) Forecast</p>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Based on GSTR-2B records, expected ITC for next month is ₹1,85,200. Ensure all vendor payments are completed to claim full benefits.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-6">
+<div class="bg-white p-6 rounded-xl shadow-sm">
+<h4 class="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-4">Quick Actions</h4>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-center gap-2 p-4 bg-surface-container-low rounded-xl hover:bg-surface-container-high transition-colors text-center">
+<span class="material-symbols-outlined text-primary">cloud_upload</span>
+<span class="text-[10px] font-bold">Upload Portal JSON</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-4 bg-surface-container-low rounded-xl hover:bg-surface-container-high transition-colors text-center">
+<span class="material-symbols-outlined text-primary">history</span>
+<span class="text-[10px] font-bold">Recon History</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-4 bg-surface-container-low rounded-xl hover:bg-surface-container-high transition-colors text-center">
+<span class="material-symbols-outlined text-primary">mail</span>
+<span class="text-[10px] font-bold">Notify Vendors</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-4 bg-surface-container-low rounded-xl hover:bg-surface-container-high transition-colors text-center">
+<span class="material-symbols-outlined text-primary">description</span>
+<span class="text-[10px] font-bold">Draft Return</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for Contextual Action (Suppressed on details, shown here as it is a top-level dash) -->
+<button class="fixed bottom-8 right-8 bg-gradient-to-br from-primary-container to-secondary-container text-white h-14 w-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-transform active:scale-95 group">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add</span>
+<span class="absolute right-16 bg-on-surface text-white text-[10px] font-bold px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap tracking-widest uppercase">New Reconciliation Entry</span>
+</button>
+</body></html>

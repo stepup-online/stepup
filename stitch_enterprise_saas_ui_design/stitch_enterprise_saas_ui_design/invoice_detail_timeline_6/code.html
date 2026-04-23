@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Invoicing - Ledger Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffdbd1",
+                        "surface": "#f8f9fa",
+                        "on-tertiary-container": "#ff9f83",
+                        "primary-container": "#2036bd",
+                        "on-surface": "#191c1d",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "primary": "#001c9d",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e1e3e4",
+                        "secondary-fixed": "#dfe0ff",
+                        "inverse-primary": "#bcc3ff",
+                        "on-primary-fixed": "#000d60",
+                        "on-background": "#191c1d",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d9dadb",
+                        "secondary": "#384dd0",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "primary-fixed": "#dfe0ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "on-secondary-container": "#fffbff",
+                        "surface-tint": "#3b4fd3",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#a9b3ff",
+                        "background": "#f8f9fa",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-surface-variant": "#454654",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "outline": "#757686",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#5467ea",
+                        "surface-container": "#edeeef",
+                        "tertiary-container": "#892400",
+                        "tertiary": "#621700",
+                        "on-secondary-fixed": "#000d60",
+                        "outline-variant": "#c5c5d7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ledger-line::before {
+            content: '';
+            position: absolute;
+            left: 1.25rem;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: #c5c5d7;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 w-full bg-white/70 dark:bg-slate-900/70 backdrop-blur-md shadow-sm shadow-slate-200/50 dark:shadow-none">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-indigo-900 dark:text-indigo-100 font-public-sans tracking-tight">StepUp</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition-colors" href="#">Dashboard</a>
+<a class="text-indigo-700 dark:text-indigo-400 font-semibold border-b-2 border-indigo-700 dark:border-indigo-400 pb-1" href="#">Reports</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition-colors" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-slate-100/50 p-2 rounded-full transition-colors">notifications</button>
+<button class="bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-medium hover:opacity-80 duration-150">Create New</button>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="professional portrait of a creative professional in a bright studio with soft lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjoiRdWowTw69PQ9jtNgxDbA1q0VWDp8kJbBXTgYd82ZunfvQcUsnlBQXuDpYy40RFOj5LK-4Y4Eh-s4bro3acuOfmlysyWp9GhU3TrwjxeaKB0uQeyzX8tk8hfv1y0jxcc8AeBCH-s_t60XqcWDH2kOCHTfvERkvoWt17hL1Zu-UmFLVbgPHeU8JOhs9VS19ZwIsgbETPP_FytYy8__jbWUfPXfefyBcO6EH4ojz3jRRfJlBt1IovpE_OC2YHIP_aRtwiFBB1aC8"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden lg:flex fixed left-0 top-0 h-full w-64 z-40 flex flex-col py-6 px-4 gap-2 bg-slate-50 dark:bg-slate-950 mt-16">
+<div class="mb-8 px-2">
+<div class="font-black text-indigo-900 dark:text-white uppercase tracking-widest text-[10px] mb-1">StepUp Enterprise</div>
+<div class="text-xs text-on-surface-variant font-medium">Global Ledger</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-medium text-sm">Finance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-sm rounded-md hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings_input_component</span>
+<span class="font-medium text-sm">Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">apps</span>
+<span class="font-medium text-sm">Core Apps</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">insert_chart</span>
+<span class="font-medium text-sm">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="font-medium text-sm">Team</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/20 pt-6 flex flex-col gap-1">
+<button class="bg-primary text-on-primary px-4 py-2.5 rounded-xl text-sm font-bold mb-4 shadow-sm">Upgrade Plan</button>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">contact_support</span>
+<span class="font-medium text-sm">Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-24 pb-12 px-6 md:px-12 max-w-7xl mx-auto">
+<!-- Header Section: Asymmetric Layout -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+<div class="max-w-xl">
+<nav class="flex items-center gap-2 text-on-surface-variant text-[10px] tracking-widest uppercase font-bold mb-4">
+<span>Operations</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span>Invoices</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-primary">INV-2024-089</span>
+</nav>
+<h1 class="text-5xl md:text-6xl font-black tracking-tighter mb-4 text-primary leading-none">
+                    $12,450.00
+                </h1>
+<p class="text-on-surface-variant font-medium tracking-tight">Invoice lifecycle for <span class="text-on-surface font-bold">Acme Architectural Group</span>. Status: <span class="bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded-full text-[10px] align-middle ml-2">PARTIALLY PAID</span></p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-3 bg-surface-container-highest text-primary font-bold rounded-xl text-sm hover:translate-y-[-1px] transition-all">Download PDF</button>
+<button class="px-6 py-3 bg-gradient-to-br from-primary-container to-secondary-container text-on-primary font-bold rounded-xl text-sm shadow-lg shadow-primary-container/20 hover:scale-[1.02] transition-all">Resend Invoice</button>
+</div>
+</header>
+<!-- The Architectural Ledger Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-12">
+<!-- Timeline Column -->
+<div class="xl:col-span-8">
+<div class="relative pl-10 ledger-line space-y-0">
+<!-- Entry: Created -->
+<div class="relative pb-12">
+<div class="absolute left-[-1.65rem] top-1 w-3 h-3 rounded-full bg-primary border-4 border-surface ring-4 ring-primary/5"></div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xs font-black tracking-widest text-on-surface-variant uppercase mb-1">Entry 01</h3>
+<div class="text-lg font-bold text-on-surface">Invoice Created</div>
+</div>
+<div class="text-right">
+<div class="text-xs font-bold text-on-surface">Oct 12, 2023</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-wider">09:14 AM EST</div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low px-4 py-3 rounded-lg">
+<img alt="Admin Profile" class="w-8 h-8 rounded-full object-cover" data-alt="close up headshot of a mature business administrator with spectacles in a clean minimalist office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPcL7FQhqwVAYRKwadDsDsb53LeSqKd2bCU0NRYuKnFEA_g8M995ufzvtTIZqMvWA2hfr_oGJUwQOHDVX-2PZprX7jp4cjOdG_kxVt27_t_4KX1zTVPNgAGFfreh1I98d6-azI3CL93eJJhZj6LtQ7Y43JyLeqi4DiW00rap506Jhv1HpoMc3NxL0vT4x1A80cVxkXiMBypt5suZGupbuZb4xveyJWLDHHpc9GplqvyIHL_VVOgArr231BJrXB_04qrF4XcyMYRUY"/>
+<div>
+<div class="text-sm font-bold text-on-surface">Sarah J. Miller</div>
+<div class="text-[10px] text-on-surface-variant font-medium">ID: ADM-992-SEC</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Entry: Sent -->
+<div class="relative pb-12">
+<div class="absolute left-[-1.65rem] top-1 w-3 h-3 rounded-full bg-primary border-4 border-surface ring-4 ring-primary/5"></div>
+<div class="bg-surface-container p-8 rounded-xl">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xs font-black tracking-widest text-on-surface-variant uppercase mb-1">Entry 02</h3>
+<div class="text-lg font-bold text-on-surface">Sent via StepUp Mail</div>
+</div>
+<div class="text-right">
+<div class="text-xs font-bold text-on-surface">Oct 12, 2023</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-wider">10:05 AM EST</div>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">System-generated dispatch to <span class="text-primary font-medium">billing@acme-arch.com</span>. Delivery confirmed by SMTP server.</p>
+</div>
+</div>
+<!-- Entry: Viewed -->
+<div class="relative pb-12">
+<div class="absolute left-[-1.65rem] top-1 w-3 h-3 rounded-full bg-secondary border-4 border-surface ring-4 ring-secondary/5"></div>
+<div class="bg-surface-container-low p-8 rounded-xl">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xs font-black tracking-widest text-on-surface-variant uppercase mb-1">Entry 03</h3>
+<div class="text-lg font-bold text-on-surface">Invoice Viewed</div>
+</div>
+<div class="text-right">
+<div class="text-xs font-bold text-on-surface">Oct 14, 2023</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-wider">02:44 PM EST</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">visibility</span>
+<span class="text-sm font-medium text-on-surface">IP Address: 192.168.1.104 (New York, NY)</span>
+</div>
+</div>
+</div>
+<!-- Entry: Reminder -->
+<div class="relative pb-12">
+<div class="absolute left-[-1.65rem] top-1 w-3 h-3 rounded-full bg-tertiary border-4 border-surface ring-4 ring-tertiary/5"></div>
+<div class="bg-surface-container-high p-8 rounded-xl">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xs font-black tracking-widest text-on-surface-variant uppercase mb-1 text-on-tertiary-fixed-variant">Entry 04</h3>
+<div class="text-lg font-bold text-on-surface">Reminder Sent</div>
+</div>
+<div class="text-right">
+<div class="text-xs font-bold text-on-surface">Oct 26, 2023</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-wider">09:00 AM EST</div>
+</div>
+</div>
+<div class="inline-block bg-tertiary-fixed px-3 py-1 rounded-full text-[10px] font-bold text-on-tertiary-fixed-variant tracking-widest mb-2">AUTOPILOT TRIGGER</div>
+<p class="text-sm text-on-surface-variant">Scheduled 14-day reminder sent to primary contact.</p>
+</div>
+</div>
+<!-- Entry: Partially Paid -->
+<div class="relative pb-12">
+<div class="absolute left-[-1.65rem] top-1 w-3 h-3 rounded-full bg-primary border-4 border-surface ring-4 ring-primary/5"></div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-lg shadow-indigo-100/50 border border-primary/10">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xs font-black tracking-widest text-on-surface-variant uppercase mb-1">Entry 05</h3>
+<div class="text-lg font-bold text-primary">Partially Paid - $5,000.00</div>
+</div>
+<div class="text-right">
+<div class="text-xs font-bold text-on-surface">Oct 30, 2023</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-wider">11:12 AM EST</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-lg">
+<div class="text-[10px] font-black text-on-surface-variant uppercase mb-1">Method</div>
+<div class="text-sm font-bold">ACH Transfer</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg">
+<div class="text-[10px] font-black text-on-surface-variant uppercase mb-1">Reference</div>
+<div class="text-sm font-bold">#TRX-8821004</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Entry: Settled (Anticipated) -->
+<div class="relative">
+<div class="absolute left-[-1.65rem] top-1 w-3 h-3 rounded-full bg-outline-variant border-4 border-surface"></div>
+<div class="p-8 rounded-xl border-2 border-dashed border-outline-variant/30 opacity-50">
+<h3 class="text-xs font-black tracking-widest text-on-surface-variant uppercase mb-1">Pending Entry 06</h3>
+<div class="text-lg font-bold text-on-surface">Final Settlement Expected</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Sidebar: Metadata Cards -->
+<div class="xl:col-span-4 space-y-6">
+<!-- Client Details -->
+<section class="bg-surface-container-low p-6 rounded-xl">
+<h2 class="text-[10px] font-black tracking-widest text-on-surface-variant uppercase mb-6">Client Profile</h2>
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-on-primary font-black text-xl">AA</div>
+<div>
+<div class="font-bold text-on-surface">Acme Architectural</div>
+<div class="text-xs text-on-surface-variant">Client since 2019</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-xs text-on-surface-variant font-medium">Payment Terms</span>
+<span class="text-xs font-bold">NET 30</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs text-on-surface-variant font-medium">Credit Limit</span>
+<span class="text-xs font-bold">$50,000</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs text-on-surface-variant font-medium">Auto-Charge</span>
+<span class="text-xs font-bold text-error">Disabled</span>
+</div>
+</div>
+</section>
+<!-- Project Visual -->
+<section class="overflow-hidden rounded-xl bg-surface-container-low">
+<img alt="Architecture Project" class="w-full h-48 object-cover" data-alt="architectural rendering of a modern glass skyscraper with sharp angles against a clear blue sky, professional photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjTbMJ-qkyjqVY3ZPsDvG2WOz3gmnW64bJveuCYwFBpHuIj_MazhOOdBu_73oB_iHw7uz0l5Mq9OZqGszaVB7El-cUtgNkimeNzO0ndZ4BrnNMW0AhdoY89WQ-dQ2pqeDd2eHKJJSHcRe_EoYa231DERhI7qJywFAssOROgmC_v6UtCtzZmM6-U0ET-fq2Qqbgn98cWVsfPwDF3hqatwNwAQOGLiqMfA3xqEwSgxFrfA-1CvrkWcFB8Ko2gKqwdfY4OUXyOs_qrrY"/>
+<div class="p-6">
+<h2 class="text-[10px] font-black tracking-widest text-on-surface-variant uppercase mb-2">Related Project</h2>
+<div class="font-bold text-on-surface mb-1">Horizon Tower Phase II</div>
+<div class="text-xs text-on-surface-variant mb-4">Site Survey &amp; Preliminary Blueprinting</div>
+<button class="w-full py-2 bg-white text-on-surface-variant border border-outline-variant/30 rounded-lg text-xs font-bold hover:bg-surface-container transition-colors">View Project Specs</button>
+</div>
+</section>
+<!-- Activity Summary Glassmorphism -->
+<section class="bg-surface-container-lowest/70 backdrop-blur-xl p-6 rounded-xl border border-white/40 shadow-xl shadow-slate-200/40">
+<h2 class="text-[10px] font-black tracking-widest text-on-surface-variant uppercase mb-6">Interaction Heatmap</h2>
+<div class="flex items-end justify-between gap-1 h-24 mb-6">
+<div class="bg-primary/10 w-full h-[20%] rounded-sm"></div>
+<div class="bg-primary/20 w-full h-[40%] rounded-sm"></div>
+<div class="bg-primary/40 w-full h-[15%] rounded-sm"></div>
+<div class="bg-primary/60 w-full h-[70%] rounded-sm"></div>
+<div class="bg-primary w-full h-[100%] rounded-sm"></div>
+<div class="bg-primary/30 w-full h-[45%] rounded-sm"></div>
+<div class="bg-primary/10 w-full h-[20%] rounded-sm"></div>
+</div>
+<div class="text-xs font-medium text-on-surface-variant leading-relaxed">
+                        Highest engagement detected on <span class="text-on-surface font-bold">Oct 14</span>. Invoice was shared 3 times internally within the client's organization.
+                    </div>
+</section>
+</div>
+</div>
+</main>
+<!-- FAB for quick actions (Contextual) -->
+<div class="fixed bottom-8 right-8">
+<button class="flex items-center gap-3 bg-indigo-900 text-white pl-4 pr-6 py-4 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add_comment</span>
+<span class="text-sm font-bold tracking-tight">Add Ledger Note</span>
+</button>
+</div>
+</body></html>

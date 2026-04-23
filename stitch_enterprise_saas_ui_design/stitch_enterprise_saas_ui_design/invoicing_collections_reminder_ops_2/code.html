@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Collections &amp; Reminder Ops | Architectural Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#3b4fd3",
+                    "surface-bright": "#f8f9fa",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-secondary-container": "#fffbff",
+                    "primary-fixed": "#dfe0ff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "inverse-surface": "#2e3132",
+                    "surface-dim": "#d9dadb",
+                    "secondary": "#384dd0",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#bcc3ff",
+                    "on-primary-fixed": "#000d60",
+                    "on-background": "#191c1d",
+                    "secondary-fixed": "#dfe0ff",
+                    "surface-variant": "#e1e3e4",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "primary": "#001c9d",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1d",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdbd1",
+                    "surface": "#f8f9fa",
+                    "on-tertiary-container": "#ff9f83",
+                    "primary-container": "#2036bd",
+                    "tertiary": "#621700",
+                    "on-secondary-fixed": "#000d60",
+                    "outline-variant": "#c5c5d7",
+                    "tertiary-container": "#892400",
+                    "surface-container": "#edeeef",
+                    "secondary-container": "#5467ea",
+                    "on-surface-variant": "#454654",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "outline": "#757686",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#a9b3ff",
+                    "background": "#f8f9fa",
+                    "surface-container-low": "#f3f4f5",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "inverse-on-surface": "#f0f1f2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body { font-family: 'Public Sans', sans-serif; }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(24px);
+      }
+      .signature-gradient {
+        background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+      }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-slate-50 dark:bg-slate-950 flex flex-col py-8 gap-y-1 no-shadow border-r border-slate-200/50 dark:border-slate-800/50">
+<div class="px-4 mb-8">
+<h1 class="text-lg font-black text-blue-900 dark:text-white">Enterprise Suite</h1>
+<p class="font-['Public_Sans'] text-[11px] font-medium tracking-widest uppercase text-slate-400">Global Operations</p>
+</div>
+<nav class="flex-grow">
+<a class="flex items-center gap-3 px-6 py-3 text-blue-700 dark:text-blue-400 border-r-4 border-blue-700 dark:border-blue-400 bg-blue-50/50 dark:bg-blue-900/20 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase transition-all duration-150 ease-in-out scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Finance</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase hover:bg-slate-200/30 dark:hover:bg-slate-800/30 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase hover:bg-slate-200/30 dark:hover:bg-slate-800/30 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span>HR</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase hover:bg-slate-200/30 dark:hover:bg-slate-800/30 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Payroll</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase hover:bg-slate-200/30 dark:hover:bg-slate-800/30 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase hover:bg-slate-200/30 dark:hover:bg-slate-800/30 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span>Budget</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-200/50 pt-4">
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:text-slate-900 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:text-slate-900 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 left-64 z-50 glass-panel flex justify-between items-center h-16 px-6 shadow-sm">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tighter text-blue-900">Architectural Ledger</span>
+<div class="h-4 w-[1px] bg-outline-variant/30"></div>
+<div class="flex gap-4">
+<span class="text-blue-700 font-semibold font-['Public_Sans'] text-sm tracking-tight">Finance</span>
+<span class="text-slate-500 font-['Public_Sans'] text-sm tracking-tight">Reminders</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container rounded-md">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 font-['Public_Sans']" placeholder="Search invoices..." type="text"/>
+</div>
+<div class="flex items-center gap-4 text-slate-500">
+<span class="material-symbols-outlined hover:bg-slate-100/50 p-2 rounded-full cursor-pointer transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined hover:bg-slate-100/50 p-2 rounded-full cursor-pointer transition-colors" data-icon="help">help</span>
+<span class="material-symbols-outlined hover:bg-slate-100/50 p-2 rounded-full cursor-pointer transition-colors" data-icon="settings">settings</span>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold text-xs">
+                        JD
+                    </div>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="pt-24 px-8 pb-12">
+<!-- Header Section -->
+<div class="mb-10 flex justify-between items-end">
+<div>
+<h2 class="text-4xl font-black tracking-tight text-on-surface mb-1">Reminder Ops</h2>
+<p class="text-on-surface-variant font-medium tracking-wide text-xs uppercase opacity-70">Queue Management &amp; Collection Desk</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 bg-surface-container-highest text-primary font-bold text-sm rounded-md transition-all">
+                        Bulk Reminders
+                    </button>
+<button class="px-5 py-2.5 signature-gradient text-on-primary font-bold text-sm rounded-md shadow-lg shadow-primary/20">
+                        Export Aging Report
+                    </button>
+</div>
+</div>
+<!-- Summary Metrics Bento -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm border-l-4 border-error">
+<p class="text-[10px] font-black tracking-[0.15em] text-on-surface-variant uppercase mb-2">Total Overdue</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-black text-on-surface">$1,420,900</span>
+<span class="text-error font-bold text-xs">+12%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm">
+<p class="text-[10px] font-black tracking-[0.15em] text-on-surface-variant uppercase mb-2">Avg. Aging Days</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-black text-on-surface">42</span>
+<span class="text-on-surface-variant font-medium text-xs">DAYS</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm">
+<p class="text-[10px] font-black tracking-[0.15em] text-on-surface-variant uppercase mb-2">Active Reminders</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-black text-on-surface">128</span>
+<span class="text-secondary font-bold text-xs">Pending</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm">
+<p class="text-[10px] font-black tracking-[0.15em] text-on-surface-variant uppercase mb-2">Recovery Rate</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-black text-on-surface">84.2%</span>
+<span class="text-primary font-bold text-xs">MTD</span>
+</div>
+</div>
+</div>
+<!-- Main Queue -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="bg-surface-container-high px-6 py-4 flex justify-between items-center">
+<h3 class="font-black text-sm tracking-tight text-on-surface">OUTSTANDING INVOICE QUEUE</h3>
+<div class="flex gap-4">
+<span class="flex items-center gap-1 text-[11px] font-bold text-error">
+<div class="w-2 h-2 rounded-full bg-error"></div> CRITICAL
+                        </span>
+<span class="flex items-center gap-1 text-[11px] font-bold text-secondary">
+<div class="w-2 h-2 rounded-full bg-secondary"></div> FOLLOW-UP
+                        </span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="text-left border-b border-surface-container">
+<th class="px-6 py-4 text-[10px] font-black tracking-[0.15em] text-on-surface-variant uppercase">Client &amp; Project</th>
+<th class="px-6 py-4 text-[10px] font-black tracking-[0.15em] text-on-surface-variant uppercase">Invoice ID</th>
+<th class="px-6 py-4 text-[10px] font-black tracking-[0.15em] text-on-surface-variant uppercase">Amount</th>
+<th class="px-6 py-4 text-[10px] font-black tracking-[0.15em] text-on-surface-variant uppercase text-center">Aging Bracket</th>
+<th class="px-6 py-4 text-[10px] font-black tracking-[0.15em] text-on-surface-variant uppercase">Last Reminder</th>
+<th class="px-6 py-4 text-[10px] font-black tracking-[0.15em] text-on-surface-variant uppercase text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-sm text-on-surface">Vanguard Properties</span>
+<span class="text-xs text-on-surface-variant">The Zenith Tower - Phase 2</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-mono text-xs font-bold text-primary">INV-2024-089</span>
+</td>
+<td class="px-6 py-5">
+<span class="font-black text-sm">$412,000.00</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-center">
+<span class="px-3 py-1 bg-error-container text-on-error-container text-[10px] font-black rounded-full uppercase tracking-wider">90+ DAYS</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-xs font-medium text-on-surface">Yesterday</span>
+<span class="text-[10px] text-on-surface-variant italic">Email: Delivered</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 bg-secondary/10 text-secondary rounded hover:bg-secondary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="mail">mail</span>
+</button>
+<button class="p-2 bg-primary/10 text-primary rounded hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="call">call</span>
+</button>
+<button class="p-2 bg-surface-container text-on-surface-variant rounded hover:bg-on-surface hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group bg-surface-container-low/30">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-sm text-on-surface">Horizon Urbanists</span>
+<span class="text-xs text-on-surface-variant">Metro Station Redesign</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-mono text-xs font-bold text-primary">INV-2024-112</span>
+</td>
+<td class="px-6 py-5">
+<span class="font-black text-sm">$128,500.00</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-center">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container text-[10px] font-black rounded-full uppercase tracking-wider">60 DAYS</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-xs font-medium text-on-surface">3 days ago</span>
+<span class="text-[10px] text-on-surface-variant italic">Portal View: Logged</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 bg-secondary/10 text-secondary rounded hover:bg-secondary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="mail">mail</span>
+</button>
+<button class="p-2 bg-primary/10 text-primary rounded hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="call">call</span>
+</button>
+<button class="p-2 bg-surface-container text-on-surface-variant rounded hover:bg-on-surface hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-sm text-on-surface">Apex Structural</span>
+<span class="text-xs text-on-surface-variant">Bridge Stability Audit</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-mono text-xs font-bold text-primary">INV-2024-145</span>
+</td>
+<td class="px-6 py-5">
+<span class="font-black text-sm">$84,000.00</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-center">
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-black rounded-full uppercase tracking-wider">30 DAYS</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-xs font-medium text-on-surface">Never Sent</span>
+<span class="text-[10px] text-on-surface-variant italic">Pending Ops Queue</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 bg-secondary/10 text-secondary rounded hover:bg-secondary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="mail">mail</span>
+</button>
+<button class="p-2 bg-primary/10 text-primary rounded hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="call">call</span>
+</button>
+<button class="p-2 bg-surface-container text-on-surface-variant rounded hover:bg-on-surface hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-sm text-on-surface">Neo-Civil Partners</span>
+<span class="text-xs text-on-surface-variant">Harbor Expansion Planning</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-mono text-xs font-bold text-primary">INV-2024-001</span>
+</td>
+<td class="px-6 py-5">
+<span class="font-black text-sm">$796,400.00</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-center">
+<span class="px-3 py-1 bg-error-container text-on-error-container text-[10px] font-black rounded-full uppercase tracking-wider">90+ DAYS</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-xs font-medium text-on-surface">1h ago</span>
+<span class="text-[10px] text-on-surface-variant italic">Automated L3 Alert</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 bg-secondary/10 text-secondary rounded hover:bg-secondary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="mail">mail</span>
+</button>
+<button class="p-2 bg-primary/10 text-primary rounded hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="call">call</span>
+</button>
+<button class="p-2 bg-surface-container text-on-surface-variant rounded hover:bg-on-surface hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination/Footer of Table -->
+<div class="px-6 py-4 bg-surface-container-low flex justify-between items-center">
+<p class="text-xs text-on-surface-variant font-medium">Showing 1-25 of 128 outstanding invoices</p>
+<div class="flex gap-2">
+<button class="p-1.5 bg-surface-container-lowest border border-outline-variant/20 rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-1.5 bg-surface-container-lowest border border-outline-variant/20 rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Insight Section (Asymmetric) -->
+<div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-xl p-8 border-t-2 border-primary shadow-sm relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="text-xl font-black mb-4 tracking-tight">Projected Collections (7 Days)</h4>
+<div class="flex items-end gap-1 h-32 mb-4">
+<div class="flex-1 bg-primary/10 rounded-t h-[30%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t h-[45%]"></div>
+<div class="flex-1 bg-primary/15 rounded-t h-[25%]"></div>
+<div class="flex-1 bg-primary/40 rounded-t h-[60%]"></div>
+<div class="flex-1 bg-primary/30 rounded-t h-[40%]"></div>
+<div class="flex-1 signature-gradient rounded-t h-[85%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t h-[35%]"></div>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                            Based on historical payment velocity and current reminder interaction, we anticipate recovering <span class="font-bold text-primary">$342,000</span> within the next business week.
+                        </p>
+</div>
+<!-- Abstract Background Element -->
+<div class="absolute -bottom-4 -right-4 w-48 h-48 bg-primary/5 rounded-full blur-3xl"></div>
+</div>
+<div class="bg-surface-container rounded-xl p-8 flex flex-col justify-center">
+<h4 class="text-[10px] font-black tracking-[0.2em] text-on-surface-variant uppercase mb-4">Account Manager Alert</h4>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg signature-gradient flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface mb-1">Vanguard Portfolio High Risk</p>
+<p class="text-xs text-on-surface-variant mb-4">3 critical invoices overdue. Automatic credit hold recommended.</p>
+<button class="text-primary font-black text-[10px] tracking-wider uppercase border-b-2 border-primary/20 hover:border-primary transition-all">Review Credit Status</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Hidden as per rule for Details/Settings, but active for Finance Dashboard context) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 signature-gradient text-on-primary rounded-xl shadow-xl shadow-primary/40 flex items-center justify-center group hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl" data-icon="add_alert">add_alert</span>
+</button>
+</body></html>

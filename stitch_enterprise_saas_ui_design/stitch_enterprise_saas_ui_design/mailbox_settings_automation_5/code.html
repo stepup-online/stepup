@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Mailbox | Settings &amp; Automation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;300;400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container": "#edeeef",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary": "#384dd0",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "inverse-primary": "#bcc3ff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-dim": "#d9dadb",
+                        "surface-container-highest": "#e1e3e4",
+                        "tertiary-fixed": "#ffdbd1",
+                        "secondary-fixed": "#dfe0ff",
+                        "outline-variant": "#c5c5d7",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#dfe0ff",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "on-error": "#ffffff",
+                        "outline": "#757686",
+                        "on-primary-container": "#a9b3ff",
+                        "surface-variant": "#e1e3e4",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-container": "#5467ea",
+                        "on-primary-fixed": "#000d60",
+                        "on-surface-variant": "#454654",
+                        "on-secondary-fixed": "#000d60",
+                        "background": "#f8f9fa",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-tertiary-container": "#ff9f83",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#621700",
+                        "primary": "#001c9d",
+                        "surface": "#f8f9fa",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "on-background": "#191c1d",
+                        "tertiary-container": "#892400",
+                        "surface-tint": "#3b4fd3",
+                        "primary-container": "#2036bd",
+                        "on-tertiary-fixed": "#3a0a00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopNavBar -->
+<nav class="bg-slate-50 dark:bg-slate-900 w-full h-16 sticky top-0 z-40 bg-slate-50/70 backdrop-blur-md flex justify-between items-center px-8 w-full font-public-sans text-sm tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-900 dark:text-blue-100">Ledger</span>
+<div class="hidden md:flex gap-6">
+<a class="text-blue-700 dark:text-blue-300 font-semibold border-b-2 border-blue-700" href="#">Mail</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-200 transition-colors" href="#">Ledger</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-200 transition-colors" href="#">Finance</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-200 transition-colors" href="#">Assets</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer scale-95 active:opacity-80 transition-transform" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer scale-95 active:opacity-80 transition-transform" data-icon="settings">settings</span>
+<div class="w-8 h-8 bg-surface-container-high rounded-full overflow-hidden">
+<img alt="User profile" data-alt="professional headshot of a middle-aged man with short hair and a confident expression against a neutral studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoQrlXTHaajypdGNkOkLN7hCnpSip-O5AKuiZeNwQXukejCPooRai4--leUKUXaeiPk2P50BTzA7btVlUR2TpvAdwrGsClB2XpkM1R045CgBieCw1b6hCeD5GELuawxVz_GCwEVAzukmOpNYNeiReV4-BVfUmCXihK7FO6sWUd0M8SqKrAbL9aEmsUyG2FZpXbmhJrMTCTsxo9aUOO2fqHahdH-VmBkJMhZfSwczFNdailfdEYI9TnqMT6UxrRlhgxvYsCWP5U1UE"/>
+</div>
+</div>
+</nav>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-950 flex flex-col h-full py-6 px-4 gap-2 z-30 pt-20">
+<div class="mb-8 px-2">
+<h2 class="font-public-sans text-xs uppercase tracking-widest font-bold text-blue-700 dark:text-blue-400 mb-1">Architectural Ledger</h2>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-tight">Premium Management</p>
+</div>
+<nav class="flex-grow flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-white/30 dark:hover:bg-white/10 ease-in-out duration-300" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-public-sans text-xs uppercase tracking-widest font-bold">Ledger</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-blue-900 dark:text-blue-100 bg-white/50 dark:bg-white/5 ease-in-out duration-300" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="mail">mail</span>
+<span class="font-public-sans text-xs uppercase tracking-widest font-bold">Mail</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-white/30 dark:hover:bg-white/10 ease-in-out duration-300" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-public-sans text-xs uppercase tracking-widest font-bold">Chat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-white/30 dark:hover:bg-white/10 ease-in-out duration-300" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="payments">payments</span>
+<span class="font-public-sans text-xs uppercase tracking-widest font-bold">Finance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-white/30 dark:hover:bg-white/10 ease-in-out duration-300" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="domain">domain</span>
+<span class="font-public-sans text-xs uppercase tracking-widest font-bold">Assets</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-white/30 dark:hover:bg-white/10 ease-in-out duration-300" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="groups">groups</span>
+<span class="font-public-sans text-xs uppercase tracking-widest font-bold">Team</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-200/50 dark:border-white/5 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-white/30 dark:hover:bg-white/10 ease-in-out duration-300" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help">help</span>
+<span class="font-public-sans text-xs uppercase tracking-widest font-bold">Help</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-white/30 dark:hover:bg-white/10 ease-in-out duration-300" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="contact_support">contact_support</span>
+<span class="font-public-sans text-xs uppercase tracking-widest font-bold">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 w-full p-12 bg-surface max-w-[1600px]">
+<!-- Editorial Header Section -->
+<header class="mb-16 flex flex-col md:flex-row items-end justify-between gap-8">
+<div class="max-w-2xl">
+<span class="label-sm text-on-surface-variant uppercase tracking-[0.2em] font-bold text-[10px] block mb-4">SYSTEM PREFERENCES</span>
+<h1 class="text-6xl font-extrabold tracking-tighter text-on-surface mb-6 leading-none">Mailbox <span class="text-primary">Automation</span> &amp; Protocol.</h1>
+<p class="text-lg text-on-surface-variant font-light leading-relaxed">Configuring architectural integrity for high-volume communication systems. Manage IMAP/SMTP tunnels, virtual aliases, and autonomous response logic.</p>
+</div>
+<div class="flex flex-col items-end">
+<div class="text-5xl font-black text-surface-container-highest tracking-tighter mb-1">04.</div>
+<div class="label-sm text-on-surface-variant uppercase tracking-widest font-bold text-[10px]">ACTIVE CONFIGURATIONS</div>
+</div>
+</header>
+<!-- Tonal Layered Bento Grid -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Protocol Configuration (SMTP/IMAP) -->
+<section class="col-span-12 lg:col-span-8 bg-surface-container-low rounded-xl p-8 transition-all hover:bg-surface-container">
+<div class="flex items-center justify-between mb-10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="dns">dns</span>
+</div>
+<div>
+<h3 class="title-lg font-bold text-on-surface">Protocol Tunneling</h3>
+<p class="text-xs text-on-surface-variant font-medium">SMTP &amp; IMAP ENDPOINTS</p>
+</div>
+</div>
+<button class="signature-gradient text-on-primary px-6 py-2 rounded-md text-sm font-bold tracking-tight shadow-lg shadow-primary/20">TEST CONNECTION</button>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="space-y-6">
+<div class="group">
+<label class="label-md block text-[10px] font-black text-on-surface-variant tracking-widest mb-2">INCOMING SERVER (IMAP)</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md p-4 text-sm focus:ring-2 focus:ring-primary-container transition-all" type="text" value="imap.architectural-ledger.com"/>
+</div>
+<div class="flex gap-4">
+<div class="flex-grow">
+<label class="label-md block text-[10px] font-black text-on-surface-variant tracking-widest mb-2">PORT</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md p-4 text-sm" type="text" value="993"/>
+</div>
+<div class="flex-grow">
+<label class="label-md block text-[10px] font-black text-on-surface-variant tracking-widest mb-2">ENCRYPTION</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-md p-4 text-sm appearance-none">
+<option>SSL / TLS</option>
+<option>STARTTLS</option>
+</select>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="group">
+<label class="label-md block text-[10px] font-black text-on-surface-variant tracking-widest mb-2">OUTGOING SERVER (SMTP)</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md p-4 text-sm focus:ring-2 focus:ring-primary-container transition-all" type="text" value="smtp.architectural-ledger.com"/>
+</div>
+<div class="flex gap-4">
+<div class="flex-grow">
+<label class="label-md block text-[10px] font-black text-on-surface-variant tracking-widest mb-2">PORT</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-md p-4 text-sm" type="text" value="587"/>
+</div>
+<div class="flex-grow">
+<label class="label-md block text-[10px] font-black text-on-surface-variant tracking-widest mb-2">AUTH TYPE</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-md p-4 text-sm appearance-none">
+<option>OAuth2</option>
+<option>Plain Password</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Alias Management -->
+<section class="col-span-12 lg:col-span-4 bg-surface-container-highest rounded-xl p-8">
+<h3 class="title-lg font-bold text-on-surface mb-2">Identity Aliases</h3>
+<p class="text-xs text-on-surface-variant font-medium tracking-widest uppercase mb-8">VIRTUAL ROUTING</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-md">
+<div>
+<p class="text-sm font-bold text-on-surface">finance@ledger.pro</p>
+<p class="text-[10px] text-on-surface-variant">Default Billing Alias</p>
+</div>
+<span class="bg-secondary-fixed text-primary px-2 py-1 rounded-full text-[9px] font-black uppercase tracking-tighter">PRIMARY</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest/60 rounded-md">
+<div>
+<p class="text-sm font-bold text-on-surface">tenders@ledger.pro</p>
+<p class="text-[10px] text-on-surface-variant">Architecture Submissions</p>
+</div>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="more_vert">more_vert</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest/60 rounded-md">
+<div>
+<p class="text-sm font-bold text-on-surface">arch-team@ledger.pro</p>
+<p class="text-[10px] text-on-surface-variant">Global Distribution List</p>
+</div>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+<button class="w-full mt-8 flex items-center justify-center gap-2 py-4 border-2 border-dashed border-outline-variant rounded-md text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span class="text-xs font-bold uppercase tracking-widest">Register New Alias</span>
+</button>
+</section>
+<!-- Advanced Filters -->
+<section class="col-span-12 lg:col-span-5 bg-surface-container-low rounded-xl p-8">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="filter_alt">filter_alt</span>
+<h3 class="title-lg font-bold text-on-surface">Logic Filters</h3>
+</div>
+<div class="space-y-1">
+<!-- High Density ERP List style -->
+<div class="grid grid-cols-6 items-center py-4 px-2 border-b border-outline-variant/10">
+<span class="col-span-2 text-xs font-bold text-on-surface">Blueprint Attachments</span>
+<span class="col-span-2 text-[10px] text-on-surface-variant uppercase font-black">Move to /Project_Drafts</span>
+<div class="col-span-2 flex justify-end">
+<div class="w-10 h-5 bg-primary-container rounded-full relative flex items-center px-1">
+<div class="w-3 h-3 bg-white rounded-full ml-auto"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-6 items-center py-4 px-2 border-b border-outline-variant/10">
+<span class="col-span-2 text-xs font-bold text-on-surface">Invoice Scanner</span>
+<span class="col-span-2 text-[10px] text-on-surface-variant uppercase font-black">Label: "Payable"</span>
+<div class="col-span-2 flex justify-end">
+<div class="w-10 h-5 bg-primary-container rounded-full relative flex items-center px-1">
+<div class="w-3 h-3 bg-white rounded-full ml-auto"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-6 items-center py-4 px-2">
+<span class="col-span-2 text-xs font-bold text-on-surface">Spam - Structural</span>
+<span class="col-span-2 text-[10px] text-on-surface-variant uppercase font-black">Delete Immediately</span>
+<div class="col-span-2 flex justify-end">
+<div class="w-10 h-5 bg-surface-container-highest rounded-full relative flex items-center px-1">
+<div class="w-3 h-3 bg-outline rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Auto-Responders (Glassmorphism Effect) -->
+<section class="col-span-12 lg:col-span-7 relative rounded-xl overflow-hidden min-h-[400px] flex flex-col justify-end p-8">
+<div class="absolute inset-0 z-0">
+<img alt="Modern office interior" class="w-full h-full object-cover grayscale opacity-40" data-alt="ultra-modern minimalist office interior with floor-to-ceiling glass windows and brutalist concrete structural pillars at dawn" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1uw-JZQi2iKqFcrkL3LDrM5t2CM5VVZtDWM4CIoUt5TdYuq-JKzA9Z976CdprsTey4-0IGuxaTBqFFKYi94sv_uXO_5auC_HZNWPPng6zSrnQwJECAtcTax7PfP_qUW3IS6ZsWxoCiuF3SKQocMjRKPoa5AEIzIyqmvIvZ3t8ywEihgnMIWmBJo5gxewdTLUUiqZ__Pjzyt2upj1HJ2r6T9NDQE4NyDB4dVTDGJsj7CbL_Zxv5c0IcR32aOLCVXJ95O59duJYsfQ"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent z-10"></div>
+<div class="relative z-20 glass-panel p-8 rounded-lg">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-2xl font-black tracking-tight text-on-surface">Autonomous Response</h3>
+<p class="text-[10px] font-bold text-primary uppercase tracking-[0.3em]">AI-DRIVEN OUT-OF-OFFICE</p>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="bg-white/50 p-4 rounded mb-6">
+<p class="text-sm font-medium italic text-on-surface-variant leading-relaxed">
+                                "Thank you for reaching Architectural Ledger. Our team is currently reviewing site plans for Project Apex. We will respond within 4 hours..."
+                            </p>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary" data-icon="calendar_month">calendar_month</span>
+<span class="text-[10px] font-black text-on-surface-variant">UNTIL OCT 24</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary" data-icon="group">group</span>
+<span class="text-[10px] font-black text-on-surface-variant">INTERNAL ONLY</span>
+</div>
+<button class="ml-auto text-primary text-xs font-bold underline hover:no-underline">EDIT SEQUENCE</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Meta -->
+<footer class="mt-20 flex justify-between items-center text-[10px] font-black text-outline-variant tracking-widest border-t border-outline-variant/10 pt-8">
+<div>SYSTEM STATUS: OPTIMAL</div>
+<div class="flex gap-8">
+<span>ENCRYPTION: AES-256</span>
+<span>LATENCY: 12ms</span>
+<span class="text-primary">LAST SYNC: 2 MINS AGO</span>
+</div>
+</footer>
+</main>
+</div>
+<!-- Floating Navigation for Mobile -->
+<div class="md:hidden fixed bottom-6 left-6 right-6 h-16 glass-panel rounded-full flex items-center justify-around px-8 z-50">
+<span class="material-symbols-outlined text-slate-500" data-icon="account_balance_wallet">account_balance_wallet</span>
+<div class="w-10 h-10 signature-gradient rounded-full flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="mail" style="font-variation-settings: 'FILL' 1;">mail</span>
+</div>
+<span class="material-symbols-outlined text-slate-500" data-icon="payments">payments</span>
+<span class="material-symbols-outlined text-slate-500" data-icon="settings">settings</span>
+</div>
+</body></html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#faf8ff",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "surface": "#faf8ff",
+                        "on-background": "#131b2e",
+                        "outline-variant": "#c5c5d7",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#000d60",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "on-tertiary-fixed-variant": "#7a2f00",
+                        "primary-fixed": "#dfe0ff",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#1d34ba",
+                        "surface-container-high": "#e2e7ff",
+                        "on-primary-container": "#d7daff",
+                        "outline": "#757686",
+                        "surface-container": "#eaedff",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "inverse-primary": "#bbc3ff",
+                        "secondary-fixed": "#d5e3fc",
+                        "surface-dim": "#d2d9f4",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#454654",
+                        "primary": "#2036bd",
+                        "surface-variant": "#dae2fd",
+                        "surface-container-highest": "#dae2fd",
+                        "on-tertiary-container": "#ffd3bf",
+                        "inverse-surface": "#283044",
+                        "secondary-container": "#d5e3fc",
+                        "tertiary": "#7e3100",
+                        "on-secondary-container": "#57657a",
+                        "on-surface": "#131b2e",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#351000",
+                        "tertiary-fixed": "#ffdbcc",
+                        "tertiary-container": "#a44200",
+                        "primary-container": "#3e52d5",
+                        "surface-tint": "#3b4fd2",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#faf8ff",
+                        "secondary": "#515f74",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["DM Sans"],
+                        "body": ["DM Sans"],
+                        "label": ["DM Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c5c5d7; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="bg-slate-100 dark:bg-slate-900 left-0 h-screen w-64 flex flex-col font-['DM_Sans'] text-sm font-medium transition-colors duration-150">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg" data-icon="bolt">bolt</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-indigo-600 dark:text-indigo-400">StepUp Enterprise</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500">Productivity Workspace</p>
+</div>
+</div>
+<nav class="flex flex-col gap-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-indigo-500 hover:bg-slate-200 dark:hover:bg-slate-800/50 rounded-md transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span>Mail</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-indigo-500 hover:bg-slate-200 dark:hover:bg-slate-800/50 rounded-md transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span>Chat</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-indigo-500 hover:bg-slate-200 dark:hover:bg-slate-800/50 rounded-md transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Finance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-indigo-500 hover:bg-slate-200 dark:hover:bg-slate-800/50 rounded-md transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Ops</span>
+</a>
+</nav>
+<div class="mt-8 pt-8 border-t border-outline-variant/15">
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span>New Project</span>
+</button>
+</div>
+</div>
+<div class="mt-auto p-4 flex flex-col gap-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-indigo-500 rounded-md" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-indigo-500 rounded-md" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col relative overflow-hidden bg-surface">
+<!-- Top Navigation Bar -->
+<header class="bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center w-full px-8 py-4 z-50 sticky top-0 font-['DM_Sans'] text-sm tracking-tight">
+<div class="flex items-center gap-6">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50">StepUp</span>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-200/40 transition-all px-2 py-1 rounded" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-200/40 transition-all px-2 py-1 rounded" href="#">Projects</a>
+<a class="text-indigo-700 dark:text-indigo-300 font-semibold px-2 py-1 rounded" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined p-2 text-slate-500 hover:bg-slate-200/40 rounded-full cursor-pointer transition-all" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</div>
+<span class="material-symbols-outlined p-2 text-slate-500 hover:bg-slate-200/40 rounded-full cursor-pointer transition-all" data-icon="settings">settings</span>
+<div class="h-8 w-[1px] bg-outline-variant/30 mx-2"></div>
+<div class="flex items-center gap-3 bg-surface-container-low px-3 py-1.5 rounded-full">
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover" data-alt="professional headshot of a creative director in a minimalist studio setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBadbkVB8m6KDejsUoDOAvvEzB3Y3HJoTRgbd_QGHd48lsCYuNbA6qeltjFkr7CzAmhtfHgCzZ6sPlRR357JTXYhkjbubtHfByVJBesgfHCzbmpZMvD-wAYjN5goUfaUFkiTn1wEkUWxtOBFbFTgo3x9G8X5wsVWOJC9UYfWKz52N4I9PUMVEY-cJuQo5wySO27oR-LoG6SRA1PQqkC9XXy4isC_XhB_68_XyuaqTJ_jDsM_ZjLc_0oyflyF6fAuheZD5PZFfShQnRU"/>
+<span class="font-bold text-on-surface">Alex Chen</span>
+</div>
+</div>
+</header>
+<!-- Scrollable Body -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-8">
+<div class="max-w-5xl mx-auto space-y-12">
+<!-- Page Header -->
+<section class="space-y-1">
+<h2 class="text-3xl font-bold text-on-background tracking-tight">Account Settings</h2>
+<p class="text-on-surface-variant">Manage your profile, preferences, and security configurations.</p>
+</section>
+<!-- Bento Grid Layout for Preferences -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Profile Card -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-sm transition-all">
+<div class="flex items-start justify-between mb-8">
+<div class="flex items-center gap-6">
+<div class="relative group">
+<img alt="Large profile" class="w-24 h-24 rounded-2xl object-cover shadow-xl" data-alt="Close up portrait of a young professional with a friendly expression against a clean grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-FULKcsUfxZ4vDDTLRMqF_FG8r-AlYtABGMyYbo6Tp7uBvUrEb-vZlZ2tTYTogeA3RFrxzp6FWdl412K3hqedhtEtQajXCkO-9ngmLNitSFbGekhRPM27kEuj1pkLbp768Nz0NgFRkvnbN1Np9S91ql-gGB0NQ7G0lld6aSkplv3nX-EutFJr55TZNtPKxtP9ff9bnZd1wDlDwPmg6s3-6FjaKlDDnU5cwKp1He7u8WLGG56E72I3FA3vW0e60KVmR0vwwqwG0J7i"/>
+<button class="absolute -bottom-2 -right-2 bg-primary text-white p-2 rounded-lg shadow-lg hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+</div>
+<div>
+<h3 class="text-xl font-bold">Alex Chen</h3>
+<p class="text-on-surface-variant">Senior Operations Manager</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-1 bg-surface-container text-[10px] font-bold uppercase rounded-full text-primary">Enterprise Plan</span>
+<span class="px-2 py-1 bg-surface-container text-[10px] font-bold uppercase rounded-full text-tertiary">Admin</span>
+</div>
+</div>
+</div>
+</div>
+<form class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Full Name</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/40 transition-all px-4 py-3 text-sm" type="text" value="Alex Chen"/>
+</div>
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Email Address</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/40 transition-all px-4 py-3 text-sm" type="email" value="alex.chen@stepup.io"/>
+</div>
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Role</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/40 transition-all px-4 py-3 text-sm" type="text" value="Senior Operations Manager"/>
+</div>
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Company</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/40 transition-all px-4 py-3 text-sm" type="text" value="StepUp Global Inc."/>
+</div>
+</form>
+</div>
+<!-- Locale & Regional -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-low rounded-xl p-8 space-y-6">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="language">language</span>
+                            Regional
+                        </h3>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Language</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-xl focus:ring-2 focus:ring-primary/40 text-sm">
+<option>English (United States)</option>
+<option>French (France)</option>
+<option>German (Germany)</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Timezone</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-xl focus:ring-2 focus:ring-primary/40 text-sm">
+<option>(GMT-08:00) Pacific Time</option>
+<option>(GMT+00:00) UTC</option>
+<option>(GMT+01:00) London</option>
+</select>
+</div>
+<div class="pt-4">
+<button class="w-full py-2.5 text-xs font-bold uppercase tracking-widest text-primary border-2 border-primary/20 rounded-xl hover:bg-primary/5 transition-all">
+                                    Update Locale
+                                </button>
+</div>
+</div>
+</div>
+<!-- Notification Preferences -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="notifications_active">notifications_active</span>
+                                Notification Center
+                            </h3>
+<span class="text-xs text-primary font-bold">Manage all</span>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between group p-4 hover:bg-surface-container-low rounded-xl transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-indigo-50 rounded-lg flex items-center justify-center text-indigo-600">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</div>
+<div>
+<p class="font-bold text-sm">Email Digest</p>
+<p class="text-xs text-on-surface-variant">Weekly summary of activity and performance</p>
+</div>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+<div class="flex items-center justify-between group p-4 hover:bg-surface-container-low rounded-xl transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center text-amber-600">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<div>
+<p class="font-bold text-sm">Push Notifications</p>
+<p class="text-xs text-on-surface-variant">Real-time alerts for direct mentions and tasks</p>
+</div>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+<div class="flex items-center justify-between group p-4 hover:bg-surface-container-low rounded-xl transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-rose-50 rounded-lg flex items-center justify-center text-rose-600">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+</div>
+<div>
+<p class="font-bold text-sm">Security Alerts</p>
+<p class="text-xs text-on-surface-variant">Critical notifications regarding account access</p>
+</div>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" disabled="" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 peer-checked:bg-primary opacity-50"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Security & Session -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-low rounded-xl p-8 space-y-6">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="verified_user">verified_user</span>
+                            Security
+                        </h3>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center justify-between">
+<div>
+<p class="text-xs font-bold uppercase text-on-surface-variant mb-1">Password</p>
+<p class="text-sm font-medium">Last changed 4 months ago</p>
+</div>
+<button class="text-primary text-xs font-bold px-3 py-1 bg-primary/10 rounded-lg">Change</button>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center justify-between border-2 border-primary/20">
+<div>
+<p class="text-xs font-bold uppercase text-primary mb-1">Two-Factor Auth</p>
+<p class="text-sm font-medium">Currently Enabled</p>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="pt-2">
+<p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-4">Active Sessions</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400" data-icon="laptop_mac">laptop_mac</span>
+<div>
+<p class="text-xs font-bold">MacBook Pro 16"</p>
+<p class="text-[10px] text-on-surface-variant">San Francisco, CA • Active Now</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400" data-icon="smartphone">smartphone</span>
+<div>
+<p class="text-xs font-bold">iPhone 15 Pro</p>
+<p class="text-[10px] text-on-surface-variant">San Francisco, CA • 2 hours ago</p>
+</div>
+</div>
+<button class="text-[10px] text-error font-bold uppercase hover:underline">Log out</button>
+</div>
+</div>
+</div>
+<div class="pt-6">
+<button class="w-full py-3 bg-error/10 text-error font-bold rounded-xl hover:bg-error hover:text-white transition-all text-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                                    Terminate All Sessions
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<footer class="flex items-center justify-end gap-4 pb-12">
+<button class="px-8 py-3 text-sm font-bold text-on-surface-variant bg-surface-container-high rounded-xl hover:bg-surface-container-highest transition-all">
+                        Cancel Changes
+                    </button>
+<button class="px-12 py-3 text-sm font-bold text-white bg-gradient-to-br from-primary to-primary-container rounded-xl shadow-lg shadow-primary/25 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                        Save Preferences
+                    </button>
+</footer>
+</div>
+</div>
+</main>
+</body></html>

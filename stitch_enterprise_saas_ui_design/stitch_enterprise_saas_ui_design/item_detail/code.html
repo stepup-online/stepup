@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Enterprise | Inventory Item Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#862300",
+                    "surface": "#f8f9fa",
+                    "primary-container": "#2036bd",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#ffdbd1",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#bcc3ff",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "secondary": "#384dd0",
+                    "surface-variant": "#e1e3e4",
+                    "on-secondary-container": "#fffbff",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-low": "#f3f4f5",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#191c1d",
+                    "error": "#ba1a1a",
+                    "background": "#f8f9fa",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-background": "#191c1d",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#454654",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "outline-variant": "#c5c5d7",
+                    "tertiary-container": "#892400",
+                    "surface-tint": "#3b4fd3",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "primary-fixed": "#dfe0ff",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "surface-container-high": "#e7e8e9",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#dfe0ff",
+                    "surface-dim": "#d9dadb",
+                    "on-secondary-fixed": "#000d60",
+                    "on-primary-container": "#a9b3ff",
+                    "outline": "#757686",
+                    "tertiary": "#621700",
+                    "on-primary-fixed": "#000d60",
+                    "secondary-container": "#5467ea",
+                    "primary": "#001c9d",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#edeeef",
+                    "on-tertiary-container": "#ff9f83"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .ambient-shadow { box-shadow: 0 0 32px 0 rgba(25, 28, 29, 0.06); }
+        .glass-panel { backdrop-filter: blur(24px); background: rgba(255, 255, 255, 0.7); }
+        .signature-gradient { background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 z-40 w-full flex justify-between items-center px-6 py-3 bg-slate-50/80 backdrop-blur-xl transition-colors duration-300">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-800">StepUp</span>
+<div class="hidden md:flex gap-6 font-sans text-sm tracking-tight">
+<a class="text-slate-500 hover:text-blue-600 transition-colors" href="#">Dashboard</a>
+<a class="text-blue-700 border-b-2 border-blue-700 pb-1" href="#">Reports</a>
+<a class="text-slate-500 hover:text-blue-600 transition-colors" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="pl-10 pr-4 py-1.5 text-sm bg-surface-container-lowest rounded-lg border-none focus:ring-1 focus:ring-primary w-64" placeholder="Search SKU..." type="text"/>
+</div>
+<div class="flex gap-3 text-slate-500">
+<span class="material-symbols-outlined cursor-pointer hover:text-blue-600">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-blue-600">help</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-blue-600">apps</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-surface-container-high overflow-hidden ml-2">
+<img alt="User profile" data-alt="professional corporate headshot of a man in his 40s with a clean haircut wearing a modern navy suit in a brightly lit studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt7A2FAZ0HXkAd2pfnMnOMoHwBI50yaTTF8lEocAFMga5JNVn_4zrv9jDQfgCsfwDxrTUVJQBk7lE5-Dv2yj6ryVuNeyH2JhfZGvldfG8DCNFWzk7MShGzcIt6X2EryXcO9Rz8IrL-RhLyqaX_cgL8mZsbh5z-WMUBZ8UVBmXPjbi-UWW5vdXfA_prmzX1duhYILdofaUaqfV9QNCuiXhtOUoJVT9PDuV_YPtY3s3uEodb4rLyhC6AqaGw7S1NM6wrIjjUgUCBK1E"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full hidden lg:flex flex-col py-6 w-64 bg-slate-100 z-30 pt-20">
+<div class="px-6 mb-8">
+<h2 class="text-lg font-black text-slate-900">StepUp Enterprise</h2>
+<p class="text-[10px] tracking-widest uppercase text-slate-500 font-semibold">Architectural Ledger</p>
+</div>
+<div class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined">payments</span> Finance
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-blue-700 bg-white rounded-l-lg ml-2 shadow-sm font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined">settings_applications</span> Operations
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined">groups</span> HR
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined">support_agent</span> Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined">campaign</span> Marketing
+            </a>
+</div>
+<div class="mt-auto px-2 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined">help</span> Help Center
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined">account_circle</span> Account
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-20 p-8 min-h-screen">
+<!-- Header Section: Architectural Editorial Style -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="text-[10px] tracking-widest uppercase font-bold text-on-surface-variant bg-secondary-fixed px-2 py-0.5 rounded-full">ACTIVE SKU</span>
+<span class="text-[10px] tracking-widest uppercase font-bold text-on-surface-variant">SERIAL: AE-90442-X</span>
+</div>
+<h1 class="text-5xl md:text-6xl font-extrabold tracking-tighter text-on-surface">Precision Core V3</h1>
+<p class="text-on-surface-variant mt-2 max-w-lg">High-performance silicon component for modular architectural ledger processing units.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-highest text-primary px-6 py-2.5 rounded-md font-semibold text-sm transition-transform active:scale-95">Download Spec</button>
+<button class="signature-gradient text-on-primary px-6 py-2.5 rounded-md font-semibold text-sm transition-transform active:scale-95 shadow-md">Edit Ledger</button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Hero Metric Card -->
+<div class="md:col-span-8 bg-surface-container-lowest p-8 rounded-xl ambient-shadow flex flex-col justify-between">
+<div>
+<span class="text-[10px] tracking-widest font-bold uppercase text-on-surface-variant mb-1 block">Total Inventory Value</span>
+<div class="flex items-baseline gap-4">
+<span class="text-7xl font-black text-primary tracking-tighter">$1,248,390</span>
+<span class="text-sm font-bold text-green-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> 12.4%
+                        </span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-8 mt-12 pt-12 border-t border-outline-variant/15">
+<div>
+<span class="text-[10px] tracking-widest font-bold uppercase text-on-surface-variant">Available Stock</span>
+<p class="text-3xl font-bold text-on-surface">42,900</p>
+<p class="text-[10px] text-on-surface-variant">UNITS ON HAND</p>
+</div>
+<div>
+<span class="text-[10px] tracking-widest font-bold uppercase text-on-surface-variant">Committed</span>
+<p class="text-3xl font-bold text-on-surface">8,420</p>
+<p class="text-[10px] text-on-surface-variant">RESERVED ORDERS</p>
+</div>
+<div>
+<span class="text-[10px] tracking-widest font-bold uppercase text-on-surface-variant">In Transit</span>
+<p class="text-3xl font-bold text-on-surface">2,100</p>
+<p class="text-[10px] text-on-surface-variant">REPLENISHING</p>
+</div>
+</div>
+</div>
+<!-- Product Visual Card -->
+<div class="md:col-span-4 bg-surface-container p-1 rounded-xl overflow-hidden relative group">
+<img class="w-full h-full object-cover rounded-lg grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="extreme close up of a high tech silicon computer chip circuit board with intricate copper paths and glowing blue highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2a2_hRWePV6n0JOpdGncMZyFTE62_1HN7eOb4KO4EFoy73CwC6RBVRO-D-6Z-6AiZfDxVZt_Fdchs6lbk873UvgsF4Jmwq7IG3UpALxFJsjQRYdXiLftd-xrcz3qtJxcRcRTlVfalH7AVxImlIr40be4bEflsmPrfhjWoXaEto9n_V_LsWTXUEYR0czGvgszKpo1fht8D2d6Ce_BhBnsTcUVCkxWazuf8uPepmTqCcsy4nJpYCJg7rpzo73n3JdfiWmggaLbAmEI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-6">
+<span class="text-white/70 text-[10px] tracking-widest font-bold uppercase">Component Visualization</span>
+<h3 class="text-white text-xl font-bold">V3-Core Architecture</h3>
+</div>
+</div>
+<!-- Warehouse Distribution List (ERP Style) -->
+<div class="md:col-span-12 lg:col-span-7 bg-surface-container-low p-6 rounded-xl">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold tracking-tight">Warehouse Distribution</h3>
+<button class="text-xs font-bold text-primary flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">swap_horiz</span> INVENTORY TRANSFER
+                    </button>
+</div>
+<div class="space-y-1">
+<!-- Table Header -->
+<div class="grid grid-cols-4 px-4 py-2 bg-surface-container-high rounded text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">
+<span>Location</span>
+<span class="text-right">Available</span>
+<span class="text-right">Safety Stock</span>
+<span class="text-right">Status</span>
+</div>
+<!-- Row 1 -->
+<div class="grid grid-cols-4 px-4 py-4 bg-surface-container-lowest rounded-md items-center transition-all hover:translate-x-1">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">location_on</span>
+<span class="text-sm font-bold">Berlin Central (BER-01)</span>
+</div>
+<span class="text-right font-bold text-sm">12,400</span>
+<span class="text-right text-sm text-on-surface-variant">2,000</span>
+<div class="text-right">
+<span class="inline-block px-2 py-0.5 bg-green-100 text-green-700 rounded-full text-[10px] font-bold">OPTIMAL</span>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-4 px-4 py-4 bg-surface-container-lowest rounded-md items-center transition-all hover:translate-x-1">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">location_on</span>
+<span class="text-sm font-bold">Tokyo Hub (TYO-04)</span>
+</div>
+<span class="text-right font-bold text-sm">8,900</span>
+<span class="text-right text-sm text-on-surface-variant">1,500</span>
+<div class="text-right">
+<span class="inline-block px-2 py-0.5 bg-green-100 text-green-700 rounded-full text-[10px] font-bold">OPTIMAL</span>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-4 px-4 py-4 bg-surface-container-lowest rounded-md items-center transition-all hover:translate-x-1">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error text-xl">warning</span>
+<span class="text-sm font-bold">NY Logistics (NYC-02)</span>
+</div>
+<span class="text-right font-bold text-sm">1,200</span>
+<span class="text-right text-sm text-on-surface-variant">1,500</span>
+<div class="text-right">
+<span class="inline-block px-2 py-0.5 bg-error-container text-on-error-container rounded-full text-[10px] font-bold">LOW STOCK</span>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="grid grid-cols-4 px-4 py-4 bg-surface-container-lowest rounded-md items-center transition-all hover:translate-x-1">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">location_on</span>
+<span class="text-sm font-bold">London Port (LHR-09)</span>
+</div>
+<span class="text-right font-bold text-sm">20,400</span>
+<span class="text-right text-sm text-on-surface-variant">5,000</span>
+<div class="text-right">
+<span class="inline-block px-2 py-0.5 bg-green-100 text-green-700 rounded-full text-[10px] font-bold">OPTIMAL</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Transactions Overlay-style Card -->
+<div class="md:col-span-12 lg:col-span-5 bg-surface-container-lowest p-6 rounded-xl ambient-shadow">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-lg font-bold tracking-tight">Recent Ledger Entries</h3>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">history</span>
+</div>
+<div class="relative pl-6 space-y-8 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant/30">
+<!-- Transaction 1 -->
+<div class="relative">
+<span class="absolute -left-[19px] top-1 w-4 h-4 rounded-full bg-primary border-4 border-surface-container-lowest"></span>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-bold">Inventory Received (PO-4429)</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">BERLIN CENTRAL • 2H AGO</p>
+</div>
+<span class="text-sm font-bold text-green-600">+1,200</span>
+</div>
+</div>
+<!-- Transaction 2 -->
+<div class="relative">
+<span class="absolute -left-[19px] top-1 w-4 h-4 rounded-full bg-on-surface-variant border-4 border-surface-container-lowest"></span>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-bold">Committed for Order #9021</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">TOKYO HUB • 5H AGO</p>
+</div>
+<span class="text-sm font-bold text-on-surface-variant">-450</span>
+</div>
+</div>
+<!-- Transaction 3 -->
+<div class="relative">
+<span class="absolute -left-[19px] top-1 w-4 h-4 rounded-full bg-on-surface-variant border-4 border-surface-container-lowest"></span>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-bold">Cycle Count Adjustment</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">NY LOGISTICS • YESTERDAY</p>
+</div>
+<span class="text-sm font-bold text-error">-12</span>
+</div>
+</div>
+<!-- Transaction 4 -->
+<div class="relative">
+<span class="absolute -left-[19px] top-1 w-4 h-4 rounded-full bg-primary border-4 border-surface-container-lowest"></span>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-bold">Transfer from London (TR-110)</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">BERLIN CENTRAL • 2 DAYS AGO</p>
+</div>
+<span class="text-sm font-bold text-green-600">+2,500</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 bg-surface-container-high text-xs font-bold uppercase tracking-widest hover:bg-surface-container-highest transition-colors rounded">View Full Audit Log</button>
+</div>
+</div>
+</main>
+<!-- Glassmorphic Search Overlays (Hidden by Default, Mockup State) -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="signature-gradient w-14 h-14 rounded-full flex items-center justify-center text-on-primary ambient-shadow hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+</div>
+<!-- Mobile Bottom Navigation (Hidden on desktop) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-slate-50/80 backdrop-blur-xl flex justify-around py-4 z-40 border-t-0 ambient-shadow">
+<a class="flex flex-col items-center gap-1 text-blue-700" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Dash</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Reports</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Stock</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Profile</span>
+</a>
+</nav>
+</body></html>

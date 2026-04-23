@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Enterprise - Room Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#862300",
+                        "surface": "#f8f9fa",
+                        "primary-container": "#2036bd",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdbd1",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#bcc3ff",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "secondary": "#384dd0",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9fa",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "on-background": "#191c1d",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#454654",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "outline-variant": "#c5c5d7",
+                        "tertiary-container": "#892400",
+                        "surface-tint": "#3b4fd3",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "primary-fixed": "#dfe0ff",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "surface-container-high": "#e7e8e9",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#dfe0ff",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-fixed": "#000d60",
+                        "on-primary-container": "#a9b3ff",
+                        "outline": "#757686",
+                        "tertiary": "#621700",
+                        "on-primary-fixed": "#000d60",
+                        "secondary-container": "#5467ea",
+                        "primary": "#001c9d",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#edeeef",
+                        "on-tertiary-container": "#ff9f83"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(24px); }
+        .signature-gradient { background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 border-r border-transparent bg-slate-100 dark:bg-slate-950 docked left-0 h-screen w-64 z-50">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg signature-gradient flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-slate-900 dark:text-slate-100 tracking-tight">StepUp Enterprise</h1>
+<p class="font-sans text-[10px] font-semibold tracking-widest uppercase text-slate-500">Architectural Ledger</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-sans text-xs font-semibold tracking-widest uppercase hover:bg-slate-200/50 transition-all ml-2" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Finance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-sans text-xs font-semibold tracking-widest uppercase hover:bg-slate-200/50 transition-all ml-2" href="#">
+<span class="material-symbols-outlined" data-icon="settings_applications">settings_applications</span>
+<span>Operations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-blue-700 dark:text-blue-400 bg-white dark:bg-slate-900 rounded-l-lg ml-2 shadow-sm font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="groups" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span>HR</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-sans text-xs font-semibold tracking-widest uppercase hover:bg-slate-200/50 transition-all ml-2" href="#">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-sans text-xs font-semibold tracking-widest uppercase hover:bg-slate-200/50 transition-all ml-2" href="#">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+<span>Marketing</span>
+</a>
+</nav>
+<div class="mt-auto px-2 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-sans text-xs font-semibold tracking-widest uppercase hover:bg-slate-200/50 transition-all ml-2" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-sans text-xs font-semibold tracking-widest uppercase hover:bg-slate-200/50 transition-all ml-2" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span>Account</span>
+</a>
+</div>
+</aside>
+<main class="ml-64 min-h-screen">
+<header class="bg-slate-50/80 backdrop-blur-xl flex justify-between items-center w-full px-8 py-4 sticky top-0 z-40 transition-colors">
+<div class="flex items-center gap-8">
+<h2 class="text-xl font-bold tracking-tighter text-blue-800">StepUp / <span class="text-on-surface">Room Settings</span></h2>
+<div class="hidden md:flex gap-6">
+<a class="font-sans text-sm tracking-tight text-slate-500 hover:text-blue-600 transition-colors" href="#">Dashboard</a>
+<a class="font-sans text-sm tracking-tight text-slate-500 hover:text-blue-600 transition-colors" href="#">Reports</a>
+<a class="font-sans text-sm tracking-tight text-blue-700 border-b-2 border-blue-700 pb-1" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-slate-500 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined">help</span></button>
+<button class="text-slate-500 hover:text-blue-600 transition-colors"><span class="material-symbols-outlined">apps</span></button>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+<img alt="User profile" data-alt="professional headshot of a corporate manager with a clean background and soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu3X18HvocFs80L5gBDq7i6igkLD-db_HAYF0w_HTQaOmFN9RzKIuAdxcWV24f0OsSqdGRY068LiqHG6oTEg5GPNr2gLEu3-uJg61mwZEu-szeLAhA79s1JdxjECwo4jBjzTSQ98Mw3LZuOh3iRXY14sF284kgv-CyVNnhulk6-7zFOaogXnMjvMcB9Jfn0ccwwxwltyiXQcXvwKfpCF9Ejf8aJXTifF7ya3VE9z42Z0_wJDGviwOEXV5MHQwGO-z5N6mbp_cpIyc"/>
+</div>
+</div>
+</header>
+<div class="p-10 space-y-12">
+<section>
+<div class="flex items-end justify-between mb-8">
+<div>
+<span class="text-[10px] font-semibold tracking-[0.2em] text-on-surface-variant uppercase">Configuration Terminal</span>
+<h3 class="text-4xl font-bold tracking-tight mt-1 text-primary">Regional Operations Room</h3>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2 rounded-md bg-surface-container-highest text-primary font-semibold text-sm transition-all hover:bg-surface-container-high">Export Logs</button>
+<button class="px-6 py-2 rounded-md signature-gradient text-white font-semibold text-sm shadow-lg shadow-primary/20">Save Architecture</button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-6">
+<div class="col-span-8 bg-surface-container-lowest p-8 rounded-xl shadow-[0_32px_64px_-15px_rgba(0,0,0,0.06)]">
+<div class="flex items-center justify-between mb-6">
+<h4 class="text-lg font-bold">Member Authority Ledger</h4>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-md text-sm focus:ring-2 focus:ring-primary/20 w-64" placeholder="Filter by identity..." type="text"/>
+</div>
+</div>
+<div class="overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high">
+<th class="px-4 py-3 text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">Entity</th>
+<th class="px-4 py-3 text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">Clearance</th>
+<th class="px-4 py-3 text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">Last Access</th>
+<th class="px-4 py-3 text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">Status</th>
+<th class="px-4 py-3 text-[10px] font-bold tracking-widest text-on-surface-variant uppercase"></th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-md" data-alt="professional female profile portrait with natural lighting and soft blurred office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPpJLHx_nFweCRxv5InO5XV0w_TeCobwkZTxzKhRlEvEVHCrbAgKIFh8cD3VxOtof5CS16bG5ENQDtdjkwVD95y1OeUAL80a7J_YkH8pl8lXpeYwjqvZrpCHGCCZMC3-FLXm4pxYRYXvW8tl0_WswkfIFXilpxREFzcgCRE7xxDW2zTFbiIlPqVeVP-0M3kd3p07e41mOwoC1zExKhN0Ny9xHpWah1OwWzWVCiLpN7XJDHcG_eopfXkF4kJIjR2od6p-TlID0KJ_c"/>
+<div>
+<div class="text-sm font-bold">Elena Vance</div>
+<div class="text-[11px] text-on-surface-variant">e.vance@stepup.io</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-4"><span class="px-2 py-1 bg-primary/5 text-primary text-[10px] font-bold rounded uppercase tracking-wider">Level 5 Admin</span></td>
+<td class="px-4 py-4 text-xs text-on-surface-variant">04m ago</td>
+<td class="px-4 py-4"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span></td>
+<td class="px-4 py-4 text-right">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-outline"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-md" data-alt="smiling man in professional attire, studio lighting, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCer5HtvDal3x20FfNQModGI0OH1vP9EZAaK-FrFJ58E87kAIMrogkpZ50YJRm97gbZe3XA6FT-_lM2tubjcdb8kXmHzunY9mC46DRIDNw0f3I7-HwV5lthFg1H6mi5NuGH4qSKW-iKDhk8eM9NxUQkPEmBQVgBmicUW42hKoaOKCgmgehNK0BX9Cl8UAzcijhu8tG5RpthY2nUD6ur0J4mJu1XKUAQbAu1AI0QPhDSkvVhxu_AX-P7weQRzON0Engad3jsGkBsK-Y"/>
+<div>
+<div class="text-sm font-bold">Marcus Thorne</div>
+<div class="text-[11px] text-on-surface-variant">m.thorne@stepup.io</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-4"><span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold rounded uppercase tracking-wider">Field Analyst</span></td>
+<td class="px-4 py-4 text-xs text-on-surface-variant">12h ago</td>
+<td class="px-4 py-4"><span class="w-2 h-2 rounded-full bg-slate-300 inline-block"></span></td>
+<td class="px-4 py-4 text-right">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-outline"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-md" data-alt="business woman looking confident, professional lighting, urban office interior blur" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWqIH7445GTKBX63TuerG_quyAD6r1wE2NpbEUy7dh0eD6rX5rBs4SBsxd-saJSKPLh2NqbiPvExiOHy2gYUNRmDwaeszt-vGMZbC7y5bZ42pMOLqvhxWCgeD38Txqy6SwJlaLZyluXsm978nyswyIfrcnydEsa8mVpFlsPRu8Fl_HcdNZq8gbcWrSzVkQORC59C_fdPcgmjzvTGV83-Wg84T8s-X-v2WTVB6CArib4pL1d84VZcJzzS6gGwWw6Fx3jBDbufZzJPg"/>
+<div>
+<div class="text-sm font-bold">Sarah Jenkins</div>
+<div class="text-[11px] text-on-surface-variant">s.jenkins@stepup.io</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-4"><span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold rounded uppercase tracking-wider">Field Analyst</span></td>
+<td class="px-4 py-4 text-xs text-on-surface-variant">2d ago</td>
+<td class="px-4 py-4"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span></td>
+<td class="px-4 py-4 text-right">
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-outline"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-span-4 space-y-6">
+<div class="bg-surface-container p-6 rounded-xl border border-transparent">
+<h4 class="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-4">Core Attributes</h4>
+<div class="space-y-4">
+<div>
+<label class="block text-[11px] font-bold text-on-surface-variant mb-1 uppercase tracking-wider">Room Protocol</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border-none rounded-md py-2 px-3 text-sm focus:ring-2 focus:ring-primary/20 appearance-none">
+<option>High-Frequency Trading</option>
+<option>General Operations</option>
+<option>Restricted Archive</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-xs pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="text-sm font-semibold">End-to-End Encryption</span>
+<div class="w-10 h-5 bg-primary rounded-full relative p-1 flex items-center justify-end">
+<div class="w-3 h-3 bg-white rounded-sm"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-semibold">Automated Archiving</span>
+<div class="w-10 h-5 bg-outline-variant rounded-full relative p-1 flex items-center justify-start">
+<div class="w-3 h-3 bg-white rounded-sm"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-primary p-6 rounded-xl text-white relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="text-xs font-bold tracking-widest uppercase opacity-70 mb-2">Resource Utilization</h4>
+<div class="text-3xl font-black mb-4">84.2 GB</div>
+<div class="w-full h-1 bg-white/20 rounded-full mb-2">
+<div class="w-3/4 h-full bg-white rounded-full"></div>
+</div>
+<p class="text-[10px] opacity-80 uppercase tracking-tighter">Current bandwidth threshold: 90.0 GB</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-8xl opacity-10 rotate-12">database</span>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="mb-6">
+<h4 class="text-lg font-bold">Integration Architecture</h4>
+<p class="text-sm text-on-surface-variant">Manage external data streams and automated triggers.</p>
+</div>
+<div class="grid grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container transition-colors group">
+<div class="flex items-start justify-between mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">api</span>
+</div>
+<span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded uppercase">Connected</span>
+</div>
+<h5 class="text-sm font-bold mb-1">Financial Ledger Webhook</h5>
+<p class="text-xs text-on-surface-variant leading-relaxed">Stream real-time transactional data directly into the operations feed.</p>
+<button class="mt-4 text-xs font-bold text-primary flex items-center gap-1 group-hover:gap-2 transition-all">
+                            Configure Endpoints <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container transition-colors group">
+<div class="flex items-start justify-between mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">robot_2</span>
+</div>
+<span class="text-[10px] font-bold bg-slate-200 text-slate-600 px-2 py-0.5 rounded uppercase">Paused</span>
+</div>
+<h5 class="text-sm font-bold mb-1">StepUp Automata Bot</h5>
+<p class="text-xs text-on-surface-variant leading-relaxed">Automated room moderation and smart-tagging of structural discussions.</p>
+<button class="mt-4 text-xs font-bold text-primary flex items-center gap-1 group-hover:gap-2 transition-all">
+                            Resume Cycles <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container transition-colors group border-2 border-dashed border-outline-variant/30 flex flex-col items-center justify-center text-center">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant mb-3">
+<span class="material-symbols-outlined">add</span>
+</div>
+<h5 class="text-sm font-bold">New Interface</h5>
+<p class="text-xs text-on-surface-variant">Deploy additional data connectors.</p>
+</div>
+</div>
+</section>
+<section class="bg-error-container/20 p-8 rounded-xl border border-error/10">
+<div class="flex items-start gap-6">
+<div class="w-12 h-12 rounded-full bg-error/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-2xl">warning</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-error-container">Critical Deletion Zone</h4>
+<p class="text-sm text-on-error-container/80 mb-4 max-w-2xl">Purging this room will permanently delete all historical data, ledger entries, and member access logs. This action cannot be reversed within the StepUp infrastructure.</p>
+<div class="flex gap-4">
+<button class="px-6 py-2 bg-error text-white font-bold text-xs rounded uppercase tracking-widest">Delete Room Hierarchy</button>
+<button class="px-6 py-2 text-on-error-container font-bold text-xs rounded uppercase tracking-widest hover:bg-error/5 transition-colors">Deactivate Region</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<div class="fixed bottom-10 right-10">
+<button class="w-14 h-14 signature-gradient rounded-full shadow-2xl flex items-center justify-center text-white hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</div>
+</body></html>

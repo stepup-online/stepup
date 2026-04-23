@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Return Preparation | Architectural Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#bcc3ff",
+                    "outline-variant": "#c5c5d7",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#000d60",
+                    "secondary-fixed": "#dfe0ff",
+                    "tertiary-container": "#892400",
+                    "surface-container-low": "#f3f4f5",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "primary-fixed": "#dfe0ff",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#3b4fd3",
+                    "on-secondary-container": "#fffbff",
+                    "background": "#f8f9fa",
+                    "surface-dim": "#d9dadb",
+                    "tertiary": "#621700",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#5467ea",
+                    "on-primary-container": "#a9b3ff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "primary-container": "#2036bd",
+                    "primary": "#001c9d",
+                    "on-surface": "#191c1d",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary": "#384dd0",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary-fixed": "#000d60",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#191c1d",
+                    "inverse-primary": "#bcc3ff",
+                    "surface-container-high": "#e7e8e9",
+                    "surface": "#f8f9fa",
+                    "outline": "#757686",
+                    "on-tertiary-container": "#ff9f83",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#2e3132",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "on-surface-variant": "#454654",
+                    "surface-variant": "#e1e3e4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 py-3 w-full bg-slate-50/70 backdrop-blur-xl font-public-sans tracking-tight">
+<div class="text-xl font-bold tracking-tighter text-slate-900">Architectural Ledger</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-500 hover:text-blue-600 transition-colors duration-200 ease-in-out" href="#">Modules</a>
+<a class="text-blue-700 border-b-2 border-blue-700 pb-1 transition-colors duration-200 ease-in-out" href="#">Compliance</a>
+<a class="text-slate-500 hover:text-blue-600 transition-colors duration-200 ease-in-out" href="#">History</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">settings</span>
+<div class="h-8 w-8 rounded-full overflow-hidden bg-surface-container">
+<img class="object-cover h-full w-full" data-alt="professional portrait of a senior accountant in a bright modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBizRsh2dyZcCvWIEUhWraP7Jxh6w5nAWRdZv4OFTUjaHbeWRo4Tnr36p6B0QFNuOHvY3A5mKy09lXEAupdSEBNWF7HFTtJYxDEyATjpbM5ZPqM0LdcMPJ5_1M3gd7m4Ft-0wR9phzpO6r4IxJ1fxsuqwPNjWskYnG35RfOlwyIAoDC7UwTFkFH7HTLZuOumMUIVRMqBa8qSb08U7Px-CgNK2FbLYwkiMiYnpJ2PTBDeB8vd419heHx-MchVQmyap9cRE2e99lGmsk"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 flex flex-col h-full py-6 px-4 bg-slate-100 mt-14 z-40">
+<div class="mb-8 px-2">
+<h2 class="text-lg font-extrabold uppercase tracking-widest text-slate-900">Enterprise Suite</h2>
+<p class="text-sm font-medium text-slate-500">Financial Ledger</p>
+</div>
+<div class="flex flex-col gap-1 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 bg-white text-blue-700 shadow-sm text-sm font-medium transition-transform scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+<span>GST/Tax</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 text-sm font-medium transition-transform scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span>Invoicing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 text-sm font-medium transition-transform scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Financial Books</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 text-sm font-medium transition-transform scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 text-sm font-medium transition-transform scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Budgeting</span>
+</a>
+</div>
+<div class="mt-auto border-t border-outline-variant/20 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 text-sm font-medium" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 text-sm font-medium" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-24 pb-12 px-8">
+<header class="mb-12 flex flex-col md:flex-row justify-between items-end gap-6">
+<div class="max-w-2xl">
+<span class="text-xs font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-2 block">Tax Compliance Workspace</span>
+<h1 class="text-5xl font-extrabold tracking-tighter text-on-surface">Return Preparation</h1>
+<p class="mt-4 text-on-surface-variant text-lg leading-relaxed">
+                    Review and finalize your GSTR-3B summary for <span class="font-bold text-primary">FY 2023-24 (Oct)</span>. 
+                    Data synchronized across 12 ledger modules with 99.9% architectural precision.
+                </p>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-surface-container-highest px-6 py-2.5 rounded-md text-primary font-semibold text-sm hover:bg-surface-container-high transition-all">
+                    Download Draft
+                </button>
+<button class="bg-gradient-to-br from-primary-container to-secondary-container px-8 py-2.5 rounded-md text-on-primary font-bold text-sm shadow-xl shadow-primary-container/20 hover:scale-[1.02] transition-transform">
+                    File Return
+                </button>
+</div>
+</header>
+<!-- Progress Tracker / Wizard Steps -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm border-l-4 border-primary">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-bold text-primary tracking-widest uppercase">Step 01</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="text-sm font-bold text-on-surface">Outward Supplies</h3>
+<p class="text-xs text-on-surface-variant">Validated &amp; Locked</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm border-l-4 border-primary">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-bold text-primary tracking-widest uppercase">Step 02</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="text-sm font-bold text-on-surface">ITC Claim</h3>
+<p class="text-xs text-on-surface-variant">Reconciled (GSTR-2B)</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm border-l-4 border-secondary">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-bold text-secondary tracking-widest uppercase">Step 03</span>
+<div class="h-2 w-2 rounded-full bg-secondary animate-pulse"></div>
+</div>
+<h3 class="text-sm font-bold text-on-surface">Liability Offset</h3>
+<p class="text-xs text-on-surface-variant">Action Required</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Step 04</span>
+</div>
+<h3 class="text-sm font-bold text-on-surface-variant">Final Verification</h3>
+<p class="text-xs text-on-surface-variant opacity-60">Pending Steps</p>
+</div>
+</div>
+<!-- Bento Grid Analysis -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+<!-- Section 3.1: Details of Outward Supplies -->
+<section class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex justify-between items-start mb-10">
+<div>
+<h2 class="text-2xl font-bold tracking-tight text-on-surface mb-1">3.1 Outward Taxable Supplies</h2>
+<p class="text-sm text-on-surface-variant">Summary of all zero-rated, nil-rated, and taxable turnovers.</p>
+</div>
+<div class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full text-[10px] font-bold">LOCKED</div>
+</div>
+<div class="space-y-6">
+<!-- Table Header -->
+<div class="grid grid-cols-12 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/10 pb-4">
+<div class="col-span-6">Nature of Supplies</div>
+<div class="col-span-3 text-right">Taxable Value</div>
+<div class="col-span-3 text-right">Integrated Tax</div>
+</div>
+<!-- Row 1 -->
+<div class="grid grid-cols-12 items-center py-2 group">
+<div class="col-span-6">
+<p class="text-sm font-semibold text-on-surface">(a) Outward taxable supplies (other than zero rated)</p>
+<p class="text-xs text-on-surface-variant">B2B, B2C, and Deemed Exports</p>
+</div>
+<div class="col-span-3 text-right">
+<span class="text-lg font-mono font-medium text-on-surface">₹42,50,000.00</span>
+</div>
+<div class="col-span-3 text-right">
+<span class="text-lg font-mono font-bold text-primary">₹7,65,000.00</span>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 items-center py-2 bg-surface-container-low/30 rounded-md">
+<div class="col-span-6 px-2">
+<p class="text-sm font-semibold text-on-surface">(b) Outward taxable supplies (zero rated)</p>
+<p class="text-xs text-on-surface-variant">SEZ Supplies and Direct Exports</p>
+</div>
+<div class="col-span-3 text-right pr-2">
+<span class="text-lg font-mono font-medium text-on-surface">₹12,20,000.00</span>
+</div>
+<div class="col-span-3 text-right pr-2">
+<span class="text-lg font-mono font-bold text-primary">₹0.00</span>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 items-center py-2">
+<div class="col-span-6">
+<p class="text-sm font-semibold text-on-surface">(c) Other outward supplies (Nil rated, exempted)</p>
+</div>
+<div class="col-span-3 text-right">
+<span class="text-lg font-mono font-medium text-on-surface">₹1,15,000.00</span>
+</div>
+<div class="col-span-3 text-right">
+<span class="text-lg font-mono font-bold text-primary">₹0.00</span>
+</div>
+</div>
+</div>
+<div class="mt-12 p-6 bg-surface-container rounded-lg flex justify-between items-center">
+<div class="flex gap-4 items-center">
+<span class="material-symbols-outlined text-primary p-2 bg-white rounded-md">analytics</span>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Total Output Liability</p>
+<p class="text-3xl font-extrabold text-on-surface tracking-tighter">₹7,65,000.00</p>
+</div>
+</div>
+<button class="flex items-center gap-2 text-primary font-bold text-xs">
+                        VIEW DRILLDOWN <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- ITC Summary Card -->
+<section class="lg:col-span-4 flex flex-col gap-8">
+<div class="bg-gradient-to-br from-primary-container to-secondary-container rounded-xl p-8 text-on-primary shadow-2xl shadow-primary/30 relative overflow-hidden">
+<div class="absolute -right-10 -top-10 opacity-10">
+<span class="material-symbols-outlined text-[200px]" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+<div class="relative z-10">
+<span class="text-[10px] font-bold tracking-[0.2em] uppercase opacity-80">Eligible Input Tax Credit</span>
+<h2 class="text-4xl font-extrabold tracking-tighter mt-2 mb-6">₹5,12,430.22</h2>
+<div class="space-y-4">
+<div class="flex justify-between items-center border-b border-on-primary/10 pb-3">
+<span class="text-xs">Import of Goods</span>
+<span class="font-mono text-sm">₹84,000.00</span>
+</div>
+<div class="flex justify-between items-center border-b border-on-primary/10 pb-3">
+<span class="text-xs">Inward supplies from ISD</span>
+<span class="font-mono text-sm">₹12,430.22</span>
+</div>
+<div class="flex justify-between items-center pb-3">
+<span class="text-xs">All other ITC</span>
+<span class="font-mono text-sm">₹4,16,000.00</span>
+</div>
+</div>
+<div class="mt-8 bg-white/10 backdrop-blur-md p-4 rounded-lg flex items-center gap-4">
+<div class="h-10 w-10 rounded bg-white flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest">GSTR-2B Sync</p>
+<p class="text-xs">Matched with supplier records</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Net Tax Payable Widget -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm flex flex-col items-center text-center border border-outline-variant/30">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2">Net Cash Liability</span>
+<p class="text-4xl font-extrabold text-on-surface tracking-tighter mb-4">₹2,52,569.78</p>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden mb-4">
+<div class="bg-primary h-full w-[67%]"></div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed px-4">
+                        Liability offset by <span class="font-bold text-on-surface">67%</span> using accumulated ITC ledger balances.
+                    </p>
+</div>
+</section>
+</div>
+<!-- Detailed Transaction Table -->
+<section class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<div class="px-8 py-6 border-b border-outline-variant/10 flex justify-between items-center bg-surface-container-low/50">
+<h3 class="font-bold text-on-surface">Ledger Reconcilliation</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-md border border-outline-variant/20 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">search</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 text-xs" placeholder="Search invoices..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">filter_list</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">download</button>
+</div>
+</div>
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low/30 border-b border-outline-variant/10">
+<tr>
+<th class="px-8 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Entity Name</th>
+<th class="px-8 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">GSTIN</th>
+<th class="px-8 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Document No.</th>
+<th class="px-8 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-right">Taxable Amt</th>
+<th class="px-8 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-right">Tax (IGST)</th>
+<th class="px-8 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-center">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-8 py-4 text-sm font-medium text-on-surface">Skyline Architects Pvt Ltd</td>
+<td class="px-8 py-4 text-sm font-mono text-on-surface-variant">27AADCS1234F1Z5</td>
+<td class="px-8 py-4 text-sm text-on-surface-variant">INV-2023-901</td>
+<td class="px-8 py-4 text-sm font-mono text-on-surface text-right">₹1,50,000.00</td>
+<td class="px-8 py-4 text-sm font-mono text-on-surface text-right">₹27,000.00</td>
+<td class="px-8 py-4 text-center">
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase">MATCHED</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-low/20">
+<td class="px-8 py-4 text-sm font-medium text-on-surface">Urban Design Consortium</td>
+<td class="px-8 py-4 text-sm font-mono text-on-surface-variant">27BBFCS5678G1Z2</td>
+<td class="px-8 py-4 text-sm text-on-surface-variant">INV-2023-904</td>
+<td class="px-8 py-4 text-sm font-mono text-on-surface text-right">₹8,45,000.00</td>
+<td class="px-8 py-4 text-sm font-mono text-on-surface text-right">₹1,52,100.00</td>
+<td class="px-8 py-4 text-center">
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase">MATCHED</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-8 py-4 text-sm font-medium text-on-surface">Precision Steel Framing</td>
+<td class="px-8 py-4 text-sm font-mono text-on-surface-variant">27CCGCS9101H1Z9</td>
+<td class="px-8 py-4 text-sm text-on-surface-variant">INV-2023-912</td>
+<td class="px-8 py-4 text-sm font-mono text-on-surface text-right">₹2,10,000.00</td>
+<td class="px-8 py-4 text-sm font-mono text-on-surface text-right">₹37,800.00</td>
+<td class="px-8 py-4 text-center">
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold uppercase">DIFF ±2.0</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Floating Action Surface for Focus Tasks (Shared Logic) -->
+<div class="fixed bottom-8 right-8 z-50 flex gap-4">
+<button class="h-14 w-14 rounded-full bg-surface-container-lowest/80 backdrop-blur-xl flex items-center justify-center text-primary shadow-2xl border border-outline-variant/10 group hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">chat_bubble</span>
+</button>
+<button class="h-14 px-8 rounded-full bg-gradient-to-br from-primary-container to-secondary-container flex items-center gap-3 text-on-primary font-bold shadow-2xl shadow-primary/40 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined">verified_user</span>
+<span>PROCEED TO SIGN</span>
+</button>
+</div>
+<!-- Mobile Navigation Shell (Conditional Render) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant/10 px-6 py-3 flex justify-between items-center z-50">
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Tax</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Invoices</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Reports</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Profile</span>
+</div>
+</div>
+</body></html>

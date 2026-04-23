@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#3b4fd3",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "on-secondary-container": "#fffbff",
+                        "primary-fixed": "#dfe0ff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "inverse-surface": "#2e3132",
+                        "surface-dim": "#d9dadb",
+                        "secondary": "#384dd0",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#bcc3ff",
+                        "on-primary-fixed": "#000d60",
+                        "on-background": "#191c1d",
+                        "secondary-fixed": "#dfe0ff",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "primary": "#001c9d",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#191c1d",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdbd1",
+                        "surface": "#f8f9fa",
+                        "on-tertiary-container": "#ff9f83",
+                        "primary-container": "#2036bd",
+                        "tertiary": "#621700",
+                        "on-secondary-fixed": "#000d60",
+                        "outline-variant": "#c5c5d7",
+                        "tertiary-container": "#892400",
+                        "surface-container": "#edeeef",
+                        "secondary-container": "#5467ea",
+                        "on-surface-variant": "#454654",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "outline": "#757686",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#a9b3ff",
+                        "background": "#f8f9fa",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "inverse-on-surface": "#f0f1f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-background">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl shadow-sm flex justify-between items-center h-16 px-6 border-b border-slate-100">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-900">Architectural Ledger</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 hover:bg-slate-100/50 transition-colors font-['Public_Sans'] text-sm tracking-tight" href="#">Finance</a>
+<a class="text-blue-700 font-semibold font-['Public_Sans'] text-sm tracking-tight" href="#">Payroll</a>
+<a class="text-slate-500 hover:bg-slate-100/50 transition-colors font-['Public_Sans'] text-sm tracking-tight" href="#">HR</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-500 p-2 rounded-full hover:bg-slate-100/50 transition-colors cursor-pointer" data-icon="search">search</span>
+</div>
+<span class="material-symbols-outlined text-slate-500 p-2 rounded-full hover:bg-slate-100/50 transition-colors cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-slate-500 p-2 rounded-full hover:bg-slate-100/50 transition-colors cursor-pointer" data-icon="help">help</span>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant/20" data-alt="Close-up portrait of a professional male executive in a clean office setting, soft overhead lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDB-YUpDuMD6cahtjPMRSrrutHtywSB_zXLqdvVLmtS-SeHLeb34-eCeM_9RLbzCXWu1GyjozaxULS5TWGAC-SRyJmvUzS4KfIcAMgpOMAjrvLoENOkAEfmHRraoid0nhGlnl35IFMFJRY9v8uzM6YjqiFI0sdKXSFFNa4UuWN6lFZP1yvFmkC8BZ2Gdlstf4aOKul5Zb0INPSsicEtqbyUNuWGOYT7CVU-lgQsJnOPOzXWYh8gPF6lFcqaSMlGTHTqeZJvI8r1xw"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-slate-50 flex flex-col py-8 gap-y-1 border-r border-slate-200/50">
+<div class="px-6 mb-8 mt-12">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg" data-icon="corporate_fare">corporate_fare</span>
+</div>
+<div>
+<p class="text-lg font-black text-blue-900 leading-none">Enterprise Suite</p>
+<p class="text-[10px] text-slate-400 font-medium tracking-widest uppercase mt-1">Global Operations</p>
+</div>
+</div>
+</div>
+<div class="flex-grow space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-200/30 transition-all font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Finance</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-200/30 transition-all font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-200/30 transition-all font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span>HR</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-blue-700 border-r-4 border-blue-700 bg-blue-50/50 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Payroll</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-200/30 transition-all font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-200/30 transition-all font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span>Budget</span>
+</a>
+</div>
+<div class="px-2 mt-auto border-t border-slate-200/50 pt-4">
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-200/30 transition-all font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-200/30 transition-all font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 pt-24 pb-12 px-10 min-h-screen bg-surface">
+<!-- Header Section -->
+<header class="mb-10 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase">Payroll Run / PY-2023-011</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold uppercase">Processing</span>
+</div>
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tighter">November 2023 Cycle</h1>
+<p class="text-on-surface-variant mt-2 max-w-md font-medium text-sm">Detailed audit of salary disbursements, statutory contributions, and tax withholdings for the global engineering department.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-highest text-primary px-6 py-2.5 rounded-md text-sm font-semibold transition-all hover:bg-surface-container-high flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span>
+                    Download All Payslips
+                </button>
+<button class="bg-gradient-to-br from-primary-container to-secondary-container text-white px-8 py-2.5 rounded-md text-sm font-bold shadow-lg shadow-primary-container/20 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="check_circle">check_circle</span>
+                    Confirm Payout
+                </button>
+</div>
+</header>
+<!-- Bento Summary Grid -->
+<div class="grid grid-cols-12 gap-6 mb-10">
+<!-- Net Pay Card -->
+<div class="col-span-4 bg-surface-container-lowest p-6 rounded-xl border-b border-surface-container shadow-sm flex flex-col justify-between min-h-[160px]">
+<span class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">Total Net Payout</span>
+<div class="mt-4">
+<span class="text-4xl font-black text-primary tracking-tighter">$842,500.00</span>
+<div class="flex items-center gap-1 mt-1 text-emerald-600">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span class="text-[11px] font-bold">4.2% FROM OCT</span>
+</div>
+</div>
+</div>
+<!-- Contribution Grid -->
+<div class="col-span-5 bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 grid grid-cols-2 gap-8">
+<div>
+<span class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">Employer EPF</span>
+<p class="text-2xl font-bold text-on-surface mt-2 tracking-tight">$42,125.00</p>
+<p class="text-[11px] text-on-surface-variant mt-1">12.0% Fixed Contribution</p>
+</div>
+<div>
+<span class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">Employer ESI</span>
+<p class="text-2xl font-bold text-on-surface mt-2 tracking-tight">$11,480.00</p>
+<p class="text-[11px] text-on-surface-variant mt-1">3.25% Statutory Rate</p>
+</div>
+</div>
+<!-- Tax Summary -->
+<div class="col-span-3 bg-primary-container p-6 rounded-xl relative overflow-hidden text-white">
+<div class="relative z-10">
+<span class="text-[10px] font-bold tracking-widest opacity-70 uppercase">Tax Withholdings</span>
+<p class="text-3xl font-black mt-2 tracking-tighter">$156,200.00</p>
+<div class="mt-4 flex items-center gap-2">
+<div class="h-1 flex-grow bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-white w-3/4"></div>
+</div>
+<span class="text-[10px] font-bold">75% REMITTED</span>
+</div>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl opacity-10 rotate-12" data-icon="account_balance">account_balance</span>
+</div>
+</div>
+<!-- Dense Data Ledger -->
+<section class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm">
+<div class="px-6 py-5 flex justify-between items-center border-b border-surface-container-low">
+<h3 class="text-lg font-bold text-on-surface">Employee Breakdown</h3>
+<div class="flex items-center gap-4">
+<div class="flex bg-surface-container p-1 rounded-md">
+<button class="px-4 py-1 text-[11px] font-bold bg-white shadow-sm rounded-sm">ALL EMPLOYEES</button>
+<button class="px-4 py-1 text-[11px] font-bold text-on-surface-variant">BY DEPT</button>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="filter_list">filter_list</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 text-[10px] font-black text-on-surface-variant uppercase tracking-widest">Employee</th>
+<th class="px-4 py-4 text-[10px] font-black text-on-surface-variant uppercase tracking-widest text-right">Gross Salary</th>
+<th class="px-4 py-4 text-[10px] font-black text-on-surface-variant uppercase tracking-widest text-right">Deductions</th>
+<th class="px-4 py-4 text-[10px] font-black text-on-surface-variant uppercase tracking-widest text-right">Income Tax</th>
+<th class="px-4 py-4 text-[10px] font-black text-on-surface-variant uppercase tracking-widest text-right">Other Taxes</th>
+<th class="px-6 py-4 text-[10px] font-black text-on-surface-variant uppercase tracking-widest text-right">Net Payout</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Profile" class="w-8 h-8 rounded-full" data-alt="Portrait of a male engineer in casual attire, neutral background, sharp focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0oubC0h1u13xQ4xLbQlRqwfbqKOoQOxCTQmeuYIX5eTFPcEZ3ZnMZl2_u76hwGLe_zj79-loge42G5fJ03FLAbRdttHorv82JzSjT9CuiF7WMm7ydC1ge2sEhnkB5RADfZ1IUphmupqb-2uuwEibqb2skf9SV1K1eIPvhyvGYTzL4-Sd1yH2JJ8q8Aq8KxDn7-6DI-N0doQ1CA2Ebm017OUYfo1Z4zJHULIuKDuB0ccMOgU9MUMafIZeq8Vd2pZNjRpvAdd0onIk"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Marcus Sterling</p>
+<p class="text-[10px] font-medium text-on-surface-variant">SR. ARCHITECT • L7</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-right text-sm font-medium">$18,400.00</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-error">($1,200.00)</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-on-surface-variant">$3,120.00</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-on-surface-variant">$450.00</td>
+<td class="px-6 py-4 text-right text-sm font-black text-primary">$13,630.00</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low/20 hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Profile" class="w-8 h-8 rounded-full" data-alt="Professional young woman smiling softly, corporate headshot style, bright airy lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkcYFRkn9Pesx6cRF_1n1qRtWEkfRvhdm8l7UPvvyp-5rrehm9lkV2KVJ-vBx3cBHh1JuOncLP760Nh5aL5q9FI22Mpexrpuz3JbFQCPYqvRti9wUe6c74vb4UqDv5SGXAQuh4gEMYIvzrpjQOaXb4PsZjM8mzvnfWnC8agZByLEeLuBkMj9JMmaHF9oPxuq3fsilN4kkgUJ4qR1jM8-HcaAG81ZOmaqHudmmp11L0C63_KHa1rx0ci2EuA_b_Jxh9BgzJluu0fYs"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Elena Rodriguez</p>
+<p class="text-[10px] font-medium text-on-surface-variant">TECH LEAD • L6</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-right text-sm font-medium">$16,200.00</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-error">($850.00)</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-on-surface-variant">$2,800.00</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-on-surface-variant">$380.00</td>
+<td class="px-6 py-4 text-right text-sm font-black text-primary">$12,170.00</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center">
+<span class="text-[10px] font-black text-on-tertiary-fixed-variant">JD</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Julian Deakin</p>
+<p class="text-[10px] font-medium text-on-surface-variant">ASSOCIATE • L3</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-right text-sm font-medium">$7,500.00</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-error">($200.00)</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-on-surface-variant">$900.00</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-on-surface-variant">$110.00</td>
+<td class="px-6 py-4 text-right text-sm font-black text-primary">$6,290.00</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low/20 hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Profile" class="w-8 h-8 rounded-full" data-alt="Mid-adult man with glasses, professional portrait, soft office lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHG90aMH_G27IxE-uxmqsK_PzS_Zm0Q_TOlKL8H5KTbbv8p8Td5-n2Pm5UFdxBB3CHjx7uKhl_CWoJ0AJ_dYL38Jvu-UWBmPfTzvYf_9YqmiuIlo1CgFIRcUiCDxIuD36cA5BvwtrdYhG5E88PUYQSnU8t0Y9LLpYC0RFgUwbWowv_Uyke-pjs82nmorl2NGMEzyXg67Bnfu-xRU3tcMBryhuoLaoZiN4Wa03MSIWloZ7FB6Xo84e3KoRsEI5-8rv8I8sRQegWK-I"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Arthur Vance</p>
+<p class="text-[10px] font-medium text-on-surface-variant">DIRECTOR • L9</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-right text-sm font-medium">$28,000.00</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-error">($3,400.00)</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-on-surface-variant">$6,100.00</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-on-surface-variant">$1,200.00</td>
+<td class="px-6 py-4 text-right text-sm font-black text-primary">$17,300.00</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Profile" class="w-8 h-8 rounded-full" data-alt="Candid portrait of a young male professional, natural light from a window, blurred indoor setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFLzR8HBEg6b252KvoG4_EIquWaMvV17DDlCM3pn1Szs8agt-4JkhS0ZE3QS8wY3_wHUihsia4p6WPgYLb2QjQxH45Tam_xm7oUjnRalLHM6F-O1Uz-BQzBClTTm_ACNUVQQsrcIWZKHQvuukwZ7SklTDM_MjG9oQeOSqqgvuUoPigraN0FJh_HsZkDYbvw0LNCYq0Xzt_whjiNy7M255ulpf8U22ay8DZYpd8F5Gq_bdo1bsHt9JOQC-H8A3odwOdi_qbc7oNXoI"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Chen Wei</p>
+<p class="text-[10px] font-medium text-on-surface-variant">SECURITY ENG • L5</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-right text-sm font-medium">$14,500.00</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-error">($450.00)</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-on-surface-variant">$2,100.00</td>
+<td class="px-4 py-4 text-right text-sm font-medium text-on-surface-variant">$280.00</td>
+<td class="px-6 py-4 text-right text-sm font-black text-primary">$11,670.00</td>
+</tr>
+</tbody>
+<tfoot class="bg-surface-container">
+<tr>
+<td class="px-6 py-5 text-sm font-black text-on-surface uppercase">Total Ledger</td>
+<td class="px-4 py-5 text-right text-sm font-black text-on-surface">$84,600.00</td>
+<td class="px-4 py-5 text-right text-sm font-black text-error">($6,100.00)</td>
+<td class="px-4 py-5 text-right text-sm font-black text-on-surface">$14,920.00</td>
+<td class="px-4 py-5 text-right text-sm font-black text-on-surface">$2,420.00</td>
+<td class="px-6 py-5 text-right text-base font-black text-primary tracking-tighter">$61,160.00</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</section>
+<!-- Payout Flow Indicator -->
+<section class="mt-10 grid grid-cols-3 gap-6">
+<div class="bg-surface-container-low/50 p-6 rounded-xl flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-surface">Bank Verification</h4>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-relaxed">Direct deposit files generated for 124 accounts. HSBC Integration Active.</p>
+</div>
+</div>
+<div class="bg-surface-container-low/50 p-6 rounded-xl flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white" data-icon="description">description</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-surface">Statutory Compliance</h4>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-relaxed">EPF/ESI filings prepared for batch submission. Audit trail enabled.</p>
+</div>
+</div>
+<div class="bg-surface-container-low/50 p-6 rounded-xl flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-outline flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white" data-icon="security">security</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-surface">Approval Chain</h4>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-relaxed">Pending final confirmation from Finance Director. MFA required.</p>
+</div>
+</div>
+</section>
+</main>
+</body></html>

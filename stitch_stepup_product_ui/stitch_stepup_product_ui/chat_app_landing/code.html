@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#3e52d5",
+                        "outline": "#757686",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e2e7ff",
+                        "on-surface-variant": "#454654",
+                        "background": "#faf8ff",
+                        "on-tertiary-fixed": "#351000",
+                        "secondary-container": "#d5e3fc",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f2f3ff",
+                        "inverse-primary": "#bbc3ff",
+                        "secondary": "#515f74",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "on-secondary-container": "#57657a",
+                        "on-surface": "#131b2e",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "outline-variant": "#c5c5d7",
+                        "on-primary-container": "#d7daff",
+                        "surface-tint": "#3b4fd2",
+                        "primary": "#2036bd",
+                        "tertiary": "#7e3100",
+                        "surface-bright": "#faf8ff",
+                        "surface-dim": "#d2d9f4",
+                        "on-tertiary-container": "#ffd3bf",
+                        "on-tertiary-fixed-variant": "#7a2f00",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "surface": "#faf8ff",
+                        "on-background": "#131b2e",
+                        "on-primary-fixed-variant": "#1d34ba",
+                        "tertiary-container": "#a44200",
+                        "surface-container-highest": "#dae2fd",
+                        "surface-container": "#eaedff",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "primary-fixed": "#dfe0ff",
+                        "surface-variant": "#dae2fd",
+                        "secondary-fixed": "#d5e3fc",
+                        "inverse-surface": "#283044",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#000d60",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["DM Sans"],
+                        "body": ["DM Sans"],
+                        "label": ["DM Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; background-color: #faf8ff; color: #131b2e; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(24px); }
+        .signature-gradient { background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%); }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 glass-nav shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50">StepUp</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['DM_SANS'] text-sm tracking-tight" href="#">Docs</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['DM_SANS'] text-sm tracking-tight" href="#">Blog</a>
+<a class="text-indigo-600 dark:text-indigo-400 font-semibold border-b-2 border-indigo-600 dark:border-indigo-400 pb-1 font-['DM_SANS'] text-sm tracking-tight" href="#">Chat</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['DM_SANS'] text-sm tracking-tight" href="#">Mail</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-slate-50 p-2 rounded-full transition-all">search</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-slate-50 p-2 rounded-full transition-all">account_circle</span>
+<button class="signature-gradient text-white px-5 py-2 rounded-lg text-sm font-semibold tracking-tight transition-transform active:scale-95">Get Started</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-24">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
+<div>
+<span class="inline-block py-1 px-3 rounded-full bg-secondary-container text-on-secondary-fixed-variant text-[10px] font-bold uppercase tracking-widest mb-6">Enterprise Communication</span>
+<h1 class="text-6xl font-bold tracking-tighter text-on-surface leading-[1.1] mb-6">
+                    Communication with <br/><span class="text-primary">Architectural Precision</span>
+</h1>
+<p class="text-lg text-on-surface-variant leading-relaxed mb-8 max-w-xl">
+                    Experience a chat interface designed for high-stakes environments. From open collaboration to encrypted vaults, StepUp Chat integrates deeply with your workspace's structural audit trail.
+                </p>
+<div class="flex gap-4">
+<button class="signature-gradient text-white px-8 py-4 rounded-lg font-bold shadow-lg transition-all hover:opacity-90">Open Workspace</button>
+<button class="bg-surface-container-high text-on-surface px-8 py-4 rounded-lg font-bold transition-all hover:bg-surface-container-highest">View Demo</button>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-square rounded-2xl bg-surface-container-low overflow-hidden shadow-2xl relative group">
+<img alt="Interface Preview" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Modern clean software interface showing a sophisticated messaging dashboard with minimalist design and subtle blue accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClNb5B1mUfqnN5uBehKei3ZlWzaWGoc6mye_Pu2gWlqtrnlBRIeC4bX4RfdHOOugsBdDfetsN-b1GQelVIMnj-ljtxigKeZnTF-B5H9o5g0qJNzA0POgo0ytHhdvEWAJk6F-0_T792OiLpQ8aEeur_b_QWaTJv9lmi44ROtxfBvICJeahDHe5ByE2tNKeX5ygQp4SELZJL2n-TSXDohyTZw3npoWFTgQMO6h6Ym-vJAJeUQx-kBCyqQQUABH_BPJySk9ktx2eQvV03"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
+</div>
+<!-- Floating Decorative Element -->
+<div class="absolute -bottom-8 -left-8 p-6 bg-surface-container-lowest rounded-xl shadow-xl border border-outline-variant/15 max-w-[240px]">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-[10px] font-bold text-outline uppercase tracking-widest">Live Security Feed</span>
+</div>
+<p class="text-xs text-on-surface-variant">Real-time encryption active on all vaulted channels.</p>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Room Types -->
+<section class="max-w-7xl mx-auto px-6 mb-32">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+<div>
+<h2 class="text-3xl font-semibold tracking-tight text-on-surface mb-2">Architectural Spaces</h2>
+<p class="text-on-surface-variant">Organize communication by intent and sensitivity.</p>
+</div>
+<div class="h-[1px] flex-grow mx-8 bg-outline-variant/30 hidden md:block"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Public Room -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow group">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center mb-6 group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">public</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Public Rooms</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Open forums for company-wide announcements and cross-departmental collaboration. Fully searchable history.</p>
+</div>
+<!-- Private Room -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow group">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center mb-6 group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">group</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Private Spaces</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Invitation-only environments for focused project teams. Granular permission controls and file isolation.</p>
+</div>
+<!-- Vaulted Room -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow border-2 border-primary/10 group">
+<div class="w-12 h-12 rounded-lg bg-primary text-white flex items-center justify-center mb-6">
+<span class="material-symbols-outlined" data-weight="fill">lock</span>
+</div>
+<h3 class="text-xl font-bold mb-3 text-primary">Vaulted Channels</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Military-grade end-to-end encryption for executive and legal discussions. Zero-knowledge storage.</p>
+</div>
+</div>
+</section>
+<!-- Feature Spotlight: Audit Log Integration -->
+<section class="bg-surface-container-low py-24 mb-32">
+<div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row gap-16 items-center">
+<div class="lg:w-1/2 order-2 lg:order-1">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-4 rounded-lg shadow-sm border border-outline-variant/10">
+<span class="text-[10px] font-bold text-primary uppercase block mb-1">Audit Log ID: #4492</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">history</span>
+<span class="text-xs font-medium">Message Modified</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg shadow-sm border border-outline-variant/10 opacity-60">
+<span class="text-[10px] font-bold text-outline uppercase block mb-1">Audit Log ID: #4491</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span>
+<span class="text-xs font-medium">File Exported</span>
+</div>
+</div>
+</div>
+<div class="space-y-4 mt-8">
+<div class="bg-surface-container-lowest p-4 rounded-lg shadow-sm border border-outline-variant/10">
+<img alt="Security Illustration" class="w-full h-24 object-cover rounded mb-2" data-alt="Close up of a high-tech data center with glowing blue lights and fiber optic cables" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-oS-GQcx0kgtnCW7YzQ5s97aTtS39um_pX28YKkdVfyIgyPDExeYHISGKefcTuFCLgeOMBhk3_E4JNcbBgzfaHNyMMCK2wTS8bZnr26SXUcW_zh4ePc78luBoryEFSJGrLawTL-v-tTLt5phEKW223rluKgseDNouxyjsVbtGp3OMp0kd_TdA5KQKCaDl3c2iOMeKOdsBaD5whOgkzZa34zi3vtlbeyqn3ZZKNiZ2ujWllaOJDZY9C-4xbkOaPTFVvA6dmmx_qyed"/>
+<p class="text-[10px] text-on-surface-variant font-medium">Immutable verification active.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2 order-1 lg:order-2">
+<h2 class="text-4xl font-bold tracking-tight mb-6">The Immutable <br/>Accountability Layer</h2>
+<p class="text-lg text-on-surface-variant mb-8">
+                        Every interaction within StepUp Chat is automatically indexed into the Workspace Audit Log. Compliance isn't a feature—it's the foundation. 
+                    </p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="font-medium">Real-time activity tracking</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="font-medium">Tamper-proof message history</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="font-medium">Legal discovery export tools</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="max-w-4xl mx-auto px-6 text-center">
+<div class="signature-gradient p-12 rounded-3xl shadow-2xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+<h2 class="text-3xl font-bold text-white mb-4 relative z-10">Ready to redefine your workspace?</h2>
+<p class="text-on-primary-container mb-8 max-w-lg mx-auto relative z-10">Join 1,200+ security-first organizations building on StepUp.</p>
+<div class="flex justify-center gap-4 relative z-10">
+<button class="bg-white text-primary px-8 py-3 rounded-lg font-bold hover:bg-surface-container-high transition-colors">Open Workspace</button>
+<button class="border border-white/30 text-white px-8 py-3 rounded-lg font-bold hover:bg-white/10 transition-colors">Talk to Sales</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-7xl mx-auto px-8 py-16">
+<div class="md:col-span-1">
+<span class="text-lg font-black text-slate-900 dark:text-slate-50 block mb-4">StepUp</span>
+<p class="text-slate-500 dark:text-slate-500 text-xs leading-relaxed max-w-[200px]">
+                    © 2024 StepUp Platform. Precision in every pixel. Built for the modern architect of digital spaces.
+                </p>
+</div>
+<div>
+<h4 class="font-['DM_SANS'] text-xs uppercase tracking-widest font-semibold text-indigo-600 dark:text-indigo-400 mb-6">Product</h4>
+<ul class="space-y-3">
+<li><a class="text-slate-500 dark:text-slate-500 text-xs uppercase tracking-widest font-semibold hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors" href="#">Chat</a></li>
+<li><a class="text-slate-500 dark:text-slate-500 text-xs uppercase tracking-widest font-semibold hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors" href="#">Docs</a></li>
+<li><a class="text-slate-500 dark:text-slate-500 text-xs uppercase tracking-widest font-semibold hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors" href="#">Status</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-['DM_SANS'] text-xs uppercase tracking-widest font-semibold text-indigo-600 dark:text-indigo-400 mb-6">Company</h4>
+<ul class="space-y-3">
+<li><a class="text-slate-500 dark:text-slate-500 text-xs uppercase tracking-widest font-semibold hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors" href="#">Security</a></li>
+<li><a class="text-slate-500 dark:text-slate-500 text-xs uppercase tracking-widest font-semibold hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 dark:text-slate-500 text-xs uppercase tracking-widest font-semibold hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-['DM_SANS'] text-xs uppercase tracking-widest font-semibold text-indigo-600 dark:text-indigo-400 mb-6">Support</h4>
+<ul class="space-y-3">
+<li><a class="text-slate-500 dark:text-slate-500 text-xs uppercase tracking-widest font-semibold hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors" href="#">Contact Support</a></li>
+<li><a class="text-slate-500 dark:text-slate-500 text-xs uppercase tracking-widest font-semibold hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors" href="#">API Docs</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body></html>

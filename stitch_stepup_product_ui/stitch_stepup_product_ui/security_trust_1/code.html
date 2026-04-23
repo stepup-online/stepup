@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#57657a",
+                    "surface-variant": "#dae2fd",
+                    "secondary": "#515f74",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "inverse-primary": "#bbc3ff",
+                    "tertiary-fixed": "#ffdbcc",
+                    "surface-container-highest": "#dae2fd",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#3e52d5",
+                    "surface": "#faf8ff",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "surface-bright": "#faf8ff",
+                    "outline-variant": "#c5c5d7",
+                    "on-surface-variant": "#454654",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#351000",
+                    "on-background": "#131b2e",
+                    "background": "#faf8ff",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#131b2e",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f2f3ff",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "inverse-surface": "#283044",
+                    "surface-dim": "#d2d9f4",
+                    "secondary-fixed": "#d5e3fc",
+                    "surface-container-high": "#e2e7ff",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "primary-fixed": "#dfe0ff",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-tint": "#3b4fd2",
+                    "tertiary-container": "#a44200",
+                    "on-tertiary-container": "#ffd3bf",
+                    "surface-container": "#eaedff",
+                    "primary": "#2036bd",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#d5e3fc",
+                    "on-primary-fixed": "#000d60",
+                    "tertiary": "#7e3100",
+                    "outline": "#757686",
+                    "on-primary-container": "#d7daff",
+                    "on-secondary-fixed": "#0d1c2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans"],
+                    "body": ["DM Sans"],
+                    "label": ["DM Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(250, 248, 255, 0.8);
+            backdrop-filter: blur(24px);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+        }
+        body { font-family: 'DM Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="docked full-width top-0 sticky z-50 glass-header border-b border-outline-variant/15">
+<nav class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-[#131b2e] dark:text-[#faf8ff]">
+                StepUp
+            </div>
+<div class="hidden md:flex items-center space-x-8 font-['DM_Sans'] text-sm tracking-tight">
+<a class="text-[#454654] hover:text-[#3E52D5] transition-colors duration-200" href="#">About</a>
+<a class="text-[#3E52D5] font-semibold border-b-2 border-[#3E52D5]" href="#">Security</a>
+<a class="text-[#454654] hover:text-[#3E52D5] transition-colors duration-200" href="#">Contact</a>
+</div>
+<button class="bg-[#2036bd] text-white px-5 py-2 rounded-lg font-medium text-sm hover:opacity-80 active:scale-95 transition-all">
+                Login
+            </button>
+</nav>
+</header>
+<main class="relative">
+<!-- Hero Section -->
+<section class="relative pt-24 pb-32 overflow-hidden">
+<div class="max-w-7xl mx-auto px-8 relative z-10">
+<div class="max-w-3xl">
+<span class="inline-flex items-center px-4 py-1.5 rounded-full bg-surface-container-high text-primary font-label text-[10px] uppercase tracking-widest font-bold mb-6">
+                        Enterprise Grade
+                    </span>
+<h1 class="text-6xl font-bold tracking-tighter text-on-surface mb-8 leading-[1.1]">
+                        Architected for <span class="text-primary">Impenetrable</span> Trust.
+                    </h1>
+<p class="text-xl text-on-surface-variant leading-relaxed mb-10 max-w-2xl">
+                        At StepUp, security isn't a feature—it's the bedrock of our architectural ledger. We employ rigorous protocols to ensure your data remains your own, protected by world-class standards.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="signature-gradient text-white px-8 py-4 rounded-xl font-semibold shadow-xl shadow-primary/20 hover:shadow-primary/30 transition-all">
+                            Download Security Whitepaper
+                        </button>
+<button class="bg-surface-container-high text-on-surface px-8 py-4 rounded-xl font-semibold hover:bg-surface-container-highest transition-all">
+                            View Compliance Status
+                        </button>
+</div>
+</div>
+</div>
+<!-- Background Decoration -->
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-5 pointer-events-none">
+<div class="absolute inset-0 bg-repeat" data-alt="minimalist technical grid pattern with subtle indigo dots on a clean white background representing digital precision" style="background-image: radial-gradient(circle, #2036bd 1px, transparent 1px); background-size: 40px 40px;"></div>
+</div>
+</section>
+<!-- Compliance Bento Grid -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-8">
+<div class="mb-16">
+<h2 class="text-3xl font-semibold tracking-tight mb-4">Postured for Protection</h2>
+<p class="text-on-surface-variant">Our compliance framework meets the most demanding regulatory requirements.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- SOC2 Card -->
+<div class="md:col-span-8 bg-surface-container-lowest p-10 rounded-xl flex flex-col justify-between group hover:bg-white transition-all">
+<div>
+<div class="flex items-center gap-4 mb-8">
+<div class="w-16 h-16 bg-primary-container/10 flex items-center justify-center rounded-xl">
+<span class="material-symbols-outlined text-primary text-3xl">verified_user</span>
+</div>
+<h3 class="text-2xl font-bold tracking-tight">SOC 2 Type II Compliant</h3>
+</div>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-xl">
+                                We maintain rigorous security, availability, and confidentiality standards. Our annual audits ensure that our internal controls consistently meet the highest industry benchmarks.
+                            </p>
+</div>
+<div class="mt-12 flex gap-12">
+<div>
+<div class="text-sm font-label text-outline uppercase tracking-widest mb-1">Last Audit</div>
+<div class="font-bold">January 2024</div>
+</div>
+<div>
+<div class="text-sm font-label text-outline uppercase tracking-widest mb-1">Status</div>
+<div class="text-emerald-600 font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                                    Operational
+                                </div>
+</div>
+</div>
+</div>
+<!-- AES Card -->
+<div class="md:col-span-4 bg-primary text-on-primary p-10 rounded-xl relative overflow-hidden">
+<span class="material-symbols-outlined absolute -right-8 -top-8 text-[12rem] opacity-10">lock</span>
+<div class="relative z-10">
+<h3 class="text-2xl font-bold tracking-tight mb-6">AES-256 Encryption</h3>
+<p class="opacity-80 leading-relaxed mb-8">
+                                Data is encrypted at rest and in transit. Even we cannot access your most sensitive architectural data.
+                            </p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-sm">shield</span>
+                                    TLS 1.3 for in-transit data
+                                </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-sm">shield</span>
+                                    FIPS 140-2 validated
+                                </li>
+</ul>
+</div>
+</div>
+<!-- Data Handling -->
+<div class="md:col-span-6 bg-surface-container-highest/50 p-10 rounded-xl">
+<span class="material-symbols-outlined text-primary mb-4">analytics</span>
+<h3 class="text-xl font-bold mb-4">Zero-Trust Architecture</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                            Every request is verified. We utilize micro-segmentation and least-privilege access across our entire cloud infrastructure.
+                        </p>
+</div>
+<!-- Infrastructure -->
+<div class="md:col-span-6 bg-surface-container-highest/50 p-10 rounded-xl">
+<span class="material-symbols-outlined text-primary mb-4">cloud_done</span>
+<h3 class="text-xl font-bold mb-4">Isolated Infrastructure</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                            Multi-tenant isolation ensures data leakage is mathematically impossible. Each client resides in a logical secure vault.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Security Review Form Section -->
+<section class="py-32 relative">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+<div>
+<h2 class="text-4xl font-bold tracking-tighter mb-8">Transparency is our <br/>Core Value.</h2>
+<p class="text-lg text-on-surface-variant mb-12">
+                        Need a deeper dive? Our security team is ready to assist with your internal security reviews, questionnaires, or deep-dives into our infrastructure logic.
+                    </p>
+<div class="space-y-8">
+<div class="flex gap-6">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">description</span>
+</div>
+<div>
+<h4 class="font-bold mb-1">Instant NDA Access</h4>
+<p class="text-sm text-on-surface-variant">Electronically sign an NDA to receive our full security package instantly.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">forum</span>
+</div>
+<div>
+<h4 class="font-bold mb-1">Direct Expert Access</h4>
+<p class="text-sm text-on-surface-variant">Connect directly with our CISOs for complex integration inquiries.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-xl shadow-2xl shadow-on-surface/5 border border-outline-variant/10">
+<h3 class="text-2xl font-bold mb-8">Request Security Review</h3>
+<form class="space-y-6">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold uppercase tracking-widest text-outline mb-2">First Name</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/40 py-3 px-4 outline-none" placeholder="Jane" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-widest text-outline mb-2">Last Name</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/40 py-3 px-4 outline-none" placeholder="Smith" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-widest text-outline mb-2">Corporate Email</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/40 py-3 px-4 outline-none" placeholder="jane@company.com" type="email"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-widest text-outline mb-2">Inquiry Type</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/40 py-3 px-4 outline-none appearance-none">
+<option>SOC 2 Report Access</option>
+<option>Penetration Test Results</option>
+<option>Custom Security Questionnaire</option>
+<option>Vulnerability Disclosure</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-widest text-outline mb-2">Message</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/40 py-3 px-4 outline-none resize-none" placeholder="Tell us about your security requirements..." rows="4"></textarea>
+</div>
+<button class="w-full signature-gradient text-white py-4 rounded-xl font-bold hover:opacity-90 transition-all flex items-center justify-center gap-2" type="submit">
+                            Submit Request
+                            <span class="material-symbols-outlined text-sm">send</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Trust Logos (Tonal Layering) -->
+<section class="py-20 border-t border-outline-variant/10">
+<div class="max-w-7xl mx-auto px-8 text-center">
+<p class="text-xs font-bold text-outline uppercase tracking-widest mb-12">Securing Data for the World's Best Teams</p>
+<div class="flex flex-wrap justify-center items-center gap-16 opacity-30 grayscale">
+<img alt="Partner Logo" class="h-8 w-auto object-contain" data-alt="minimalist tech logo placeholder on white background with clean geometric lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKYAoRQIpAIxKiPnkQ8Jo0BIhhYuNBmz2fAmpf_Y76HuE0W2Evy4kwqj1-18mFkjOQNQwP21DnNdVSx30i6mHjctYiTokARYHpkEqK4vLGDcHUbor3kFKNkyjxDoqyAQQg-4_PrjqQKBiijv6Qa1fLYRxxqg7LlKyhxxcHKmlS9rF-nc-265ZEvqxpXqGAKRJt0GDk3j94ODMygqkR9t57afml02HJbi8Oxwjsfmm_H1OnQkPQE0bBItSv0Kx8C8K_iaGTQwMLYlv3"/>
+<img alt="Partner Logo" class="h-8 w-auto object-contain" data-alt="abstract circular tech brand mark with professional corporate aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwss9DCsSPZFwIWvHZaMUcquf1E77ylljlaiRFomUB7OCmNmDEFzi325zSoHlHFI7lg99mHmRXPernI0pQ7bVB765DDfyMhA6Vt6mLQkGqETjwVHHOs-YKHgbjpKil3-t-DAEC4EVQBxiU86DU7OBMTrPXr30om07QTPVfU8LkKJOOnt4aOho2qNcqe5_1iI_saMcN4idt69CIyf1TXhpkPe9V0uVnJJERUxUgJ-s4fswmy_JKDwkDt_O3XPRg3iODb8BVCT6Ds0ML"/>
+<img alt="Partner Logo" class="h-8 w-auto object-contain" data-alt="clean typographic logo for a global architectural firm in monochrome" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgLy4jBy8Ydp96W0wL12s62LCJCmZxWqyZ5PtsI3aIorEMOvb3yS7XWz9AK1sydWk_uVUUReJwe7PfCo8xdHZhXpFz36QN2L0WN1PPep23kbXooLjobRRDRnRoRicTxWabtJetwvNaxeqb4kbvfb4GfZM7whbdgmF8HWNIs0mqgnVDQoNIJJeXBCe8ioD-yBFxhQdyAhLLYb_WzEb7kWWJhR9TqQ0qHH6QPhf4UiuQXi1KVhuhKByzIulBGu69yU1N_hRNyXi7xj7M"/>
+<img alt="Partner Logo" class="h-8 w-auto object-contain" data-alt="geometric emblem logo representing safety and structure in architectural design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAsN1438JIlBf01pehcbcTvrTC6lJyqnPYgUlLy_WXMWPJPZqZu_9bk2qBERZFxpWjxppEWqjqlRFfmM1RmyUklHIy1YqSw0iXR5aTxx02nqnLgBlRqM7X4iPlSsJ65LUv6BLJTA_w5Q3rj1OdBQtlrUUnDbs7ScWpELXzbferCDwHkVeGxngjXqNw7my6IRIvKVfm01JrGj2IjR61WT2kBra5HT4wp3r80r86TOsnfYJ7pTKKG0Q9HGTLU7UjbkLJH2nGjyB_mkDb"/>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-8 py-12 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-[#c5c5d7]/15 bg-[#f2f3ff] dark:bg-[#0f172a]">
+<div class="font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold text-[#454654] dark:text-[#c5c5d7]">
+            © 2024 StepUp Architectural OS. Precision in every ledger.
+        </div>
+<div class="flex gap-8 font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold">
+<a class="text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] underline-offset-4 hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] underline-offset-4 hover:underline transition-all" href="#">Terms of Service</a>
+<a class="text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] underline-offset-4 hover:underline transition-all" href="#">API Documentation</a>
+<a class="text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] underline-offset-4 hover:underline transition-all" href="#">Support</a>
+</div>
+</footer>
+</body></html>

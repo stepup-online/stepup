@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About StepUp | Precision Architectural OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#57657a",
+                    "surface-variant": "#dae2fd",
+                    "secondary": "#515f74",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "inverse-primary": "#bbc3ff",
+                    "tertiary-fixed": "#ffdbcc",
+                    "surface-container-highest": "#dae2fd",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#3e52d5",
+                    "surface": "#faf8ff",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "surface-bright": "#faf8ff",
+                    "outline-variant": "#c5c5d7",
+                    "on-surface-variant": "#454654",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#351000",
+                    "on-background": "#131b2e",
+                    "background": "#faf8ff",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#131b2e",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f2f3ff",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "inverse-surface": "#283044",
+                    "surface-dim": "#d2d9f4",
+                    "secondary-fixed": "#d5e3fc",
+                    "surface-container-high": "#e2e7ff",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "primary-fixed": "#dfe0ff",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-tint": "#3b4fd2",
+                    "tertiary-container": "#a44200",
+                    "on-tertiary-container": "#ffd3bf",
+                    "surface-container": "#eaedff",
+                    "primary": "#2036bd",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#d5e3fc",
+                    "on-primary-fixed": "#000d60",
+                    "tertiary": "#7e3100",
+                    "outline": "#757686",
+                    "on-primary-container": "#d7daff",
+                    "on-secondary-fixed": "#0d1c2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans"],
+                    "body": ["DM Sans"],
+                    "label": ["DM Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(250, 248, 255, 0.8);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar from JSON -->
+<header class="bg-[#faf8ff]/80 dark:bg-[#131b2e]/80 backdrop-blur-xl font-['DM_Sans'] text-sm tracking-tight docked full-width top-0 sticky z-50">
+<nav class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-[#131b2e] dark:text-[#faf8ff]">StepUp</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#3E52D5] font-semibold border-b-2 border-[#3E52D5]" href="#">About</a>
+<a class="text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] hover:bg-[#f2f3ff] dark:hover:bg-[#1e293b] transition-colors duration-200" href="#">Security</a>
+<a class="text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] hover:bg-[#f2f3ff] dark:hover:bg-[#1e293b] transition-colors duration-200" href="#">Contact</a>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-5 py-2 rounded-lg font-medium Active:opacity-80 scale-95 transition-transform">
+                Login
+            </button>
+</nav>
+</header>
+<main>
+<!-- Hero Section: Narrative Introduction -->
+<section class="relative py-24 md:py-32 overflow-hidden px-8">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+<div class="md:col-span-7 z-10">
+<span class="inline-block px-4 py-1 rounded-full bg-surface-container-high text-primary font-label text-[10px] uppercase tracking-widest font-bold mb-6">Our Narrative</span>
+<h1 class="text-5xl md:text-7xl font-bold font-headline tracking-tighter text-on-surface leading-[1.1] mb-8">
+                        The Architecture of <span class="bg-gradient-to-r from-primary to-primary-container bg-clip-text text-transparent">Decision Making.</span>
+</h1>
+<p class="text-lg md:text-xl text-on-surface-variant max-w-xl leading-relaxed">
+                        StepUp was born from a singular realization: complex business infrastructure shouldn't feel like a labyrinth. It should feel like an editorial masterpiece—clean, authoritative, and profoundly quiet.
+                    </p>
+</div>
+<div class="md:col-span-5 relative">
+<div class="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl shadow-on-surface/5">
+<img alt="Architectural Precision" class="w-full h-full object-cover" data-alt="Minimalist architectural detail of a modern skyscraper with clean sharp lines and soft blue shadows against a clear sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTKGoPBgGdIFmP6KqTvzpEC-me-owOuQv8xXrVPhJU5fPq7rBtFQlfrKhFn4I41PM7cgBkukGiJ0OLPIZcAb-RTerOaCNkXWpsCh9t9ZS-jz__aFjMsep4hr3nrwTRbazVYKimvXXfQGGr211h-lOu5vTiVPejkNNLbN2wocWmqm0W5KX50oPbQKCtmaOTyqYBPCaW9-RMpIA2za5bv595hJS-NVjp1aNtmNrfU6amyXK43yuKV-rdxHfa0wQRTuVJ5pQfJrT-bjZZ"/>
+</div>
+<div class="absolute -bottom-6 -left-6 p-8 bg-surface-container-lowest rounded-xl shadow-xl max-w-xs hidden lg:block">
+<p class="text-sm italic font-medium text-on-surface">"Efficiency is not about doing more; it is about removing the friction of the unnecessary."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Philosophy: The Architectural Ledger -->
+<section class="bg-surface-container-low py-24 px-8">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div class="max-w-2xl">
+<h2 class="text-3xl md:text-4xl font-semibold font-headline mb-4">The Architectural Ledger</h2>
+<p class="text-on-surface-variant">Our philosophy moves away from traditional "boxy" enterprise software. We treat digital interfaces as high-end editorial publications.</p>
+</div>
+<div class="text-primary font-bold text-sm tracking-widest uppercase">Philosophy 01</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Bento Card 1 -->
+<div class="md:col-span-2 bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between group">
+<div class="flex justify-between items-start mb-12">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="layers">layers</span>
+<div class="text-xs font-bold text-outline uppercase tracking-tighter">Structural Integrity</div>
+</div>
+<div>
+<h3 class="text-2xl font-bold mb-4">Tonal Depth Hierarchy</h3>
+<p class="text-on-surface-variant leading-relaxed mb-6">Instead of rigid borders, we use atmospheric perspective. Layering surfaces to create natural focus points without the visual noise of 1px lines.</p>
+<div class="h-1 w-24 bg-primary group-hover:w-full transition-all duration-500"></div>
+</div>
+</div>
+<!-- Bento Card 2 -->
+<div class="bg-primary text-on-primary p-8 rounded-xl flex flex-col justify-between">
+<div class="text-4xl font-light opacity-50">99.9%</div>
+<div>
+<h3 class="text-xl font-bold mb-2">Cognitive Clarity</h3>
+<p class="text-on-primary/80 text-sm">Reducing UI density to maximize human throughput and decision speed.</p>
+</div>
+</div>
+<!-- Bento Card 3 -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between border border-outline-variant/15">
+<span class="material-symbols-outlined text-primary text-3xl mb-8" data-icon="edit_note">edit_note</span>
+<h3 class="text-lg font-bold mb-2">Editorial Precision</h3>
+<p class="text-on-surface-variant text-sm">Every data point is treated with the care of a headline, ensuring nothing is missed in the ledger.</p>
+</div>
+<!-- Bento Card 4 -->
+<div class="md:col-span-2 relative rounded-xl overflow-hidden min-h-[300px]">
+<img alt="Professional Workspace" class="absolute inset-0 w-full h-full object-cover" data-alt="Close-up of a high-end minimalist mechanical keyboard and ultra-thin laptop on a clean white desk, professional and serene mood" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJKcQ0wWwdnysxIOMdAic-FlgfKkMQq_m5VIi8G2BguGDHxDNs7JZkJ8ZCbA-2WFTOLNXNGxauTzqNOnJzn72foamrD-cwoUxA-sh9LheaGMfAfqHFh6QHtEBvVPaT-I5kfvD0J60o307g6ObKPARWBvy2kNddcQIxt51TYvb72PjG_fCwKlCfq2qr7qCB-pHFzTbK54rVgiIY9uqQov3NwRYOSXgaWloHjnAj_8D2luD2wK72CJjRYgVhjrUfw3R3AbD8Zvh6TWeG"/>
+<div class="absolute inset-0 bg-on-surface/40 flex items-end p-8">
+<p class="text-on-primary text-xl font-medium max-w-sm">Built for the professional who demands silent efficiency.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Company Mission -->
+<section class="py-24 px-8 bg-surface">
+<div class="max-w-4xl mx-auto text-center">
+<h2 class="text-label-sm font-bold text-primary tracking-widest uppercase mb-6">Our Mission</h2>
+<blockquote class="text-3xl md:text-5xl font-headline font-bold text-on-surface tracking-tight leading-tight italic">
+                    "To build the world's most precise operating system for architectural-scale business intelligence."
+                </blockquote>
+<div class="mt-12 flex justify-center gap-4">
+<div class="w-12 h-[2px] bg-outline-variant mt-3"></div>
+<p class="text-on-surface-variant font-medium">Founded in London, 2024</p>
+</div>
+</div>
+</section>
+<!-- Leadership Section -->
+<section class="py-24 px-8">
+<div class="max-w-7xl mx-auto">
+<div class="mb-16">
+<h2 class="text-3xl font-semibold font-headline mb-2">The Architects</h2>
+<p class="text-on-surface-variant">The minds behind the Ledger philosophy.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+<!-- Member 1 -->
+<div class="space-y-4">
+<div class="aspect-square rounded-xl bg-surface-container-high overflow-hidden grayscale hover:grayscale-0 transition-all duration-500">
+<img alt="Founder" class="w-full h-full object-cover" data-alt="Portrait of a male executive in a charcoal grey suit, neutral expression, clean architectural office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWa6kWY1wPmBWlu-nerFBNH4g9_XyxEhBJcTWyaVUoyomeINXB3-lxLLb8kHb6yCoPJzQ3wKfi5YBWKa7I2O8UZdwJPgUeajHsdBPHVL7q7tvuLkQUMzyc5UqnPKF4QXWIqr-eM7uk6n0PAHOWC0dtZreD39s_BxHbHs5XC82AvD9VtlyjyFFt7n3OX7bpEPYbFc7h0Dt4R6yaYCbknodSFCbOE1y1MbeKeJUH4anOrTDKefH8I-0mJYpm1oM3PjL6N98Ebj3tVmYC"/>
+</div>
+<div>
+<h4 class="font-bold text-lg">Marcus Thorne</h4>
+<p class="text-primary font-medium text-xs uppercase tracking-widest">Chief Executive Architect</p>
+</div>
+</div>
+<!-- Member 2 -->
+<div class="space-y-4">
+<div class="aspect-square rounded-xl bg-surface-container-high overflow-hidden grayscale hover:grayscale-0 transition-all duration-500">
+<img alt="CTO" class="w-full h-full object-cover" data-alt="Professional woman with a confident smile, wearing a minimalist silk blouse, soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-obWY8Og8IWnmmjDW3-9XDIlIjUelC4LdTIrweIlbb6KT14lcQV8Nsql_oPqOsra5Ev74aZ1Lt0Kt5HDYVY8Y5-vXq-3-DUcl_kR5theTxAAyJMl6F33C5FNSVZsZTxSyVnzU5u_jGpi4YAyip2oXQORLrwqa-87TlX9NSq0hpWuu70P-MfLruc-vdBBbZaiJUS0bxv2HFRY5iDMahLe9CpLUdQmytI3IjJ2gTnbBSMmvMkXzW_WEsdDnIGYbU0jF3fBCY4RS-sFv"/>
+</div>
+<div>
+<h4 class="font-bold text-lg">Elena Vance</h4>
+<p class="text-primary font-medium text-xs uppercase tracking-widest">Head of System Integrity</p>
+</div>
+</div>
+<!-- Member 3 -->
+<div class="space-y-4">
+<div class="aspect-square rounded-xl bg-surface-container-high overflow-hidden grayscale hover:grayscale-0 transition-all duration-500">
+<img alt="Design Lead" class="w-full h-full object-cover" data-alt="Modern man in a turtleneck, creative and thoughtful look, blurred urban background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0Icjo-tiR8SLKGS0YEzAVp8OkhMqEepBThJFFEfjyMG-OjZKNyyLrANHz9OKXpbDCW_S3P6eSuZGHbNkOdS_IlBQ8TOmBdORp6NDK_k0-VLoEPiZl56FNu97YKqgYn400fo973f1aoN47vyj7uKLyCklrMqv7-GjBBEGsWfxlZaqY55JJhSOi9KQQ3vSRwAK1kzG3PZSprq4VsvcvZTb7pJmR9TZD_y-AW8v_IWiQq8HYtp1HE2Yb8VQlCNjCiIWjHAwpk_OotW9b"/>
+</div>
+<div>
+<h4 class="font-bold text-lg">Julian S.</h4>
+<p class="text-primary font-medium text-xs uppercase tracking-widest">Lead Visual Strategist</p>
+</div>
+</div>
+<!-- Member 4 -->
+<div class="space-y-4">
+<div class="aspect-square rounded-xl bg-surface-container-high overflow-hidden grayscale hover:grayscale-0 transition-all duration-500">
+<img alt="COO" class="w-full h-full object-cover" data-alt="Close-up portrait of a female leader with focused expression, wearing elegant glasses, bright professional environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGdQLbKagSQcQHfARk1_y4aYPk0HlvaPu03yVm4ieEJdrngq9PkzTQgiMLdQT6kFYFRs8zDtFyc6kNuwYBbdWwVca6DNwO0OlUVpfpBNED4mtpBMmbUQsIN3dZbYB7iraAH47jBrE9JslnSKFwmI07jUqITbf34ycaEfcUa1G5Tn8ZWBPxKTHX4TgbDMfQ0V8oLtgGJpjT3TW9s_pxjC-KDvSgKm4fQbp7Nd6bVuYrhnjOfvSg4r8wyWP28EqTVX3uvHpdlATda0aC"/>
+</div>
+<div>
+<h4 class="font-bold text-lg">Sarah Jenkins</h4>
+<p class="text-primary font-medium text-xs uppercase tracking-widest">Operations Director</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Join Our Team CTA -->
+<section class="py-24 px-8">
+<div class="max-w-7xl mx-auto rounded-xl bg-inverse-surface p-12 md:p-20 relative overflow-hidden">
+<div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div>
+<h2 class="text-4xl font-bold text-on-primary mb-6">Build the Ledger.</h2>
+<p class="text-on-primary/70 text-lg leading-relaxed mb-8">We are looking for obsessed builders, designers who hate clutter, and engineers who prioritize precision over speed.</p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary-container text-on-primary px-8 py-4 rounded-lg font-bold hover:bg-primary transition-colors">
+                                View Open Roles
+                            </button>
+<button class="bg-surface/10 backdrop-blur-md text-on-primary border border-on-primary/20 px-8 py-4 rounded-lg font-bold hover:bg-surface/20 transition-colors">
+                                Our Culture Code
+                            </button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-6 bg-white/5 rounded-lg border border-white/10">
+<span class="material-symbols-outlined text-primary-container mb-4" data-icon="work">work</span>
+<h4 class="text-on-primary font-bold mb-1">Open Roles</h4>
+<p class="text-on-primary/50 text-xs">12 Active Listings</p>
+</div>
+<div class="p-6 bg-white/5 rounded-lg border border-white/10">
+<span class="material-symbols-outlined text-primary-container mb-4" data-icon="public">public</span>
+<h4 class="text-on-primary font-bold mb-1">Remote First</h4>
+<p class="text-on-primary/50 text-xs">Across 8 Countries</p>
+</div>
+</div>
+</div>
+<!-- Abstract visual element -->
+<div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/10 to-transparent"></div>
+</div>
+</section>
+</main>
+<!-- Footer from JSON -->
+<footer class="bg-[#f2f3ff] dark:bg-[#0f172a] w-full px-8 py-12 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-[#c5c5d7]/15 font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold text-[#3E52D5] dark:text-[#5c6df5]">
+<div class="text-[#454654] dark:text-[#c5c5d7]">
+            © 2024 StepUp Architectural OS. Precision in every ledger.
+        </div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] underline-offset-4 hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] underline-offset-4 hover:underline transition-all" href="#">Terms of Service</a>
+<a class="text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] underline-offset-4 hover:underline transition-all" href="#">API Documentation</a>
+<a class="text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] underline-offset-4 hover:underline transition-all" href="#">Support</a>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Careers | Building the Future of Precision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#bbc3ff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#d5e3fc",
+                        "surface-bright": "#faf8ff",
+                        "on-tertiary-fixed-variant": "#7a2f00",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "on-primary-fixed-variant": "#1d34ba",
+                        "surface-container-low": "#f2f3ff",
+                        "primary-fixed": "#dfe0ff",
+                        "surface-container-highest": "#dae2fd",
+                        "tertiary-fixed": "#ffdbcc",
+                        "primary-container": "#3e52d5",
+                        "on-surface-variant": "#454654",
+                        "inverse-surface": "#283044",
+                        "secondary-container": "#d5e3fc",
+                        "error": "#ba1a1a",
+                        "primary": "#2036bd",
+                        "tertiary": "#7e3100",
+                        "on-surface": "#131b2e",
+                        "surface-tint": "#3b4fd2",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "outline": "#757686",
+                        "on-tertiary-container": "#ffd3bf",
+                        "on-background": "#131b2e",
+                        "on-primary-fixed": "#000d60",
+                        "on-primary-container": "#d7daff",
+                        "surface-dim": "#d2d9f4",
+                        "secondary": "#515f74",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e2e7ff",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-tertiary-fixed": "#351000",
+                        "surface": "#faf8ff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#dae2fd",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#bbc3ff",
+                        "background": "#faf8ff",
+                        "surface-container": "#eaedff",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "outline-variant": "#c5c5d7",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "tertiary-container": "#a44200",
+                        "on-secondary-container": "#57657a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["DM Sans"],
+                        "body": ["DM Sans"],
+                        "label": ["DM Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+        }
+        .glass-nav {
+            background: rgba(250, 248, 255, 0.8);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar from JSON -->
+<nav class="fixed top-0 w-full z-50 glass-nav shadow-xl shadow-[#131b2e]/5 h-16 flex justify-between items-center px-8 font-['DM_Sans'] text-sm tracking-tight">
+<div class="text-xl font-bold tracking-tighter text-[#3E52D5] dark:text-[#ffffff]">
+            StepUp
+        </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-500 hover:text-[#3E52D5] transition-all duration-200" href="#">Docs</a>
+<a class="text-slate-500 hover:text-[#3E52D5] transition-all duration-200" href="#">Blog</a>
+<a class="text-[#3E52D5] font-bold border-b-2 border-[#3E52D5] pb-1" href="#">Careers</a>
+<a class="text-slate-500 hover:text-[#3E52D5] transition-all duration-200" href="#">Mail</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-[#f2f3ff] transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-slate-500">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-[#f2f3ff] transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-slate-500">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/15">
+<img alt="User avatar" data-alt="Professional headshot of a team member with a friendly smile in a bright, modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtpziN3QKEbzlM5ToeRRWTQiVmGzz-eBKNJMeEMK-dQNW16Ec8nz9xh5ay4twg4JNt_Quq6AFliikPyCns0y8Z-BvwnUEGmo0Xl8zEqu5YVG3gJirfK-7UdOfLmVLKgZDPCxXYoZLpC26q2bmhrvbhVpl8Ye-dzYwkAw1x2Xzo1JhtY2NRvLbI5Qcy2BpJZpIqWwaNmSGMUMo-9sWIjkNPgSy9eQDFAIigGAhmYhV_Ju7oHCAyd-p6wzkjMlm3bpIeO_7_AxSQIyh_"/>
+</div>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Hero Section: Building the Future of Precision -->
+<section class="relative h-[819px] flex items-center px-8 md:px-24 overflow-hidden bg-surface-container-low">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-10" data-alt="Modern architectural glass building with sharp angles and clean lines reflecting a clear blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJjKjw1uQDB0AozRV28Vghib4zMfhE0Iai5qY-STOgsC-tHUW5AXcOIm9FB5vIy6-zURkgPiLLLY7BnU10jutCawL28yk6Pl-HJCOW5Solsx_4oPmaZS0TE2qz1qq0R1IGknSyXeeBFJR4FVrp0jwGjq24FXyOszstClT_xRR9R4dT2mlUvXjZfjg1Tt7CCP_AxETy0PRxy1sYNruZc6MszD55ol5pQ403N1rGuODMPDCRqH7SUcem6ahicbba0UA3zhUycLumEEGj"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-low via-surface-container-low/80 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-3xl">
+<span class="inline-block px-4 py-1.5 rounded-full bg-primary-container/10 text-primary font-bold text-[10px] uppercase tracking-[0.2em] mb-6">
+                    Join the Evolution
+                </span>
+<h1 class="text-6xl md:text-8xl font-bold text-on-surface tracking-tighter leading-[0.95] mb-8">
+                    Building the Future <br/> of <span class="text-primary italic">Precision</span>
+</h1>
+<p class="text-lg text-on-surface-variant font-normal leading-relaxed max-w-xl mb-10">
+                    We're redefining the architectural ledger of modern productivity. StepUp is looking for visionaries to help us craft the next generation of intentional digital workspaces.
+                </p>
+<div class="flex gap-4">
+<a class="signature-gradient text-on-primary px-8 py-4 rounded-md font-bold tracking-tight active:scale-95 transition-transform" href="#jobs">
+                        View Open Roles
+                    </a>
+<a class="bg-surface-container-high text-on-surface px-8 py-4 rounded-md font-bold tracking-tight hover:bg-surface-container-highest transition-colors active:scale-95" href="#values">
+                        Our Values
+                    </a>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Values Section -->
+<section class="py-32 px-8 md:px-24 bg-background" id="values">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+<div class="max-w-2xl">
+<h2 class="text-4xl font-bold tracking-tighter text-on-surface mb-4">The Ledger of Our Culture</h2>
+<p class="text-on-surface-variant leading-relaxed">Our core values aren't just posters on a wall; they are the architectural foundation of every decision we make and every pixel we place.</p>
+</div>
+<div class="text-primary font-bold tracking-tighter text-7xl opacity-10 select-none">01 / VALUES</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Value Card 1 -->
+<div class="md:col-span-2 group relative overflow-hidden rounded-xl bg-surface-container-low p-12 hover:shadow-2xl transition-all duration-500">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -mr-20 -mt-20 group-hover:scale-110 transition-transform duration-700"></div>
+<span class="material-symbols-outlined text-primary text-4xl mb-8">architecture</span>
+<h3 class="text-2xl font-bold mb-4 tracking-tight">Intentional Structure</h3>
+<p class="text-on-surface-variant leading-relaxed max-w-md">We believe in logic over decoration. Every feature must have a structural purpose that serves the user's focus and productivity.</p>
+</div>
+<!-- Value Card 2 -->
+<div class="group relative overflow-hidden rounded-xl bg-primary p-12 text-on-primary">
+<span class="material-symbols-outlined text-white/40 text-4xl mb-8">layers</span>
+<h3 class="text-2xl font-bold mb-4 tracking-tight">Tonal Depth</h3>
+<p class="text-primary-fixed-dim leading-relaxed">Layering context instead of building walls. We value collaborative transparency and multi-dimensional thinking.</p>
+</div>
+<!-- Value Card 3 -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant/15 p-12 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-tertiary text-4xl mb-8">edit_note</span>
+<h3 class="text-2xl font-bold mb-4 tracking-tight">Editorial Precision</h3>
+<p class="text-on-surface-variant leading-relaxed">Communication is an art. We strive for high-fidelity clarity in our code, our design, and our conversations.</p>
+</div>
+<!-- Value Card 4 -->
+<div class="md:col-span-2 group relative overflow-hidden rounded-xl bg-surface-container-low p-12">
+<div class="flex flex-col md:flex-row gap-12 items-center">
+<div class="flex-1">
+<span class="material-symbols-outlined text-primary text-4xl mb-8">groups</span>
+<h3 class="text-2xl font-bold mb-4 tracking-tight">Radical Autonomy</h3>
+<p class="text-on-surface-variant leading-relaxed">We hire experts and give them the space to lead. Ownership isn't given; it's the natural state of our team.</p>
+</div>
+<div class="w-full md:w-64 h-48 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="A diverse team of professionals collaborating around a large wooden table in a bright architectural studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg9m0yl87NGp4n9q2Aca1dDl_8mdwtQKITde2dIqtGZVN4kILIdmkKNLqYipEdXFzfPlqfARkmmqJsT7dtLkwNhDzZSCQvjwM5ialPzjM75GhuKzN645i4Avw0uwan2VI0gPG5i4K9dcpMkurTcnbaH1JsvvMe--o9_FlkCjx1S77v0a6xYCxlF6fmlQxd6M-co2vEXitSvlPlO6todLUZrRsbF3w1NlGJhwM1998EmXP91e23dGDZ9o8DDW6YlqDQIEU9g9LGSnHf"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Filterable Job List -->
+<section class="py-32 px-8 md:px-24 bg-surface-container-low" id="jobs">
+<div class="flex flex-col items-center text-center mb-16">
+<h2 class="text-5xl font-bold tracking-tighter text-on-surface mb-6">Open Positions</h2>
+<div class="flex flex-wrap justify-center gap-3">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary text-xs font-bold tracking-widest uppercase">All Roles</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-highest text-on-surface-variant text-xs font-bold tracking-widest uppercase hover:bg-primary-container hover:text-on-primary transition-colors">Engineering</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-highest text-on-surface-variant text-xs font-bold tracking-widest uppercase hover:bg-primary-container hover:text-on-primary transition-colors">Design</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-highest text-on-surface-variant text-xs font-bold tracking-widest uppercase hover:bg-primary-container hover:text-on-primary transition-colors">Operations</button>
+</div>
+</div>
+<div class="max-w-5xl mx-auto space-y-4">
+<!-- Job Item 1 -->
+<div class="group bg-surface-container-lowest p-8 rounded-xl flex flex-col md:flex-row justify-between items-center gap-6 hover:shadow-xl shadow-[#131b2e]/5 transition-all duration-300">
+<div class="flex gap-6 items-center w-full">
+<div class="w-12 h-12 bg-primary/10 rounded flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<div>
+<h4 class="text-xl font-bold tracking-tight text-on-surface">Senior Frontend Architect</h4>
+<div class="flex gap-4 mt-1">
+<span class="text-xs font-semibold text-on-surface-variant/60 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Remote / London
+                                </span>
+<span class="text-xs font-semibold text-primary uppercase tracking-widest">Engineering</span>
+</div>
+</div>
+</div>
+<button class="w-full md:w-auto px-8 py-3 rounded border-2 border-primary/20 text-primary font-bold hover:bg-primary hover:text-on-primary transition-all active:scale-95">Apply Now</button>
+</div>
+<!-- Job Item 2 -->
+<div class="group bg-surface-container-lowest p-8 rounded-xl flex flex-col md:flex-row justify-between items-center gap-6 hover:shadow-xl shadow-[#131b2e]/5 transition-all duration-300">
+<div class="flex gap-6 items-center w-full">
+<div class="w-12 h-12 bg-tertiary/10 rounded flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div>
+<h4 class="text-xl font-bold tracking-tight text-on-surface">Lead Product Designer</h4>
+<div class="flex gap-4 mt-1">
+<span class="text-xs font-semibold text-on-surface-variant/60 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span> New York
+                                </span>
+<span class="text-xs font-semibold text-tertiary uppercase tracking-widest">Design</span>
+</div>
+</div>
+</div>
+<button class="w-full md:w-auto px-8 py-3 rounded border-2 border-primary/20 text-primary font-bold hover:bg-primary hover:text-on-primary transition-all active:scale-95">Apply Now</button>
+</div>
+<!-- Job Item 3 -->
+<div class="group bg-surface-container-lowest p-8 rounded-xl flex flex-col md:flex-row justify-between items-center gap-6 hover:shadow-xl shadow-[#131b2e]/5 transition-all duration-300">
+<div class="flex gap-6 items-center w-full">
+<div class="w-12 h-12 bg-secondary/10 rounded flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">settings_suggest</span>
+</div>
+<div>
+<h4 class="text-xl font-bold tracking-tight text-on-surface">Operations Manager</h4>
+<div class="flex gap-4 mt-1">
+<span class="text-xs font-semibold text-on-surface-variant/60 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Hybrid
+                                </span>
+<span class="text-xs font-semibold text-secondary uppercase tracking-widest">Operations</span>
+</div>
+</div>
+</div>
+<button class="w-full md:w-auto px-8 py-3 rounded border-2 border-primary/20 text-primary font-bold hover:bg-primary hover:text-on-primary transition-all active:scale-95">Apply Now</button>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-32 px-8 md:px-24">
+<div class="relative rounded-3xl overflow-hidden signature-gradient p-12 md:p-24 text-center">
+<img class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-20" data-alt="Expansive open plan modern office with minimalist furniture and floor to ceiling windows at dusk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbVnb4vjrXhqzRY-apVngNy5pk9tu_3uqz6YKRXUz474HFjGj9AuqNgEOHX6mllKBh5C4_f_JEDdZh_WpvEn6TSyyRW2mbu5H9BRPQeZe9lF5dr0TcL6OtWLSBaKQgOWGaQN5KoA5jB5n7oP_Wag_1aLOXFNJKccpouy1Gbn2ViB9_hvpztmxabwIqJOCs0wOxXuIEoQe11dnlSTWRALltMbP-XlT3IMWXAx-sB4LrKB14yDPo81V-nroYsrwhypAIUhHVB6tszCnM"/>
+<div class="relative z-10 max-w-2xl mx-auto">
+<h2 class="text-4xl md:text-5xl font-bold text-on-primary tracking-tighter mb-8 leading-tight">Don't see the perfect role?</h2>
+<p class="text-primary-fixed-dim mb-10 text-lg">We are always looking for exceptional talent to join our architectural journey. Send us your portfolio or CV for future consideration.</p>
+<a class="inline-flex items-center gap-2 bg-surface-container-lowest text-primary px-10 py-4 rounded-md font-bold tracking-tight hover:shadow-2xl transition-all" href="mailto:careers@stepup.com">
+                        General Application <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer from JSON -->
+<footer class="w-full border-t border-[#c5c5d7]/15 bg-[#faf8ff] dark:bg-slate-950 flex flex-col md:flex-row justify-between items-center px-12 py-8 font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold">
+<div class="text-slate-400 dark:text-slate-600 mb-4 md:mb-0">
+            © 2024 StepUp Platform. The Architectural Ledger.
+        </div>
+<div class="flex gap-8">
+<a class="text-slate-400 dark:text-slate-600 hover:text-[#3E52D5] transition-colors" href="#">Privacy Policy</a>
+<a class="text-slate-400 dark:text-slate-600 hover:text-[#3E52D5] transition-colors" href="#">Terms of Service</a>
+<a class="text-slate-400 dark:text-slate-600 hover:text-[#3E52D5] transition-colors" href="#">Security</a>
+<a class="text-slate-400 dark:text-slate-600 hover:text-[#3E52D5] transition-colors" href="#">System Status</a>
+</div>
+</footer>
+</body></html>

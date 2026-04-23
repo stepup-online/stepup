@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Ledger | Executive Spend Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#000d60",
+                        "secondary-container": "#5467ea",
+                        "tertiary": "#621700",
+                        "surface-dim": "#d9dadb",
+                        "outline-variant": "#c5c5d7",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-error-container": "#93000a",
+                        "background": "#f8f9fa",
+                        "tertiary-container": "#892400",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e1e3e4",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#2036bd",
+                        "on-surface-variant": "#454654",
+                        "primary": "#001c9d",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "surface-container": "#edeeef",
+                        "surface-bright": "#f8f9fa",
+                        "inverse-primary": "#bcc3ff",
+                        "surface": "#f8f9fa",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "secondary-fixed": "#dfe0ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "on-background": "#191c1d",
+                        "inverse-surface": "#2e3132",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary-fixed": "#000d60",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-error": "#ffffff",
+                        "outline": "#757686",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "secondary": "#384dd0",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed": "#dfe0ff",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary-container": "#a9b3ff",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "surface-tint": "#3b4fd3",
+                        "on-tertiary-container": "#ff9f83"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f8f9fa; }
+        ::-webkit-scrollbar-thumb { background: #c5c5d7; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-900 flex flex-col py-6 z-50">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 signature-gradient rounded-lg flex items-center justify-center text-white font-bold text-xl">S</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">StepUp</h1>
+<p class="text-[10px] font-medium text-slate-500 uppercase tracking-widest leading-none">Finance &amp; Operations</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-medium text-sm" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center px-6 py-3 text-blue-700 dark:text-blue-400 font-bold border-r-4 border-blue-700 dark:border-blue-400 bg-slate-200 dark:bg-slate-800 text-sm" href="#">
+<span class="material-symbols-outlined mr-3">payments</span> Spend Management
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-medium text-sm" href="#">
+<span class="material-symbols-outlined mr-3">receipt_long</span> Payroll
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-medium text-sm" href="#">
+<span class="material-symbols-outlined mr-3">account_balance</span> Bank Reconciliation
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-medium text-sm" href="#">
+<span class="material-symbols-outlined mr-3">inventory_2</span> Inventory
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-medium text-sm" href="#">
+<span class="material-symbols-outlined mr-3">settings</span> Settings
+            </a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 signature-gradient text-white rounded-lg font-bold text-sm shadow-lg shadow-primary/20 mb-6 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span> New Transaction
+            </button>
+<div class="space-y-1">
+<a class="flex items-center py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 transition-colors text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3">help</span> Support
+                </a>
+<a class="flex items-center py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 transition-colors text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3">person</span> Account
+                </a>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl flex justify-between items-center px-8 z-40">
+<div class="flex items-center gap-8">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="bg-surface-container-lowest border-none rounded-lg pl-10 pr-4 py-2 text-[10px] tracking-widest font-bold focus:ring-1 focus:ring-primary w-64 uppercase" placeholder="SEARCH TRANSACTIONS..." type="text"/>
+</div>
+<nav class="hidden md:flex gap-6">
+<a class="text-[10px] font-black tracking-widest uppercase text-slate-500 hover:text-primary transition-colors" href="#">Directives</a>
+<a class="text-[10px] font-black tracking-widest uppercase text-slate-500 hover:text-primary transition-colors" href="#">Audit Log</a>
+<a class="text-[10px] font-black tracking-widest uppercase text-slate-500 hover:text-primary transition-colors" href="#">Policies</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:text-primary"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-slate-500 hover:text-primary"><span class="material-symbols-outlined">history</span></button>
+<button class="text-slate-500 hover:text-primary"><span class="material-symbols-outlined">help_outline</span></button>
+</div>
+<div class="h-8 w-px bg-outline-variant/30"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-[10px] font-black tracking-tighter leading-none">ALEXANDER V.</p>
+<p class="text-[9px] text-on-surface-variant font-medium">FINANCE DIRECTOR</p>
+</div>
+<img alt="User Profile" class="w-8 h-8 rounded-full object-cover" data-alt="Close-up portrait of a professional man in a charcoal suit, clean studio lighting, corporate high-end aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWUk3XLajbDIe9foW5tHKcDW2hBpsSWGCc02W9NcVH-nYM1H7XJq3whVKMEj4pz1FhoXHYaoZn38xWN5jVWQdEA5QrAK-yb-u0Eu3m0rW5-WUoP78FdO4FHTBlbnA2SpqwrlWqfQSghsfP7aqD1b0r6J0gSsFcy5ztjrsEBZMvH7F1BXnYawjSTmLBAxamX41dFBzpCYNblIIN8qfDsjAPMA4u4LkKvaWUDXZ5uyX3NXUOqvXO8NgE2rlgrFkkBylwp2XvbKOdR1U"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-8 min-h-screen">
+<!-- Header & Executive Metrics -->
+<section class="mb-12">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-4xl font-black tracking-tighter text-primary">Spend Management</h2>
+<p class="text-[11px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mt-1 italic">Quarterly Fiscal Performance Ledger</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-high rounded-lg text-[10px] font-bold tracking-widest uppercase hover:bg-surface-dim transition-colors">Download PDF</button>
+<button class="px-4 py-2 signature-gradient text-white rounded-lg text-[10px] font-bold tracking-widest uppercase">Manage Budgets</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Metric 1 -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border-l-4 border-primary">
+<p class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase mb-4">Total Spend YTD</p>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-black tracking-tighter text-on-surface">$4.26M</span>
+<span class="text-xs font-bold text-emerald-600 flex items-center"><span class="material-symbols-outlined text-sm">trending_up</span> 12%</span>
+</div>
+<div class="mt-6 w-full bg-surface-container h-1 rounded-full overflow-hidden">
+<div class="signature-gradient h-full w-[65%]"></div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border-l-4 border-secondary-container">
+<p class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase mb-4">Pending Requests</p>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-black tracking-tighter text-on-surface">142</span>
+<span class="text-xs font-bold text-amber-600">ACTION REQ.</span>
+</div>
+<p class="mt-6 text-[11px] font-medium text-on-surface-variant">Estimated volume: <span class="font-bold">$218,400.00</span></p>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border-l-4 border-slate-900">
+<p class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase mb-4">Budget Utilization</p>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-black tracking-tighter text-on-surface">84.2%</span>
+</div>
+<div class="mt-6 flex justify-between items-center text-[11px] font-bold tracking-tight">
+<span class="text-on-surface-variant">ALLOCATED: $5.0M</span>
+<span class="text-primary">REMAINING: $740K</span>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-12 gap-8">
+<!-- Table Section -->
+<section class="col-span-12 lg:col-span-8 space-y-8">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-6 flex justify-between items-center bg-surface-container-low">
+<h3 class="text-xs font-black tracking-widest uppercase text-on-surface">Recent Spend Requests</h3>
+<button class="text-primary text-[10px] font-bold tracking-widest uppercase hover:underline">View All Records</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Date</th>
+<th class="px-6 py-4 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Employee</th>
+<th class="px-6 py-4 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Category</th>
+<th class="px-6 py-4 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Amount</th>
+<th class="px-6 py-4 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5 text-sm font-medium">Oct 12, 2023</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-[10px] font-bold text-on-secondary-fixed">JD</div>
+<span class="text-sm font-bold">Jane Doe</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-bold px-2 py-1 bg-surface-container rounded-full text-on-surface-variant uppercase tracking-tighter">Software Subscription</span>
+</td>
+<td class="px-6 py-5 font-black text-sm">$1,240.00</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-amber-600">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Pending
+                                        </span>
+</td>
+</tr>
+<tr class="bg-surface-container-low/20 hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5 text-sm font-medium">Oct 11, 2023</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-[10px] font-bold text-on-primary-fixed">MS</div>
+<span class="text-sm font-bold">Marcus Sterling</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-bold px-2 py-1 bg-surface-container rounded-full text-on-surface-variant uppercase tracking-tighter">Travel &amp; Lodging</span>
+</td>
+<td class="px-6 py-5 font-black text-sm">$3,850.20</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-600">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Approved
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5 text-sm font-medium">Oct 10, 2023</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-[10px] font-bold text-on-tertiary-fixed">LW</div>
+<span class="text-sm font-bold">Lydia Walsh</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-bold px-2 py-1 bg-surface-container rounded-full text-on-surface-variant uppercase tracking-tighter">Office Supplies</span>
+</td>
+<td class="px-6 py-5 font-black text-sm">$412.00</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-error">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Flagged
+                                        </span>
+</td>
+</tr>
+<tr class="bg-surface-container-low/20 hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5 text-sm font-medium">Oct 09, 2023</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-[10px] font-bold text-on-secondary-fixed">HB</div>
+<span class="text-sm font-bold">Henry Blair</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-bold px-2 py-1 bg-surface-container rounded-full text-on-surface-variant uppercase tracking-tighter">Meals &amp; Ent.</span>
+</td>
+<td class="px-6 py-5 font-black text-sm">$155.00</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-600">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Approved
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Distribution Chart (Simplified UI Representation) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-8">
+<h3 class="text-xs font-black tracking-widest uppercase text-on-surface mb-10">Spend by Category Distribution</h3>
+<div class="flex items-end justify-between h-48 gap-4 px-4">
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full signature-gradient rounded-t-lg" style="height: 80%"></div>
+<span class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">SaaS</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full bg-primary-fixed-dim rounded-t-lg" style="height: 55%"></div>
+<span class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Travel</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full bg-secondary-fixed rounded-t-lg" style="height: 40%"></div>
+<span class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Marketing</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full bg-surface-container-highest rounded-t-lg" style="height: 25%"></div>
+<span class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Operations</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full bg-outline-variant rounded-t-lg" style="height: 15%"></div>
+<span class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Legal</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar Policy Alerts -->
+<aside class="col-span-12 lg:col-span-4 space-y-6">
+<div class="bg-surface-container rounded-xl p-6 border-l-8 border-error">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h3 class="text-xs font-black tracking-widest uppercase text-on-surface">Critical Policy Alerts</h3>
+</div>
+<div class="space-y-4">
+<!-- Alert 1 -->
+<div class="p-4 bg-surface-container-lowest rounded-lg border-l-2 border-error">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[9px] font-black tracking-widest uppercase text-error">Policy Violation #882</span>
+<span class="text-[9px] font-bold text-on-surface-variant">2H AGO</span>
+</div>
+<p class="text-sm font-bold mb-1">Unapproved Software Tier</p>
+<p class="text-xs text-on-surface-variant mb-3">Marcus Sterling attempted a $2,400 upgrade to Enterprise Cloud without CTO sign-off.</p>
+<div class="flex gap-2">
+<button class="text-[10px] font-black text-primary uppercase">Review</button>
+<button class="text-[10px] font-black text-on-surface-variant uppercase">Dismiss</button>
+</div>
+</div>
+<!-- Alert 2 -->
+<div class="p-4 bg-surface-container-lowest rounded-lg border-l-2 border-amber-500">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[9px] font-black tracking-widest uppercase text-amber-600">Anomalous Activity</span>
+<span class="text-[9px] font-bold text-on-surface-variant">5H AGO</span>
+</div>
+<p class="text-sm font-bold mb-1">Receipt Mismatch Detected</p>
+<p class="text-xs text-on-surface-variant mb-3">Travel expense for 'Grand Hyatt' does not match the submitted OCR data.</p>
+<div class="flex gap-2">
+<button class="text-[10px] font-black text-primary uppercase">Audit</button>
+<button class="text-[10px] font-black text-on-surface-variant uppercase">Dismiss</button>
+</div>
+</div>
+<!-- Alert 3 -->
+<div class="p-4 bg-surface-container-lowest rounded-lg border-l-2 border-slate-400">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[9px] font-black tracking-widest uppercase text-on-surface-variant">Threshold Warning</span>
+<span class="text-[9px] font-bold text-on-surface-variant">1D AGO</span>
+</div>
+<p class="text-sm font-bold mb-1">Marketing Budget at 92%</p>
+<p class="text-xs text-on-surface-variant mb-3">Q4 projections indicate a likely overrun if current velocity continues.</p>
+<div class="flex gap-2">
+<button class="text-[10px] font-black text-primary uppercase">Reallocate</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Strategic Summary -->
+<div class="bg-inverse-surface text-inverse-on-surface rounded-xl p-8 relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-[10px] font-bold tracking-widest uppercase text-outline-variant mb-4">Strategic Insights</p>
+<h4 class="text-lg font-bold leading-tight mb-4">Spend efficiency has improved by <span class="text-secondary-fixed">8.4%</span> since July.</h4>
+<p class="text-xs text-outline-variant mb-6 leading-relaxed">Centralizing SaaS procurement has reduced shadow IT costs by $42k per month. Recommend further consolidation of cloud assets.</p>
+<button class="w-full py-3 bg-primary rounded-lg text-[10px] font-black tracking-widest uppercase hover:bg-primary-container transition-colors">View Deep Dive</button>
+</div>
+<!-- Decorative architectural element -->
+<div class="absolute -bottom-4 -right-4 w-32 h-32 bg-white/5 rounded-full blur-3xl"></div>
+</div>
+</aside>
+</div>
+</main>
+</body></html>

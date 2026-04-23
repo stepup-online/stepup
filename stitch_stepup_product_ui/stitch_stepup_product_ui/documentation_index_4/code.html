@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Documentation Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#515f74",
+                        "inverse-surface": "#283044",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "on-tertiary-fixed": "#351000",
+                        "surface-container-highest": "#dae2fd",
+                        "on-tertiary-fixed-variant": "#7a2f00",
+                        "on-surface": "#131b2e",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#bbc3ff",
+                        "surface": "#faf8ff",
+                        "on-secondary-container": "#57657a",
+                        "surface-dim": "#d2d9f4",
+                        "primary-container": "#3e52d5",
+                        "primary": "#2036bd",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "outline-variant": "#c5c5d7",
+                        "secondary-container": "#d5e3fc",
+                        "surface-container-low": "#f2f3ff",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "tertiary-container": "#a44200",
+                        "tertiary-fixed": "#ffdbcc",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "on-surface-variant": "#454654",
+                        "on-primary-fixed-variant": "#1d34ba",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#3b4fd2",
+                        "surface-bright": "#faf8ff",
+                        "on-background": "#131b2e",
+                        "on-tertiary-container": "#ffd3bf",
+                        "surface-container-high": "#e2e7ff",
+                        "tertiary": "#7e3100",
+                        "on-primary-fixed": "#000d60",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#dfe0ff",
+                        "error-container": "#ffdad6",
+                        "background": "#faf8ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eaedff",
+                        "secondary-fixed": "#d5e3fc",
+                        "surface-variant": "#dae2fd",
+                        "on-error": "#ffffff",
+                        "outline": "#757686",
+                        "on-primary-container": "#d7daff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["DM Sans"],
+                        "body": ["DM Sans"],
+                        "label": ["DM Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none flex items-center justify-between px-6 py-3 max-w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">StepUp</span>
+<div class="hidden md:flex items-center space-x-6 font-['DM_Sans'] text-sm font-medium tracking-tight">
+<a class="text-indigo-600 dark:text-indigo-400 border-b-2 border-indigo-600" href="#">Docs</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 transition-colors" href="#">Blog</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 transition-colors" href="#">Careers</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 transition-colors" href="#">Inbox</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 transition-colors" href="#">Chat</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg text-slate-500 text-xs">
+<span class="material-symbols-outlined text-sm mr-2" data-icon="search">search</span>
+<span>Search Documentation...</span>
+<span class="ml-4 px-1.5 py-0.5 bg-white dark:bg-slate-700 rounded border border-slate-200 dark:border-slate-600">⌘K</span>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<button class="bg-primary hover:opacity-90 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all active:scale-95">Sign In</button>
+</div>
+</nav>
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-64 fixed left-0 bg-slate-50 dark:bg-slate-950 p-4 space-y-2 overflow-y-auto">
+<div class="px-4 py-6">
+<h2 class="text-lg font-semibold text-slate-900 dark:text-white">Communication</h2>
+<p class="text-xs text-slate-500 uppercase tracking-widest font-bold mt-1">Enterprise Suite</p>
+</div>
+<button class="w-full mb-6 bg-primary text-white py-2.5 rounded-xl font-medium shadow-sm hover:opacity-90 active:scale-95 transition-all">New Message</button>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 bg-white dark:bg-slate-900 text-indigo-600 font-semibold shadow-sm rounded-lg transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span>Mailbox</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Channels</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span>Direct Messages</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span>Drafts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Archive</span>
+</a>
+</div>
+<div class="mt-auto pt-8 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-indigo-600 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-indigo-600 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 bg-surface min-h-screen">
+<!-- Hero Section -->
+<section class="px-8 py-16 md:px-20 max-w-7xl mx-auto">
+<div class="mb-12">
+<h1 class="text-5xl font-bold tracking-tight text-on-surface mb-6 leading-tight">
+                        Precision Engineering <br/>
+<span class="text-primary">Documentation</span> Hub
+                    </h1>
+<p class="text-lg text-on-surface-variant max-w-2xl mb-8">
+                        Everything you need to build, scale, and manage high-performance enterprise systems with StepUp's modular architecture.
+                    </p>
+<div class="relative max-w-3xl">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+</div>
+<input class="block w-full pl-12 pr-24 py-4 bg-surface-container-lowest border-0 rounded-xl shadow-lg shadow-on-surface/5 focus:ring-2 focus:ring-primary/40 placeholder:text-outline text-lg" placeholder="Search API, guides, components..." type="text"/>
+<div class="absolute inset-y-0 right-4 flex items-center">
+<kbd class="hidden sm:inline-flex items-center px-2 py-1 bg-surface-container-low border border-outline-variant rounded-md text-xs font-semibold text-on-surface-variant">
+                                ⌘ K
+                            </kbd>
+</div>
+</div>
+</div>
+<!-- Bento Grid Categories -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-20">
+<a class="group relative overflow-hidden bg-surface-container-lowest p-8 rounded-2xl transition-all hover:shadow-xl hover:-translate-y-1" href="#">
+<div class="mb-4 text-primary bg-primary-fixed w-12 h-12 flex items-center justify-center rounded-xl">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<h3 class="text-xl font-bold mb-2">Quick Start</h3>
+<p class="text-sm text-on-surface-variant">Deploy your first instance in under 5 minutes.</p>
+<div class="absolute bottom-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl" data-icon="rocket_launch">rocket_launch</span>
+</div>
+</a>
+<a class="group relative overflow-hidden bg-surface-container-lowest p-8 rounded-2xl transition-all hover:shadow-xl hover:-translate-y-1" href="#">
+<div class="mb-4 text-tertiary bg-tertiary-fixed w-12 h-12 flex items-center justify-center rounded-xl">
+<span class="material-symbols-outlined" data-icon="api">api</span>
+</div>
+<h3 class="text-xl font-bold mb-2">API Reference</h3>
+<p class="text-sm text-on-surface-variant">Comprehensive REST and GraphQL schemas.</p>
+<div class="absolute bottom-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl" data-icon="api">api</span>
+</div>
+</a>
+<a class="group relative overflow-hidden bg-surface-container-lowest p-8 rounded-2xl transition-all hover:shadow-xl hover:-translate-y-1" href="#">
+<div class="mb-4 text-secondary bg-secondary-fixed w-12 h-12 flex items-center justify-center rounded-xl">
+<span class="material-symbols-outlined" data-icon="widgets">widgets</span>
+</div>
+<h3 class="text-xl font-bold mb-2">App Suite</h3>
+<p class="text-sm text-on-surface-variant">Explore integrated modules and plugins.</p>
+<div class="absolute bottom-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl" data-icon="widgets">widgets</span>
+</div>
+</a>
+<a class="group relative overflow-hidden bg-surface-container-lowest p-8 rounded-2xl transition-all hover:shadow-xl hover:-translate-y-1" href="#">
+<div class="mb-4 text-on-surface-variant bg-surface-container-highest w-12 h-12 flex items-center justify-center rounded-xl">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</div>
+<h3 class="text-xl font-bold mb-2">SDKs</h3>
+<p class="text-sm text-on-surface-variant">Libraries for Node, Go, Rust, and Python.</p>
+<div class="absolute bottom-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl" data-icon="terminal">terminal</span>
+</div>
+</a>
+</div>
+<!-- Featured Guides Section -->
+<div class="mb-20">
+<div class="flex items-end justify-between mb-8">
+<div>
+<span class="text-primary font-bold text-xs uppercase tracking-widest">Featured Guides</span>
+<h2 class="text-3xl font-bold mt-2">Architectural Patterns</h2>
+</div>
+<a class="text-primary font-semibold flex items-center gap-2 hover:underline" href="#">
+                            View all guides <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex flex-col bg-surface-container-lowest rounded-3xl overflow-hidden group cursor-pointer transition-shadow hover:shadow-lg">
+<div class="h-64 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Close-up of modern high-tech server racks with blue and white glowing led lights in a clean data center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIEjYIhLXhVK60IfxqeLJxYtj1g6GJ7BAd3GkpH8Kw23MZodp9rrBiV5F3pEbYwqIlEVKLn-brlq04HotSfj6VTJb9MwbupAU1_b2toI2wS5GAbTW-Op3tNGySorgSB3CRexDDuB3xVHA22YM-OLGIErfcacq9fnIJuTIIJ3tjzUrMme5wYFxii02HRcWUl1YBx6gspi9-k88m-1AAiShtpJ-rRXmhZpqsdOcuW_rDysBbS1FVuV_Y6JBu9njk8x7CHiNKKKyRYBiC"/>
+</div>
+<div class="p-8">
+<div class="flex gap-2 mb-4">
+<span class="bg-primary-fixed text-on-primary-fixed text-[10px] font-bold px-2 py-1 rounded-full uppercase">Scalability</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold px-2 py-1 rounded-full uppercase">15 min read</span>
+</div>
+<h3 class="text-2xl font-bold mb-4">Mastering Global Distribution</h3>
+<p class="text-on-surface-variant mb-6">Learn how to configure multi-region data replication without sacrificing consistency or increasing latency.</p>
+<button class="text-primary font-bold flex items-center gap-2 group/btn">
+                                    Read technical brief <span class="material-symbols-outlined transition-transform group-hover/btn:translate-x-1" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col bg-surface-container-lowest rounded-3xl overflow-hidden group cursor-pointer transition-shadow hover:shadow-lg">
+<div class="h-64 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A clean top-down view of abstract architectural blueprint with neon geometric lines and glowing interface elements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPElxW-3YEn78dQUHfMGfBAhirhlhjwCz85QaU8PXh_22Vs7rqYPjhPOXoa9loQismXxcXOSK3LcD1fzS9--Lc2A33vT5fEkBZfPDjUQXByIyAAg14B6C4ZDJoh0MsErEAZ-s0nFqPZ7GdLN7UjORSEzHFNPKt6Fur4ecfmKBDFIGyNWe8GbQxYn4bDMkodXwy5Dq62ablnLQAh778x1YB0IUpF5zx21uP8WPwVnb1BNe29pyP0wdIkvieP51DHgOzTCFAInMMwVT2"/>
+</div>
+<div class="p-8">
+<div class="flex gap-2 mb-4">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold px-2 py-1 rounded-full uppercase">Security</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold px-2 py-1 rounded-full uppercase">10 min read</span>
+</div>
+<h3 class="text-2xl font-bold mb-4">Zero-Trust Infrastructure</h3>
+<p class="text-on-surface-variant mb-6">Implementing identity-aware proxies and cryptographic service verification across your entire StepUp workspace.</p>
+<button class="text-primary font-bold flex items-center gap-2 group/btn">
+                                    Read technical brief <span class="material-symbols-outlined transition-transform group-hover/btn:translate-x-1" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Latest Updates Grid -->
+<div class="mb-20">
+<h2 class="text-xl font-bold mb-8 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="update">update</span>
+                        Recent Documentation Changes
+                    </h2>
+<div class="bg-surface-container-low rounded-2xl p-2">
+<div class="grid grid-cols-1 gap-px bg-outline-variant/10">
+<div class="bg-surface-container-lowest p-6 flex items-center justify-between rounded-t-xl group hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-6">
+<div class="text-on-surface-variant text-xs font-mono">v2.4.1</div>
+<div>
+<h4 class="font-semibold">Webhooks Retry Logic</h4>
+<p class="text-sm text-on-surface-variant">Updated exponential backoff documentation for delivery failures.</p>
+</div>
+</div>
+<span class="text-xs text-outline">2 hours ago</span>
+</div>
+<div class="bg-surface-container-lowest p-6 flex items-center justify-between group hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-6">
+<div class="text-on-surface-variant text-xs font-mono">v2.4.0</div>
+<div>
+<h4 class="font-semibold">OAuth Flow Diagram</h4>
+<p class="text-sm text-on-surface-variant">Added sequence diagrams for PKCE implementation.</p>
+</div>
+</div>
+<span class="text-xs text-outline">Yesterday</span>
+</div>
+<div class="bg-surface-container-lowest p-6 flex items-center justify-between rounded-b-xl group hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-6">
+<div class="text-on-surface-variant text-xs font-mono">v2.3.9</div>
+<div>
+<h4 class="font-semibold">Node.js SDK 2.0</h4>
+<p class="text-sm text-on-surface-variant">Breaking changes guide for migration from v1.x to v2.x.</p>
+</div>
+</div>
+<span class="text-xs text-outline">Oct 14</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Call to Action -->
+<div class="bg-inverse-surface text-inverse-on-surface rounded-3xl p-12 text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary opacity-20 blur-[100px] -mr-32 -mt-32"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-tertiary opacity-10 blur-[100px] -ml-32 -mb-32"></div>
+<h2 class="text-3xl font-bold mb-4 relative z-10">Can't find what you're looking for?</h2>
+<p class="text-slate-400 mb-8 max-w-xl mx-auto relative z-10">Our community of 50,000+ engineers and our dedicated support team are here to help you solve any technical hurdle.</p>
+<div class="flex flex-wrap justify-center gap-4 relative z-10">
+<button class="bg-primary text-white px-8 py-3 rounded-xl font-bold hover:opacity-90 active:scale-95 transition-all">Ask the Community</button>
+<button class="bg-white/10 text-white border border-white/20 px-8 py-3 rounded-xl font-bold hover:bg-white/20 transition-all">Submit a Ticket</button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="grid grid-cols-1 md:grid-cols-2 gap-8 px-12 py-16 w-full mt-auto bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800">
+<div>
+<span class="text-sm font-black text-slate-900 dark:text-white block mb-4">StepUp</span>
+<p class="font-['DM_Sans'] text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-600">© 2024 StepUp Platform. Precision Engineering for Enterprise.</p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4 md:justify-end items-center font-['DM_Sans'] text-xs uppercase tracking-widest font-bold">
+<a class="text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors opacity-80 hover:opacity-100" href="#">Privacy</a>
+<a class="text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors opacity-80 hover:opacity-100" href="#">Terms</a>
+<a class="text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors opacity-80 hover:opacity-100" href="#">Security</a>
+<a class="text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors opacity-80 hover:opacity-100" href="#">Status</a>
+<a class="text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors opacity-80 hover:opacity-100" href="#">API</a>
+</div>
+</footer>
+</main>
+</div>
+<!-- Mobile Navigation (BottomNavBar) -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 glass-effect bg-white/80 dark:bg-slate-900/80 p-3 flex justify-around items-center z-50 border-t border-slate-200 dark:border-slate-800">
+<a class="flex flex-col items-center gap-1 text-indigo-600" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Docs</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Search</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Community</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Profile</span>
+</a>
+</div>
+</body></html>

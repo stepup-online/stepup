@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#7e3100",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "surface-variant": "#dae2fd",
+                    "surface-tint": "#3b4fd2",
+                    "surface-container-high": "#e2e7ff",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#d5e3fc",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-tertiary-fixed": "#351000",
+                    "tertiary-fixed": "#ffdbcc",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#757686",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c5c5d7",
+                    "secondary-container": "#d5e3fc",
+                    "background": "#faf8ff",
+                    "inverse-surface": "#283044",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "on-surface": "#131b2e",
+                    "primary-container": "#3e52d5",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#dfe0ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dae2fd",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "on-tertiary-container": "#ffd3bf",
+                    "tertiary-container": "#a44200",
+                    "secondary": "#515f74",
+                    "on-primary-container": "#d7daff",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "inverse-primary": "#bbc3ff",
+                    "on-surface-variant": "#454654",
+                    "on-secondary-container": "#57657a",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "on-background": "#131b2e",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#000d60",
+                    "surface-dim": "#d2d9f4",
+                    "surface-bright": "#faf8ff",
+                    "surface": "#faf8ff",
+                    "primary": "#2036bd",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f2f3ff",
+                    "surface-container": "#eaedff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans"],
+                    "body": ["DM Sans"],
+                    "label": ["DM Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(250, 248, 255, 0.8);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar (Suppressed FAB on Privacy Policy) -->
+<header class="sticky top-0 z-50 w-full glass-header">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-16">
+<div class="text-xl font-bold tracking-tighter text-slate-900">StepUp</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="font-sans text-sm tracking-tight text-slate-600 hover:text-slate-900 transition-colors" href="#">Product</a>
+<a class="font-sans text-sm tracking-tight text-slate-600 hover:text-slate-900 transition-colors" href="#">Blog</a>
+<a class="font-sans text-sm tracking-tight text-slate-600 hover:text-slate-900 transition-colors" href="#">Careers</a>
+<a class="font-sans text-sm tracking-tight text-slate-600 hover:text-slate-900 transition-colors" href="#">Docs</a>
+</nav>
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">help_outline</span>
+<button class="bg-primary-container text-white px-5 py-2 rounded-lg font-sans text-sm tracking-tight font-semibold hover:opacity-90 transition-all">Get Started</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto flex min-h-screen">
+<!-- SideNavBar (Contextual: Legal) -->
+<aside class="h-screen w-64 bg-slate-50 border-r border-slate-200/50 flex flex-col p-4 space-y-2 hidden lg:flex">
+<div class="px-3 py-6 mb-4">
+<h2 class="text-lg font-bold text-slate-900">StepUp Ecosystem</h2>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-widest">Precision Workspace</p>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center space-x-3 p-3 text-slate-500 hover:translate-x-1 transition-transform font-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Documentation</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-slate-500 hover:translate-x-1 transition-transform font-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span>Mail</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-slate-500 hover:translate-x-1 transition-transform font-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span>Chat</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-slate-500 hover:translate-x-1 transition-transform font-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>Calendar</span>
+</a>
+<!-- Active State: Legal -->
+<a class="flex items-center space-x-3 p-3 text-indigo-600 bg-white shadow-sm rounded-lg font-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span>Legal</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1">
+<div class="px-3 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-widest">System Status</div>
+<a class="flex items-center space-x-3 p-3 text-indigo-600 bg-white shadow-sm rounded-lg font-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">security</span>
+<span>Privacy</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-slate-500 hover:translate-x-1 transition-transform font-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Terms</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<section class="flex-1 bg-background px-8 md:px-16 py-12 overflow-y-auto">
+<div class="max-w-3xl">
+<!-- Page Header -->
+<header class="mb-16">
+<span class="text-[11px] font-bold text-primary tracking-[0.2em] uppercase mb-4 block">Legal Framework v2.4</span>
+<h1 class="text-5xl font-semibold text-on-surface tracking-tight mb-6">Privacy Policy</h1>
+<p class="text-lg text-on-surface-variant leading-relaxed">
+                        At StepUp, we prioritize the integrity of your data as highly as the precision of our architectural tools. This document outlines how we collect, process, and protect your workspace intelligence.
+                    </p>
+<div class="mt-8 flex items-center space-x-4 text-sm text-on-surface-variant">
+<span class="flex items-center"><span class="material-symbols-outlined text-sm mr-2">update</span> Last Updated: Oct 24, 2024</span>
+<span class="flex items-center"><span class="material-symbols-outlined text-sm mr-2">verified_user</span> GDPA Compliant</span>
+</div>
+</header>
+<!-- Policy Sections (Bento-style editorial layout) -->
+<div class="space-y-20">
+<!-- Data Collection Section -->
+<article class="group" id="collection">
+<div class="flex items-center space-x-3 mb-6">
+<div class="h-8 w-1 bg-primary rounded-full"></div>
+<h2 class="text-2xl font-semibold text-on-surface">Data Collection</h2>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl space-y-6">
+<p class="text-on-surface-variant leading-relaxed">
+                                We collect information that you provide directly to us when you create or modify your account, request on-demand services, contact customer support, or otherwise communicate with us.
+                            </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-5 bg-surface-container-low rounded-lg">
+<h3 class="font-bold text-sm mb-2 text-on-surface">Identity Assets</h3>
+<p class="text-xs text-on-surface-variant">Name, business email, and professional credentials required for verified workspace access.</p>
+</div>
+<div class="p-5 bg-surface-container-low rounded-lg">
+<h3 class="font-bold text-sm mb-2 text-on-surface">Telemetry Data</h3>
+<p class="text-xs text-on-surface-variant">System logs, IP addresses, and interaction patterns to optimize your ledger performance.</p>
+</div>
+</div>
+</div>
+</article>
+<!-- Data Usage Section -->
+<article class="group" id="usage">
+<div class="flex items-center space-x-3 mb-6">
+<div class="h-8 w-1 bg-primary rounded-full"></div>
+<h2 class="text-2xl font-semibold text-on-surface">Data Usage</h2>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl border border-outline-variant/15">
+<p class="text-on-surface-variant leading-relaxed mb-6">
+                                Your information is used exclusively to facilitate a seamless StepUp experience. We treat your data as a private ledger, never as a commodity.
+                            </p>
+<ul class="space-y-4">
+<li class="flex items-start space-x-4">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<div>
+<h4 class="font-bold text-sm text-on-surface">Service Orchestration</h4>
+<p class="text-sm text-on-surface-variant">Maintaining your multi-app ecosystem and synchronizing cross-platform states.</p>
+</div>
+</li>
+<li class="flex items-start space-x-4">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<div>
+<h4 class="font-bold text-sm text-on-surface">Proactive Security</h4>
+<p class="text-sm text-on-surface-variant">Monitoring for unauthorized access and ensuring the integrity of your architectural files.</p>
+</div>
+</li>
+</ul>
+</div>
+</article>
+<!-- Rights Section -->
+<article class="group" id="rights">
+<div class="flex items-center space-x-3 mb-6">
+<div class="h-8 w-1 bg-primary rounded-full"></div>
+<h2 class="text-2xl font-semibold text-on-surface">User Rights</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-tertiary mb-4">download</span>
+<h3 class="font-bold text-sm mb-2">Portability</h3>
+<p class="text-xs text-on-surface-variant">Request a machine-readable export of all ledger activity at any time.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-tertiary mb-4">delete_forever</span>
+<h3 class="font-bold text-sm mb-2">Erasure</h3>
+<p class="text-xs text-on-surface-variant">The "Right to be Forgotten." We will purge all non-essential data upon request.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-tertiary mb-4">edit_document</span>
+<h3 class="font-bold text-sm mb-2">Rectification</h3>
+<p class="text-xs text-on-surface-variant">Instantly correct inaccuracies in your professional profile or data logs.</p>
+</div>
+</div>
+</article>
+<!-- Visual Separator Card -->
+<div class="relative w-full h-64 rounded-2xl overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-90"></div>
+<div class="absolute inset-0 bg-cover bg-center mix-blend-overlay" data-alt="close-up of clean architectural blueprints with precise lines and soft studio lighting"></div>
+<div class="relative h-full flex flex-col justify-center items-center text-center p-8">
+<h3 class="text-white text-2xl font-bold mb-2">Questions about your data?</h3>
+<p class="text-on-primary-container text-sm max-w-md mb-6">Our dedicated Privacy Operations team is available for direct consultation regarding your rights.</p>
+<button class="bg-white text-primary px-6 py-2 rounded-lg font-bold text-sm hover:bg-surface-container-lowest transition-colors">Contact Privacy Officer</button>
+</div>
+</div>
+</div>
+<div class="h-32"></div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-slate-100 bg-white">
+<div class="grid grid-cols-1 md:grid-cols-2 max-w-7xl mx-auto px-8 gap-8">
+<div class="flex flex-col space-y-4">
+<span class="text-sm font-black text-slate-900 uppercase tracking-widest">StepUp</span>
+<p class="text-xs text-slate-500 uppercase tracking-widest font-semibold">© 2024 StepUp Architectural Ledger. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4 md:justify-end">
+<a class="font-sans text-xs uppercase tracking-widest font-semibold text-indigo-600 underline underline-offset-4" href="#">Privacy Policy</a>
+<a class="font-sans text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="#">Terms of Service</a>
+<a class="font-sans text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="#">Cookie Settings</a>
+<a class="font-sans text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="#">Security</a>
+<a class="font-sans text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-indigo-600 transition-colors" href="#">Accessibility</a>
+</div>
+</div>
+</footer>
+</body></html>

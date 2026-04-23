@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reports Landing - Architectural Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#bcc3ff",
+                    "outline-variant": "#c5c5d7",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#000d60",
+                    "secondary-fixed": "#dfe0ff",
+                    "tertiary-container": "#892400",
+                    "surface-container-low": "#f3f4f5",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "primary-fixed": "#dfe0ff",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#3b4fd3",
+                    "on-secondary-container": "#fffbff",
+                    "background": "#f8f9fa",
+                    "surface-dim": "#d9dadb",
+                    "tertiary": "#621700",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#5467ea",
+                    "on-primary-container": "#a9b3ff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "primary-container": "#2036bd",
+                    "primary": "#001c9d",
+                    "on-surface": "#191c1d",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary": "#384dd0",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary-fixed": "#000d60",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#191c1d",
+                    "inverse-primary": "#bcc3ff",
+                    "surface-container-high": "#e7e8e9",
+                    "surface": "#f8f9fa",
+                    "outline": "#757686",
+                    "on-tertiary-container": "#ff9f83",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#2e3132",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "on-surface-variant": "#454654",
+                    "surface-variant": "#e1e3e4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+        .glass-header {
+            background: rgba(248, 249, 250, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 py-3 w-full bg-slate-50/70 backdrop-blur-xl font-public-sans tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900">Architectural Ledger</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 hover:text-blue-600 transition-colors duration-200 ease-in-out" href="#">Modules</a>
+<a class="text-slate-500 hover:text-blue-600 transition-colors duration-200 ease-in-out" href="#">Compliance</a>
+<a class="text-slate-500 hover:text-blue-600 transition-colors duration-200 ease-in-out" href="#">History</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:text-blue-600">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:text-blue-600">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img alt="User Profile" data-alt="professional portrait of a financial analyst in a modern office setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3AB1z0tePubZpWQYeBuGxYXrahQEXe5SO4T4qLrRO-Zd_0JbNT1Ig9z-YnXul86DdWQeE4_R6tGeGkTW1qWIHwA65PV50AbE2lzACc7gINgnZJZ5jDy5KNIXtsWXGJYCmUK4qO7wkZNnYrjdhGjs7RyrM85HTmcSmyb9TCJwSiq-26BTGqKrmC5ZmdYQSe9CCRuYnj3QG7Banfp_hRStUn15nd46_RXKzc7QxMr9q8fi0SUqVkbAqzJaQyhfirYBGnVGm2S1xWAY"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 flex flex-col h-full py-6 px-4 z-40 border-r border-outline-variant/10">
+<div class="mt-16 mb-10 px-2">
+<h2 class="text-lg font-extrabold uppercase tracking-widest text-slate-900">Enterprise Suite</h2>
+<p class="text-xs text-on-surface-variant/70 font-medium">Financial Ledger</p>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-200 transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined">account_balance</span> GST/Tax
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-200 transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined">receipt_long</span> Invoicing
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-200 transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined">menu_book</span> Financial Books
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-white text-blue-700 shadow-sm transition-all text-sm font-medium scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined">analytics</span> Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-200 transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined">payments</span> Budgeting
+            </a>
+</div>
+<div class="border-t border-outline-variant/20 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-200 rounded-lg text-sm transition-all" href="#">
+<span class="material-symbols-outlined text-lg">help</span> Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-200 rounded-lg text-sm transition-all" href="#">
+<span class="material-symbols-outlined text-lg">logout</span> Sign Out
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pl-64 pt-16 min-h-screen">
+<div class="px-12 py-10">
+<!-- Header Section -->
+<header class="mb-12">
+<p class="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-2">Workspace / Analytical Intelligence</p>
+<h1 class="text-5xl font-extrabold tracking-tighter text-on-surface">Reports</h1>
+<p class="text-on-surface-variant mt-4 max-w-2xl leading-relaxed">Structural oversight of your entity's performance. Access curated financial statements, compliance audits, and real-time operational insights.</p>
+</header>
+<!-- Favorites & Recent (Asymmetric Layout) -->
+<div class="grid grid-cols-12 gap-8 mb-16">
+<!-- Favorites Bento -->
+<div class="col-span-12 lg:col-span-8">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-bold tracking-tight">Favorites</h2>
+<button class="text-primary text-xs font-bold uppercase tracking-wider hover:underline">Edit Favorites</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Fav Card 1 -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest p-6 shadow-sm transition-all hover:translate-y-[-4px] hover:shadow-xl">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="material-symbols-outlined text-primary-container mb-4 text-3xl">account_balance_wallet</span>
+<h3 class="text-lg font-bold mb-1">Quarterly Balance Sheet</h3>
+<p class="text-xs text-on-surface-variant mb-6 uppercase tracking-widest font-semibold">Financial Books</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] bg-secondary-fixed px-2 py-1 rounded-full text-on-secondary-fixed font-bold uppercase">Priority</span>
+<button class="flex items-center gap-1 text-sm font-bold text-primary group-hover:gap-2 transition-all">Generate <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+</div>
+</div>
+<!-- Fav Card 2 -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest p-6 shadow-sm transition-all hover:translate-y-[-4px] hover:shadow-xl">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="material-symbols-outlined text-primary-container mb-4 text-3xl">summarize</span>
+<h3 class="text-lg font-bold mb-1">Tax Liability Analysis</h3>
+<p class="text-xs text-on-surface-variant mb-6 uppercase tracking-widest font-semibold">GST/Tax</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] bg-secondary-fixed px-2 py-1 rounded-full text-on-secondary-fixed font-bold uppercase">Compliance</span>
+<button class="flex items-center gap-1 text-sm font-bold text-primary group-hover:gap-2 transition-all">Generate <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Sidebar -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-low rounded-xl p-8">
+<h2 class="text-xl font-bold tracking-tight mb-8">Recent</h2>
+<div class="space-y-6">
+<div class="flex gap-4 group cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<h4 class="text-sm font-bold group-hover:text-primary transition-colors">Vendor Payment Ledger</h4>
+<p class="text-xs text-on-surface-variant">2 hours ago • Invoicing</p>
+</div>
+</div>
+<div class="flex gap-4 group cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<h4 class="text-sm font-bold group-hover:text-primary transition-colors">YTD Budget Variance</h4>
+<p class="text-xs text-on-surface-variant">Yesterday • Budgeting</p>
+</div>
+</div>
+<div class="flex gap-4 group cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<h4 class="text-sm font-bold group-hover:text-primary transition-colors">Entity Tax Certificate</h4>
+<p class="text-xs text-on-surface-variant">Aug 24, 2023 • GST/Tax</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-10 py-3 text-xs font-bold uppercase tracking-widest text-on-surface-variant border-t border-outline-variant/30 hover:text-primary transition-colors">View All History</button>
+</div>
+</div>
+<!-- Categorized Modules Grid -->
+<section class="mb-20">
+<div class="flex items-end justify-between mb-10">
+<div>
+<h2 class="text-3xl font-extrabold tracking-tighter mb-2">Module Library</h2>
+<div class="h-1 w-20 bg-primary"></div>
+</div>
+<div class="flex gap-4">
+<div class="relative">
+<input class="bg-surface-container-low border-none rounded-md px-10 py-2 text-sm focus:ring-2 focus:ring-primary-container w-64" placeholder="Filter reports..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-sm">search</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-y-12 gap-x-8">
+<!-- GST/Tax Module -->
+<div>
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary-container">account_balance</span>
+<h3 class="text-lg font-extrabold uppercase tracking-widest text-slate-900">GST/Tax</h3>
+</div>
+<ul class="space-y-1">
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Monthly GSTR-1 Summary</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Annual Tax Audit Trail</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Input Tax Credit Reconciliation</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Custom Region Tax Filing</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+</ul>
+</div>
+<!-- Invoicing Module -->
+<div>
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary-container">receipt_long</span>
+<h3 class="text-lg font-extrabold uppercase tracking-widest text-slate-900">Invoicing</h3>
+</div>
+<ul class="space-y-1">
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Aging Accounts Receivable</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Sales Performance by Rep</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Credit Note Register</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Pro-forma Conversion Rates</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+</ul>
+</div>
+<!-- Financial Books Module -->
+<div>
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary-container">menu_book</span>
+<h3 class="text-lg font-extrabold uppercase tracking-widest text-slate-900">Financial Books</h3>
+</div>
+<ul class="space-y-1">
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Consolidated P&amp;L Statement</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Trial Balance Worksheet</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Cash Flow Projection</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Equity Movement Report</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+</ul>
+</div>
+<!-- Budgeting Module -->
+<div>
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary-container">payments</span>
+<h3 class="text-lg font-extrabold uppercase tracking-widest text-slate-900">Budgeting</h3>
+</div>
+<ul class="space-y-1">
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Departmental Spend Tracking</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Forecast vs Actual Analysis</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+<li class="group flex items-center justify-between p-3 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+<span class="text-sm font-medium text-slate-700">Projected Burn Rate</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary text-sm">chevron_right</span>
+</li>
+</ul>
+</div>
+<!-- Regulatory Reports (New Section) -->
+<div class="md:col-span-2 xl:col-span-2 bg-gradient-to-br from-primary-container to-secondary-container rounded-2xl p-8 text-on-primary shadow-lg overflow-hidden relative group">
+<div class="relative z-10">
+<h3 class="text-2xl font-bold mb-4">On-Demand Compliance Audit</h3>
+<p class="text-primary-fixed-dim max-w-lg mb-8">Generate structural reports for regulatory bodies in real-time. Our engine ensures all active ledgers are reconciled against current laws.</p>
+<div class="flex gap-4">
+<button class="bg-surface-container-lowest text-primary font-bold py-3 px-8 rounded-md hover:scale-105 transition-transform">Run Instant Audit</button>
+<button class="border border-primary-fixed-dim/30 py-3 px-8 rounded-md hover:bg-white/10 transition-colors">Schedule Annual</button>
+</div>
+</div>
+<div class="absolute right-[-40px] bottom-[-40px] opacity-10 group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-[240px]">shield</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-br from-primary-container to-secondary-container text-white rounded-full shadow-2xl flex items-center justify-center group hover:scale-110 transition-all z-50">
+<span class="material-symbols-outlined text-2xl group-hover:rotate-90 transition-transform">add</span>
+<div class="absolute right-16 bg-surface-container-lowest px-4 py-2 rounded-lg text-primary text-xs font-bold uppercase tracking-widest shadow-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap">Create Custom Report</div>
+</button>
+</body></html>

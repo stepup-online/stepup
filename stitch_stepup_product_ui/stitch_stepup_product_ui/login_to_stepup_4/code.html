@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - StepUp</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#0d1c2e",
+                    "primary-fixed": "#dfe0ff",
+                    "on-error": "#ffffff",
+                    "on-background": "#131b2e",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-container-highest": "#dae2fd",
+                    "on-surface-variant": "#454654",
+                    "surface-dim": "#d2d9f4",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "on-error-container": "#93000a",
+                    "surface": "#faf8ff",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "surface-bright": "#faf8ff",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#ffdbcc",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "surface-tint": "#3b4fd2",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e2e7ff",
+                    "secondary-container": "#d5e3fc",
+                    "tertiary": "#7e3100",
+                    "inverse-on-surface": "#eef0ff",
+                    "outline-variant": "#c5c5d7",
+                    "tertiary-container": "#a44200",
+                    "surface-container-low": "#f2f3ff",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#d7daff",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#d5e3fc",
+                    "inverse-primary": "#bbc3ff",
+                    "secondary": "#515f74",
+                    "background": "#faf8ff",
+                    "primary-container": "#3e52d5",
+                    "on-tertiary-container": "#ffd3bf",
+                    "on-surface": "#131b2e",
+                    "surface-variant": "#dae2fd",
+                    "surface-container": "#eaedff",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#283044",
+                    "on-primary-fixed": "#000d60",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "outline": "#757686",
+                    "primary": "#2036bd",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "on-secondary-container": "#57657a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans", "sans-serif"],
+                    "body": ["DM Sans", "sans-serif"],
+                    "label": ["DM Sans", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+        body { font-family: 'DM Sans', sans-serif; }
+        .kinetic-bg {
+            background-image: radial-gradient(circle at 2px 2px, #c5c5d7 1px, transparent 0);
+            background-size: 40px 40px;
+            opacity: 0.15;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component Shell) -->
+<!-- Suppression Rule: Hidden during focused journey, but following prompt to "Include Header/Footer from JSON" -->
+<nav class="fixed top-0 w-full z-50 bg-[#faf8ff]/80 dark:bg-[#131b2e]/80 backdrop-blur-xl">
+<div class="flex justify-between items-center h-16 px-8 max-w-[1440px] mx-auto">
+<div class="text-xl font-bold tracking-tighter text-[#3E52D5] dark:text-white">StepUp</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-['DM_SANS'] text-sm font-medium tracking-tight text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] transition-colors duration-200" href="#">About</a>
+<a class="font-['DM_SANS'] text-sm font-medium tracking-tight text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] transition-colors duration-200" href="#">Security</a>
+<a class="font-['DM_SANS'] text-sm font-medium tracking-tight text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] transition-colors duration-200" href="#">Enterprise</a>
+<a class="font-['DM_SANS'] text-sm font-medium tracking-tight text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] transition-colors duration-200" href="#">Resources</a>
+</div>
+<div class="flex gap-4 items-center">
+<button class="font-['DM_SANS'] text-sm font-medium tracking-tight text-[#3E52D5] scale-95 active:opacity-80 transition-all">Sign In</button>
+<button class="bg-primary-container text-white px-5 py-2 rounded-xl text-sm font-medium scale-95 active:opacity-80 transition-all">Get Started</button>
+</div>
+</div>
+</nav>
+<main class="flex-grow flex items-center justify-center relative px-6 py-24">
+<!-- Background Texture -->
+<div class="absolute inset-0 kinetic-bg pointer-events-none"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-surface-container-low/20 to-transparent pointer-events-none"></div>
+<div class="w-full max-w-md relative z-10">
+<!-- Login Card -->
+<div class="bg-surface-container-lowest p-10 rounded-xl shadow-[0_32px_64px_-12px_rgba(19,27,46,0.06)] border border-outline-variant/15">
+<div class="text-center mb-10">
+<h1 class="text-3xl font-bold tracking-tight text-on-background headline-md mb-2">Welcome Back</h1>
+<p class="text-on-surface-variant body-md">Enter your details to access your ledger</p>
+</div>
+<!-- SSO Section -->
+<div class="space-y-3 mb-8">
+<button class="w-full flex items-center justify-center gap-3 py-3 px-4 bg-surface-container-low hover:bg-surface-container-high transition-colors rounded-xl text-on-surface font-medium text-sm">
+<img alt="Google Logo" class="w-5 h-5" data-alt="clean geometric logo of the google brand with primary colors on a white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqFf2dmfkvted6gK7uJMD2UzYUyqKUTFa3on5bXs9bLO-1KRbNMRHJxUOXvBqqMuv0Xf_zjZfqnoLrzoS7MwhLbC-NERaLaXCPmDs-79xJk6JdB2UVGanOIDOa4nyCfWTRDOZvUyWQFbGzfR5DycJz4pyA8yHTjy_w1GwjK0ska6ge6tGZ6mF3OHD41x0klPy0ZaAzRjgvSix3IruXvSGld3v4TfZw8ooIz0f-xK-AGtCbpTed3fjos6YDlBJxl66KgFT4UI7wxrqt"/>
+                        Continue with Google
+                    </button>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 py-3 px-4 bg-surface-container-low hover:bg-surface-container-high transition-colors rounded-xl text-on-surface font-medium text-sm">
+<span class="material-symbols-outlined text-lg" data-icon="corporate_fare">corporate_fare</span>
+                            SAML
+                        </button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 bg-surface-container-low hover:bg-surface-container-high transition-colors rounded-xl text-on-surface font-medium text-sm">
+<span class="material-symbols-outlined text-lg" data-icon="cloud">cloud</span>
+                            Azure AD
+                        </button>
+</div>
+</div>
+<div class="relative mb-8">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/30"></div>
+</div>
+<div class="relative flex justify-center text-xs uppercase tracking-widest font-semibold text-on-surface-variant bg-surface-container-lowest px-4">
+                        Or continue with
+                    </div>
+</div>
+<!-- Email/Password Form -->
+<form class="space-y-5">
+<div>
+<label class="block text-[0.6875rem] font-semibold uppercase tracking-widest text-on-surface-variant mb-2 px-1" for="email">Email Address</label>
+<input class="w-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary/40 rounded-xl px-4 py-3.5 text-sm transition-all placeholder:text-outline" id="email" placeholder="name@company.com" type="email"/>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2 px-1">
+<label class="block text-[0.6875rem] font-semibold uppercase tracking-widest text-on-surface-variant" for="password">Password</label>
+<a class="text-[0.6875rem] font-semibold uppercase tracking-widest text-primary hover:underline" href="#">Forgot password?</a>
+</div>
+<input class="w-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary/40 rounded-xl px-4 py-3.5 text-sm transition-all placeholder:text-outline" id="password" placeholder="••••••••" type="password"/>
+</div>
+<button class="w-full py-4 bg-gradient-to-br from-primary to-primary-container text-white rounded-xl font-bold tracking-tight text-sm shadow-lg shadow-primary/20 active:scale-[0.98] transition-all mt-4" type="submit">
+                        Sign In to StepUp
+                    </button>
+</form>
+<div class="mt-10 text-center">
+<p class="text-on-surface-variant text-sm">
+                        Don't have an account? 
+                        <a class="text-primary font-semibold hover:underline" href="#">Get Started</a>
+</p>
+</div>
+</div>
+<!-- Trust Badge -->
+<div class="mt-8 flex items-center justify-center gap-6 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+<span class="text-[0.625rem] font-bold uppercase tracking-[0.2em] text-on-surface-variant">Trusted By</span>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-xl" data-icon="security">security</span>
+<span class="material-symbols-outlined text-xl" data-icon="verified_user">verified_user</span>
+<span class="material-symbols-outlined text-xl" data-icon="shield">shield</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Shared Component Shell) -->
+<footer class="w-full py-12 border-t border-[#c5c5d7]/15 bg-[#f2f3ff] dark:bg-[#131b2e]">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 w-full max-w-[1440px] mx-auto">
+<div class="text-lg font-bold text-[#3E52D5] mb-6 md:mb-0">StepUp</div>
+<div class="flex flex-wrap justify-center gap-8 mb-6 md:mb-0">
+<a class="font-['DM_SANS'] text-[0.6875rem] font-semibold uppercase tracking-widest text-[#454654] hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="font-['DM_SANS'] text-[0.6875rem] font-semibold uppercase tracking-widest text-[#454654] hover:underline transition-all" href="#">Terms of Service</a>
+<a class="font-['DM_SANS'] text-[0.6875rem] font-semibold uppercase tracking-widest text-[#454654] hover:underline transition-all" href="#">Compliance</a>
+<a class="font-['DM_SANS'] text-[0.6875rem] font-semibold uppercase tracking-widest text-[#454654] hover:underline transition-all" href="#">Trust Center</a>
+</div>
+<div class="font-['DM_SANS'] text-[0.6875rem] font-semibold text-[#454654] text-center md:text-right">
+                © 2024 StepUp Architectural Ledger. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

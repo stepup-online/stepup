@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Spend Request Queue | StepUp Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f0f1f2",
+                        "outline-variant": "#c5c5d7",
+                        "secondary-container": "#5467ea",
+                        "on-secondary-fixed": "#000d60",
+                        "surface": "#f8f9fa",
+                        "primary-container": "#2036bd",
+                        "tertiary-container": "#892400",
+                        "surface-dim": "#d9dadb",
+                        "on-primary-fixed": "#000d60",
+                        "primary-fixed": "#dfe0ff",
+                        "primary": "#001c9d",
+                        "on-primary-container": "#a9b3ff",
+                        "background": "#f8f9fa",
+                        "surface-tint": "#3b4fd3",
+                        "surface-variant": "#e1e3e4",
+                        "surface-container": "#edeeef",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-container": "#ff9f83",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-error-container": "#93000a",
+                        "on-background": "#191c1d",
+                        "on-surface-variant": "#454654",
+                        "surface-bright": "#f8f9fa",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "inverse-primary": "#bcc3ff",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#621700",
+                        "secondary-fixed": "#dfe0ff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "outline": "#757686",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary": "#384dd0",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl shadow-sm flex justify-between items-center px-8 py-3 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#191c1d]">StepUp Enterprise</span>
+<div class="hidden md:flex gap-6">
+<a class="text-slate-500 font-medium hover:text-[#2036BD] transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Dashboard</a>
+<a class="text-[#2036BD] border-b-2 border-[#2036BD] pb-1 font-medium cursor-pointer active:opacity-80" href="#">Reports</a>
+<a class="text-slate-500 font-medium hover:text-[#2036BD] transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-4 py-2 bg-slate-100 text-on-surface-variant text-sm font-semibold rounded-lg hover:bg-slate-200 transition-colors">Support</button>
+<button class="px-4 py-2 bg-gradient-to-br from-[#2036bd] to-[#5467ea] text-white text-sm font-semibold rounded-lg shadow-sm">Create New</button>
+<div class="flex items-center gap-2 ml-2">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="apps">apps</span>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-surface-container" data-alt="Professional headshot of a corporate manager in a bright office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDByCrVmZI42o0kvR0n9qGi5mhFXn5N7dpo3vrtgXyNt4gGvlFZmqDIS0sPRggHkqryirQjRyZwAkhtih2OexpQln-NyjdfPgwGbBJNaGMiopWKl4nLOtNNMJNCYejv1qBCiY_i-oNmKoeqFd6SqEFNfmvqpJIFnnaSBFkmlAH7FPKvAUp0_kQrB9xK4Lvyun1hZqs9QBLhpsLAxj01UAbvRi7CYLnO9I494gAKaP150hXmers_mxmoU2hxTycKSPa_Vfmnf_498RU"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 bg-slate-50 flex flex-col pt-20 pb-8 space-y-2">
+<div class="px-6 mb-8">
+<h2 class="text-[#2036BD] font-extrabold tracking-tighter text-lg">StepUp Corp</h2>
+<p class="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em]">Enterprise Ledger</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="group flex items-center px-4 py-3 mx-2 text-slate-500 hover:bg-slate-200/50 rounded-lg cursor-pointer transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined mr-3" data-icon="payments">payments</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Finance</span>
+</div>
+<div class="group flex items-center px-4 py-3 mx-2 bg-white text-[#2036BD] rounded-l-lg ml-2 shadow-sm cursor-pointer transition-transform duration-200">
+<span class="material-symbols-outlined mr-3" data-icon="account_tree">account_tree</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Operations</span>
+</div>
+<div class="group flex items-center px-4 py-3 mx-2 text-slate-500 hover:bg-slate-200/50 rounded-lg cursor-pointer transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined mr-3" data-icon="badge">badge</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Human Resources</span>
+</div>
+<div class="group flex items-center px-4 py-3 mx-2 text-slate-500 hover:bg-slate-200/50 rounded-lg cursor-pointer transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined mr-3" data-icon="inventory_2">inventory_2</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Inventory</span>
+</div>
+<div class="group flex items-center px-4 py-3 mx-2 text-slate-500 hover:bg-slate-200/50 rounded-lg cursor-pointer transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined mr-3" data-icon="monitoring">monitoring</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Analytics</span>
+</div>
+<div class="group flex items-center px-4 py-3 mx-2 text-slate-500 hover:bg-slate-200/50 rounded-lg cursor-pointer transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined mr-3" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Admin</span>
+</div>
+</nav>
+<div class="pt-4 mt-auto border-t border-slate-100">
+<div class="group flex items-center px-4 py-3 mx-2 text-slate-500 hover:bg-slate-200/50 rounded-lg cursor-pointer transition-transform duration-200">
+<span class="material-symbols-outlined mr-3" data-icon="help">help</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Help</span>
+</div>
+<div class="group flex items-center px-4 py-3 mx-2 text-slate-500 hover:bg-slate-200/50 rounded-lg cursor-pointer transition-transform duration-200">
+<span class="material-symbols-outlined mr-3" data-icon="logout">logout</span>
+<span class="text-xs font-semibold uppercase tracking-widest">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-12 pb-12 min-h-screen bg-surface">
+<!-- Header Section -->
+<header class="mb-10 flex justify-between items-end">
+<div class="max-w-2xl">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.3em] mb-2 block">Managerial Dashboard</span>
+<h1 class="text-5xl font-extrabold tracking-tighter text-on-surface mb-4">Spend Request Queue</h1>
+<p class="text-on-surface-variant leading-relaxed">System-wide operational inbox for review. Prioritize capital allocation and clear pending operational bottlenecks.</p>
+</div>
+<div class="flex gap-4 mb-1">
+<div class="bg-surface-container-low px-6 py-4 rounded-xl text-right">
+<span class="block text-[10px] font-bold text-on-surface-variant tracking-widest mb-1">TOTAL PENDING</span>
+<span class="text-2xl font-bold text-primary">$412,850.00</span>
+</div>
+</div>
+</header>
+<!-- Stats Grid (Bento Style) -->
+<div class="grid grid-cols-12 gap-6 mb-12">
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-8 rounded-xl shadow-sm relative overflow-hidden">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-primary mb-4 block" data-icon="speed" style="font-size: 32px;">speed</span>
+<h3 class="text-3xl font-bold tracking-tight mb-1">12h 40m</h3>
+<p class="text-xs font-semibold text-on-surface-variant uppercase tracking-widest">Avg Approval Time</p>
+</div>
+<div class="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-primary-fixed/20 to-transparent"></div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<span class="material-symbols-outlined text-secondary mb-4 block" data-icon="priority_high" style="font-size: 32px;">priority_high</span>
+<h3 class="text-3xl font-bold tracking-tight mb-1">14 Items</h3>
+<p class="text-xs font-semibold text-on-surface-variant uppercase tracking-widest">Urgent Requests</p>
+</div>
+<div class="col-span-12 md:col-span-4 bg-gradient-to-br from-[#2036bd] to-[#5467ea] p-8 rounded-xl shadow-sm text-white">
+<span class="material-symbols-outlined mb-4 block" data-icon="account_balance_wallet" style="font-size: 32px;">account_balance_wallet</span>
+<h3 class="text-3xl font-bold tracking-tight mb-1">82%</h3>
+<p class="text-xs font-semibold opacity-80 uppercase tracking-widest">Budget Utilization</p>
+</div>
+</div>
+<!-- Request Queue Table -->
+<div class="bg-surface-container rounded-2xl overflow-hidden">
+<div class="px-8 py-6 flex justify-between items-center bg-surface-container-high">
+<h3 class="text-lg font-bold text-on-surface tracking-tight uppercase tracking-widest text-sm">Pending Approval Queue</h3>
+<div class="flex gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-lowest border-none rounded-lg text-sm focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="Filter requests..." type="text"/>
+</div>
+<button class="bg-surface-container-lowest p-2 rounded-lg text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-8 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Requester</th>
+<th class="px-8 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Category</th>
+<th class="px-8 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-right">Amount</th>
+<th class="px-8 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Urgency</th>
+<th class="px-8 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-transparent">
+<!-- Request 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<img alt="Sarah J." class="w-10 h-10 rounded-full" data-alt="Portrait of a young professional woman in a grey blazer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbHl3dUCVyghRFph2c3-gFROwpfz3eyH0sKwLN5UhAfCk86B16ju4dUv0zZ71FgQNtndumsd-H0Cxwcn10k1IMf22zfRJJccCDM--uaDOID_SsUdLGCsgZNOSoSBtYnH6zZ5rYuwr-1mgGmgAMeWcwpZllhPKbWD_8iP-AmdlxN8VQgskYwIiPJUPppED5-FE7vs5m-snolXi46v7rGAuKuC1QqAp0tSqjK4pgs5RQiSbQKwUP9gVWC-aaoBJfZhwJkib_82xZYX4"/>
+<div>
+<p class="font-bold text-on-surface text-sm">Sarah Jenkins</p>
+<p class="text-xs text-on-surface-variant">Marketing Dept.</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold rounded-full uppercase tracking-wider">Software Subscription</span>
+</td>
+<td class="px-8 py-6 text-right font-bold text-on-surface">
+                                $12,450.00
+                            </td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="text-xs font-semibold text-error uppercase tracking-tighter">Immediate</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant bg-surface-container-high rounded hover:bg-surface-dim transition-colors">Query</button>
+<button class="px-4 py-1.5 text-xs font-bold text-white bg-primary rounded shadow-sm hover:brightness-110 transition-all">Approve</button>
+</div>
+</td>
+</tr>
+<!-- Request 2 -->
+<tr class="bg-surface-container-low hover:bg-surface-container-lowest transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<img alt="Marcus T." class="w-10 h-10 rounded-full" data-alt="Close up of a man with spectacles in professional attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAx09-Zhrk0aXORKC1kooDweCfEXrtTFiQaHzBCNL7VT9PxvTZ7ItDc0uG4A3NK_hYQn8rF6yqlHr9f1AiTjgV3RaNQvcrQyYKJIr8S66Cp6s8MWlNRZ3yeULxoWnpEa9U24SMQARIPiZAagjs7wAjuir-973sWgz1TK8Z8jEqH7a_wpY9XJHpfbyspVyPUibu2NTWc6iLLMR2ewHysA_8hwIKMqazALbN2RwaXMfpaQ-5qOU2wF3cH7ZuXsqTfDd3jO5Oit0aYoU"/>
+<div>
+<p class="font-bold text-on-surface text-sm">Marcus Thorne</p>
+<p class="text-xs text-on-surface-variant">Product Engineering</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-wider">Hardware Upgrade</span>
+</td>
+<td class="px-8 py-6 text-right font-bold text-on-surface">
+                                $2,890.00
+                            </td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+<span class="text-xs font-semibold text-amber-600 uppercase tracking-tighter">Normal</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant bg-surface-container-high rounded hover:bg-surface-dim transition-colors">Query</button>
+<button class="px-4 py-1.5 text-xs font-bold text-white bg-primary rounded shadow-sm hover:brightness-110 transition-all">Approve</button>
+</div>
+</td>
+</tr>
+<!-- Request 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<img alt="Elena R." class="w-10 h-10 rounded-full" data-alt="Professional headshot of a woman with a confident smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtKBrJkOeTq3x6UKU0YMeOmpz54K6_yBV70GoXUTUKMZYoPcosRj_vGYHuAexw9vKFwet1OlmRTVuN6eeII-Z2Dyj5sGzjJbKu45945v6w_JJdun_FjqmTyxBQxzURaT5Rn2cRQFGJmVfhZQamI-84VmBM9kN8lttdaU9JdMCMH6wfjuBe04VYLfIjHUVD_DV9oQzWa8vOybzl0VXIfAlU1U9r7-JRcc6ukx1UM1PU0Twfhs0Aj2pnLIbLuHfkv9_CCZyTvzi-BJg"/>
+<div>
+<p class="font-bold text-on-surface text-sm">Elena Rodriguez</p>
+<p class="text-xs text-on-surface-variant">Sales &amp; Growth</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold rounded-full uppercase tracking-wider">Travel &amp; Events</span>
+</td>
+<td class="px-8 py-6 text-right font-bold text-on-surface">
+                                $45,000.00
+                            </td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="text-xs font-semibold text-error uppercase tracking-tighter">High</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant bg-surface-container-high rounded hover:bg-surface-dim transition-colors">Query</button>
+<button class="px-4 py-1.5 text-xs font-bold text-white bg-primary rounded shadow-sm hover:brightness-110 transition-all">Approve</button>
+</div>
+</td>
+</tr>
+<!-- Request 4 -->
+<tr class="bg-surface-container-low hover:bg-surface-container-lowest transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<img alt="David L." class="w-10 h-10 rounded-full" data-alt="Portrait of a male executive in a corporate setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6QJfVSt3_Ux-Pp29L7Xztj17Xc9thpDkEdrh7Rul79qq77nwGiGh8LI4ZtbP3yENMiKJBuRX_x5cgPPRgMeCn-5xVxklOX6NP0l2aeisR_4pfm0JpOCr5aFcUYi3Cw28Yk-bDHdAMHtnd2UWuLpFEZ8KK8kSE7wetdf8_euZ3s3QQNRFNyb5PiPbnJRqgK5W_QMfxCA19_oNbML5S6asn3_GpSj0NoBnnOGP3rW6l8TmLvUkRrQhnTbtp8Cf-54EMiuiQqJDqIns"/>
+<div>
+<p class="font-bold text-on-surface text-sm">David Lee</p>
+<p class="text-xs text-on-surface-variant">Facilities</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-wider">Office Supplies</span>
+</td>
+<td class="px-8 py-6 text-right font-bold text-on-surface">
+                                $840.15
+                            </td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-tighter">Low</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant bg-surface-container-high rounded hover:bg-surface-dim transition-colors">Query</button>
+<button class="px-4 py-1.5 text-xs font-bold text-white bg-primary rounded shadow-sm hover:brightness-110 transition-all">Approve</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination/Footer -->
+<div class="px-8 py-4 bg-surface-container-high flex justify-between items-center text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.2em]">
+<span>Showing 4 of 38 pending requests</span>
+<div class="flex gap-4">
+<button class="hover:text-primary transition-colors cursor-pointer">Previous Page</button>
+<button class="hover:text-primary transition-colors cursor-pointer">Next Page</button>
+</div>
+</div>
+</div>
+<!-- Secondary Information Section -->
+<section class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12">
+<div>
+<h4 class="text-sm font-bold tracking-[0.2em] uppercase text-on-surface-variant mb-6">Recent Query Activity</h4>
+<div class="space-y-6">
+<div class="flex gap-4 items-start">
+<div class="w-8 h-8 rounded bg-primary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="chat">chat</span>
+</div>
+<div>
+<p class="text-sm font-bold">Query sent to Marketing Dept.</p>
+<p class="text-xs text-on-surface-variant mb-2">"Please provide comparative quotes for the new CRM seat license upgrade."</p>
+<span class="text-[10px] text-slate-400">Sent 2 hours ago • Awaiting Response</span>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<div class="w-8 h-8 rounded bg-secondary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="reply">reply</span>
+</div>
+<div>
+<p class="text-sm font-bold">Response received from Engineering</p>
+<p class="text-xs text-on-surface-variant mb-2">"Documentation for server migration cost breakdown has been uploaded."</p>
+<span class="text-[10px] text-slate-400">Received 4 hours ago • Action Required</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-2xl relative">
+<h4 class="text-sm font-bold tracking-[0.2em] uppercase text-on-surface-variant mb-4">Enterprise Guidelines</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-6">All requests over $50,000.00 require dual-signature authorization. Software subscriptions must be vetted against the current IT stack to avoid redundancy. Urgent requests must be cleared within 24 business hours.</p>
+<button class="w-full py-3 bg-surface-container-highest text-primary text-xs font-bold rounded-lg uppercase tracking-widest hover:bg-white transition-all shadow-sm">Review Policy Handbook</button>
+</div>
+</section>
+</main>
+<!-- Contextual FAB (Only visible on high-level screens) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-br from-[#2036bd] to-[#5467ea] text-white rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="add" style="font-size: 28px;">add</span>
+</button>
+</body></html>

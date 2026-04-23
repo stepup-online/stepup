@@ -1,0 +1,21 @@
+[Unit]
+Description=StepUp Web Frontend
+After=network.target
+
+[Service]
+Type=simple
+User=stepup
+WorkingDirectory=/opt/stepup
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=0.0.0.0
+EnvironmentFile=/opt/stepup/deploy/stepup.prod.env
+ExecStart=/usr/bin/node apps/web/.next/standalone/apps/web/server.js
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=stepup-web
+
+[Install]
+WantedBy=multi-user.target

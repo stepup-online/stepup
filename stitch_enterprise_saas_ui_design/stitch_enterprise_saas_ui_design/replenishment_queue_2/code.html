@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Warehouse | Replenishment &amp; Ops Queue</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#bcc3ff",
+                    "surface": "#f8f9fa",
+                    "on-secondary-container": "#fffbff",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1d",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#5467ea",
+                    "primary-container": "#2036bd",
+                    "primary": "#001c9d",
+                    "surface-dim": "#d9dadb",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "outline-variant": "#c5c5d7",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#2e3132",
+                    "secondary": "#384dd0",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "primary-fixed": "#dfe0ff",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "background": "#f8f9fa",
+                    "surface-container-high": "#e7e8e9",
+                    "on-tertiary-container": "#ff9f83",
+                    "on-primary-fixed": "#000d60",
+                    "tertiary": "#621700",
+                    "on-primary-container": "#a9b3ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "secondary-fixed": "#dfe0ff",
+                    "outline": "#757686",
+                    "surface-variant": "#e1e3e4",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#892400",
+                    "surface-container-low": "#f3f4f5",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-fixed": "#000d60",
+                    "surface-tint": "#3b4fd3",
+                    "surface-bright": "#f8f9fa",
+                    "on-background": "#191c1d",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-surface-variant": "#454654",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar (Authority Source: JSON) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 dark:bg-slate-950 flex flex-col py-6 px-4 gap-4 z-50">
+<div class="mb-8 px-2">
+<h1 class="text-lg font-black text-blue-800 dark:text-blue-200 tracking-tight">Architectural Ledger</h1>
+<p class="text-[10px] font-medium tracking-wide uppercase text-slate-500">Enterprise Suite</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 py-3 px-4 transition-all duration-200 scale-95 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-medium tracking-wide uppercase">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 transition-all duration-200 scale-95 bg-slate-200 dark:bg-slate-800 text-blue-700 dark:text-blue-400 font-bold border-r-4 border-blue-700 dark:border-blue-400" href="#">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+<span class="text-sm font-medium tracking-wide uppercase">Operations</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 transition-all duration-200 scale-95 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="text-sm font-medium tracking-wide uppercase">Finance</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 transition-all duration-200 scale-95 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-sm font-medium tracking-wide uppercase">HR</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 transition-all duration-200 scale-95 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="text-sm font-medium tracking-wide uppercase">Analytics</span>
+</a>
+</nav>
+<button class="signature-gradient text-white py-3 px-4 rounded-md flex items-center justify-center gap-2 mb-8 transition-transform hover:scale-105 active:scale-95 shadow-lg shadow-blue-900/20">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span class="text-xs font-bold tracking-widest uppercase">New Report</span>
+</button>
+<div class="mt-auto border-t border-slate-200 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2 px-4 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="text-xs font-medium tracking-wide uppercase">Support</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-4 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+<span class="text-xs font-medium tracking-wide uppercase">Account</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar (Authority Source: JSON) -->
+<header class="w-full sticky top-0 z-40 flex justify-between items-center px-8 h-16 w-full bg-slate-50/70 dark:bg-slate-900/70 backdrop-blur-md transition-all duration-300 ease-in-out">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-900 dark:text-blue-100">StepUp</span>
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="search">search</span>
+<input class="bg-surface-container border-none rounded-xl pl-10 pr-4 py-1.5 text-xs focus:ring-2 focus:ring-primary w-full" placeholder="Search operational ledger..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User Profile" class="h-full w-full object-cover" data-alt="professional portrait of a warehouse logistics manager in a clean studio setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4CwVmkm5RGYIT9KP56AP_5JuM5Mii_9YW2McjOga2FlEjt8kWeH74BA1U8D_8MUE42kdRn84utcIpGDUO8o1vOrfJk9f0XxzOU14wB077ZwEIuKS9xrhpO9AKXyTyIQK-Nto-cPXKyhV1dH9CByxS9x-G3MuzQjIlobtM2DINzqldYUvT4iibFyXrSEjAHvkLbqikgCulhyCpVpSkqFawB7t6INxKRTPUIhjPC-34Ly2b1tPFjWxhACELNzXRQ1KyBBsif5sBT6M"/>
+</div>
+</div>
+</header>
+<!-- Page Body -->
+<div class="p-10 max-w-[1400px] w-full mx-auto space-y-10">
+<!-- Hero Header Section: Asymmetric Layout -->
+<section class="grid grid-cols-12 gap-8 items-end">
+<div class="col-span-12 md:col-span-8">
+<p class="text-xs font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-2">Operational Command</p>
+<h2 class="text-5xl font-black text-on-surface tracking-tighter leading-none mb-6">Replenishment &amp; Ops Queue</h2>
+<p class="text-on-surface-variant max-w-xl text-lg leading-relaxed">
+                        Meticulous management of inventory flow. Review high-priority stock alerts and authorize pending logistics transfers across the enterprise network.
+                    </p>
+</div>
+<div class="col-span-12 md:col-span-4 flex flex-col items-end gap-2">
+<span class="text-5xl font-light text-primary tracking-tight">42</span>
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Active Requisitions Pending</span>
+</div>
+</section>
+<!-- Filters & Actions: Surface Shift instead of borders -->
+<section class="bg-surface-container-low rounded-xl p-6 flex flex-wrap items-center justify-between gap-6">
+<div class="flex items-center gap-4">
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest px-1">Warehouse</label>
+<select class="bg-surface-container-lowest border-none rounded-lg text-sm px-4 py-2 focus:ring-1 focus:ring-primary min-w-[180px]">
+<option>All Global Nodes</option>
+<option>WH-Alpha (North)</option>
+<option>WH-Delta (West)</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest px-1">Priority</label>
+<select class="bg-surface-container-lowest border-none rounded-lg text-sm px-4 py-2 focus:ring-1 focus:ring-primary min-w-[140px]">
+<option>Urgent Only</option>
+<option>Standard</option>
+<option>Low Stock Alert</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest px-1">Vendor</label>
+<select class="bg-surface-container-lowest border-none rounded-lg text-sm px-4 py-2 focus:ring-1 focus:ring-primary min-w-[180px]">
+<option>All Primary Partners</option>
+<option>Apex Logistics</option>
+<option>Titan Fabrications</option>
+</select>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-highest text-primary font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-md hover:bg-primary hover:text-white transition-all">
+                        Bulk Authorize
+                    </button>
+<button class="signature-gradient text-white font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-md shadow-md hover:opacity-90 transition-all">
+                        Export Ledger
+                    </button>
+</div>
+</section>
+<!-- Data Queue: The Architectural Ledger Style -->
+<section class="space-y-4">
+<div class="grid grid-cols-12 px-6 text-[10px] font-black text-on-surface-variant uppercase tracking-[0.15em] mb-2 opacity-60">
+<div class="col-span-4">Product / Item Code</div>
+<div class="col-span-2">Source / Vendor</div>
+<div class="col-span-2 text-center">Status</div>
+<div class="col-span-2 text-right">Qty Deficit</div>
+<div class="col-span-2 text-right">Actions</div>
+</div>
+<!-- Row 1: Urgent -->
+<div class="grid grid-cols-12 items-center bg-surface-container-lowest p-6 rounded-xl transition-all hover:translate-x-1 duration-200">
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-12 bg-error-container rounded-lg flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-surface tracking-tight">T-100 High Performance Bearing</h4>
+<p class="text-xs text-on-surface-variant">SKU: SUP-882-901</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="text-xs font-medium text-on-surface-variant">Titan Fabrications</span>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="bg-[#ffdad6] text-[#93000a] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Critical Low</span>
+</div>
+<div class="col-span-2 text-right">
+<span class="text-lg font-black text-error">-1,240 <span class="text-[10px] uppercase font-bold ml-1">Units</span></span>
+</div>
+<div class="col-span-2 flex justify-end gap-4">
+<button class="text-primary hover:underline text-xs font-bold uppercase tracking-widest">Approve</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Row 2: Standard -->
+<div class="grid grid-cols-12 items-center bg-surface-container-low p-6 rounded-xl transition-all hover:translate-x-1 duration-200">
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-fixed rounded-lg flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-surface tracking-tight">Reinforced Casting Mold (Large)</h4>
+<p class="text-xs text-on-surface-variant">SKU: SUP-321-002</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="text-xs font-medium text-on-surface-variant">Apex Logistics</span>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Pending Requisition</span>
+</div>
+<div class="col-span-2 text-right">
+<span class="text-lg font-black text-on-surface">-45 <span class="text-[10px] uppercase font-bold ml-1">Units</span></span>
+</div>
+<div class="col-span-2 flex justify-end gap-4">
+<button class="text-primary hover:underline text-xs font-bold uppercase tracking-widest">Approve</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Row 3: Transfer -->
+<div class="grid grid-cols-12 items-center bg-surface-container-lowest p-6 rounded-xl transition-all hover:translate-x-1 duration-200">
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="local_shipping" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-surface tracking-tight">Industrial Lubricant XL (Internal)</h4>
+<p class="text-xs text-on-surface-variant">WH-ALPHA → WH-DELTA</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="text-xs font-medium text-on-surface-variant">Internal Transfer</span>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="bg-primary-fixed text-on-primary-fixed-variant text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Logistics In-Transit</span>
+</div>
+<div class="col-span-2 text-right">
+<span class="text-lg font-black text-on-surface">150 <span class="text-[10px] uppercase font-bold ml-1">Liters</span></span>
+</div>
+<div class="col-span-2 flex justify-end gap-4">
+<button class="text-primary hover:underline text-xs font-bold uppercase tracking-widest">Verify Receipt</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Row 4: Alert -->
+<div class="grid grid-cols-12 items-center bg-surface-container-low p-6 rounded-xl transition-all hover:translate-x-1 duration-200">
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-lg flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="notification_important">notification_important</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-surface tracking-tight">Safety Harness Grade-4</h4>
+<p class="text-xs text-on-surface-variant">SKU: SUP-SH-441</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="text-xs font-medium text-on-surface-variant">Protective Gear Ltd.</span>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Stock Alert</span>
+</div>
+<div class="col-span-2 text-right">
+<span class="text-lg font-black text-on-surface">-12 <span class="text-[10px] uppercase font-bold ml-1">Units</span></span>
+</div>
+<div class="col-span-2 flex justify-end gap-4">
+<button class="text-primary hover:underline text-xs font-bold uppercase tracking-widest">Restock</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Dashboard Bento: Analytical Context -->
+<section class="grid grid-cols-12 gap-6">
+<!-- Large Analytical Card -->
+<div class="col-span-12 md:col-span-8 bg-surface-container-low rounded-xl p-8 relative overflow-hidden group">
+<div class="relative z-10">
+<h5 class="text-xs font-bold tracking-[0.25em] text-on-surface-variant uppercase mb-4">Network Efficiency</h5>
+<div class="flex items-end gap-10">
+<div>
+<span class="text-6xl font-black text-primary tracking-tighter">94.2%</span>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mt-2">Active Fulfillment Rate</p>
+</div>
+<div class="flex-1 h-32 flex items-end gap-1">
+<div class="w-full bg-primary/20 h-1/2 rounded-t"></div>
+<div class="w-full bg-primary/20 h-2/3 rounded-t"></div>
+<div class="w-full bg-primary/20 h-3/4 rounded-t"></div>
+<div class="w-full bg-primary/40 h-4/5 rounded-t"></div>
+<div class="w-full bg-primary h-full rounded-t"></div>
+<div class="w-full bg-primary/60 h-5/6 rounded-t"></div>
+<div class="w-full bg-primary/30 h-1/2 rounded-t"></div>
+</div>
+</div>
+</div>
+<div class="absolute right-[-10%] top-[-10%] w-64 h-64 bg-primary-container/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
+</div>
+<!-- Secondary Card -->
+<div class="col-span-12 md:col-span-4 bg-primary-container p-8 rounded-xl text-primary-fixed flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-4xl mb-4" data-icon="speed">speed</span>
+<h5 class="text-xs font-bold tracking-widest uppercase">System Velocity</h5>
+<p class="text-2xl font-bold mt-2 leading-tight">Average Replenishment: 4.2 Days</p>
+</div>
+<button class="mt-6 border border-primary-fixed-dim/30 rounded-lg py-2 text-xs font-bold uppercase tracking-widest hover:bg-white/10 transition-colors">
+                        View Lead Times
+                    </button>
+</div>
+</section>
+</div>
+<footer class="mt-auto py-10 px-10 bg-surface-container-low text-on-surface-variant">
+<div class="flex justify-between items-center max-w-[1400px] mx-auto">
+<div class="flex flex-col gap-1">
+<span class="text-sm font-bold text-on-surface">StepUp Global Warehouse Ops</span>
+<span class="text-[10px] tracking-widest uppercase opacity-60">System Timestamp: 2024.11.08.1432.A</span>
+</div>
+<div class="flex gap-8 text-[10px] font-bold uppercase tracking-widest">
+<a class="hover:text-primary" href="#">Policy Ledger</a>
+<a class="hover:text-primary" href="#">Node Registry</a>
+<a class="hover:text-primary" href="#">Terminal Status</a>
+</div>
+</div>
+</footer>
+</main>
+<!-- FAB Suppression: Not rendered as this is a focused Ops Queue screen -->
+</body></html>

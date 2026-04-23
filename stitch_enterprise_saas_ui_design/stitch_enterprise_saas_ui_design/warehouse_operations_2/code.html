@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Warehouse Operations | StepUp Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c5c5d7",
+                        "surface-container": "#edeeef",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#454654",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "surface-tint": "#3b4fd3",
+                        "secondary-fixed": "#dfe0ff",
+                        "on-tertiary-container": "#ff9f83",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "inverse-surface": "#2e3132",
+                        "inverse-primary": "#bcc3ff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "primary": "#001c9d",
+                        "on-background": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-container": "#2036bd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "tertiary": "#621700",
+                        "surface-dim": "#d9dadb",
+                        "on-primary-container": "#a9b3ff",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#384dd0",
+                        "outline": "#757686",
+                        "tertiary-container": "#892400",
+                        "background": "#f8f9fa",
+                        "secondary-container": "#5467ea",
+                        "on-secondary-fixed": "#000d60",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed": "#000d60",
+                        "tertiary-fixed": "#ffdbd1",
+                        "surface-bright": "#f8f9fa",
+                        "primary-fixed": "#dfe0ff",
+                        "on-secondary-container": "#fffbff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#f3f4f5] dark:bg-slate-950 flex flex-col border-r-0 z-50">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 bg-gradient-to-br from-[#2036bd] to-[#5467ea] rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">widgets</span>
+</div>
+<div>
+<h2 class="text-lg font-black text-[#191c1d] dark:text-white leading-tight">StepUp Ops</h2>
+<p class="Public Sans all-caps tracking-[0.05em] text-[10px] font-semibold text-slate-500">Enterprise Suite</p>
+</div>
+</div>
+<nav class="flex-1 mt-4">
+<div class="px-4 mb-2">
+<p class="Public Sans all-caps tracking-[0.05em] text-[10px] font-semibold text-on-surface-variant/60 px-4">MAIN MENU</p>
+</div>
+<a class="flex items-center gap-3 px-8 py-3 text-slate-500 transition-all duration-200 hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-8 py-3 text-slate-500 transition-all duration-200 hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+<!-- Active Tab: Ledger (Mapping to Inventory/Operations context) -->
+<a class="flex items-center gap-3 px-8 py-3 bg-white dark:bg-slate-900 text-[#2036BD] rounded-r-lg font-bold transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<span class="text-sm">Ledger</span>
+</a>
+<a class="flex items-center gap-3 px-8 py-3 text-slate-500 transition-all duration-200 hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+</nav>
+<div class="p-4 border-t border-outline-variant/10">
+<button class="w-full py-2 px-4 bg-surface-container-highest text-[#2036BD] rounded-lg text-xs font-bold transition-all hover:bg-slate-200">
+                Switch Workspace
+            </button>
+</div>
+<div class="mt-auto p-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 text-sm hover:bg-slate-200/50 rounded-lg" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 text-sm hover:bg-slate-200/50 rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-white/70 backdrop-blur-xl h-16 w-full sticky top-0 z-40 flex justify-between items-center px-8 tonal-shift surface-container-low">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-bold tracking-tight text-[#191c1d] dark:text-slate-100">StepUp Enterprise</h1>
+<nav class="hidden md:flex items-center gap-6">
+<a class="Public Sans font-medium text-sm tracking-tight text-slate-500 hover:text-slate-900" href="#">Reconciliation</a>
+<a class="Public Sans font-medium text-sm tracking-tight text-slate-500 hover:text-slate-900" href="#">Spend</a>
+<a class="Public Sans font-medium text-sm tracking-tight text-slate-500 hover:text-slate-900" href="#">Payroll</a>
+<!-- Active Logic: Inventory active for Warehouse Operations -->
+<a class="Public Sans font-medium text-sm tracking-tight text-[#2036BD] font-bold border-b-2 border-[#2036BD] pb-1" href="#">Inventory</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/30 mx-2"></div>
+<button class="bg-gradient-to-r from-[#2036bd] to-[#5467ea] text-white px-4 py-2 rounded-md text-sm font-bold shadow-lg shadow-primary/10 transition-transform active:scale-95 duration-150">
+                    New Transaction
+                </button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="professional portrait of a warehouse manager in a clean office environment, soft natural lighting, high quality photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4_5-jdZaHc8hS9mkXKTNTg4WZCKofLR6OIvIybMnuf33xMMbIN7ONyZ6-uPSs6Igqcb0Z4cCHMBM01gJffsS3UoDutrM6Zehblg2RukgtUW2nwLKJ70aBJfH1wwyCpFpkvHvuzXbAZ9BgsC1xI5Eazmyi9D2AjL9-Lg6NOKA5KDIbfFCtal4k4Klo0USUENOPDo2fbeQrlMOS1LLvlA1xxHaX4A1h6UTQhZg-izztP1bvzeEiRzrvNgBT1GEoEIn0GDrwhbhJ1rY"/>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="p-8 max-w-7xl w-full mx-auto space-y-8">
+<!-- Hero Header -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<p class="text-on-surface-variant font-semibold tracking-widest text-[10px] uppercase mb-1">Global Operations</p>
+<h2 class="text-4xl font-bold tracking-tighter text-on-surface">Warehouse Health</h2>
+</div>
+<div class="flex gap-2">
+<span class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                        System Operational
+                    </span>
+<span class="bg-surface-container-high text-on-surface px-3 py-1 rounded-full text-xs font-bold">
+                        Last synced: 2m ago
+                    </span>
+</div>
+</section>
+<!-- Bento Metrics Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Capacity Card -->
+<div class="md:col-span-2 bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/5 flex flex-col justify-between min-h-[220px]">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-on-surface-variant text-[11px] font-bold tracking-wider uppercase mb-4">Total Capacity</p>
+<h3 class="text-6xl font-bold tracking-tighter text-primary">84<span class="text-2xl">%</span></h3>
+</div>
+<div class="w-16 h-16 rounded-full border-[6px] border-surface-container flex items-center justify-center relative">
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle cx="32" cy="32" fill="transparent" r="26" stroke="#2036bd" stroke-dasharray="163.36" stroke-dashoffset="26.13" stroke-width="6"></circle>
+</svg>
+<span class="material-symbols-outlined text-primary">warehouse</span>
+</div>
+</div>
+<div class="mt-8 flex items-center gap-4 text-xs">
+<div class="flex items-center gap-1 text-green-600 font-bold">
+<span class="material-symbols-outlined text-sm">trending_down</span>
+<span>2.4% vs last week</span>
+</div>
+<div class="text-on-surface-variant">4,280 / 5,100 Pallets used</div>
+</div>
+</div>
+<!-- Pick Speed Card -->
+<div class="bg-surface-container p-6 rounded-xl flex flex-col justify-between">
+<div>
+<p class="text-on-surface-variant text-[11px] font-bold tracking-wider uppercase mb-2">Avg Pick Speed</p>
+<h3 class="text-3xl font-bold tracking-tight">142<span class="text-base font-medium ml-1">u/hr</span></h3>
+</div>
+<div class="mt-4 h-12 flex items-end gap-1">
+<div class="w-full bg-primary/20 h-1/2 rounded-t-sm"></div>
+<div class="w-full bg-primary/40 h-2/3 rounded-t-sm"></div>
+<div class="w-full bg-primary/30 h-1/2 rounded-t-sm"></div>
+<div class="w-full bg-primary/60 h-3/4 rounded-t-sm"></div>
+<div class="w-full bg-primary h-full rounded-t-sm"></div>
+</div>
+</div>
+<!-- Stock Adjustments -->
+<div class="bg-surface-container-high p-6 rounded-xl flex flex-col justify-between">
+<div>
+<p class="text-on-surface-variant text-[11px] font-bold tracking-wider uppercase mb-2">Adjustments</p>
+<h3 class="text-3xl font-bold tracking-tight">-12<span class="text-base font-medium ml-1 text-error">SKUs</span></h3>
+</div>
+<div class="mt-4">
+<span class="text-[10px] font-bold text-error tracking-tight px-2 py-0.5 bg-error-container rounded-full">Requires Review</span>
+</div>
+</div>
+</section>
+<!-- Main Content: Task Ledger -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Table View -->
+<div class="lg:col-span-2 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold tracking-tight">Active Warehouse Tasks</h3>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg"><span class="material-symbols-outlined text-xl">filter_list</span></button>
+<button class="p-2 hover:bg-surface-container rounded-lg"><span class="material-symbols-outlined text-xl">download</span></button>
+</div>
+</div>
+<div class="overflow-hidden bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant">
+<th class="px-6 py-4 text-[10px] font-bold tracking-[0.1em] uppercase">ID &amp; Task</th>
+<th class="px-6 py-4 text-[10px] font-bold tracking-[0.1em] uppercase">Priority</th>
+<th class="px-6 py-4 text-[10px] font-bold tracking-[0.1em] uppercase">Operator</th>
+<th class="px-6 py-4 text-[10px] font-bold tracking-[0.1em] uppercase">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold">#WH-8902 - Bulk Pick</span>
+<span class="text-[10px] text-on-surface-variant">Aisle 12, Zone B</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-md uppercase">Critical</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-white text-[8px] flex items-center justify-center font-bold">JD</div>
+<span class="text-xs">John Doe</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-blue-500"></div>
+<span class="text-xs font-medium">In Progress</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold">#WH-8904 - Restock</span>
+<span class="text-[10px] text-on-surface-variant">Receiving Dock 4</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold px-2 py-1 bg-surface-container-high text-on-surface-variant rounded-md uppercase">Medium</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-slate-300 text-slate-600 text-[8px] flex items-center justify-center font-bold">SM</div>
+<span class="text-xs">Sarah M.</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-slate-300"></div>
+<span class="text-xs font-medium text-slate-400">Pending</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold">#WH-8908 - QC Check</span>
+<span class="text-[10px] text-on-surface-variant">Cold Storage Z1</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold px-2 py-1 bg-surface-container-high text-on-surface-variant rounded-md uppercase">Low</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">person_add</span>
+<span class="text-xs italic">Unassigned</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-slate-300"></div>
+<span class="text-xs font-medium text-slate-400">Pending</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Side Panel: Warehouse Map / Stats -->
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold tracking-tight">Zone Utilization</h3>
+<span class="text-xs font-bold text-primary">Live Map</span>
+</div>
+<div class="relative bg-surface-container rounded-xl overflow-hidden group aspect-[4/5]">
+<img alt="Warehouse interior" class="w-full h-full object-cover opacity-60 mix-blend-multiply transition-transform duration-700 group-hover:scale-110" data-alt="Modern warehouse interior with clean high shelving and blue LED floor marking, high angle perspective, cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKNNC3YyXuzJarLM266K8gwKkPb0lBQC477IHHBANUXu3MdUHQqDK-AXXYsuLZMUyzyxWLsliQgXM-LSuM36Uyj2a1wyyn8uK08axZGgftuV04ZB80rrmwDNerYoeP1eJ1YXZLv3GWwF-roJiPd9OYw9eTT2yWuxS-t7lAAmLQSzEG6LKVQ4U8IDh-vYeidsn4seVowL_yDslB9bweE0R4yZvkzESfWD_m6mjt39ZJpxHvRhjEQHSJcyY0GanVCXJrginqKY6ru_g"/>
+<div class="absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/20 to-transparent">
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-white text-xs font-bold uppercase tracking-wider">Loading Bay A</span>
+<span class="text-white text-xs font-bold">92% Full</span>
+</div>
+<div class="w-full bg-white/20 h-1 rounded-full overflow-hidden">
+<div class="bg-primary-fixed h-full w-[92%]"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-white text-xs font-bold uppercase tracking-wider">Dry Storage 2</span>
+<span class="text-white text-xs font-bold">45% Full</span>
+</div>
+<div class="w-full bg-white/20 h-1 rounded-full overflow-hidden">
+<div class="bg-green-400 h-full w-[45%]"></div>
+</div>
+<div class="pt-4">
+<button class="w-full bg-white text-on-surface py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">view_in_ar</span>
+                                        Explore 3D Warehouse
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Health Indicators -->
+<div class="bg-surface-container-low p-6 rounded-xl space-y-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">thermostat</span>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Env Temperature</p>
+<p class="text-lg font-bold">18.4°C <span class="text-xs text-green-600 font-normal ml-2">Stable</span></p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">wifi</span>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">IoT Node Health</p>
+<p class="text-lg font-bold">98.2% <span class="text-xs text-green-600 font-normal ml-2">Active</span></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Button: Contextually relevant to Home/Dashboard/Operations -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-br from-[#2036bd] to-[#5467ea] text-white rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110 active:scale-95 z-50">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

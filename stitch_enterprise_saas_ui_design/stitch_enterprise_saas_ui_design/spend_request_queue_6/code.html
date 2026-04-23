@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Ledger | Spend Request Queue</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#5467ea",
+                    "primary": "#001c9d",
+                    "surface-container-low": "#f3f4f5",
+                    "on-secondary-container": "#fffbff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed": "#dfe0ff",
+                    "tertiary-container": "#892400",
+                    "tertiary": "#621700",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#191c1d",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "surface-tint": "#3b4fd3",
+                    "outline": "#757686",
+                    "surface-bright": "#f8f9fa",
+                    "on-tertiary-container": "#ff9f83",
+                    "surface-container-highest": "#e1e3e4",
+                    "inverse-primary": "#bcc3ff",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#2036bd",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "secondary-fixed": "#dfe0ff",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2e3132",
+                    "outline-variant": "#c5c5d7",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "surface-variant": "#e1e3e4",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "secondary": "#384dd0",
+                    "surface-dim": "#d9dadb",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#454654",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container": "#edeeef",
+                    "background": "#f8f9fa",
+                    "on-secondary-fixed": "#000d60",
+                    "on-primary-fixed": "#000d60",
+                    "on-primary-container": "#a9b3ff",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "tertiary-fixed": "#ffdbd1",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-error-container": "#93000a",
+                    "surface": "#f8f9fa",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body { font-family: 'Public Sans', sans-serif; }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .signature-gradient {
+        background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface flex min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-900 flex flex-col py-6 px-4 z-50">
+<div class="mb-10 px-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 signature-gradient rounded-sm flex items-center justify-center text-white font-bold">L</div>
+<div class="flex flex-col">
+<span class="text-lg font-bold tracking-widest text-slate-900 dark:text-white uppercase">The Ledger</span>
+<span class="text-[10px] text-on-surface-variant tracking-wider uppercase">Institutional Finance</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-sans text-sm tracking-tight">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-sans text-sm tracking-tight">Budget</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="font-sans text-sm tracking-tight">Reconciliation</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors duration-200 text-blue-700 dark:text-blue-400 font-semibold border-r-2 border-blue-700 dark:border-blue-400 bg-slate-200/30" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-sans text-sm tracking-tight">Spend</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined" data-icon="person_pin">person_pin</span>
+<span class="font-sans text-sm tracking-tight">Payroll</span>
+</a>
+</nav>
+<div class="mt-auto px-2">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-low">
+<img alt="Executive Profile" class="w-8 h-8 rounded-full object-cover" data-alt="professional headshot of a mature executive man in a tailored charcoal suit with soft office lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZhoGtEiLJQJ2Ck59BIYOGP063r0qmk2pST6TvSTCFq0mwwcjT4ZayvcaNfIBe1WCZn_w7NJNHjcuxQ-VZ6hqMMoggyuaISDfnT_g9kCYnTi2ZaJMlfP6TfZ9owimIwnrgdSuC6wSdwYr_rPTEqbD_BJjiPvVetfm18j5i_C6WEDZglW2_0D7ExuVi-JztHgLY3Z2v0ctgDRtt4HBEuBeywsGIwDEtvp9UdCrt7NWd1i7eWiFGolEUATkaENbOskL9ZQbSHD__8-s"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold text-slate-900 truncate uppercase tracking-tighter">Alexander Thorne</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">CFO</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="flex-1 ml-64 min-h-screen relative flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl shadow-sm transition-all duration-300 ease-in-out">
+<div class="flex justify-between items-center px-8 h-16">
+<div class="flex items-center bg-surface-container px-4 py-1.5 rounded-md w-96">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs font-sans tracking-widest uppercase w-full" placeholder="Search requests..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-500 hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-500 hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="settings">settings</span>
+</button>
+<button class="text-slate-500 hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="help">help</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="pt-24 px-12 pb-16">
+<!-- Page Header (Asymmetric Layout) -->
+<div class="mb-12 flex items-baseline justify-between">
+<div class="max-w-2xl">
+<p class="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-2">Internal Operations</p>
+<h1 class="text-5xl font-extrabold tracking-tighter text-on-surface mb-4">Spend Request Queue</h1>
+<p class="text-on-surface-variant font-light text-lg leading-relaxed">Review pending disbursements across architectural, engineering, and logistics departments. Decisions are logged for the quarterly audit.</p>
+</div>
+<div class="text-right">
+<p class="text-4xl font-bold tracking-tight text-primary">$182,400.00</p>
+<p class="text-[10px] font-bold tracking-[0.1em] text-on-surface-variant uppercase">Pending Total Volume</p>
+</div>
+</div>
+<!-- Bento Grid - Quick Stats -->
+<div class="grid grid-cols-12 gap-6 mb-12">
+<div class="col-span-4 bg-surface-container-lowest p-6 rounded-xl border-l-4 border-primary shadow-sm">
+<p class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase mb-4">Urgent Review</p>
+<p class="text-4xl font-bold tracking-tighter mb-1">12</p>
+<p class="text-xs text-on-surface-variant">Requests requiring immediate attention before EOD.</p>
+</div>
+<div class="col-span-8 bg-surface-container-low p-6 rounded-xl overflow-hidden relative">
+<div class="relative z-10">
+<p class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase mb-4">System Health</p>
+<div class="flex gap-8">
+<div>
+<p class="text-2xl font-bold tracking-tighter">98.2%</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Policy Compliance</p>
+</div>
+<div>
+<p class="text-2xl font-bold tracking-tighter">4.2h</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Avg Response Time</p>
+</div>
+</div>
+</div>
+<!-- Decorative background image with texture -->
+<div class="absolute right-0 top-0 w-1/2 h-full opacity-10 signature-gradient" style="mask-image: radial-gradient(circle at center, black, transparent);"></div>
+</div>
+</div>
+<!-- Request List (Architectural Ledger Table) -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<div class="bg-surface-container-high px-8 py-4 flex items-center text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">
+<div class="w-12">User</div>
+<div class="flex-1 px-4">Request Detail</div>
+<div class="w-40 px-4">Department</div>
+<div class="w-32 px-4 text-right">Amount</div>
+<div class="w-48 px-4">Policy Alert</div>
+<div class="w-40 text-right">Actions</div>
+</div>
+<div class="divide-y divide-surface-container-low">
+<!-- Row 1: Over Budget Alert -->
+<div class="px-8 py-6 flex items-center hover:bg-surface-container-low/30 transition-colors">
+<div class="w-12">
+<img alt="Sarah Jenkins" class="w-10 h-10 rounded-full object-cover" data-alt="portrait of a young professional woman with glasses in a minimalist bright studio setting with soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm4owKM45JPpVfKx8VDL8ZeoGGi36nSct-IPmaXVnKemHJdIN8DBu2O1pwZ7Tsf-ASAXdaRLp933X7y-wwvxmSdIMzGqUBc8mlAm9-fEItWfEOFPHDlznHb6FuqwZPuBr3z8FLSDoGP9WnXyF9DkKSmoGVDCG0bomexW84e54NBM6QZmZpp4-cMtb8H7STkfWIXJ2TzDAdhADl9bMNsqdmAJXJFNXQzQ818ySr88KTgJQ30zGPgGI2YKL0L-edHBp0-tJ2SMNNLpg"/>
+</div>
+<div class="flex-1 px-4">
+<p class="text-sm font-bold text-on-surface">Architectural Rendering Services</p>
+<p class="text-xs text-on-surface-variant">V-Ray Cloud Rendering License Renewal (Annual)</p>
+</div>
+<div class="w-40 px-4">
+<span class="text-[10px] font-medium tracking-wider uppercase px-2 py-1 bg-surface-container rounded-full text-on-surface-variant">Design Lab</span>
+</div>
+<div class="w-32 px-4 text-right">
+<p class="text-sm font-bold">$12,450.00</p>
+</div>
+<div class="w-48 px-4">
+<div class="flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined text-lg" data-icon="report_problem">report_problem</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Over Budget (12%)</span>
+</div>
+</div>
+<div class="w-40 flex justify-end gap-3">
+<button class="p-2 rounded-md hover:bg-error-container hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<button class="px-4 py-2 signature-gradient text-white text-[10px] font-bold uppercase tracking-widest rounded-md shadow-md">
+                                Approve
+                            </button>
+</div>
+</div>
+<!-- Row 2: Standard Request -->
+<div class="px-8 py-6 flex items-center hover:bg-surface-container-low/30 transition-colors">
+<div class="w-12">
+<img alt="Marcus Chen" class="w-10 h-10 rounded-full object-cover" data-alt="headshot of a middle-aged man with sharp features and a kind smile in a modern professional environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAooTG64HxMzMRtQjx-LzYNrqTHqZOB8Pwa0e-6tyaYgR6DG8oDIWswJ37FRGsYEoqay-Xb2oorB9KY9vEzIfH5iYUBi71OCE3nbBp0TuZnT8Vu3CHskU3cea8cZJnuel0y88mnOQ6a_lDc8yIDPGh1AWTjJnUq6fVBVwvLXThyzxi1gHjciG5byVoRS8wtsQlaOJ6Zr5do7J_WWXkywqbC6S-uul6p8xxv6fkYVfr1BhPfwqmjx32-IObHGqJ9aUtd1AED-UjtfaM"/>
+</div>
+<div class="flex-1 px-4">
+<p class="text-sm font-bold text-on-surface">Structural Steel Procurement</p>
+<p class="text-xs text-on-surface-variant">Bulk order for Project Zenith - Phase 2</p>
+</div>
+<div class="w-40 px-4">
+<span class="text-[10px] font-medium tracking-wider uppercase px-2 py-1 bg-surface-container rounded-full text-on-surface-variant">Engineering</span>
+</div>
+<div class="w-32 px-4 text-right">
+<p class="text-sm font-bold">$84,000.00</p>
+</div>
+<div class="w-48 px-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Policy Compliant</span>
+</div>
+</div>
+<div class="w-40 flex justify-end gap-3">
+<button class="p-2 rounded-md hover:bg-error-container hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<button class="px-4 py-2 signature-gradient text-white text-[10px] font-bold uppercase tracking-widest rounded-md shadow-md">
+                                Approve
+                            </button>
+</div>
+</div>
+<!-- Row 3: Fraud Risk Alert -->
+<div class="px-8 py-6 flex items-center hover:bg-surface-container-low/30 transition-colors">
+<div class="w-12">
+<img alt="Elena Rodriguez" class="w-10 h-10 rounded-full object-cover" data-alt="portrait of a focused business woman in a white blazer in a high-rise office with urban skyline background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqCXdeTjReZlXxFnDD9GQd8NNNeUnwrbOICZhqg5lTkVfP1gOIHdmeFnLaBjBZRwn4dQTF3QzmE7xw6XJJm_rJ6y3IUpQ7Rgkthd1lFuNH6qakLb7SXyM2JxfcsSsU4nnHp8M9J3CG39nI62XPevJ9yE6jdAJEJfvExcTKz0YQrE0YB12O1B_jyoIxs5FlEJCZWj2E-gGiPNn2a3ktNMV04-BVGEE6LtpI3oFt8eqdEYTCAueV2RiP3ab2VJiZYVBho2Iz2gE8Qos"/>
+</div>
+<div class="flex-1 px-4">
+<p class="text-sm font-bold text-on-surface">Expedited Logistics</p>
+<p class="text-xs text-on-surface-variant">Unscheduled air freight for site prototypes</p>
+</div>
+<div class="w-40 px-4">
+<span class="text-[10px] font-medium tracking-wider uppercase px-2 py-1 bg-surface-container rounded-full text-on-surface-variant">Logistics</span>
+</div>
+<div class="w-32 px-4 text-right">
+<p class="text-sm font-bold">$6,120.00</p>
+</div>
+<div class="w-48 px-4">
+<div class="flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined text-lg" data-icon="priority_high">priority_high</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Duplicate Vendor</span>
+</div>
+</div>
+<div class="w-40 flex justify-end gap-3">
+<button class="p-2 rounded-md hover:bg-error-container hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<button class="px-4 py-2 signature-gradient text-white text-[10px] font-bold uppercase tracking-widest rounded-md shadow-md">
+                                Approve
+                            </button>
+</div>
+</div>
+<!-- Row 4: New Equipment -->
+<div class="px-8 py-6 flex items-center hover:bg-surface-container-low/30 transition-colors">
+<div class="w-12">
+<img alt="David Kim" class="w-10 h-10 rounded-full object-cover" data-alt="professional portrait of a man in a navy sweater against a neutral grey background with cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpYFpk0neCtXXZoaoNJzVspnkwRo8PD6TCQq40TqGP44Ue45W3O_IwwrhAanwxfYmy0QVqJ1S-JfeLv-EUOhoALoik-jkq--5kAPIzR5tBxn7nfO9x7L-xSWCVEd4SRPM9CfbKxo4imwDpRlGmjGLPkuM0ESmgjuxaiknJ0ehNBDpxCzcmAEV1m5kLu2_9X08Q6S1AZFYfvu83Czi2DxdQdZC_hqbRgFBtl7JErE3xdPrWIvDpbVIcJN8fV-pL5pWHknbszVvOHuE"/>
+</div>
+<div class="flex-1 px-4">
+<p class="text-sm font-bold text-on-surface">Precision Workstations</p>
+<p class="text-xs text-on-surface-variant">Hardware upgrade for the structural analysis team</p>
+</div>
+<div class="w-40 px-4">
+<span class="text-[10px] font-medium tracking-wider uppercase px-2 py-1 bg-surface-container rounded-full text-on-surface-variant">Engineering</span>
+</div>
+<div class="w-32 px-4 text-right">
+<p class="text-sm font-bold">$42,500.00</p>
+</div>
+<div class="w-48 px-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Policy Compliant</span>
+</div>
+</div>
+<div class="w-40 flex justify-end gap-3">
+<button class="p-2 rounded-md hover:bg-error-container hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<button class="px-4 py-2 signature-gradient text-white text-[10px] font-bold uppercase tracking-widest rounded-md shadow-md">
+                                Approve
+                            </button>
+</div>
+</div>
+</div>
+<!-- Footer Controls -->
+<div class="bg-surface-container px-8 py-4 flex justify-between items-center">
+<p class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">Showing 4 of 28 Pending Requests</p>
+<div class="flex items-center gap-4">
+<button class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase hover:text-primary transition-colors">Previous</button>
+<div class="flex gap-1">
+<span class="w-6 h-6 rounded bg-primary text-white text-[10px] flex items-center justify-center font-bold">1</span>
+<span class="w-6 h-6 rounded hover:bg-surface-container-high text-on-surface text-[10px] flex items-center justify-center font-bold cursor-pointer">2</span>
+<span class="w-6 h-6 rounded hover:bg-surface-container-high text-on-surface text-[10px] flex items-center justify-center font-bold cursor-pointer">3</span>
+</div>
+<button class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase hover:text-primary transition-colors">Next</button>
+</div>
+</div>
+</div>
+<!-- Policy Insights (Editorial Section) -->
+<div class="mt-16 grid grid-cols-12 gap-12">
+<div class="col-span-5">
+<h2 class="text-2xl font-bold tracking-tight mb-4">Policy Health Analysis</h2>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Automated audit trails have identified a recurring over-budget trend within the <span class="text-on-surface font-bold">Design Lab</span> department over the last three fiscal quarters.</p>
+<div class="p-4 bg-tertiary-fixed rounded-lg flex items-start gap-4">
+<span class="material-symbols-outlined text-tertiary mt-1" data-icon="auto_awesome">auto_awesome</span>
+<div>
+<p class="text-xs font-bold text-tertiary uppercase tracking-widest mb-1">AI Recommendation</p>
+<p class="text-xs text-on-tertiary-fixed-variant leading-normal">Consider adjusting the 'Rendering Services' budget threshold by 15% to align with current market software inflation rates.</p>
+</div>
+</div>
+</div>
+<div class="col-span-7">
+<div class="h-full min-h-[200px] rounded-xl overflow-hidden relative shadow-lg">
+<img alt="Modern Office Building" class="absolute inset-0 w-full h-full object-cover" data-alt="abstract architectural view of a modern glass skyscraper looking up from the base with dramatic angles and blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpsLLgQhPAT-c4PrPk1GqmBr38JWPZr2FRuFnDsY24vSB0bEZEUpFyi-4UuYiId1SDx_5q0YVs36quJ25uWPIlRGPJvlgknGpZPnkLCVnuX7hvN9mvcg9FVzbHAO_8iVpO2Hvh0gKxCX8w2Hk1xlCdnsQ_vxVFzCwiG4dtO8V5Xj18HOdPeHa_zOehY-oN9pPi8dGj-8S7OmKbOi1AsQiT1yjJtcTNosSb8JQf7GCxN674AygCzsKltAW2SldGSV4Rv4Dhn6znGBg"/>
+<div class="absolute inset-0 bg-primary/20 backdrop-blur-[2px]"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full bg-gradient-to-t from-slate-900 to-transparent">
+<p class="text-[10px] font-bold tracking-widest text-white/70 uppercase mb-2">Quarterly Outlook</p>
+<p class="text-lg font-medium text-white max-w-sm">Optimizing spend for architectural precision projects in the Q4 cycle.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Global Filter (Glassmorphism) -->
+<div class="fixed bottom-8 right-8 z-50">
+<div class="bg-surface-container-lowest/70 backdrop-blur-xl p-2 rounded-full shadow-2xl flex items-center gap-1 border border-white/20">
+<button class="p-3 bg-primary text-white rounded-full shadow-lg">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-3 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="file_download">file_download</span>
+</button>
+<button class="p-3 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</body></html>

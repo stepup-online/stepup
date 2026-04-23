@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Enterprise | Recruitment Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#bcc3ff",
+                    "on-background": "#191c1d",
+                    "secondary-fixed": "#dfe0ff",
+                    "surface-dim": "#d9dadb",
+                    "primary": "#001c9d",
+                    "inverse-surface": "#2e3132",
+                    "on-tertiary-container": "#ff9f83",
+                    "on-surface": "#191c1d",
+                    "outline-variant": "#c5c5d7",
+                    "surface-variant": "#e1e3e4",
+                    "on-secondary-container": "#fffbff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#dfe0ff",
+                    "surface-container": "#edeeef",
+                    "primary-container": "#2036bd",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#621700",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "secondary-container": "#5467ea",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-secondary-fixed": "#000d60",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-surface-variant": "#454654",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "outline": "#757686",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#3b4fd3",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary-container": "#892400",
+                    "secondary": "#384dd0",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "on-primary-container": "#a9b3ff",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-primary-fixed": "#000d60",
+                    "tertiary-fixed": "#ffdbd1",
+                    "background": "#f8f9fa",
+                    "surface": "#f8f9fa",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-bright": "#f8f9fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-surface {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen flex flex-col">
+<!-- TopNavBar Component -->
+<header class="bg-[#f8f9fa] dark:bg-slate-950 w-full top-0 sticky z-50 transition-all">
+<div class="flex justify-between items-center w-full px-6 py-3">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#191c1d] dark:text-slate-100">StepUp Enterprise</span>
+<nav class="hidden md:flex items-center gap-6 font-['Public_Sans'] text-sm tracking-tight">
+<a class="text-[#2036BD] dark:text-[#5467ea] border-b-2 border-[#2036BD] pb-1 cursor-pointer active:opacity-80 transition-all" href="#">Modules</a>
+<a class="text-[#454654] dark:text-slate-400 hover:text-[#191c1d] cursor-pointer active:opacity-80 transition-all" href="#">Reports</a>
+<a class="text-[#454654] dark:text-slate-400 hover:text-[#191c1d] cursor-pointer active:opacity-80 transition-all" href="#">Directory</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#454654] hover:bg-[#f3f4f5] p-2 rounded-full cursor-pointer transition-colors" data-icon="mail">mail</span>
+<span class="material-symbols-outlined text-[#454654] hover:bg-[#f3f4f5] p-2 rounded-full cursor-pointer transition-colors" data-icon="chat">chat</span>
+<span class="material-symbols-outlined text-[#454654] hover:bg-[#f3f4f5] p-2 rounded-full cursor-pointer transition-colors" data-icon="notifications">notifications</span>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User profile" data-alt="close up professional portrait of a business executive in soft studio lighting with neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0zE8GI9EuxzK240a0HszdM9Ura1qjEcnoXJj8AhZdzkTV3IOKo0MKlGLnce-rDMK5eY-7tSBgx6O9d_9INJ9xCprWBHIgttzPh1umju3z6mrrg-TMqPLtcYQMKCr_vA6g_We8kXuxvfU2zyu0Efm-SweVttRV9_paqOZaD9OLafqud9nz6TAI_NcpGVkQiBcZ46j8e_whb3M9M_hJP9aA3SFzM5A5RMkljeXQjTnVQmrDtXMU-4bea6655nFP1iezho-AkWRQZ04"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="hidden md:flex flex-col h-full py-6 bg-[#f3f4f5] dark:bg-slate-900 h-screen w-64 left-0 sticky">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="architecture">architecture</span>
+</div>
+<div>
+<h2 class="text-lg font-black text-[#191c1d] dark:text-white leading-tight">Architectural Ledger</h2>
+<p class="text-[10px] font-semibold uppercase tracking-widest text-[#454654]">Enterprise Suite</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full signature-gradient text-white py-3 rounded-xl font-semibold flex items-center justify-center gap-2 shadow-sm active:opacity-90 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span>New Entry</span>
+</button>
+</div>
+<nav class="flex-1 font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest flex flex-col">
+<a class="text-[#454654] px-6 py-3 hover:bg-[#edeeef] transition-all flex items-center gap-4" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="mail">mail</span> Mail
+                </a>
+<a class="text-[#454654] px-6 py-3 hover:bg-[#edeeef] transition-all flex items-center gap-4" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="forum">forum</span> Chat
+                </a>
+<a class="bg-[#ffffff] dark:bg-slate-800 text-[#2036BD] dark:text-white rounded-l-lg ml-2 shadow-sm px-4 py-3 flex items-center gap-4" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="groups">groups</span> HR
+                </a>
+<a class="text-[#454654] px-6 py-3 hover:bg-[#edeeef] transition-all flex items-center gap-4" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="payments">payments</span> Finance
+                </a>
+<a class="text-[#454654] px-6 py-3 hover:bg-[#edeeef] transition-all flex items-center gap-4" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="settings_applications">settings_applications</span> Operations
+                </a>
+<a class="text-[#454654] px-6 py-3 hover:bg-[#edeeef] transition-all flex items-center gap-4" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="calendar_today">calendar_today</span> Calendar
+                </a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/10 pt-4 flex flex-col font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">
+<a class="text-[#454654] px-6 py-3 hover:bg-[#edeeef] transition-all flex items-center gap-4" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="settings">settings</span> Settings
+                </a>
+<a class="text-[#454654] px-6 py-3 hover:bg-[#edeeef] transition-all flex items-center gap-4" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="help">help</span> Support
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 bg-surface overflow-y-auto px-8 py-10">
+<!-- Header Section with Asymmetrical Margin -->
+<div class="mb-12 ml-4">
+<p class="text-[11px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-2">Recruitment Overview</p>
+<h1 class="text-5xl font-extrabold text-on-surface tracking-tighter">Acquisition Ledger</h1>
+</div>
+<!-- Bento Grid Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
+<div class="col-span-1 md:col-span-2 bg-surface-container-lowest p-8 rounded-xl shadow-[0_32px_32px_0_rgba(25,28,29,0.06)] flex flex-col justify-between h-48 border border-outline-variant/5">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary-container" data-icon="trending_up">trending_up</span>
+<span class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Active Pipeline</span>
+</div>
+<div>
+<span class="text-6xl font-black text-primary-container tracking-tighter">142</span>
+<span class="text-sm font-semibold text-on-surface ml-2">Candidates</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl flex flex-col justify-between h-48">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="work">work</span>
+<span class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Open Positions</span>
+</div>
+<div class="text-4xl font-black text-on-surface tracking-tighter">24</div>
+</div>
+<div class="bg-surface-container p-8 rounded-xl flex flex-col justify-between h-48">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="event_available">event_available</span>
+<span class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Avg Days to Hire</span>
+</div>
+<div class="text-4xl font-black text-on-surface tracking-tighter">18.4</div>
+</div>
+</div>
+<!-- Main Asymmetrical Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left: Active Jobs (Architectural List) -->
+<div class="lg:col-span-8">
+<div class="flex items-baseline justify-between mb-6 px-4">
+<h3 class="text-2xl font-bold tracking-tight text-on-surface">Priority Requisitions</h3>
+<a class="text-sm font-bold text-primary underline decoration-2 underline-offset-4" href="#">View All Modules</a>
+</div>
+<div class="space-y-1">
+<!-- Job Item 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex items-center justify-between group hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container" data-icon="code">code</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface">Senior Structural Engineer</h4>
+<p class="text-sm text-on-surface-variant">Architecture Division • London, UK</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant mb-1">Applicants</p>
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2">
+<img alt="candidate" class="w-6 h-6 rounded-full border-2 border-white" data-alt="portrait of a young professional man with glasses in minimalist grey studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDC5CWsV6W_M7HqbrbAVDokxHlTu83QIOkh6CvIhmZMHTionNVDMONvDgxMHutzDBav-9XtqKmAoDyOl7Tb0O8nJ3aulxBzPvGiTLvn3PiXUtpcnBb6Py0ixkG1Mpslqkr_Vnr6Evf6zjwHtc0ITBmrQVfWwb9wYJD2BbRKKePxG-5ivtM60is8PfBd6N7awU-G51FoZQNw2WhN9DrDIDENsLKIPRgBbDT655VkUfiUu4EV8ZGhaaiR4bt3FomMazE34eDVEBbBqb8"/>
+<img alt="candidate" class="w-6 h-6 rounded-full border-2 border-white" data-alt="portrait of a confident woman executive with soft lighting against a neutral wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIhsU67Ybs9XarH9nNF5NBWa-_sDTqzSy1qIfmy_Um-f5lyXAoD686TP5CBVzfXsz3gwt3SlWCN6Pj5WYE_9Y8a5A5aUnTxwi_IUqidSJ_GAo5-gesScKCzqrHP4-tOqbPl_lsTRoGAgJOXoS9zMIPPLEZ3X2OzFSe4sRZkkqvmFOYFuvqtUx80gDlwGfPZAhDfqaQianELKjUpd49k6g2PcW_hASWmxVO_ws1TegJioXU9rZahoiCGGPw1oJWD-GRNUanN6tsU3g"/>
+<div class="w-6 h-6 rounded-full bg-surface-container-high border-2 border-white flex items-center justify-center text-[8px] font-bold">+12</div>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/30 group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Job Item 2 -->
+<div class="bg-surface p-6 flex items-center justify-between group hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="payments">payments</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface">Director of Financial Operations</h4>
+<p class="text-sm text-on-surface-variant">Corporate • New York, US</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant mb-1">Stage</p>
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-wider">Final Interviews</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/30 group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Job Item 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex items-center justify-between group hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container" data-icon="palette">palette</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface">Lead Architectural Designer</h4>
+<p class="text-sm text-on-surface-variant">Design Lab • Tokyo, JP</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant mb-1">New</p>
+<div class="text-xl font-bold text-primary">8</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/30 group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Upcoming Interviews (Glass Sidebar) -->
+<div class="lg:col-span-4">
+<div class="bg-surface-container-low rounded-2xl p-8 relative overflow-hidden border border-outline-variant/10">
+<!-- Abstract Design Element -->
+<div class="absolute -top-12 -right-12 w-32 h-32 signature-gradient rounded-full opacity-10 blur-3xl"></div>
+<div class="relative z-10">
+<p class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase mb-6">Today's Schedule</p>
+<h3 class="text-2xl font-black text-on-surface mb-8 tracking-tighter">Upcoming Interviews</h3>
+<div class="space-y-6">
+<!-- Interview 1 -->
+<div class="flex gap-4">
+<div class="flex flex-col items-center pt-1">
+<div class="w-2 h-2 rounded-full signature-gradient"></div>
+<div class="w-[1px] flex-1 bg-outline-variant/30 my-1"></div>
+</div>
+<div>
+<p class="text-sm font-black text-on-surface">10:30 AM — Julianne Moretti</p>
+<p class="text-xs text-on-surface-variant mb-3">Senior BIM Specialist</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-on-surface-variant" data-icon="video_call">video_call</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Teams Link Ready</span>
+</div>
+</div>
+</div>
+<!-- Interview 2 -->
+<div class="flex gap-4">
+<div class="flex flex-col items-center pt-1">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+<div class="w-[1px] flex-1 bg-outline-variant/30 my-1"></div>
+</div>
+<div>
+<p class="text-sm font-black text-on-surface">02:00 PM — Marcus Chen</p>
+<p class="text-xs text-on-surface-variant mb-3">Landscape Architect</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-on-surface-variant" data-icon="location_on">location_on</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Studio Room 402</span>
+</div>
+</div>
+</div>
+<!-- Interview 3 -->
+<div class="flex gap-4">
+<div class="flex flex-col items-center pt-1">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+</div>
+<div>
+<p class="text-sm font-black text-on-surface">04:30 PM — Sarah Jenkins</p>
+<p class="text-xs text-on-surface-variant">Urban Planner</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-10 bg-surface-container-highest text-primary py-3 rounded-lg font-bold text-xs uppercase tracking-widest hover:bg-surface-variant transition-all">
+                                View Full Calendar
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Tonal Shift Divider -->
+<footer class="mt-20 pt-10 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">© 2024 StepUp Enterprise</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<a class="text-xs font-bold text-on-surface-variant uppercase tracking-widest hover:text-primary" href="#">Global Privacy</a>
+</div>
+<div class="flex gap-4">
+<div class="px-4 py-2 bg-surface-container-low rounded-lg text-xs font-bold text-on-surface-variant">
+                        Server Status: <span class="text-emerald-600">Operational</span>
+</div>
+</div>
+</footer>
+</main>
+</div>
+<!-- Responsive Bottom Nav for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 glass-surface border-t-0 shadow-[0_-8px_24px_rgba(0,0,0,0.05)] px-6 py-3 flex justify-between items-center z-50">
+<a class="flex flex-col items-center gap-1 text-[#2036BD]" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="text-[10px] font-bold uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-[#454654]" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-[10px] font-bold uppercase">Search</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-[#454654]" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="text-[10px] font-bold uppercase">Inbox</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-[#454654]" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold uppercase">Me</span>
+</a>
+</nav>
+</body></html>

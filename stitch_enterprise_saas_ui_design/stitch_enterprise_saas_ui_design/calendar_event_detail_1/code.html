@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp | Event Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "surface-dim": "#d9dadb",
+                        "secondary": "#384dd0",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "surface-tint": "#3b4fd3",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "primary-fixed": "#dfe0ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "on-secondary-container": "#fffbff",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "primary": "#001c9d",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary-fixed": "#ffdbd1",
+                        "surface": "#f8f9fa",
+                        "on-tertiary-container": "#ff9f83",
+                        "primary-container": "#2036bd",
+                        "on-surface": "#191c1d",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#bcc3ff",
+                        "on-primary-fixed": "#000d60",
+                        "on-background": "#191c1d",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#dfe0ff",
+                        "surface-container": "#edeeef",
+                        "tertiary-container": "#892400",
+                        "secondary-container": "#5467ea",
+                        "tertiary": "#621700",
+                        "on-secondary-fixed": "#000d60",
+                        "outline-variant": "#c5c5d7",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-surface-variant": "#454654",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "outline": "#757686",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#a9b3ff",
+                        "background": "#f8f9fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 flex-col py-6 px-4 gap-2 z-40">
+<div class="flex flex-col gap-1 mb-8 px-4">
+<h1 class="text-lg font-black text-slate-900">The Ledger</h1>
+<p class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest text-slate-500">Architectural Workspace</p>
+</div>
+<nav class="flex flex-col gap-2">
+<!-- Nav Items -->
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-200 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Ledger</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-200 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Mail</span>
+</a>
+<!-- Active Tab: Event details context maps to Team/Chat/Ledger logic, but here we keep focus on the specific shell request -->
+<a class="flex items-center gap-3 bg-white text-indigo-700 rounded-lg shadow-sm px-4 py-3 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Team</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-200 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Chat</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-200 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Finance</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-200 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Assets</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-2">
+<button class="signature-gradient text-on-primary font-['Public_Sans'] text-xs font-bold uppercase tracking-widest py-3 rounded-lg mb-4 shadow-lg hover:opacity-90 active:scale-95 transition-all">
+                New Entry
+            </button>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Support</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Account</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen bg-surface">
+<!-- TopAppBar (Shared Component Style) -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-8 py-4 bg-slate-50/70 backdrop-blur-xl">
+<div class="flex items-center gap-8">
+<h2 class="text-xl font-bold tracking-tighter text-slate-900">StepUp</h2>
+<div class="hidden lg:flex gap-6">
+<a class="text-slate-500 font-['Public_Sans'] text-sm tracking-tight hover:text-slate-900" href="#">Dashboard</a>
+<a class="text-slate-500 font-['Public_Sans'] text-sm tracking-tight hover:text-slate-900" href="#">Analytics</a>
+<a class="text-slate-500 font-['Public_Sans'] text-sm tracking-tight hover:text-slate-900" href="#">Reports</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2 mr-4">
+<button class="bg-surface-container-highest text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-surface-variant transition-colors">Edit</button>
+<button class="bg-surface-container-highest text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-surface-variant transition-colors">Reschedule</button>
+<button class="text-error px-4 py-2 rounded-lg text-sm font-semibold hover:bg-error-container transition-colors">Cancel</button>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-300 overflow-hidden ml-2">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Close up portrait of a professional woman with a friendly smile in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFzDFse0vdwFyRwzNrMc5ltDgSFNCtwZU3t71l6TyjXH4MzEIfeLCw3DisxVnwGsmRmApzMN6NWGvrH_nBUqZZHg6mrlnEZ4EWsM5bHHCE39fsCA_c6WnrOdPcQAVReSqGX69FECi6px-MeQ7viPaZOOa6AaD4NukMIQYt0PihzXC4Ds6409J2KyyzDv1tiind56JqGxxvAqK3B0heGTrPGMGazydP9xaN3nX2_5qZvDBvn6GATMHSLw_okTKrFbh2PQZ0wODW0uQ"/>
+</div>
+</div>
+</header>
+<!-- Content Body: Asymmetrical Two-Panel Layout -->
+<div class="flex-1 p-8 grid grid-cols-12 gap-8 max-w-7xl mx-auto w-full">
+<!-- Left Panel: Event Essence -->
+<section class="col-span-12 lg:col-span-7 flex flex-col gap-10">
+<!-- Hero Header -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">Quarterly Review</span>
+<span class="text-on-surface-variant text-[10px] font-bold tracking-widest uppercase">ID: EVT-9402</span>
+</div>
+<h3 class="text-6xl font-extrabold tracking-tighter text-on-surface leading-none">Architectural Design Alignment</h3>
+<div class="flex flex-wrap gap-8 mt-4">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase mb-1">Schedule</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">calendar_today</span>
+<span class="text-lg font-semibold">Oct 24, 2023</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase mb-1">Timeframe</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">schedule</span>
+<span class="text-lg font-semibold">14:00 — 15:30 <span class="text-sm font-normal text-on-surface-variant">(90m)</span></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Visual Anchor -->
+<div class="w-full h-64 rounded-xl overflow-hidden relative group">
+<img alt="Office Location" class="w-full h-full object-cover" data-alt="Modern architectural meeting room with floor to ceiling windows overlooking a city skyline at dusk with warm interior lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA7Vx_x1qKWuH6F0YdRoV8124JWYd8LpKJTOre9DX9N1B6byh8q-2ojQ4BY2xQeHGlOfPMlKrcIJVAps221rrP-FrBXmk64ygKxoWif55gA9jJsJ86rKU6OuERfuu1NsSRqoKmu3WVD3bvQlL4OwdwMzAj47MokeHbto7J3QJtKMuljNXb5O973A08eEZuR2twaWyeUwXsY_fFl4DESrwp6rEW4UhZHTV1cqeJcfMJBHopCFb49rfbwUQl_FZE4pKcNj_wyb04Sfc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+<div class="flex items-center gap-3 text-white">
+<span class="material-symbols-outlined">location_on</span>
+<div>
+<p class="text-sm font-bold">Studio B, Floor 14</p>
+<p class="text-xs opacity-80">The Ledger HQ, New York</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-4">
+<h4 class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Meeting Objective</h4>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border-l-4 border-primary">
+<p class="text-on-surface leading-relaxed text-lg">
+                            Reviewing the structural progress of the Phase 3 residential wing. Our focus will be on the final material selection for the exterior cladding and the integration of sustainable irrigation systems in the rooftop gardens.
+                        </p>
+<div class="mt-6 flex flex-wrap gap-2">
+<span class="px-4 py-2 bg-surface-container text-on-surface-variant text-xs font-medium rounded-lg">Sustainability</span>
+<span class="px-4 py-2 bg-surface-container text-on-surface-variant text-xs font-medium rounded-lg">Materials</span>
+<span class="px-4 py-2 bg-surface-container text-on-surface-variant text-xs font-medium rounded-lg">Phase 3</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Attendees & History -->
+<aside class="col-span-12 lg:col-span-5 flex flex-col gap-8">
+<!-- Attendees Section -->
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<h4 class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Attendees (8)</h4>
+<button class="text-primary text-xs font-bold uppercase tracking-widest flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 16px;">add</span>
+                            Invite
+                        </button>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Attendee Row -->
+<div class="flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-slate-300 overflow-hidden">
+<img alt="Attendee" class="w-full h-full object-cover" data-alt="Portrait of a young architect with glasses and a black turtleneck smiling slightly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCtZ9RUPosNSanXPD81-ZJS_lOeLPZ8igM4g5VAeljtfY-5GfUCkQ39RQQYD_DQFLo_fgvJNOUpq4jckQlrF9Rvy5kgzqV6UcZbY2CNGOzaFOhlksB9OQ9YgoUc_abwyv-aPbetAxtsbhqJ2JuXRZ2hRWhbWTpdicXEH9jkjj6tRObRqAHWP3rt-vej0peF9sdX8p26aWicr1--nyW-R5OYx1FStnzFEYX4kC89tDAAevlXQMMzKKagVxmC7oBVR5qy4baKt_6Li8"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Elena Rodriguez</span>
+<span class="text-[10px] text-on-surface-variant">Lead Architect</span>
+</div>
+</div>
+<span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider">Confirmed</span>
+</div>
+<div class="flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-slate-300 overflow-hidden">
+<img alt="Attendee" class="w-full h-full object-cover" data-alt="Portrait of a middle aged man with salt and pepper hair in a blue button down shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgLhVIJcDJK82T88nnLnL5pcfiES58Aj41GKKuFVF0CbK1ZY9EYzS_aupfRoOn6sMVG-7FwbjN5yJjyTURNkqN-Ea0Rm32_gCtK0xJk6bOGWAZ7gMjLRKYgbxbucVdLRq5YErNSGqUVfJfUQJDjVenzsHSyYUGNqODYM-BW1OY6aR54S0tDnzJkNyy9xkiLF-MHqt6UTNGBrq2esGJNvXBgDDoDueqGM8GTD4HsPoSpYirplyPBV9xKftq6tkgIy0XkofIasgmLaM"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Marcus Thorne</span>
+<span class="text-[10px] text-on-surface-variant">Structural Engineer</span>
+</div>
+</div>
+<span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider">Pending</span>
+</div>
+<div class="flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-slate-300 overflow-hidden">
+<img alt="Attendee" class="w-full h-full object-cover" data-alt="Portrait of a woman with curly hair wearing a white blouse looking professional" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD67ZSEFeKL_CZ5tEu_YjR3SKvBv6CW3n26c1YnFlEivj--_EXRomLrXzk-7Ah-U8TzD7F_PE4q9BF396In1YJs2yYufbEqI6gj1VcVE1JtbX4E3dbJYxQI5bJi7uc62mqVYOL6Fphe0tgb_b9ICy-Ay6zNvYZWkTdHzYgelBlFuGKskUbiQ1l9sqqYb165Auko10CtD21M1XiU_hW-Uf710CF7Xqb788v1ftEGOnllQfLcerXcUpHQ29mmTlVTp6RZD7WGWpRNHeI"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Sarah Jenkins</span>
+<span class="text-[10px] text-on-surface-variant">Client Rep</span>
+</div>
+</div>
+<span class="bg-rose-100 text-rose-800 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider">Declined</span>
+</div>
+<div class="flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full signature-gradient flex items-center justify-center text-white font-bold text-xs">
+                                    +5
+                                </div>
+<span class="text-xs font-medium text-on-surface-variant">Others invited</span>
+</div>
+<button class="text-on-surface-variant group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Historical Log -->
+<div class="bg-surface-container rounded-xl p-6 flex flex-col gap-6 flex-1">
+<h4 class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Change Log</h4>
+<div class="flex flex-col gap-6 relative">
+<!-- Timeline Line -->
+<div class="absolute left-[7px] top-2 bottom-2 w-px bg-outline-variant opacity-30"></div>
+<div class="flex gap-4 relative">
+<div class="h-4 w-4 rounded-full bg-primary ring-4 ring-surface-container shrink-0 z-10"></div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] font-bold text-on-surface-variant">TODAY, 10:45 AM</span>
+<p class="text-xs text-on-surface"><strong>Elena Rodriguez</strong> rescheduled the event from Oct 23 to Oct 24.</p>
+</div>
+</div>
+<div class="flex gap-4 relative">
+<div class="h-4 w-4 rounded-full bg-outline-variant ring-4 ring-surface-container shrink-0 z-10"></div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] font-bold text-on-surface-variant">YESTERDAY, 09:12 AM</span>
+<p class="text-xs text-on-surface"><strong>Marcus Thorne</strong> added "Sustainability" tag and updated description.</p>
+</div>
+</div>
+<div class="flex gap-4 relative">
+<div class="h-4 w-4 rounded-full bg-outline-variant ring-4 ring-surface-container shrink-0 z-10"></div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] font-bold text-on-surface-variant">OCT 18, 04:30 PM</span>
+<p class="text-xs text-on-surface">Event created by <strong>Elena Rodriguez</strong>.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions / Attachments Bento -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-highest p-4 rounded-xl flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-primary">attach_file</span>
+<div>
+<p class="text-sm font-bold">Files (3)</p>
+<p class="text-[10px] text-on-surface-variant">PDF, DWG, PNG</p>
+</div>
+</div>
+<div class="bg-primary text-on-primary p-4 rounded-xl flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined">videocam</span>
+<div>
+<p class="text-sm font-bold">Join Video</p>
+<p class="text-[10px] opacity-80 uppercase tracking-widest">Digital Hub</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only Shared Component) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 glass-panel border-t border-outline-variant/10 flex justify-around items-center py-3 z-50">
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-indigo-700" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="text-[10px] font-bold">Events</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="text-[10px] font-bold">Mail</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</a>
+</nav>
+</body></html>

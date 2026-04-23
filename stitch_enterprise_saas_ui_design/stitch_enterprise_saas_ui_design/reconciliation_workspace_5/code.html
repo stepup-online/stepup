@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Enterprise | Bank Reconciliation</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f0f1f2",
+                        "outline-variant": "#c5c5d7",
+                        "secondary-container": "#5467ea",
+                        "on-secondary-fixed": "#000d60",
+                        "surface": "#f8f9fa",
+                        "primary-container": "#2036bd",
+                        "tertiary-container": "#892400",
+                        "surface-dim": "#d9dadb",
+                        "on-primary-fixed": "#000d60",
+                        "primary-fixed": "#dfe0ff",
+                        "primary": "#001c9d",
+                        "on-primary-container": "#a9b3ff",
+                        "background": "#f8f9fa",
+                        "surface-tint": "#3b4fd3",
+                        "surface-variant": "#e1e3e4",
+                        "surface-container": "#edeeef",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-container": "#ff9f83",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-error-container": "#93000a",
+                        "on-background": "#191c1d",
+                        "on-surface-variant": "#454654",
+                        "surface-bright": "#f8f9fa",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "inverse-primary": "#bcc3ff",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#621700",
+                        "secondary-fixed": "#dfe0ff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "outline": "#757686",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary": "#384dd0",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl shadow-sm flex justify-between items-center px-8 py-3 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#191c1d]">StepUp Enterprise</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 font-medium hover:text-[#2036BD] transition-colors duration-200 cursor-pointer">Dashboard</a>
+<a class="text-slate-500 font-medium hover:text-[#2036BD] transition-colors duration-200 cursor-pointer">Reports</a>
+<a class="text-[#2036BD] border-b-2 border-[#2036BD] pb-1 font-medium cursor-pointer">Finance</a>
+<a class="text-slate-500 font-medium hover:text-[#2036BD] transition-colors duration-200 cursor-pointer">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-4 py-1.5 text-sm font-semibold text-slate-600 hover:text-[#2036BD] transition-colors">Support</button>
+<button class="px-4 py-1.5 text-sm font-semibold bg-gradient-to-br from-primary-container to-secondary-container text-white rounded-lg shadow-sm active:opacity-80">Create New</button>
+<div class="flex gap-2 ml-2">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-surface-container rounded-full">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-surface-container rounded-full">apps</span>
+</div>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant/30" data-alt="close-up portrait of a professional woman with a friendly expression in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHefGnRSfVN8te3NrnSjD15YsI37LC1Owvhv3vsOuKmH1k-1cpU_7XPNSICfiiIWnNVbo32YzLZV44INLjPzVMq5_B00VFe1jOawuQWxJ7sIYAi9vbpfqwSkZs01tjieYjNMgjXqGlWZqu-B8ChSM4BGyPmVVHqfjxgqYIs4e1EoyRw57JviR8iZL4bOZB_5S6E-YVvY4LfOi4bG7f8ZjF5Kb3SfCdKGZOzo_wGysqcqydi2ixM_aZaKSjlYe-0UQWPxDoxkF2mHA"/>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 bg-slate-50 flex flex-col pt-20 pb-8 space-y-2 border-r border-slate-100">
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-xl shadow-sm">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">StepUp Corp</p>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Enterprise Ledger</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="bg-white text-[#2036BD] rounded-l-lg ml-2 shadow-sm flex items-center px-4 py-3 gap-3 cursor-pointer">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-sm font-semibold uppercase tracking-widest">Finance</span>
+</div>
+<div class="text-slate-500 hover:bg-slate-200/50 rounded-lg mx-2 flex items-center px-4 py-3 gap-3 cursor-pointer hover:translate-x-1 transition-transform duration-200">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="text-sm font-semibold uppercase tracking-widest">Operations</span>
+</div>
+<div class="text-slate-500 hover:bg-slate-200/50 rounded-lg mx-2 flex items-center px-4 py-3 gap-3 cursor-pointer hover:translate-x-1 transition-transform duration-200">
+<span class="material-symbols-outlined">badge</span>
+<span class="text-sm font-semibold uppercase tracking-widest">Human Resources</span>
+</div>
+<div class="text-slate-500 hover:bg-slate-200/50 rounded-lg mx-2 flex items-center px-4 py-3 gap-3 cursor-pointer hover:translate-x-1 transition-transform duration-200">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-sm font-semibold uppercase tracking-widest">Inventory</span>
+</div>
+<div class="text-slate-500 hover:bg-slate-200/50 rounded-lg mx-2 flex items-center px-4 py-3 gap-3 cursor-pointer hover:translate-x-1 transition-transform duration-200">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-sm font-semibold uppercase tracking-widest">Analytics</span>
+</div>
+</nav>
+<div class="px-2 pt-4 border-t border-slate-200 mt-auto">
+<div class="text-slate-500 hover:bg-slate-200/50 rounded-lg flex items-center px-4 py-3 gap-3 cursor-pointer transition-colors">
+<span class="material-symbols-outlined">help</span>
+<span class="text-sm font-semibold uppercase tracking-widest">Help</span>
+</div>
+<div class="text-slate-500 hover:bg-slate-200/50 rounded-lg flex items-center px-4 py-3 gap-3 cursor-pointer transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-semibold uppercase tracking-widest">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-20 p-8 min-h-screen">
+<!-- Header Section -->
+<header class="mb-8 flex justify-between items-end">
+<div class="space-y-1">
+<h1 class="text-4xl font-extrabold tracking-tighter text-on-surface">Reconciliation Workspace</h1>
+<p class="text-on-surface-variant font-medium tracking-wide">Q3 FISCAL PERIOD — AUGUST 2023</p>
+</div>
+<div class="flex gap-3">
+<div class="bg-surface-container-low px-4 py-2 rounded-lg text-right">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Unreconciled Balance</p>
+<p class="text-2xl font-black text-primary">$124,502.80</p>
+</div>
+<button class="h-full px-6 py-2 bg-primary text-white rounded-lg font-bold flex items-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                    Finalize Period
+                </button>
+</div>
+</header>
+<!-- Two-Pane Workspace -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Pane: Bank Statement -->
+<section class="col-span-6 space-y-4">
+<div class="flex justify-between items-center px-2">
+<h2 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">account_balance</span>
+                        Bank Statement
+                    </h2>
+<span class="text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded-full uppercase tracking-tighter">Live Feed: Active</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-2 px-4 py-3 bg-surface-container-high border-b border-outline-variant/10">
+<div class="col-span-2 text-[10px] font-black text-on-surface-variant uppercase tracking-widest">Date</div>
+<div class="col-span-6 text-[10px] font-black text-on-surface-variant uppercase tracking-widest">Description</div>
+<div class="col-span-3 text-[10px] font-black text-on-surface-variant uppercase tracking-widest text-right">Amount</div>
+<div class="col-span-1"></div>
+</div>
+<!-- Rows -->
+<div class="divide-y divide-surface-container">
+<!-- Matched Row -->
+<div class="grid grid-cols-12 gap-2 px-4 py-4 items-center bg-green-50/40">
+<div class="col-span-2 text-sm font-semibold text-on-surface">Aug 14</div>
+<div class="col-span-6">
+<p class="text-sm font-bold truncate">Stripe Payout - Ref #8821</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Electronic Deposit</p>
+</div>
+<div class="col-span-3 text-sm font-black text-right text-green-700">$12,450.00</div>
+<div class="col-span-1 text-center">
+<span class="material-symbols-outlined text-green-600 text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<!-- Unmatched Row -->
+<div class="grid grid-cols-12 gap-2 px-4 py-4 items-center hover:bg-surface-container-low transition-colors group">
+<div class="col-span-2 text-sm font-semibold text-on-surface">Aug 15</div>
+<div class="col-span-6">
+<p class="text-sm font-bold truncate">Amazon Web Services</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Cloud Computing Services</p>
+</div>
+<div class="col-span-3 text-sm font-black text-right text-error">-$4,210.15</div>
+<div class="col-span-1 text-center">
+<button class="opacity-0 group-hover:opacity-100 material-symbols-outlined text-primary-container hover:bg-primary-fixed p-1 rounded transition-all">add_link</button>
+</div>
+</div>
+<!-- Matched Row -->
+<div class="grid grid-cols-12 gap-2 px-4 py-4 items-center bg-green-50/40">
+<div class="col-span-2 text-sm font-semibold text-on-surface">Aug 15</div>
+<div class="col-span-6">
+<p class="text-sm font-bold truncate">Apple Store - Infinite Loop</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Point of Sale</p>
+</div>
+<div class="col-span-3 text-sm font-black text-right text-error">-$2,199.00</div>
+<div class="col-span-1 text-center">
+<span class="material-symbols-outlined text-green-600 text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<!-- Unmatched Row -->
+<div class="grid grid-cols-12 gap-2 px-4 py-4 items-center hover:bg-surface-container-low transition-colors group">
+<div class="col-span-2 text-sm font-semibold text-on-surface">Aug 16</div>
+<div class="col-span-6">
+<p class="text-sm font-bold truncate">Office Depot #4421</p>
+<p class="text-[10px] text-on-surface-variant uppercase">General Supplies</p>
+</div>
+<div class="col-span-3 text-sm font-black text-right text-error">-$145.22</div>
+<div class="col-span-1 text-center">
+<button class="opacity-0 group-hover:opacity-100 material-symbols-outlined text-primary-container hover:bg-primary-fixed p-1 rounded transition-all">add_link</button>
+</div>
+</div>
+<!-- Exception Row -->
+<div class="grid grid-cols-12 gap-2 px-4 py-4 items-center bg-amber-50/50">
+<div class="col-span-2 text-sm font-semibold text-on-surface">Aug 16</div>
+<div class="col-span-6">
+<p class="text-sm font-bold truncate">Unknown Vendor V-992</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Uncategorized</p>
+</div>
+<div class="col-span-3 text-sm font-black text-right text-error">-$12.00</div>
+<div class="col-span-1 text-center">
+<span class="material-symbols-outlined text-amber-600 text-lg">warning</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Pane: Internal Ledger -->
+<section class="col-span-6 space-y-4">
+<div class="flex justify-between items-center px-2">
+<h2 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">inventory</span>
+                        Internal Ledger
+                    </h2>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Filter:</span>
+<select class="text-[10px] font-bold bg-transparent border-none p-0 focus:ring-0 uppercase tracking-widest text-primary cursor-pointer">
+<option>Show Unmatched</option>
+<option>Show All</option>
+</select>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-2 px-4 py-3 bg-surface-container-high border-b border-outline-variant/10">
+<div class="col-span-1"></div>
+<div class="col-span-2 text-[10px] font-black text-on-surface-variant uppercase tracking-widest">Entry Date</div>
+<div class="col-span-6 text-[10px] font-black text-on-surface-variant uppercase tracking-widest">Account / Reference</div>
+<div class="col-span-3 text-[10px] font-black text-on-surface-variant uppercase tracking-widest text-right">ledger Balance</div>
+</div>
+<!-- Rows -->
+<div class="divide-y divide-surface-container">
+<!-- Matched Ledger Row -->
+<div class="grid grid-cols-12 gap-2 px-4 py-4 items-center bg-green-50/40">
+<div class="col-span-1 flex justify-center">
+<input checked="" class="rounded border-outline-variant text-green-600 focus:ring-green-500" disabled="" type="checkbox"/>
+</div>
+<div class="col-span-2 text-sm font-semibold text-on-surface">Aug 14</div>
+<div class="col-span-6">
+<p class="text-sm font-bold truncate">Stripe - Acc Recv #8821</p>
+<p class="text-[10px] text-on-surface-variant uppercase">INV-2023-0941</p>
+</div>
+<div class="col-span-3 text-sm font-black text-right text-green-700">$12,450.00</div>
+</div>
+<!-- Unmatched Ledger Row -->
+<div class="grid grid-cols-12 gap-2 px-4 py-4 items-center hover:bg-surface-container-low transition-colors">
+<div class="col-span-1 flex justify-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div class="col-span-2 text-sm font-semibold text-on-surface">Aug 15</div>
+<div class="col-span-6">
+<p class="text-sm font-bold truncate">Amazon AWS Services Aug</p>
+<p class="text-[10px] text-on-surface-variant uppercase">PO-2023-0012</p>
+</div>
+<div class="col-span-3 text-sm font-black text-right text-error">-$4,210.15</div>
+</div>
+<!-- Matched Ledger Row -->
+<div class="grid grid-cols-12 gap-2 px-4 py-4 items-center bg-green-50/40">
+<div class="col-span-1 flex justify-center">
+<input checked="" class="rounded border-outline-variant text-green-600 focus:ring-green-500" disabled="" type="checkbox"/>
+</div>
+<div class="col-span-2 text-sm font-semibold text-on-surface">Aug 15</div>
+<div class="col-span-6">
+<p class="text-sm font-bold truncate">Apple Hardware Acquisition</p>
+<p class="text-[10px] text-on-surface-variant uppercase">ASSET-LP-01</p>
+</div>
+<div class="col-span-3 text-sm font-black text-right text-error">-$2,199.00</div>
+</div>
+<!-- Available Ledger Entry -->
+<div class="grid grid-cols-12 gap-2 px-4 py-4 items-center hover:bg-surface-container-low transition-colors">
+<div class="col-span-1 flex justify-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div class="col-span-2 text-sm font-semibold text-on-surface">Aug 16</div>
+<div class="col-span-6">
+<p class="text-sm font-bold truncate">Starbucks Coffee - Sales Mtg</p>
+<p class="text-[10px] text-on-surface-variant uppercase">EXP-MISC-99</p>
+</div>
+<div class="col-span-3 text-sm font-black text-right text-error">-$42.00</div>
+</div>
+<!-- Available Ledger Entry -->
+<div class="grid grid-cols-12 gap-2 px-4 py-4 items-center hover:bg-surface-container-low transition-colors">
+<div class="col-span-1 flex justify-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div class="col-span-2 text-sm font-semibold text-on-surface">Aug 17</div>
+<div class="col-span-6">
+<p class="text-sm font-bold truncate">Office Supplies Bulk</p>
+<p class="text-[10px] text-on-surface-variant uppercase">PO-2023-0105</p>
+</div>
+<div class="col-span-3 text-sm font-black text-right text-error">-$145.22</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Reconciliation Action Footer (Floating Glass) -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[calc(100%-20rem)] max-w-5xl z-50">
+<div class="bg-white/80 backdrop-blur-2xl px-8 py-6 rounded-2xl shadow-[0_32px_64px_rgba(0,0,0,0.08)] border border-white/40 flex justify-between items-center">
+<div class="flex gap-12">
+<div>
+<p class="text-[10px] font-black text-on-surface-variant uppercase tracking-widest">Matched Items</p>
+<p class="text-2xl font-black text-on-surface">32 <span class="text-sm font-bold text-on-surface-variant">/ 45</span></p>
+</div>
+<div>
+<p class="text-[10px] font-black text-on-surface-variant uppercase tracking-widest">Discrepancy</p>
+<p class="text-2xl font-black text-error">-$113.22</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="h-10 w-[2px] bg-outline-variant/30"></div>
+<div class="pl-4">
+<p class="text-[10px] font-black text-on-surface-variant uppercase tracking-widest">Reconciliation Status</p>
+<div class="flex items-center gap-2 mt-1">
+<div class="h-2 w-24 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 72%;"></div>
+</div>
+<span class="text-xs font-bold text-primary">72% Complete</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-3 rounded-lg font-bold text-sm text-on-surface-variant hover:bg-surface-container-low transition-colors">Mark Exception</button>
+<button class="px-8 py-3 rounded-lg font-bold text-sm bg-primary text-white shadow-xl shadow-primary/20 active:scale-95 transition-all">Match Selected Items</button>
+</div>
+</div>
+</div>
+<!-- Decorative Background Element -->
+<div class="fixed -bottom-32 -right-32 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="fixed -top-32 -left-32 w-64 h-64 bg-secondary/5 rounded-full blur-[80px] pointer-events-none -z-10"></div>
+</main>
+</body></html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#dae2fd",
+                    "surface-container": "#eaedff",
+                    "primary": "#2036bd",
+                    "on-secondary": "#ffffff",
+                    "surface": "#faf8ff",
+                    "background": "#faf8ff",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "tertiary-fixed": "#ffdbcc",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#d7daff",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-container-low": "#f2f3ff",
+                    "outline-variant": "#c5c5d7",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "inverse-primary": "#bbc3ff",
+                    "secondary-fixed": "#d5e3fc",
+                    "tertiary-container": "#a44200",
+                    "primary-fixed": "#dfe0ff",
+                    "on-surface": "#131b2e",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#d5e3fc",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e2e7ff",
+                    "secondary": "#515f74",
+                    "primary-container": "#3e52d5",
+                    "on-surface-variant": "#454654",
+                    "on-secondary-container": "#57657a",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "surface-bright": "#faf8ff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "outline": "#757686",
+                    "on-tertiary-container": "#ffd3bf",
+                    "on-primary-fixed": "#000d60",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#d2d9f4",
+                    "inverse-surface": "#283044",
+                    "surface-variant": "#dae2fd",
+                    "surface-tint": "#3b4fd2",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "tertiary": "#7e3100",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-background": "#131b2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans"],
+                    "body": ["DM Sans"],
+                    "label": ["DM Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(24px);
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50">StepUp</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-['DM_Sans'] text-sm font-medium tracking-tight" href="#">Platform</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-['DM_Sans'] text-sm font-medium tracking-tight" href="#">About</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-['DM_Sans'] text-sm font-medium tracking-tight" href="#">Security</a>
+<a class="text-indigo-600 dark:text-indigo-400 border-b-2 border-indigo-600 pb-1 font-['DM_Sans'] text-sm font-medium tracking-tight" href="#">Contact</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-slate-600 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors duration-200 px-4 py-2 rounded-lg text-sm font-medium">Login</button>
+<button class="bg-indigo-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-all Active:opacity-80 scale-[0.99]">Get Started</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-20 px-6 max-w-7xl mx-auto">
+<!-- Hero Section -->
+<header class="mb-20 text-center md:text-left">
+<div class="inline-block px-3 py-1 rounded-full bg-surface-container-high text-primary text-[0.6875rem] font-bold tracking-widest uppercase mb-4">Contact Our Team</div>
+<h1 class="text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6">Connect with <span class="text-primary italic">Precision</span>.</h1>
+<p class="text-lg text-on-surface-variant max-w-2xl leading-relaxed">Our architectural systems are built on clear communication. Whether you're scaling an enterprise or refining a studio, our specialists are ready to architect your next phase.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Inquiry Form Section (Left/Center) -->
+<section class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 md:p-12 shadow-[0_32px_64px_-12px_rgba(19,27,46,0.06)]">
+<h2 class="text-2xl font-semibold mb-8 text-on-surface">Submit an Inquiry</h2>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-[0.6875rem] font-bold text-on-surface-variant tracking-wider uppercase">Full Name</label>
+<input class="w-full bg-surface-container-low border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all text-on-surface placeholder:text-outline" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-[0.6875rem] font-bold text-on-surface-variant tracking-wider uppercase">Work Email</label>
+<input class="w-full bg-surface-container-low border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all text-on-surface placeholder:text-outline" placeholder="john@firm.com" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-[0.6875rem] font-bold text-on-surface-variant tracking-wider uppercase">Department</label>
+<select class="w-full bg-surface-container-low border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all text-on-surface">
+<option>General Inquiry</option>
+<option>Sales &amp; Partnerships</option>
+<option>Technical Support</option>
+<option>Architecture Advisory</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="block text-[0.6875rem] font-bold text-on-surface-variant tracking-wider uppercase">Firm Size</label>
+<select class="w-full bg-surface-container-low border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all text-on-surface">
+<option>1-10 Members</option>
+<option>11-50 Members</option>
+<option>51-200 Members</option>
+<option>200+ Members</option>
+</select>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-[0.6875rem] font-bold text-on-surface-variant tracking-wider uppercase">Project Brief</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all text-on-surface placeholder:text-outline" placeholder="How can StepUp transform your workflow?" rows="5"></textarea>
+</div>
+<div class="pt-4">
+<button class="w-full md:w-auto bg-gradient-to-br from-primary to-primary-container text-white px-10 py-4 rounded-md font-semibold text-sm tracking-tight shadow-lg shadow-primary/20 hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                            Send Transmission
+                            <span class="material-symbols-outlined text-sm" data-icon="send">send</span>
+</button>
+</div>
+</form>
+</section>
+<!-- Sidebar Paths (Right) -->
+<aside class="lg:col-span-4 space-y-8">
+<!-- Sales/Support Cards -->
+<div class="bg-surface-container-low rounded-xl p-6 space-y-6">
+<div class="group cursor-pointer">
+<div class="flex items-start gap-4 p-4 rounded-lg group-hover:bg-surface-container-lowest transition-all duration-300">
+<div class="bg-primary-container/10 p-3 rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<div>
+<h3 class="font-semibold text-on-surface">Contact Sales</h3>
+<p class="text-xs text-on-surface-variant mt-1">Talk to an expert about our enterprise plans and tiered licenses.</p>
+<span class="text-primary text-xs font-bold mt-2 block group-hover:underline">Schedule a demo →</span>
+</div>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="flex items-start gap-4 p-4 rounded-lg group-hover:bg-surface-container-lowest transition-all duration-300">
+<div class="bg-tertiary/10 p-3 rounded-lg text-tertiary">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+</div>
+<div>
+<h3 class="font-semibold text-on-surface">Technical Support</h3>
+<p class="text-xs text-on-surface-variant mt-1">Existing customer? Access our priority architectural help desk 24/7.</p>
+<span class="text-tertiary text-xs font-bold mt-2 block group-hover:underline">Open a ticket →</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Office Detail Card -->
+<div class="relative overflow-hidden rounded-xl bg-on-surface text-white p-8">
+<div class="relative z-10">
+<h3 class="text-xl font-bold mb-4">HQ: The Hub</h3>
+<div class="space-y-4 opacity-80 text-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="location_on">location_on</span>
+<span>242 Arch Street, Design District<br/>San Francisco, CA 94103</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="call">call</span>
+<span>+1 (888) STEP-UP-0</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="mail">mail</span>
+<span>hq@stepup-os.com</span>
+</div>
+</div>
+</div>
+<!-- Decorative Background Image -->
+<div class="absolute inset-0 opacity-20">
+<img alt="Office detail" class="w-full h-full object-cover" data-alt="monochromatic minimalist office interior with floor to ceiling windows and clean architectural lines in soft cool tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArfOVPKWhRN4xVc_6f_-sg3Oe2rQK9WY0Oa7FESiK85evqQ1_Qmow984gb-2L7ACv1Lf77jQ1Xz7svz6Bvvuq0qQ_dRRKKEEWQKf-k7blvmIev1sxb6M_JMHWoAOaOtLww1kKb9UbdbdfTEGCNFlSME8Nwgwp2Ku_ncyqqVZCEVxkDhah5vboKFGtwRcDoCJtsoLXZs_XRMGPFK6zN_U7Yku9PPcRK_bFCBC6FUE3st01j76HDAyfa2E3SnpaIrjPpiR3sMR_JKcHp"/>
+</div>
+</div>
+<!-- Small Map Preview -->
+<div class="rounded-xl overflow-hidden h-48 bg-surface-container shadow-inner">
+<img alt="Map" class="w-full h-full object-cover saturate-0 opacity-60" data-alt="minimalist clean cartography map of san francisco city grid with subtle blue and grey color palette" data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBF-PZv7OWU1gxcLAv5VV6yI1on2e9oP-7Qt9c1e6Byxv7YknVPoc0lL4SRIIsfPDK7vBieUwcJFP_55rShzSpxXWDnhXxVFWa-DUhQ4Z7syKtJ4Y-4GhgAIFonWYTLqRgOb66kV62ScRS6Ee98KRbHUmch0t_hDj4Mm4YDrX4h4Sm03_EN01mIM61v_upUKR1UvlwTSOvPrf4viqPE9NQBYEcZ0WGHWsY5Y1ytQ0bx_K52ftaUjXwhUmbfeMe08sLTlse5egcSMiKO"/>
+</div>
+</aside>
+</div>
+<!-- Global Locations Section -->
+<section class="mt-32">
+<h2 class="text-3xl font-bold text-on-surface mb-12">Global Nodes</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="p-8 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="text-[0.6875rem] font-bold text-primary tracking-widest uppercase mb-4 block">Europe</span>
+<h3 class="text-xl font-bold mb-2">Berlin</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Prenzlauer Berg Atelier<br/>Kastanienallee 74, 10435 Berlin, Germany</p>
+</div>
+<div class="p-8 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="text-[0.6875rem] font-bold text-primary tracking-widest uppercase mb-4 block">Asia Pacific</span>
+<h3 class="text-xl font-bold mb-2">Tokyo</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Shibuya Sky Tower<br/>2-24-12 Shibuya, Tokyo 150-0002, Japan</p>
+</div>
+<div class="p-8 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="text-[0.6875rem] font-bold text-primary tracking-widest uppercase mb-4 block">United Kingdom</span>
+<h3 class="text-xl font-bold mb-2">London</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">The Shard, Level 24<br/>32 London Bridge St, London SE1 9SG, UK</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-200/15 dark:border-slate-800/15 bg-slate-50 dark:bg-slate-950">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-12 w-full max-w-7xl mx-auto">
+<div class="mb-8 md:mb-0">
+<div class="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">StepUp</div>
+<p class="font-['DM_Sans'] text-xs font-normal text-slate-500">© 2024 StepUp Architectural OS. Precision in Practice.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-['DM_Sans'] text-xs font-normal text-slate-500 hover:text-indigo-500 hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="font-['DM_Sans'] text-xs font-normal text-slate-500 hover:text-indigo-500 hover:underline transition-all" href="#">Terms of Service</a>
+<a class="font-['DM_Sans'] text-xs font-normal text-slate-500 hover:text-indigo-500 hover:underline transition-all" href="#">System Status</a>
+<a class="font-['DM_Sans'] text-xs font-normal text-slate-500 hover:text-indigo-500 hover:underline transition-all" href="#">LinkedIn</a>
+</div>
+</div>
+</footer>
+</body></html>

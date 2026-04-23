@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Mail | The Architectural Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        /* Custom scrollbar for high-density feel */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c5c5d7; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error": "#ba1a1a",
+                      "surface-bright": "#f8f9fa",
+                      "on-tertiary-fixed-variant": "#862300",
+                      "surface-variant": "#e1e3e4",
+                      "on-tertiary-container": "#ff9f83",
+                      "surface-container": "#edeeef",
+                      "on-secondary-container": "#fffbff",
+                      "surface-container-low": "#f3f4f5",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#454654",
+                      "on-background": "#191c1d",
+                      "tertiary-container": "#892400",
+                      "on-primary-fixed": "#000d60",
+                      "surface-dim": "#d9dadb",
+                      "background": "#f8f9fa",
+                      "primary-fixed": "#dfe0ff",
+                      "primary": "#001c9d",
+                      "on-primary-container": "#a9b3ff",
+                      "surface-tint": "#3b4fd3",
+                      "inverse-on-surface": "#f0f1f2",
+                      "outline-variant": "#c5c5d7",
+                      "surface": "#f8f9fa",
+                      "primary-container": "#2036bd",
+                      "secondary-container": "#5467ea",
+                      "on-secondary-fixed": "#000d60",
+                      "on-secondary-fixed-variant": "#1d34ba",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed": "#3a0a00",
+                      "surface-container-highest": "#e1e3e4",
+                      "secondary": "#384dd0",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed": "#ffdbd1",
+                      "tertiary-fixed-dim": "#ffb59f",
+                      "outline": "#757686",
+                      "primary-fixed-dim": "#bcc3ff",
+                      "on-primary-fixed-variant": "#1d33bb",
+                      "on-secondary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary": "#621700",
+                      "secondary-fixed": "#dfe0ff",
+                      "on-surface": "#191c1d",
+                      "inverse-primary": "#bcc3ff",
+                      "secondary-fixed-dim": "#bbc3ff",
+                      "inverse-surface": "#2e3132",
+                      "surface-container-high": "#e7e8e9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              }
+            },
+          }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar (The Anchor) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 dark:bg-slate-950 flex flex-col py-6 px-4 gap-2 z-40">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black text-slate-900 dark:text-slate-50 tracking-tight">The Ledger</h1>
+<p class="font-['Public_Sans'] text-[10px] font-bold uppercase tracking-widest text-slate-500">Architectural Workspace</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Ledger</span>
+</a>
+<a class="flex items-center gap-3 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-400 rounded-lg shadow-sm px-4 py-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Mail</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Chat</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Finance</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Assets</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Team</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-1">
+<button class="signature-gradient text-on-primary font-bold py-3 px-4 rounded-lg mb-4 flex items-center justify-center gap-2 scale-95 active:scale-100 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span>New Entry</span>
+</button>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Support</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Account</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 min-h-screen flex flex-col">
+<!-- TopAppBar (Floating) -->
+<header class="bg-slate-50/70 backdrop-blur-xl sticky top-0 z-30 flex justify-between items-center w-full px-10 py-5">
+<div class="flex items-center gap-8">
+<h2 class="text-2xl font-bold tracking-tighter text-slate-900">StepUp Mail</h2>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-indigo-700 font-semibold border-b-2 border-indigo-700 py-1 text-sm tracking-tight" href="#">Templates</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors text-sm tracking-tight" href="#">Automations</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors text-sm tracking-tight" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="search">search</span>
+<input class="bg-surface-container-low border-none rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="Search templates..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden bg-slate-200">
+<img alt="User profile" class="h-full w-full object-cover" data-alt="professional headshot of a creative director in a minimalist studio setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTyklRWivsm35AkWQp8FHvP3W-dOWTw9OEA5Y8O5mxj9iKq1KbFz6iRbRDpqaWwROzmDqfU9OYi3Jfc3vESoyVoaPKZtGSU_qzYlUHkn5aSogA0jMPH2N1Ui50MZ7piXU5VDifQx-E2Pn1NZDfF065Bwm1tloa2wqh6wNpQbnKA7COAdMoLopfrHzE_EDfMRu_aumwEkIBI1-hOm4tvrEZ9U7MZhtx36KHbP3q5HQYmzhvIvs-v5U6C-cKcHj1iYaxQiWRAOExCP8"/>
+</div>
+</div>
+</header>
+<section class="px-10 py-8 max-w-[1600px] mx-auto w-full space-y-12">
+<!-- Page Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-1">
+<p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest">Automation Engine</p>
+<h1 class="text-5xl font-extrabold tracking-tighter text-on-surface">Mail Templates</h1>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-highest text-primary font-bold px-6 py-3 rounded-lg hover:bg-surface-container-high transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="upload_file">upload_file</span>
+                        Import HTML
+                    </button>
+<button class="signature-gradient text-on-primary font-bold px-6 py-3 rounded-lg flex items-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                        Create Template
+                    </button>
+</div>
+</div>
+<!-- Templates Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+<!-- Template Card 1 -->
+<div class="group bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="bg-primary/10 text-primary text-[10px] font-black px-2 py-1 rounded uppercase tracking-wider">Live</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-slate-400" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+<div class="h-32 bg-surface-container rounded-lg mb-4 overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container/80 to-transparent"></div>
+<img alt="Email template preview" class="w-full h-full object-cover" data-alt="abstract geometric pattern with blue and purple tones representing a modern email newsletter layout" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy3ErbZA3jhhaR_MjA35Ewj_lsb4ONOqVn7u-rg-w9M0q-khuokrtrs-CLFjEqHYBIGtA8oN6g_01KfnBd164YBfjx2Ju9lPfczIB_7GWlEFgOQcuhaupZCbB3RoQ6UZiLyXF-wST_hmlYtGxnG8kh_6jr19MWg1noe19F11y1pg8_ipJG68HluvAY3reSk2i-_H9-8rgpT2zC-9PAvOnzSOR9x16UN4zbJizQyrQvcr5VD9gqdiokk2qEmn3quGweVTeeytPsioQ"/>
+</div>
+<h3 class="font-bold text-lg mb-1">Monthly Newsletter</h3>
+<p class="text-on-surface-variant text-xs mb-4">Last edited 2h ago</p>
+<div class="flex items-center justify-between pt-4 border-t border-surface-container-low">
+<div class="flex flex-col">
+<span class="text-xl font-bold">24.5%</span>
+<span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Open Rate</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="text-xl font-bold">3.2k</span>
+<span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Sent</span>
+</div>
+</div>
+</div>
+<!-- Template Card 2 -->
+<div class="group bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<span class="bg-amber-100 text-amber-700 text-[10px] font-black px-2 py-1 rounded uppercase tracking-wider">Scheduled</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-slate-400" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+<div class="h-32 bg-surface-container rounded-lg mb-4 overflow-hidden relative">
+<img alt="Email template preview" class="w-full h-full object-cover" data-alt="minimalist white and grey background with clean typographic elements for a corporate announcement" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt6tjIKzIZpbYEIDw4l8FGAjasCc_r3l5Eosz6IC8b_Tfz58Dq48D9-5EkLOhuPWerJkxcJYq8atDnLUS2fUnsP-tako7myCUppqkG3X9-FsYCFQkDhak56RI9SQUmdGuNKj-CMmt1kICGMr3DzRQZhie8T8Zu4RE20Gfdhv_JLRLqaHzPWHiA9gojh1UxsST7ZvMxdP1_XPYyKPKFh4aMd54o25F_yV5ucBtCkLpDPaOfZVDjCI66MQ-AZFwo76diFPPK1OvKvQc"/>
+</div>
+<h3 class="font-bold text-lg mb-1">Q4 Product Update</h3>
+<p class="text-on-surface-variant text-xs mb-4">Last edited yesterday</p>
+<div class="flex items-center justify-between pt-4 border-t border-surface-container-low">
+<div class="flex flex-col">
+<span class="text-xl font-bold">--</span>
+<span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Open Rate</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="text-xl font-bold">0</span>
+<span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Sent</span>
+</div>
+</div>
+</div>
+<!-- Template Card 3 -->
+<div class="group bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<span class="bg-slate-100 text-slate-500 text-[10px] font-black px-2 py-1 rounded uppercase tracking-wider">Draft</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-slate-400" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+<div class="h-32 bg-surface-container rounded-lg mb-4 overflow-hidden relative">
+<img alt="Email template preview" class="w-full h-full object-cover" data-alt="dark themed email template with neon accents and high contrast text blocks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwAkk5GKnOvodK2ENm80QlW6fzAsLl8qpD4dxEs6ACn4vX4COuYaVttBn4d8QS7DeAMRUheTfidED7GueB3OFN5rH8HQkJtioLGIIzwR7y5U96cvaTa3MIdGAI4LahtViyBtR7ibcDkLJB5kOVIoDXrEQM-ozlvXrtTYp19lflxenYKS-fEJW2EWUPjddd-fmkwqpkk1WoQy0XswNv5C6tgrf5IPBOUvj1LYM_fTzePbGMWo9HZt0L7W1y-voEgI9j5gzAmSqv2aY"/>
+</div>
+<h3 class="font-bold text-lg mb-1">Re-engagement Series</h3>
+<p class="text-on-surface-variant text-xs mb-4">Last edited 4 days ago</p>
+<div class="flex items-center justify-between pt-4 border-t border-surface-container-low">
+<div class="flex flex-col">
+<span class="text-xl font-bold">18.1%</span>
+<span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Open Rate</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="text-xl font-bold">12k</span>
+<span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Sent</span>
+</div>
+</div>
+</div>
+<!-- Template Card 4 - Add New Entry (Themed) -->
+<div class="group border-2 border-dashed border-outline-variant rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="h-12 w-12 rounded-full bg-surface-container flex items-center justify-center mb-4 text-slate-400 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="add_circle">add_circle</span>
+</div>
+<span class="font-bold text-on-surface-variant">New Template</span>
+</div>
+</div>
+<!-- Automation Rules Section -->
+<div class="space-y-6">
+<div class="flex justify-between items-center">
+<div class="flex flex-col">
+<h2 class="text-3xl font-extrabold tracking-tighter">Automation Rules</h2>
+<p class="text-on-surface-variant text-xs">Manage smart routing and triggered responses</p>
+</div>
+<button class="text-primary font-bold flex items-center gap-2 hover:underline">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+                        Global Settings
+                    </button>
+</div>
+<!-- Ledger Style Table -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-sm">
+<div class="grid grid-cols-12 gap-4 px-8 py-4 bg-surface-container-high border-none">
+<div class="col-span-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">ID</div>
+<div class="col-span-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">Trigger</div>
+<div class="col-span-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">Condition</div>
+<div class="col-span-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">Action</div>
+<div class="col-span-2 text-right text-[10px] font-bold uppercase tracking-widest text-slate-500">Status</div>
+</div>
+<div class="divide-y-0">
+<!-- Rule Row 1 -->
+<div class="grid grid-cols-12 gap-4 px-8 py-5 items-center hover:bg-surface-container transition-colors group cursor-pointer bg-surface">
+<div class="col-span-1 text-xs font-mono text-slate-400">#001</div>
+<div class="col-span-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="mail">mail</span>
+<span class="text-sm font-bold">On Email Received</span>
+</div>
+</div>
+<div class="col-span-3">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-tighter">Subject contains [Invoice]</span>
+</div>
+<div class="col-span-3">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg" data-icon="folder">folder</span>
+                                    Move to Finance
+                                </div>
+</div>
+<div class="col-span-2 text-right">
+<div class="inline-flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold">Active</span>
+</div>
+</div>
+</div>
+<!-- Rule Row 2 -->
+<div class="grid grid-cols-12 gap-4 px-8 py-5 items-center hover:bg-surface-container transition-colors group cursor-pointer bg-surface-container-low">
+<div class="col-span-1 text-xs font-mono text-slate-400">#002</div>
+<div class="col-span-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="schedule">schedule</span>
+<span class="text-sm font-bold">Inactivity 72h</span>
+</div>
+</div>
+<div class="col-span-3">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-tighter">Status is Unresolved</span>
+</div>
+<div class="col-span-3">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg" data-icon="send">send</span>
+                                    Send Template: Follow-up
+                                </div>
+</div>
+<div class="col-span-2 text-right">
+<div class="inline-flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold">Active</span>
+</div>
+</div>
+</div>
+<!-- Rule Row 3 -->
+<div class="grid grid-cols-12 gap-4 px-8 py-5 items-center hover:bg-surface-container transition-colors group cursor-pointer bg-surface">
+<div class="col-span-1 text-xs font-mono text-slate-400">#003</div>
+<div class="col-span-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="person_add">person_add</span>
+<span class="text-sm font-bold">New Subscriber</span>
+</div>
+</div>
+<div class="col-span-3">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-tighter">Source is Landing Page</span>
+</div>
+<div class="col-span-3">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg" data-icon="label">label</span>
+                                    Tag: 'Marketing Lead'
+                                </div>
+</div>
+<div class="col-span-2 text-right">
+<div class="inline-flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-slate-300"></span>
+<span class="text-xs font-bold text-slate-400">Paused</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Metrics Section (Asymmetric Editorial Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 pt-8 pb-16">
+<div class="md:col-span-1">
+<p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest mb-4">Workspace Health</p>
+<div class="h-[2px] w-12 bg-primary mb-6"></div>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                        Your automation engine is currently processing <span class="text-on-surface font-bold">4.2k events/hour</span> with a <span class="text-on-surface font-bold">99.8% success rate</span>. System latency is optimal at 14ms.
+                    </p>
+</div>
+<div class="md:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-4">
+<div class="bg-surface-container-low p-6 rounded-lg">
+<span class="text-4xl font-extrabold tracking-tighter block mb-2">124</span>
+<span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Active Rules</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg">
+<span class="text-4xl font-extrabold tracking-tighter block mb-2">14k</span>
+<span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Actions Fired</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg">
+<span class="text-4xl font-extrabold tracking-tighter block mb-2">12</span>
+<span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Alerts</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg">
+<span class="text-4xl font-extrabold tracking-tighter block mb-2">0.2s</span>
+<span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Avg Response</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Rule Editor Slide-over Overlay -->
+<div class="fixed inset-0 bg-on-surface/20 backdrop-blur-sm z-50 flex justify-end">
+<div class="w-full max-w-lg bg-surface-container-lowest h-full shadow-2xl flex flex-col animate-in slide-in-from-right duration-500">
+<div class="p-8 flex justify-between items-center border-b border-surface-container-low">
+<div>
+<h2 class="text-2xl font-black tracking-tight">New Automation Rule</h2>
+<p class="text-on-surface-variant text-xs">Define logic for incoming signals</p>
+</div>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-8 space-y-10">
+<!-- Step 1: Trigger -->
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<span class="h-8 w-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">1</span>
+<h3 class="text-lg font-bold">Select Trigger</h3>
+</div>
+<div class="grid grid-cols-1 gap-3 pl-12">
+<div class="border-2 border-primary bg-primary/5 rounded-xl p-4 flex items-center justify-between cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="mail">mail</span>
+<div>
+<p class="font-bold text-sm">When an email is received</p>
+<p class="text-[10px] text-on-surface-variant">Applies to all incoming mail</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="border-2 border-outline-variant rounded-xl p-4 flex items-center gap-4 opacity-50 hover:border-primary/30 transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<div>
+<p class="font-bold text-sm">Scheduled check</p>
+<p class="text-[10px] text-on-surface-variant">Runs at a specific time interval</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 2: Condition -->
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<span class="h-8 w-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold text-sm">2</span>
+<h3 class="text-lg font-bold">Add Condition</h3>
+</div>
+<div class="pl-12 space-y-4">
+<div class="flex gap-2">
+<select class="bg-surface-container-low border-none rounded-lg text-sm font-bold flex-1 py-3 px-4">
+<option>Subject</option>
+<option>Sender Email</option>
+<option>Body Content</option>
+</select>
+<select class="bg-surface-container-low border-none rounded-lg text-sm font-bold flex-1 py-3 px-4">
+<option>contains</option>
+<option>equals</option>
+<option>starts with</option>
+</select>
+</div>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm py-3 px-4 focus:ring-2 focus:ring-primary" placeholder="Enter keywords..." type="text"/>
+<button class="text-[10px] font-bold text-primary flex items-center gap-1 uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                            Add nested condition
+                        </button>
+</div>
+</div>
+<!-- Step 3: Action -->
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<span class="h-8 w-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold text-sm">3</span>
+<h3 class="text-lg font-bold">Define Action</h3>
+</div>
+<div class="pl-12">
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center justify-between group cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500" data-icon="folder">folder</span>
+<span class="text-sm">Move to folder...</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-8 border-t border-surface-container-low flex gap-4">
+<button class="flex-1 border-2 border-outline-variant py-3 rounded-lg font-bold text-on-surface-variant hover:bg-surface-container-low transition-colors">Save as Draft</button>
+<button class="flex-1 signature-gradient text-on-primary py-3 rounded-lg font-bold shadow-lg shadow-primary/20">Activate Rule</button>
+</div>
+</div>
+</div>
+</body></html>

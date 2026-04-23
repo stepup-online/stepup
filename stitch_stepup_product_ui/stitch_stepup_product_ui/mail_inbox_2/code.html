@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#dfe0ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e2e7ff",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "on-primary-container": "#d7daff",
+                    "surface-container": "#eaedff",
+                    "outline": "#757686",
+                    "secondary-fixed": "#d5e3fc",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "inverse-primary": "#bbc3ff",
+                    "surface-dim": "#d2d9f4",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#454654",
+                    "surface-bright": "#faf8ff",
+                    "inverse-on-surface": "#eef0ff",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f2f3ff",
+                    "surface": "#faf8ff",
+                    "on-background": "#131b2e",
+                    "outline-variant": "#c5c5d7",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "on-primary-fixed": "#000d60",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "tertiary-fixed": "#ffdbcc",
+                    "surface-tint": "#3b4fd2",
+                    "tertiary-container": "#a44200",
+                    "primary-container": "#3e52d5",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#515f74",
+                    "background": "#faf8ff",
+                    "error": "#ba1a1a",
+                    "primary": "#2036bd",
+                    "surface-container-highest": "#dae2fd",
+                    "surface-variant": "#dae2fd",
+                    "secondary-container": "#d5e3fc",
+                    "on-tertiary-container": "#ffd3bf",
+                    "inverse-surface": "#283044",
+                    "on-surface": "#131b2e",
+                    "tertiary": "#7e3100",
+                    "on-secondary-container": "#57657a",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#351000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans", "sans-serif"],
+                    "body": ["DM Sans", "sans-serif"],
+                    "label": ["DM Sans", "sans-serif"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c5c5d7; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-hidden">
+<!-- Shell Container -->
+<div class="flex h-screen w-full">
+<!-- Sidebar Navigation (SideNavBar JSON) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 h-screen w-64 border-r-0 bg-[#f2f3ff] dark:bg-slate-900 z-50">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-[#131b2e] dark:text-white leading-none">StepUp</h1>
+<p class="text-[10px] font-medium text-on-surface-variant tracking-wider uppercase">Internal Ledger</p>
+</div>
+</div>
+<button class="mb-6 w-full py-3 px-4 flex items-center justify-center gap-2 bg-gradient-to-br from-primary to-primary-container text-white rounded-xl font-semibold shadow-lg shadow-primary/20 hover:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-sm">edit</span>
+<span>Compose Mail</span>
+</button>
+<nav class="flex-1 space-y-1">
+<!-- Navigation Items -->
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-colors text-[#454654] dark:text-slate-400 hover:bg-white/30 dark:hover:bg-slate-800/30" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-['DM_SANS'] text-sm font-medium">Ledger</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-colors text-[#454654] dark:text-slate-400 hover:bg-white/30 dark:hover:bg-slate-800/30" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="receipt_long">receipt_long</span>
+<span class="font-['DM_SANS'] text-sm font-medium">GST Dashboard</span>
+</a>
+<!-- Active Navigation: Mail -->
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-[#3E52D5] font-semibold bg-white/50 dark:bg-slate-800/50 scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="mail">mail</span>
+<span class="font-['DM_SANS'] text-sm font-medium">Mail</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-colors text-[#454654] dark:text-slate-400 hover:bg-white/30 dark:hover:bg-slate-800/30" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="swap_horiz">swap_horiz</span>
+<span class="font-['DM_SANS'] text-sm font-medium">Transactions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-colors text-[#454654] dark:text-slate-400 hover:bg-white/30 dark:hover:bg-slate-800/30" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="settings">settings</span>
+<span class="font-['DM_SANS'] text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 pt-6 border-t border-outline-variant/10">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-colors text-[#454654] dark:text-slate-400 hover:bg-white/30" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="help_outline">help_outline</span>
+<span class="font-['DM_SANS'] text-sm font-medium">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-colors text-[#454654] dark:text-slate-400 hover:bg-white/30" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="archive">archive</span>
+<span class="font-['DM_SANS'] text-sm font-medium">Archive</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 flex flex-col h-full bg-background">
+<!-- TopNavBar (TopNavBar JSON) -->
+<header class="sticky top-0 z-40 flex justify-between items-center h-16 w-full pl-8 pr-8 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-96 max-w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/40 transition-all" placeholder="Search Ledger System..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-6">
+<a class="text-[#454654] dark:text-slate-400 text-sm font-medium hover:text-[#3E52D5] transition-colors" href="#">Overview</a>
+<a class="text-[#454654] dark:text-slate-400 text-sm font-medium hover:text-[#3E52D5] transition-colors" href="#">Reports</a>
+<a class="text-[#3E52D5] border-b-2 border-[#3E52D5] pb-1 text-sm font-semibold" href="#">History</a>
+</nav>
+<div class="h-6 w-px bg-outline-variant/20 mx-2"></div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="apps">apps</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high border-2 border-primary/10">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a male financial executive with a friendly expression in a modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEPDCgB_5iqpQ-0n5r7n6o8gPFK80QgZt3ZHbaFlxxR95Y6AkDn339Xhgxlucub7_MkSdK8CC1waiK0io6RgNyz_EjoFj7I0zqyjztFz7DcTX46a9_eP8LplZVW737kwzB3lnU68flxDmJrQnmgF8wx8DFRgA9VPxPstxc_sug4XQ6bn7WPWHo_g7xW45tjP73hT1dWENt78dXRHd4t9F6KwVaXIkKrwn9fqOJ6abv705l_BcEqXKm_hFuPTadEAxiA8jsavsDNjjE"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Triple Pane Layout -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Message List (Pane 2) -->
+<section class="w-[400px] flex flex-col bg-surface-container-low/50 border-r border-outline-variant/10">
+<!-- Filters & Stats -->
+<div class="p-6 pb-2">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xl font-semibold text-on-surface">Inbox</h2>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary uppercase">12 New</span>
+</div>
+<div class="flex gap-2 mb-4">
+<button class="px-3 py-1.5 text-xs font-semibold rounded-full bg-white text-primary shadow-sm">Priority</button>
+<button class="px-3 py-1.5 text-xs font-medium rounded-full text-on-surface-variant hover:bg-white/50 transition-colors">Unread</button>
+<button class="px-3 py-1.5 text-xs font-medium rounded-full text-on-surface-variant hover:bg-white/50 transition-colors">External</button>
+</div>
+</div>
+<!-- Scrollable List -->
+<div class="flex-1 overflow-y-auto custom-scrollbar px-3 space-y-1">
+<!-- Message Card: Active -->
+<div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm cursor-pointer group transition-all ring-1 ring-primary/5">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-bold text-on-surface">Revenue Operations</span>
+<span class="text-[10px] text-on-surface-variant font-medium">10:45 AM</span>
+</div>
+<h3 class="text-sm font-semibold text-primary mb-1 truncate">Q3 GST Reconciliation Summary</h3>
+<p class="text-xs text-on-surface-variant line-clamp-2 leading-relaxed">Please review the attached ledger entries for the previous quarter. Several discrepancies were noted in the...</p>
+<div class="mt-3 flex gap-2">
+<span class="text-[10px] px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-medium">Finance</span>
+<span class="text-[10px] px-2 py-0.5 rounded-md bg-error-container text-on-error-container font-medium">Urgent</span>
+</div>
+</div>
+<!-- Message Card -->
+<div class="p-4 rounded-xl hover:bg-white/60 cursor-pointer group transition-all border-b border-transparent">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-medium text-on-surface">Marcus Chen</span>
+<span class="text-[10px] text-on-surface-variant font-medium">09:12 AM</span>
+</div>
+<h3 class="text-sm font-medium text-on-surface mb-1 truncate">Updated Compliance Roadmap</h3>
+<p class="text-xs text-on-surface-variant line-clamp-2 leading-relaxed">The internal audit team has shared the latest compliance requirements for the upcoming fiscal cycle...</p>
+</div>
+<!-- Message Card -->
+<div class="p-4 rounded-xl hover:bg-white/60 cursor-pointer group transition-all">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-medium text-on-surface">Internal Systems</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Yesterday</span>
+</div>
+<h3 class="text-sm font-medium text-on-surface mb-1 truncate">Server Maintenance Notification</h3>
+<p class="text-xs text-on-surface-variant line-clamp-2 leading-relaxed">Scheduled downtime for the main ledger servers will occur this Saturday between 02:00 and 04:00 AM...</p>
+</div>
+<!-- Message Card -->
+<div class="p-4 rounded-xl hover:bg-white/60 cursor-pointer group transition-all">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-medium text-on-surface">Sarah Jenkins</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Yesterday</span>
+</div>
+<h3 class="text-sm font-medium text-on-surface mb-1 truncate">Client Onboarding: Alpha Corp</h3>
+<p class="text-xs text-on-surface-variant line-clamp-2 leading-relaxed">We have received the initial deposit and signed contracts from Alpha Corp. Please set up the ledger profiles...</p>
+<div class="mt-3 flex gap-2">
+<span class="text-[10px] px-2 py-0.5 rounded-md bg-surface-container-highest text-on-surface-variant font-medium">Onboarding</span>
+</div>
+</div>
+<!-- Message Card -->
+<div class="p-4 rounded-xl hover:bg-white/60 cursor-pointer group transition-all">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-medium text-on-surface">Automated Alert</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Oct 24</span>
+</div>
+<h3 class="text-sm font-medium text-on-surface mb-1 truncate">New Transaction Detected</h3>
+<p class="text-xs text-on-surface-variant line-clamp-2 leading-relaxed">A transaction exceeding the defined threshold ($50,000) was detected in the Global Trade ledger...</p>
+</div>
+</div>
+</section>
+<!-- Message Preview (Pane 3) -->
+<section class="flex-1 flex flex-col bg-surface-container-lowest">
+<!-- Toolbar -->
+<div class="h-16 flex items-center justify-between px-8 border-b border-outline-variant/5">
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-lg hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="archive">archive</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="report">report</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+<div class="h-4 w-px bg-outline-variant/30"></div>
+<button class="p-2 rounded-lg hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="mark_as_unread">mark_as_unread</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-lg">reply</span>
+                                Reply
+                            </button>
+<button class="p-2 rounded-lg hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Email Content -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-10 max-w-4xl mx-auto w-full">
+<div class="mb-10">
+<h1 class="text-3xl font-bold text-on-surface tracking-tight mb-6">Q3 GST Reconciliation Summary</h1>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary font-bold text-lg">
+                                        RO
+                                    </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-bold text-on-surface">Revenue Operations</span>
+<span class="text-xs text-on-surface-variant">&lt;rev-ops@stepup.internal&gt;</span>
+</div>
+<div class="text-xs text-on-surface-variant mt-0.5">To: Treasury Team, Accounting Department</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-sm font-medium text-on-surface-variant">Oct 26, 2023</span>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">10:45 AM (GMT+5:30)</div>
+</div>
+</div>
+</div>
+<div class="space-y-6 text-on-surface-variant leading-relaxed font-body">
+<p>Hi Team,</p>
+<p>I hope this email finds you well. As part of our closing procedures for the third quarter, we have completed the initial automated reconciliation of our internal ledger against the GST portal records.</p>
+<div class="p-6 rounded-2xl bg-surface-container-low/50 space-y-4">
+<div class="flex justify-between items-center pb-2 border-b border-outline-variant/20">
+<span class="text-sm font-semibold text-on-surface">Summary of Findings</span>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold">Action Required</span>
+</div>
+<div class="grid grid-cols-3 gap-6">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-outline tracking-wider">Matched</span>
+<span class="text-xl font-bold text-on-surface">84.2%</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-outline tracking-wider">Mismatched</span>
+<span class="text-xl font-bold text-error">12.5%</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-outline tracking-wider">Unclaimed</span>
+<span class="text-xl font-bold text-tertiary">3.3%</span>
+</div>
+</div>
+</div>
+<p>Specifically, we are seeing approximately <strong>$14,200</strong> in variance related to input tax credits from vendor "Matrix Logistics Ltd". It appears some invoices were recorded twice in our system but only once on the GSTN network.</p>
+<p>Please review the attached spreadsheet and provide your comments by EOD tomorrow so we can finalize the filing.</p>
+<p>Regards,<br/><strong>The RevOps Team</strong></p>
+</div>
+<!-- Attachments -->
+<div class="mt-12 pt-8 border-t border-outline-variant/10">
+<h4 class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4">Attachments (2)</h4>
+<div class="flex gap-4">
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center text-green-700">
+<span class="material-symbols-outlined">table_chart</span>
+</div>
+<div class="pr-4">
+<div class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Q3_Reconciliation_Matrix.xlsx</div>
+<div class="text-[10px] text-on-surface-variant">2.4 MB • Spreadsheet</div>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center text-red-700">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="pr-4">
+<div class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Vendor_Comparison_Report.pdf</div>
+<div class="text-[10px] text-on-surface-variant">842 KB • PDF File</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Reply Bar -->
+<div class="p-6 bg-white border-t border-outline-variant/10">
+<div class="flex items-center gap-4 bg-surface-container-low rounded-xl px-4 py-2 ring-1 ring-outline-variant/10 focus-within:ring-primary/40 focus-within:bg-white transition-all">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">attachment</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-sm py-2" placeholder="Click here to reply..." type="text"/>
+<div class="flex items-center gap-2">
+<button class="p-1.5 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">sentiment_satisfied</span>
+</button>
+<button class="bg-primary text-white p-2 rounded-lg hover:bg-primary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined text-base">send</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

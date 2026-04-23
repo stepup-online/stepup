@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Workspace Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#faf8ff",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "surface": "#faf8ff",
+                        "on-background": "#131b2e",
+                        "outline-variant": "#c5c5d7",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#000d60",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "on-tertiary-fixed-variant": "#7a2f00",
+                        "primary-fixed": "#dfe0ff",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#1d34ba",
+                        "surface-container-high": "#e2e7ff",
+                        "on-primary-container": "#d7daff",
+                        "outline": "#757686",
+                        "surface-container": "#eaedff",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "inverse-primary": "#bbc3ff",
+                        "secondary-fixed": "#d5e3fc",
+                        "surface-dim": "#d2d9f4",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#454654",
+                        "primary": "#2036bd",
+                        "surface-variant": "#dae2fd",
+                        "surface-container-highest": "#dae2fd",
+                        "on-tertiary-container": "#ffd3bf",
+                        "inverse-surface": "#283044",
+                        "secondary-container": "#d5e3fc",
+                        "tertiary": "#7e3100",
+                        "on-secondary-container": "#57657a",
+                        "on-surface": "#131b2e",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#351000",
+                        "tertiary-fixed": "#ffdbcc",
+                        "tertiary-container": "#a44200",
+                        "primary-container": "#3e52d5",
+                        "surface-tint": "#3b4fd2",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#faf8ff",
+                        "secondary": "#515f74",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "9999px"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background flex overflow-hidden h-screen">
+<!-- Sidebar Navigation (JSON Anchor) -->
+<aside class="hidden md:flex flex-col w-64 h-screen bg-surface-container-low docked left-0 z-40 transition-colors duration-150">
+<div class="flex flex-col gap-y-1 p-4 h-full">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 rounded-xl signature-gradient flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-2xl" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-primary leading-none">StepUp Enterprise</h1>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Productivity Workspace</p>
+</div>
+</div>
+<button class="mb-6 mx-2 py-2.5 px-4 signature-gradient text-white rounded-xl text-sm font-semibold flex items-center justify-center gap-2 shadow-md hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                New Project
+            </button>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 px-4 py-2.5 bg-surface-container-lowest text-primary rounded-xl shadow-sm font-semibold">
+<span class="material-symbols-outlined" data-icon="dashboard" data-weight="fill" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Home</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-xl group cursor-pointer">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="mail">mail</span>
+<span>Mail</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-xl group cursor-pointer">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="chat_bubble">chat_bubble</span>
+<span>Chat</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-xl group cursor-pointer">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="payments">payments</span>
+<span>Finance</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-xl group cursor-pointer">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="analytics">analytics</span>
+<span>Ops</span>
+</div>
+</nav>
+<div class="mt-auto border-t border-outline-variant/15 pt-4 space-y-1">
+<div class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-xl cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-error hover:bg-error-container/20 transition-colors rounded-xl cursor-pointer">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col relative overflow-hidden">
+<!-- Top Navigation Bar (JSON Anchor) -->
+<header class="h-16 flex justify-between items-center w-full px-6 py-3 bg-surface/80 backdrop-blur-xl z-50 sticky top-0 font-['DM_Sans'] text-sm tracking-tight">
+<div class="flex items-center gap-4 flex-1">
+<div class="md:hidden w-8 h-8 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-background" data-icon="menu">menu</span>
+</div>
+<div class="relative w-full max-w-md hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/20 transition-all outline-none text-on-surface" placeholder="Search across workspace..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/20 mx-1"></div>
+<div class="flex items-center gap-2 pl-2">
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/10" data-alt="Professional headshot of a smiling creative professional in a bright studio with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5jFsOtR1duI83I_MztHvutrXrkzqF9NNXZFI0C173PtCw_9mCFh7VrmYjduv6u-pCert3thW8X7kkzpONvgiDG2DbLw9f-Evzvl_PcyeGhdrQtHIjsJ6rmc2rowaQJR-CxLQwG8n-4xVAk00SOA-AkO3amNNT6UiqMnDUb7deONnQk_ePL8qk1iJLPPJ04KvjlYVW7eX_iPiGMAAErn-b4gbYDLZoIjXSy44Rro0zJ3KZ0ipgVbaNlS-XKd3H3NLwVAvP3SCskYWS"/>
+<span class="hidden lg:block font-bold text-on-surface">Alex Chen</span>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto p-6 lg:p-10 space-y-10">
+<!-- Hero Section: Welcome & Priority Metrics -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<div class="lg:col-span-8 flex flex-col justify-center">
+<h2 class="text-4xl lg:text-5xl font-extrabold tracking-tighter text-on-background mb-4">
+                        Good morning, Alex. <br/>
+<span class="text-primary/60">Your workspace is up to date.</span>
+</h2>
+<div class="flex gap-4 items-center mt-2">
+<span class="px-3 py-1 bg-surface-container-high text-on-secondary-container rounded-full text-xs font-bold uppercase tracking-wider">Active Quarter</span>
+<div class="flex -space-x-2">
+<img alt="team" class="w-6 h-6 rounded-full border-2 border-surface" data-alt="Portrait of a young business woman with a confident smile in an office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_p-jTSG6HgWfMRYGHs1Q60x34ayNzizCnthcmCdT3MZBiA7B8mJhniBWVK_6v5kwO6UpTRZuKZsEbjzzR0cmZu6VL0VfY-a1x0kpO8uXsGOw4HrmQ_SL0_3-D8wkmAOsW577Nf8kVNg7XU9uL7aBIWLrUUHZs3RxivjvdppyRpgf5EzrjVMBqd6oYkmBbB2Z-3hz7IyO9Ulb6VZ5DguyMTuj7LJasGSvOfVpN03FRbtCc1OEHGHizAAHtD0uzvYhOJZo359C_oSXY"/>
+<img alt="team" class="w-6 h-6 rounded-full border-2 border-surface" data-alt="Portrait of a young man with glasses smiling softly in a professional environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD30CP9itagW3y8lncRJsY9wjzqroT7O0E_pwBqwTw78OuZtnXJdiweS3a0ldDiwbGvLCyM1AbIrqRh0-WVr1flUTOrXO_SyjCYyMRKR4ZWm2ZyZo1NQUttfo8GBbOSEtRdXEHv5UQL4SRMpU8WL4vzlOp4yxbDFrqnlgkdhimwiIuP5F-3H4_XLoLD37JL5FbRgS1JZ49jpHTWOPUN77JJYx6p-hLv9qHFS4KhT8CMXGIhwLELgXFF38t38ltyJvJsbKd6przwFnSc"/>
+<div class="w-6 h-6 rounded-full bg-primary-fixed flex items-center justify-center text-[10px] font-bold text-on-primary-fixed border-2 border-surface">+4</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-5 rounded-3xl shadow-sm space-y-3">
+<div class="w-10 h-10 rounded-2xl bg-primary/5 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Revenue</p>
+<p class="text-xl font-bold">$12,480</p>
+</div>
+<div class="flex items-center gap-1 text-[11px] text-green-600 font-bold">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+<span>+12.5%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-3xl shadow-sm space-y-3">
+<div class="w-10 h-10 rounded-2xl bg-tertiary/5 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Pending</p>
+<p class="text-xl font-bold">08</p>
+</div>
+<p class="text-[11px] text-on-surface-variant">Approvals req.</p>
+</div>
+</div>
+</section>
+<!-- App Launcher Bento Grid -->
+<section>
+<div class="flex items-end justify-between mb-6">
+<div>
+<h3 class="text-2xl font-bold tracking-tight text-on-surface">App Launcher</h3>
+<p class="text-sm text-on-surface-variant">Access your connected workspace tools</p>
+</div>
+<button class="text-sm font-bold text-primary hover:underline transition-all">View All Apps</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+<!-- Mail -->
+<div class="group bg-surface-container-lowest p-6 rounded-[2rem] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col items-center justify-center gap-4 cursor-pointer">
+<div class="w-16 h-16 rounded-2xl bg-[#E8EAF6] flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl text-[#3F51B5]" data-icon="mail" data-weight="fill" style="font-variation-settings: 'FILL' 1;">mail</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-on-surface">Mail</p>
+<p class="text-[10px] text-on-surface-variant font-medium">12 Unread</p>
+</div>
+</div>
+<!-- Chat -->
+<div class="group bg-surface-container-lowest p-6 rounded-[2rem] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col items-center justify-center gap-4 cursor-pointer">
+<div class="w-16 h-16 rounded-2xl bg-[#E0F2F1] flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl text-[#009688]" data-icon="chat_bubble" data-weight="fill" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-on-surface">Chat</p>
+<p class="text-[10px] text-on-surface-variant font-medium">4 Channels</p>
+</div>
+</div>
+<!-- Finance/GST -->
+<div class="group bg-surface-container-lowest p-6 rounded-[2rem] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col items-center justify-center gap-4 cursor-pointer border-2 border-primary/5">
+<div class="w-16 h-16 rounded-2xl signature-gradient flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-4xl text-white" data-icon="account_balance" data-weight="fill" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-on-surface">GST &amp; Tax</p>
+<p class="text-[10px] text-primary font-bold">Due in 2d</p>
+</div>
+</div>
+<!-- Inventory -->
+<div class="group bg-surface-container-lowest p-6 rounded-[2rem] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col items-center justify-center gap-4 cursor-pointer">
+<div class="w-16 h-16 rounded-2xl bg-[#FFF3E0] flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl text-[#EF6C00]" data-icon="inventory_2" data-weight="fill" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-on-surface">Inventory</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Stock Alert</p>
+</div>
+</div>
+<!-- Analytics -->
+<div class="group bg-surface-container-lowest p-6 rounded-[2rem] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col items-center justify-center gap-4 cursor-pointer">
+<div class="w-16 h-16 rounded-2xl bg-[#F3E5F5] flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl text-[#9C27B0]" data-icon="analytics" data-weight="fill" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-on-surface">Analytics</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Monthly rpt.</p>
+</div>
+</div>
+<!-- Marketplace -->
+<div class="group bg-surface-container-lowest p-6 rounded-[2rem] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col items-center justify-center gap-4 cursor-pointer border-2 border-dashed border-outline-variant/30">
+<div class="w-16 h-16 rounded-2xl bg-surface-container flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl text-outline" data-icon="add_circle">add_circle</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-on-surface-variant">Add App</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Favorites & Feed -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Pinned/Favorites -->
+<div class="lg:col-span-5 bg-surface-container-low/50 rounded-[2.5rem] p-8">
+<div class="flex items-center justify-between mb-6">
+<h4 class="text-xl font-bold text-on-surface">Pinned Resources</h4>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="push_pin">push_pin</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-4 bg-surface-container-lowest rounded-2xl shadow-sm hover:translate-x-1 transition-all cursor-pointer group">
+<div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Annual Budget 2024</p>
+<p class="text-xs text-on-surface-variant">Last edited 2h ago</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="arrow_forward_ios" style="font-size: 14px;">arrow_forward_ios</span>
+</div>
+<div class="flex items-center gap-4 p-4 bg-surface-container-lowest rounded-2xl shadow-sm hover:translate-x-1 transition-all cursor-pointer group">
+<div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Hiring Pipeline - Q3</p>
+<p class="text-xs text-on-surface-variant">4 active applicants</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="arrow_forward_ios" style="font-size: 14px;">arrow_forward_ios</span>
+</div>
+<div class="flex items-center gap-4 p-4 bg-surface-container-lowest rounded-2xl shadow-sm hover:translate-x-1 transition-all cursor-pointer group">
+<div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-amber-600">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Marketing Brand Assets</p>
+<p class="text-xs text-on-surface-variant">v2.1 Final Shared</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="arrow_forward_ios" style="font-size: 14px;">arrow_forward_ios</span>
+</div>
+</div>
+</div>
+<!-- Cross-App Activity Feed -->
+<div class="lg:col-span-7 space-y-6">
+<div>
+<h4 class="text-xl font-bold text-on-surface">Cross-App Activity</h4>
+<p class="text-sm text-on-surface-variant">Real-time updates from your connected services</p>
+</div>
+<div class="space-y-0 relative before:absolute before:left-[1.85rem] before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant/20">
+<!-- Activity Item -->
+<div class="relative pl-14 py-4 hover:bg-surface-container-low transition-colors rounded-2xl cursor-pointer group">
+<div class="absolute left-4 top-5 w-8 h-8 rounded-full bg-surface shadow-sm ring-4 ring-background flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-blue-500 text-[18px]" data-icon="mail">mail</span>
+</div>
+<div>
+<p class="text-sm font-medium text-on-surface">
+<span class="font-bold">Sarah Williams</span> sent an invoice via <span class="text-primary font-semibold">Mail</span>
+</p>
+<p class="text-xs text-on-surface-variant mt-1">12 minutes ago • Invoice #INV-2024-09</p>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="relative pl-14 py-4 hover:bg-surface-container-low transition-colors rounded-2xl cursor-pointer group">
+<div class="absolute left-4 top-5 w-8 h-8 rounded-full bg-surface shadow-sm ring-4 ring-background flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-green-500 text-[18px]" data-icon="payments">payments</span>
+</div>
+<div>
+<p class="text-sm font-medium text-on-surface">
+<span class="font-bold">Finance Bot</span> matched 4 transactions in <span class="text-primary font-semibold">GST Ledger</span>
+</p>
+<p class="text-xs text-on-surface-variant mt-1">45 minutes ago • Automated sync complete</p>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="relative pl-14 py-4 hover:bg-surface-container-low transition-colors rounded-2xl cursor-pointer group">
+<div class="absolute left-4 top-5 w-8 h-8 rounded-full bg-surface shadow-sm ring-4 ring-background flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-purple-500 text-[18px]" data-icon="chat_bubble">chat_bubble</span>
+</div>
+<div>
+<p class="text-sm font-medium text-on-surface">
+<span class="font-bold">Engineering Team</span> mentioned you in <span class="text-primary font-semibold">Chat</span>
+</p>
+<p class="text-xs text-on-surface-variant mt-1">1 hour ago • "Need review on the API docs"</p>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="relative pl-14 py-4 hover:bg-surface-container-low transition-colors rounded-2xl cursor-pointer group">
+<div class="absolute left-4 top-5 w-8 h-8 rounded-full bg-surface shadow-sm ring-4 ring-background flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-orange-500 text-[18px]" data-icon="inventory_2">inventory_2</span>
+</div>
+<div>
+<p class="text-sm font-medium text-on-surface">
+                                    Low stock alert for <span class="font-bold">Premium Laptop Stand</span> in <span class="text-primary font-semibold">Inventory</span>
+</p>
+<p class="text-xs text-on-surface-variant mt-1">3 hours ago • 2 units remaining</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Contextual FAB (Supressed for Home per logic, but shown here as primary intent for 'New Action') -->
+<button class="fixed bottom-8 right-8 w-14 h-14 signature-gradient text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-[60]">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</body></html>

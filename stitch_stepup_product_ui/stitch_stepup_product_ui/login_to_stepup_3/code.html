@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp | Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#d5e3fc",
+                    "on-tertiary-container": "#ffd3bf",
+                    "inverse-surface": "#283044",
+                    "on-surface": "#131b2e",
+                    "tertiary": "#7e3100",
+                    "on-secondary-container": "#57657a",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#351000",
+                    "primary": "#2036bd",
+                    "surface-container-highest": "#dae2fd",
+                    "surface-variant": "#dae2fd",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#515f74",
+                    "background": "#faf8ff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffdbcc",
+                    "surface-tint": "#3b4fd2",
+                    "tertiary-container": "#a44200",
+                    "primary-container": "#3e52d5",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "surface": "#faf8ff",
+                    "on-background": "#131b2e",
+                    "outline-variant": "#c5c5d7",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "on-primary-fixed": "#000d60",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "surface-bright": "#faf8ff",
+                    "inverse-on-surface": "#eef0ff",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f2f3ff",
+                    "secondary-fixed": "#d5e3fc",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "inverse-primary": "#bbc3ff",
+                    "surface-dim": "#d2d9f4",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#454654",
+                    "primary-fixed": "#dfe0ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e2e7ff",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "on-primary-container": "#d7daff",
+                    "surface-container": "#eaedff",
+                    "outline": "#757686"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans"],
+                    "body": ["DM Sans"],
+                    "label": ["DM Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'DM Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col selection:bg-primary/20">
+<!-- Header Suppression: TopNavBar hidden for transactional/focused login journey -->
+<main class="flex-grow flex items-center justify-center relative overflow-hidden px-6 py-20">
+<!-- Subtle Architectural Background Pattern -->
+<div class="absolute inset-0 z-0 pointer-events-none opacity-40 overflow-hidden">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[60%] rounded-full bg-primary/5 blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[70%] rounded-full bg-secondary-container/10 blur-[120px]"></div>
+<!-- Abstract Architectural Grid -->
+<svg class="absolute inset-0 w-full h-full text-outline-variant/10" height="100%" width="100%">
+<pattern height="120" id="grid" patternunits="userSpaceOnUse" width="120">
+<path d="M 120 0 L 0 0 0 120" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+<circle cx="0" cy="0" fill="currentColor" r="1.5"></circle>
+</pattern>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<!-- Login Ledger Card -->
+<div class="relative z-10 w-full max-w-md">
+<div class="bg-surface-container-lowest shadow-[0_32px_64px_-16px_rgba(19,27,46,0.06)] rounded-xl overflow-hidden transition-all duration-500">
+<!-- Branding Header -->
+<div class="px-10 pt-12 pb-6 text-center">
+<div class="flex justify-center mb-6">
+<div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">stairs</span>
+</div>
+</div>
+<h1 class="text-3xl font-extrabold tracking-tighter text-on-surface mb-2">StepUp</h1>
+<p class="text-on-surface-variant text-sm font-medium">Architectural Ledger Systems</p>
+</div>
+<!-- Form Section -->
+<div class="px-10 pb-12">
+<form action="#" class="space-y-5" method="POST">
+<!-- Identity Field -->
+<div class="space-y-1.5">
+<label class="text-label-sm font-bold uppercase tracking-widest text-on-surface-variant text-[0.6875rem]" for="email">Professional Email</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-body-md focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all placeholder:text-outline" id="email" name="email" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<!-- Secret Key Field -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center">
+<label class="text-label-sm font-bold uppercase tracking-widest text-on-surface-variant text-[0.6875rem]" for="password">Access Code</label>
+<a class="text-[0.6875rem] font-bold uppercase tracking-widest text-primary hover:underline decoration-2 underline-offset-4 transition-all" href="#">Forgot?</a>
+</div>
+<div class="relative group">
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-body-md focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all placeholder:text-outline" id="password" name="password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold py-4 rounded-xl shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300" type="submit">
+                            Authorized Access
+                        </button>
+</form>
+<!-- Divider -->
+<div class="relative my-8">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/15"></div>
+</div>
+<div class="relative flex justify-center text-[0.625rem] uppercase tracking-[0.2em] font-bold">
+<span class="bg-surface-container-lowest px-4 text-outline">Alternative Gateways</span>
+</div>
+</div>
+<!-- SSO Actions -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 bg-surface-container-low hover:bg-surface-container-high text-on-surface py-3.5 rounded-xl transition-all duration-300 group">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">google</span>
+<span class="text-xs font-bold uppercase tracking-widest">Google</span>
+</button>
+<button class="flex items-center justify-center gap-3 bg-surface-container-low hover:bg-surface-container-high text-on-surface py-3.5 rounded-xl transition-all duration-300 group">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">cloud</span>
+<span class="text-xs font-bold uppercase tracking-widest">Microsoft</span>
+</button>
+</div>
+</div>
+<!-- Secondary Action -->
+<div class="bg-surface-container-low/50 py-6 px-10 text-center border-t border-outline-variant/10">
+<p class="text-sm text-on-surface-variant font-medium">
+                        New to the architectural ledger? 
+                        <a class="text-primary font-bold hover:underline decoration-2 underline-offset-4 ml-1" href="#">Request Invite</a>
+</p>
+</div>
+</div>
+<!-- Legal Footer -->
+<div class="mt-8 text-center px-10">
+<p class="text-[0.625rem] text-on-surface-variant/60 font-bold uppercase tracking-[0.2em] leading-relaxed">
+                    Secure 256-bit AES Encrypted Session<br/>
+                    Handcrafted for High-End Architectural Productivity
+                </p>
+</div>
+</div>
+</main>
+<!-- Footer Component Execution -->
+<footer class="w-full border-t border-[#c5c5d7]/15 bg-[#f2f3ff] dark:bg-[#1c223a] flex flex-col md:flex-row justify-between items-center px-12 py-10">
+<div class="flex flex-col items-center md:items-start gap-2 mb-8 md:mb-0">
+<span class="text-lg font-black text-[#131b2e] dark:text-[#faf8ff] tracking-tighter">StepUp</span>
+<p class="font-['DM_SANS'] text-xs font-semibold uppercase tracking-widest text-[#454654] dark:text-[#c5c5d7]">
+                © 2024 StepUp. Architectural Ledger Systems.
+            </p>
+</div>
+<div class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+<a class="font-['DM_SANS'] text-xs font-semibold uppercase tracking-widest text-[#454654] dark:text-[#c5c5d7] hover:underline decoration-2 underline-offset-4 transition-colors duration-300" href="#">Privacy Policy</a>
+<a class="font-['DM_SANS'] text-xs font-semibold uppercase tracking-widest text-[#454654] dark:text-[#c5c5d7] hover:underline decoration-2 underline-offset-4 transition-colors duration-300" href="#">Terms of Service</a>
+<a class="font-['DM_SANS'] text-xs font-semibold uppercase tracking-widest text-[#454654] dark:text-[#c5c5d7] hover:underline decoration-2 underline-offset-4 transition-colors duration-300" href="#">Cookie Settings</a>
+<a class="font-['DM_SANS'] text-xs font-semibold uppercase tracking-widest text-[#454654] dark:text-[#c5c5d7] hover:underline decoration-2 underline-offset-4 transition-colors duration-300" href="#">Global Support</a>
+</div>
+</footer>
+</body></html>

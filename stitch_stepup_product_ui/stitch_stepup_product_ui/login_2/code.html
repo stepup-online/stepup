@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#57657a",
+                    "surface-variant": "#dae2fd",
+                    "secondary": "#515f74",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "inverse-primary": "#bbc3ff",
+                    "tertiary-fixed": "#ffdbcc",
+                    "surface-container-highest": "#dae2fd",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#3e52d5",
+                    "surface": "#faf8ff",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "surface-bright": "#faf8ff",
+                    "outline-variant": "#c5c5d7",
+                    "on-surface-variant": "#454654",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#351000",
+                    "on-background": "#131b2e",
+                    "background": "#faf8ff",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#131b2e",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f2f3ff",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "inverse-surface": "#283044",
+                    "surface-dim": "#d2d9f4",
+                    "secondary-fixed": "#d5e3fc",
+                    "surface-container-high": "#e2e7ff",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "primary-fixed": "#dfe0ff",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-tint": "#3b4fd2",
+                    "tertiary-container": "#a44200",
+                    "on-tertiary-container": "#ffd3bf",
+                    "surface-container": "#eaedff",
+                    "primary": "#2036bd",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#d5e3fc",
+                    "on-primary-fixed": "#000d60",
+                    "tertiary": "#7e3100",
+                    "outline": "#757686",
+                    "on-primary-container": "#d7daff",
+                    "on-secondary-fixed": "#0d1c2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans"],
+                    "body": ["DM Sans"],
+                    "label": ["DM Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-effect {
+            backdrop-filter: blur(24px);
+            background-color: rgba(250, 248, 255, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopNavBar Suppression: Page is Linear/Transactional (Login) -->
+<main class="flex-grow flex flex-col items-center justify-center px-6 py-12 relative overflow-hidden">
+<!-- Background Ambient Elements -->
+<div class="absolute top-[-10%] right-[-5%] w-[40vw] h-[40vw] bg-surface-container-high rounded-full blur-[120px] opacity-50 pointer-events-none"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[30vw] h-[30vw] bg-surface-variant rounded-full blur-[100px] opacity-30 pointer-events-none"></div>
+<div class="w-full max-w-[440px] z-10">
+<!-- Branding Anchor -->
+<div class="flex flex-col items-center mb-10">
+<div class="mb-6 flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary-container shadow-xl">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<h1 class="text-3xl font-bold tracking-tighter text-on-surface mb-2">StepUp</h1>
+<p class="text-on-surface-variant text-sm font-medium tracking-tight">Precision in every ledger.</p>
+</div>
+<!-- Login Ledger Card -->
+<div class="bg-surface-container-lowest p-8 md:p-10 rounded-xl shadow-[0_32px_64px_-12px_rgba(19,27,46,0.06)] border border-outline-variant/15">
+<h2 class="text-xl font-semibold text-on-surface mb-8 tracking-tight">Sign in to your account</h2>
+<form class="space-y-6">
+<div class="space-y-1.5">
+<label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant ml-1" for="email">Work Email</label>
+<input class="w-full px-4 py-3 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all duration-200 text-sm text-on-surface placeholder:text-outline" id="email" name="email" placeholder="name@company.com" type="email"/>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center px-1">
+<label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant" for="password">Password</label>
+<a class="text-[10px] font-bold uppercase tracking-widest text-primary hover:text-primary-container transition-colors" href="#">Forgot Password?</a>
+</div>
+<input class="w-full px-4 py-3 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all duration-200 text-sm text-on-surface placeholder:text-outline" id="password" name="password" placeholder="••••••••" type="password"/>
+</div>
+<button class="w-full py-3.5 bg-gradient-to-br from-primary to-primary-container text-white font-semibold rounded-xl text-sm shadow-lg hover:shadow-primary/20 active:scale-[0.98] transition-all duration-200" type="submit">
+                        Continue
+                    </button>
+</form>
+<div class="relative my-10">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/30"></div>
+</div>
+<div class="relative flex justify-center text-[10px] font-bold uppercase tracking-widest">
+<span class="px-4 bg-surface-container-lowest text-outline">or continue with</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 px-4 py-3 bg-surface-container-low hover:bg-surface-container-high text-on-surface text-xs font-semibold rounded-xl transition-all duration-200">
+<img alt="Google Logo" class="w-4 h-4" data-alt="Official Google logo with signature four-color G symbol on a white circular background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn9EdhaReQBhiaYwYTvC9C_7-ix1g3XaqhCj8p_zE-3I3Nj1UEFxDq7D8dIs1PmMga29Cgq9dTS5VNun5RUZRxgY7YyOkP3O42mPfDREuVkLavq7yd7heMvX7Oo6rXI0D7qNOQLir8qEg6xgkgqnDCyZ4Aahn_NaV3X-Duy4jSGmrirgVoi0pvqlbCw22eZdsUFwIsO1oIahdcytp9GaUKvHkUmFmWoqyCCGbRAOfILQxopuSaifAbEY2wctaag_oBRl325vaJ33lF"/>
+                        Google
+                    </button>
+<button class="flex items-center justify-center gap-3 px-4 py-3 bg-surface-container-low hover:bg-surface-container-high text-on-surface text-xs font-semibold rounded-xl transition-all duration-200">
+<svg class="w-4 h-4" viewbox="0 0 23 23" xmlns="http://www.w3.org/2000/svg"><path d="M1 1h10v10H1z" fill="#f35325"></path><path d="M12 1h10v10H12z" fill="#81bc06"></path><path d="M1 12h10v10H1z" fill="#05a6f0"></path><path d="M12 12h10v10H12z" fill="#ffba08"></path></svg>
+                        Microsoft
+                    </button>
+</div>
+</div>
+<div class="mt-8 text-center">
+<p class="text-sm text-on-surface-variant">
+                    Don't have an account? 
+                    <a class="text-primary font-semibold hover:underline underline-offset-4 decoration-2 decoration-primary/30" href="#">Request Access</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Footer Content from JSON -->
+<footer class="w-full px-8 py-12 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-[#c5c5d7]/15 bg-[#f2f3ff] dark:bg-[#0f172a]">
+<div class="order-2 md:order-1">
+<span class="font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold text-[#454654] dark:text-[#c5c5d7]">
+                © 2024 StepUp Architectural OS. Precision in every ledger.
+            </span>
+</div>
+<div class="flex flex-wrap justify-center gap-x-8 gap-y-4 order-1 md:order-2">
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] underline-offset-4 hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] underline-offset-4 hover:underline transition-all" href="#">Terms of Service</a>
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] underline-offset-4 hover:underline transition-all" href="#">API Documentation</a>
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold text-[#454654] dark:text-[#c5c5d7] hover:text-[#3E52D5] underline-offset-4 hover:underline transition-all" href="#">Support</a>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#3b4fd3",
+                    "surface-bright": "#f8f9fa",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-secondary-container": "#fffbff",
+                    "primary-fixed": "#dfe0ff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "inverse-surface": "#2e3132",
+                    "surface-dim": "#d9dadb",
+                    "secondary": "#384dd0",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#bcc3ff",
+                    "on-primary-fixed": "#000d60",
+                    "on-background": "#191c1d",
+                    "secondary-fixed": "#dfe0ff",
+                    "surface-variant": "#e1e3e4",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "primary": "#001c9d",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1d",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdbd1",
+                    "surface": "#f8f9fa",
+                    "on-tertiary-container": "#ff9f83",
+                    "primary-container": "#2036bd",
+                    "tertiary": "#621700",
+                    "on-secondary-fixed": "#000d60",
+                    "outline-variant": "#c5c5d7",
+                    "tertiary-container": "#892400",
+                    "surface-container": "#edeeef",
+                    "secondary-container": "#5467ea",
+                    "on-surface-variant": "#454654",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "outline": "#757686",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#a9b3ff",
+                    "background": "#f8f9fa",
+                    "surface-container-low": "#f3f4f5",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "inverse-on-surface": "#f0f1f2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-background min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-slate-50 dark:bg-slate-950 flex flex-col py-8 gap-y-1 no-shadow border-r border-slate-200/50 dark:border-slate-800/50">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-lg">architecture</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-blue-900 dark:text-white leading-tight">Enterprise Suite</h1>
+<p class="text-[10px] text-slate-500 font-bold tracking-widest uppercase">Global Operations</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase text-slate-500 dark:text-slate-400 hover:bg-slate-200/30 transition-all" href="#">
+<span class="material-symbols-outlined">payments</span> Finance
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase text-slate-500 dark:text-slate-400 hover:bg-slate-200/30 transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span> Inventory
+            </a>
+<!-- Active Tab: HR -->
+<a class="flex items-center gap-3 px-4 py-3 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase text-blue-700 dark:text-blue-400 border-r-4 border-blue-700 dark:border-blue-400 bg-blue-50/50 dark:bg-blue-900/20" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">badge</span> HR
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase text-slate-500 dark:text-slate-400 hover:bg-slate-200/30 transition-all" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span> Payroll
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase text-slate-500 dark:text-slate-400 hover:bg-slate-200/30 transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span> Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase text-slate-500 dark:text-slate-400 hover:bg-slate-200/30 transition-all" href="#">
+<span class="material-symbols-outlined">monitoring</span> Budget
+            </a>
+</nav>
+<div class="px-4 mt-auto pt-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase text-slate-500 dark:text-slate-400 hover:bg-slate-200/30 transition-all" href="#">
+<span class="material-symbols-outlined">contact_support</span> Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase text-slate-500 dark:text-slate-400 hover:bg-slate-200/30 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span> Sign Out
+            </a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 left-64 right-0 z-50 h-16 px-6 bg-white/70 backdrop-blur-xl flex justify-between items-center shadow-sm dark:shadow-none border-b border-slate-100">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100/50 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-slate-400 transition-all" placeholder="Search across Architectural Ledger..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="ml-2 pl-4 border-l border-slate-200 h-8 flex items-center">
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover" data-alt="portrait of a professional man in a tailored suit with a confident expression and neutral office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4ORfr15UfpP9ZRu1xfB1vg6h9_kGljm-tUbu361QN8BbyAnLYS-RWHfSU7HMdw2_4wI67zxiG7ZbzNc_0HCEq2cY-fYpS5HXC03ySXYn8CwcVaeuSwVhZolxiV_VlErmyomLu7ll48WGespAo-EEvxYXXvdMwGr3n2UycOk6cARh6-5EBRsCRpr36GWutTNaJCq3i7bRQayme1e4paiyh0Kk5UoFWNGuOAFYRQR9LyAzmxZHnVWDesOczzWZ3XZeVs2NrP8Fib74"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="mt-16 p-8 flex-1">
+<!-- Hero Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div class="max-w-2xl">
+<h2 class="text-4xl font-extrabold tracking-tighter text-on-surface mb-2">Employee Directory</h2>
+<p class="text-on-surface-variant font-medium text-sm tracking-wide">
+                        MANAGING <span class="text-primary font-bold">1,248</span> ACTIVE PERSONNEL ACROSS <span class="text-primary font-bold">12</span> GLOBAL STUDIOS
+                    </p>
+</div>
+<div class="flex items-center gap-3">
+<div class="bg-surface-container-low p-1 rounded-lg flex items-center">
+<button class="px-4 py-2 bg-white shadow-sm rounded-md text-primary flex items-center gap-2 text-sm font-semibold">
+<span class="material-symbols-outlined text-[20px]">grid_view</span> Grid
+                        </button>
+<button class="px-4 py-2 text-on-surface-variant flex items-center gap-2 text-sm font-medium hover:bg-white/50 transition-colors">
+<span class="material-symbols-outlined text-[20px]">list</span> List
+                        </button>
+</div>
+</div>
+</div>
+<!-- Filter Bar: Asymmetric layout -->
+<div class="grid grid-cols-12 gap-4 mb-8">
+<div class="col-span-12 lg:col-span-3">
+<div class="bg-surface-container-low p-4 rounded-xl">
+<label class="block text-[10px] font-bold text-on-surface-variant tracking-[0.1em] uppercase mb-2">Department</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-lg text-sm text-on-surface py-2.5 focus:ring-2 focus:ring-primary/10">
+<option>All Departments</option>
+<option>Architecture</option>
+<option>Structural Engineering</option>
+<option>Interior Design</option>
+<option>Urban Planning</option>
+</select>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-3">
+<div class="bg-surface-container-low p-4 rounded-xl">
+<label class="block text-[10px] font-bold text-on-surface-variant tracking-[0.1em] uppercase mb-2">Studio Location</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-lg text-sm text-on-surface py-2.5 focus:ring-2 focus:ring-primary/10">
+<option>All Locations</option>
+<option>London, UK</option>
+<option>New York, USA</option>
+<option>Tokyo, Japan</option>
+<option>Berlin, Germany</option>
+</select>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4">
+<div class="bg-surface-container-low p-4 rounded-xl">
+<label class="block text-[10px] font-bold text-on-surface-variant tracking-[0.1em] uppercase mb-2">Search Role or Name</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none rounded-lg text-sm text-on-surface py-2.5 focus:ring-2 focus:ring-primary/10" placeholder="e.g. Lead Architect" type="text"/>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-2 flex items-end">
+<button class="w-full h-[60px] bg-primary text-on-primary rounded-xl font-bold text-sm tracking-wide hover:opacity-90 transition-opacity">
+                        Apply Filters
+                    </button>
+</div>
+</div>
+<!-- Employee Bento Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Employee Card 1 -->
+<div class="group bg-surface-container-lowest rounded-2xl p-6 transition-all hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-outline-variant/10 relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<img alt="Elena Vance" class="w-20 h-20 rounded-2xl object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="portrait of a creative woman with glasses, smiling warmly, in a bright modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsMHMm8ugcaDTssO-y1G86yWU5Uivi623R6n03h-hcEZmMoMYUotHlsPfyqKa0DWDJliZHGECvbIrYvPHTHQKgh2auLZS2IAAteB6CgYj57vHIKn78T-JMO5x4XrGTGlitjeU_FvEYchEghI-Qgoc40feUwHEVBa9stI3kuYiKNlVenfpX1A8IAMS_MS26BY6umZ0kCTZo0G-t8NxYl4qCCTXtKjaU4C1op_UlWsBdNmjveJGihqF7IAY0USkUGPMYzKgMcNtgYNg"/>
+<div class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full text-[10px] font-bold tracking-tight">ACTIVE</div>
+</div>
+<div>
+<h3 class="text-xl font-extrabold text-on-surface leading-tight mb-1">Elena Vance</h3>
+<p class="text-primary font-bold text-[11px] uppercase tracking-widest mb-4">Principal Architect</p>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span class="text-xs font-medium">e.vance@ledger.arch</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-xs font-medium">London Studio</span>
+</div>
+</div>
+<a class="block w-full py-3 rounded-lg border border-outline-variant/20 text-center text-xs font-bold text-on-surface hover:bg-surface-container transition-colors" href="#">
+                            VIEW PROFILE
+                        </a>
+</div>
+</div>
+<!-- Employee Card 2 -->
+<div class="group bg-surface-container-lowest rounded-2xl p-6 transition-all hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-outline-variant/10 relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<img alt="Marcus Thorne" class="w-20 h-20 rounded-2xl object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="professional man with a beard and glasses, looking thoughtful, architectural sketches in the background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3W0f_8bhOWl1bgJJ7MNhj8XXU9zXYXRCWh6htOP4lTKVz_AcSY7n8gx-M5MVRTwkQZgDR3wlUNeS7oXwpzJ52rnmDlrUAst8vd0xZvhgiyaGoWHu9uRIyXDdzr8HOSb95gCvISPNk9Qx_24_qvE9Q2hMB0YDPKY4eCUXcgHN9i8Rm6AReyl4_1BRWGJBQBjISAYjuEM_DHjgBnkHNY8NF9kIX552BiOGZeJkNEF461pj23segJ6B1O2xdSj1BWA2cwDsfGklTYPc"/>
+<div class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full text-[10px] font-bold tracking-tight">REMOTE</div>
+</div>
+<div>
+<h3 class="text-xl font-extrabold text-on-surface leading-tight mb-1">Marcus Thorne</h3>
+<p class="text-primary font-bold text-[11px] uppercase tracking-widest mb-4">Structural Lead</p>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span class="text-xs font-medium">m.thorne@ledger.arch</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-xs font-medium">Berlin Studio</span>
+</div>
+</div>
+<a class="block w-full py-3 rounded-lg border border-outline-variant/20 text-center text-xs font-bold text-on-surface hover:bg-surface-container transition-colors" href="#">
+                            VIEW PROFILE
+                        </a>
+</div>
+</div>
+<!-- Employee Card 3 -->
+<div class="group bg-surface-container-lowest rounded-2xl p-6 transition-all hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-outline-variant/10 relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<img alt="Sana Ahmed" class="w-20 h-20 rounded-2xl object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="ambitious young woman professional in a smart blazer, confident pose, modern minimal office interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3D9UIzndxj176SJTUH4MdlAO6Jv7pIY6r14SYmalFhNa_mZEpTLyjrEndywPs7ehzNb14g-xMWGDCRFzpO8UX7aAPh7IiQiSQHCehlLqmTLRV6MQuPmxMwECQRA3GrKddZa3orZLU4DS4e3c0VPpaOXOCV8uX1dewZ75xvq6MLKlxNPLJ1ODsuJXUUKWit4CQUrNcnIBD1u9r2vv8tV9M8ybzQ3kDaAJR3B3M8H6PDGzCyKBv6jskzKKd9kRXF2b_7hICVkmJHWo"/>
+<div class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full text-[10px] font-bold tracking-tight">ACTIVE</div>
+</div>
+<div>
+<h3 class="text-xl font-extrabold text-on-surface leading-tight mb-1">Sana Ahmed</h3>
+<p class="text-primary font-bold text-[11px] uppercase tracking-widest mb-4">Senior Designer</p>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span class="text-xs font-medium">s.ahmed@ledger.arch</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-xs font-medium">New York Studio</span>
+</div>
+</div>
+<a class="block w-full py-3 rounded-lg border border-outline-variant/20 text-center text-xs font-bold text-on-surface hover:bg-surface-container transition-colors" href="#">
+                            VIEW PROFILE
+                        </a>
+</div>
+</div>
+<!-- Employee Card 4 -->
+<div class="group bg-surface-container-lowest rounded-2xl p-6 transition-all hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-outline-variant/10 relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<img alt="Julian Cross" class="w-20 h-20 rounded-2xl object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="senior male professional in a neutral sweater, kind eyes, light filled architectural studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3TA4E_tiZOU-lcwWxNVWTm_bs2G-yxrLyumffPVPfX5BK3AZRikzm0vT9rMdBRvOSa0kFOd-fsQtIJK36UhWvgKxO1c7R5YK5Wutt0dhK_qSAc7hiunewGrOPN8bJAJttblbV3XnLwj8MFd6ZxPIYXDcZfzJQJurYzrqgxk2igz58Tns4hjj71Da7XAbHOtP9hlMq2N0ySRm_7Is1bhwz4d6VnAEYKwalQMjv6qmmWBNGwegBFP3-JU8b986SVJwQ_7X7OPLAOz8"/>
+<div class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full text-[10px] font-bold tracking-tight">LEAVE</div>
+</div>
+<div>
+<h3 class="text-xl font-extrabold text-on-surface leading-tight mb-1">Julian Cross</h3>
+<p class="text-primary font-bold text-[11px] uppercase tracking-widest mb-4">Urban Planner</p>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span class="text-xs font-medium">j.cross@ledger.arch</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-xs font-medium">Tokyo Studio</span>
+</div>
+</div>
+<a class="block w-full py-3 rounded-lg border border-outline-variant/20 text-center text-xs font-bold text-on-surface hover:bg-surface-container transition-colors" href="#">
+                            VIEW PROFILE
+                        </a>
+</div>
+</div>
+<!-- Employee Card 5 -->
+<div class="group bg-surface-container-lowest rounded-2xl p-6 transition-all hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-outline-variant/10 relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<img alt="Maya Lin" class="w-20 h-20 rounded-2xl object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="focused professional woman with headphones, tech-oriented office environment with neon accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJBQhJfuO7as3oMWrGALbZtIdFV9jfSigPk57-eTbXj1qC_VE19rxHR9rs_2Dj9XQ9EEpxK5WpsDqcx7myZfQ9uDpWM1OQy9vjWiSYVRTbblPhtJtrphEGGYfKgzsyWTUar4JuiisYRGDU-vzl4KwyaKRMqfIXiQ7Ss8FdQyclyepQlKbRkOiRgPjELzCiHSKMGgnqz_P2J8IDgPwhIrGQKrWLZ40OXNR_31anXz9QceUQSJTNxnRBGcG42zzD-JzpEF4BOI2vPvo"/>
+<div class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full text-[10px] font-bold tracking-tight">ACTIVE</div>
+</div>
+<div>
+<h3 class="text-xl font-extrabold text-on-surface leading-tight mb-1">Maya Lin</h3>
+<p class="text-primary font-bold text-[11px] uppercase tracking-widest mb-4">Interior Designer</p>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span class="text-xs font-medium">m.lin@ledger.arch</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-xs font-medium">London Studio</span>
+</div>
+</div>
+<a class="block w-full py-3 rounded-lg border border-outline-variant/20 text-center text-xs font-bold text-on-surface hover:bg-surface-container transition-colors" href="#">
+                            VIEW PROFILE
+                        </a>
+</div>
+</div>
+<!-- Employee Card 6 -->
+<div class="group bg-surface-container-lowest rounded-2xl p-6 transition-all hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-outline-variant/10 relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<img alt="David Chen" class="w-20 h-20 rounded-2xl object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="handsome man in high-quality casual business attire, smiling, standing in a large open space with architectural models" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-ApIHHBTn1ZOyQes0I1AKkPlanhprjPMEt8SmvKKk2jFAgfJ3QGCV9geM4Sno9FjoUPZ5eAXDDZjxh7t8qtC2PckM5IjLLQ1Jgx4SQxkEQ135HRzfUJkkAOJ7qmte9RXUCSeCFjVENJOZfNurcwByoIeZEtzgo71GcxyZyFB5Avu97z8aAl5V9gkn4V7m4bLP1jZWyK8-SEW1F54scWcWkJ74WX_hAKBDcNaqdsRN_syeVumLoSK6-iB_F8BoMOHMoAb34NXGeJ0"/>
+<div class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full text-[10px] font-bold tracking-tight">ACTIVE</div>
+</div>
+<div>
+<h3 class="text-xl font-extrabold text-on-surface leading-tight mb-1">David Chen</h3>
+<p class="text-primary font-bold text-[11px] uppercase tracking-widest mb-4">BIM Manager</p>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span class="text-xs font-medium">d.chen@ledger.arch</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-xs font-medium">Tokyo Studio</span>
+</div>
+</div>
+<a class="block w-full py-3 rounded-lg border border-outline-variant/20 text-center text-xs font-bold text-on-surface hover:bg-surface-container transition-colors" href="#">
+                            VIEW PROFILE
+                        </a>
+</div>
+</div>
+</div>
+<!-- Pagination/Footer Information -->
+<div class="mt-12 flex flex-col md:flex-row items-center justify-between gap-6 pb-12">
+<p class="text-on-surface-variant text-sm font-medium">Showing <span class="font-bold text-on-surface">1 - 24</span> of <span class="font-bold text-on-surface">1,248</span> results</p>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-lg flex items-center justify-center border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center bg-primary text-on-primary font-bold text-sm">1</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-low transition-colors text-sm font-bold">2</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-low transition-colors text-sm font-bold">3</button>
+<span class="px-2 text-on-surface-variant">...</span>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-low transition-colors text-sm font-bold">52</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) - Suppressed on directory per rules, but included if primary action needed -->
+<!-- Rule check: directory is a "top-level destination" within the app ecosystem. FAB should align with primary action. Adding "Add Staff" as contextual action. -->
+<button class="fixed bottom-8 right-8 w-16 h-16 rounded-full bg-gradient-to-br from-primary-container to-secondary-container text-white shadow-2xl flex items-center justify-center group hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-3xl">person_add</span>
+</button>
+</body></html>

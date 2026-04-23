@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Product Review Sync | StepUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-secondary-fixed": "#000d60",
+                        "tertiary-container": "#892400",
+                        "tertiary-fixed": "#ffdbd1",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-surface-variant": "#454654",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#3b4fd3",
+                        "surface-bright": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "on-tertiary-container": "#ff9f83",
+                        "surface-container-high": "#e7e8e9",
+                        "tertiary": "#621700",
+                        "on-primary-fixed": "#000d60",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#dfe0ff",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "secondary-fixed": "#dfe0ff",
+                        "surface-variant": "#e1e3e4",
+                        "on-error": "#ffffff",
+                        "outline": "#757686",
+                        "on-primary-container": "#a9b3ff",
+                        "secondary": "#384dd0",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-surface": "#191c1d",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#bcc3ff",
+                        "surface": "#f8f9fa",
+                        "on-secondary-container": "#fffbff",
+                        "surface-dim": "#d9dadb",
+                        "primary-container": "#2036bd",
+                        "primary": "#001c9d",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "outline-variant": "#c5c5d7",
+                        "secondary-container": "#5467ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- Sidebar Navigation (SideNavBar Anchor) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 dark:bg-slate-950 flex flex-col py-6 px-4 gap-2 z-50">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 signature-gradient rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-slate-900 dark:text-slate-50 leading-none">The Ledger</h1>
+<p class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Architectural Workspace</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">wallet</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Ledger</span>
+</a>
+<a class="flex items-center gap-3 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-400 rounded-lg shadow-sm px-4 py-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Schedule</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Mail</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Chat</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Finance</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Team</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 border-t border-slate-200 pt-4">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Support</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-200 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Account</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 flex flex-col">
+<!-- TopAppBar (Anchor) -->
+<header class="bg-slate-50/70 dark:bg-slate-900/70 backdrop-blur-xl sticky top-0 z-40 w-full px-8 py-4 flex justify-between items-center">
+<div class="flex items-center gap-8">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-1">Calendar • Series A4</span>
+<h2 class="text-2xl font-bold tracking-tighter text-slate-900 dark:text-slate-50">Product Review Sync</h2>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="flex gap-6">
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-on-surface-variant uppercase tracking-wider">Date</span>
+<span class="text-sm font-semibold">Oct 24, 2024</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-on-surface-variant uppercase tracking-wider">Time</span>
+<span class="text-sm font-semibold">10:00 AM — 11:30 AM (PST)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-lg transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="signature-gradient px-4 py-2 rounded-md shadow-lg shadow-indigo-500/20 text-white text-xs font-bold tracking-wide uppercase flex items-center gap-2 cursor-pointer active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-sm">video_call</span>
+                    Join Meeting
+                </div>
+</div>
+</header>
+<!-- Editorial Grid Layout -->
+<div class="p-8 grid grid-cols-12 gap-8 bg-surface">
+<!-- Left Column: Primary Details & Context -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-10">
+<!-- Attendees Section -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">Stakeholders &amp; Attendance</h3>
+<span class="text-xs font-medium text-primary">12 Participants</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Attendee Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center justify-between group hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="professional portrait of a male architect with glasses looking confident in soft daylight studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChBXaghYllf4lOlEhmSibnGYxU2skVzYG0u0dW4p2aKP0M03ph7NhCfiGcVivHwvymuBS2lmcawr9BIWChfHYh3dxOaQzyzMO_fqhX65z-HxECxJNDf6ARZ2Nvqqc93OBgjv5Q1y1UF5shHWHLFbUlUW0VeyWHFKno_T2dxYSHv9jw01Mh3-zXQvwDJVSjtrFjZdCI65hFiu_zKyOROGz3NFjagPp0pixRlkDLUwdd6_i1X8lS_er4pUv9-miF4_d60VwnLIPJPnU"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Marcus Chen</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Lead Architect</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[9px] font-bold px-2 py-1 rounded-full uppercase tracking-tighter">Accepted</span>
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 cursor-pointer">more_vert</span>
+</div>
+</div>
+<!-- Attendee Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center justify-between group hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="close-up portrait of a female executive smiling in a minimalist office with natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXlLbRpqP4O73GphCSZEAMNRNNy3DdsSj8-DUvPwNVyt6CazT1A35kG7faTOcKIm4nW_8zSgUMFUpS-8UoLZvE1Xs3Or_tDquCravWZSrYFvzAi_0MIsMhAi7_6SlzhiqdzCNhrrsDUT8i7M7OEWeItg45wLcRasQJieTG0EroV0_uHCRydxLajU4gZQhDKp4b5tXAoSm_eL1NMMJRNU9RZOA_w406rYtgoJW8zfeN4K7iiEFQe2rN5bxl2XLfrCGo1jrfq1XBqP0"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-yellow-500 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Sarah Sterling</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Product Strategy</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-surface-container-highest text-on-surface-variant text-[9px] font-bold px-2 py-1 rounded-full uppercase tracking-tighter">Tentative</span>
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 cursor-pointer">more_vert</span>
+</div>
+</div>
+<!-- Attendee Card 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center justify-between group hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="portrait of a creative professional male in a black turtleneck against a gray background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmyz4Ja-BOxW8PpvF9u7oFfnZL28rt2cEQpkFV2S5HwhO2GPeU38m6GqIS-I2izlSIyF368-_AMmhQN3sAvKruMjYJRiQs_PjRaT3BpEltDtA5KYDS8JeDUXCRwl8Yvwt_Q1PyedSAec3mjsSRVVuoWX28ztN5bwkar8fKdCK112VaiA52SpM2vGcjgwq3PvZBzGnCia0bhyv2is6a6QfuQ0ZbvmfWWuCw_7W0J4nhLQLm8he0qx0t0tlTFkpqHHJ0gP5Az4qMxho"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-slate-300 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Julian Vane</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Head of Design</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-error-container text-on-error-container text-[9px] font-bold px-2 py-1 rounded-full uppercase tracking-tighter">Declined</span>
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 cursor-pointer">more_vert</span>
+</div>
+</div>
+<!-- Attendee Card 4 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center justify-between group hover:bg-surface-bright transition-colors border border-transparent hover:border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary font-bold text-xs">+8</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Engineering Team</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Project Core</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[9px] font-bold text-on-surface-variant uppercase tracking-tighter">View List</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Meeting Notes Section -->
+<section class="bg-surface-container-low p-8 rounded-2xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-on-surface-variant/20 text-6xl select-none">edit_note</span>
+</div>
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-6">Agenda &amp; Contextual Notes</h3>
+<div class="space-y-6 max-w-2xl">
+<div class="flex gap-4">
+<span class="text-primary font-black text-xl italic">01.</span>
+<div>
+<h4 class="font-bold text-on-surface mb-2 tracking-tight">Quarterly Milestone Review</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Evaluation of current sprint velocity and alignment with the Series A4 architectural roadmap. We need to finalize the Ledger interface modularity before the developer handoff on Friday.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="text-primary font-black text-xl italic">02.</span>
+<div>
+<h4 class="font-bold text-on-surface mb-2 tracking-tight">Design System Harmonization</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Discussion on the "No-Line" rule implementation across the ERP modules. Julian to present the updated tonal shift library for high-density data views.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="text-primary font-black text-xl italic">03.</span>
+<div>
+<h4 class="font-bold text-on-surface mb-2 tracking-tight">Stakeholder Sign-off</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Final review of the budget forecasting component and its real-time data ingestion latency specs.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Attachments Section -->
+<section>
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-6">Shared Assets</h3>
+<div class="flex flex-wrap gap-4">
+<div class="flex items-center gap-3 bg-surface-container-highest/30 px-4 py-3 rounded-lg border border-outline-variant/10 hover:bg-surface-container-highest/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-red-500">picture_as_pdf</span>
+<div>
+<p class="text-xs font-bold text-on-surface">A4_Roadmap_V2.pdf</p>
+<p class="text-[9px] text-on-surface-variant">2.4 MB • Added 2h ago</p>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-highest/30 px-4 py-3 rounded-lg border border-outline-variant/10 hover:bg-surface-container-highest/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-blue-500">description</span>
+<div>
+<p class="text-xs font-bold text-on-surface">Budget_Forecast.xlsx</p>
+<p class="text-[9px] text-on-surface-variant">1.1 MB • Added 4h ago</p>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-highest/30 px-4 py-3 rounded-lg border border-outline-variant/10 hover:bg-surface-container-highest/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-purple-500">image</span>
+<div>
+<p class="text-xs font-bold text-on-surface">Interface_Mockups.zip</p>
+<p class="text-[9px] text-on-surface-variant">45.0 MB • Added yesterday</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Meta & History -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-10">
+<!-- Room & Connectivity Card -->
+<section class="bg-surface-container p-6 rounded-2xl">
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-6">Location &amp; Access</h3>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">meeting_room</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">The Glass Box • Floor 12</p>
+<p class="text-xs text-on-surface-variant">San Francisco HQ, Mission District</p>
+<div class="mt-2 flex gap-1">
+<span class="text-[9px] bg-surface-container-highest px-2 py-0.5 rounded text-on-surface-variant font-bold uppercase">AV Equipped</span>
+<span class="text-[9px] bg-surface-container-highest px-2 py-0.5 rounded text-on-surface-variant font-bold uppercase">12 Capacity</span>
+</div>
+</div>
+</div>
+<div class="h-[1px] bg-outline-variant/20"></div>
+<div class="flex items-center justify-between py-2">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">link</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Virtual Meeting Link</p>
+<p class="text-[10px] text-primary truncate max-w-[150px]">meet.stepup.com/prd-review-sync</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">content_copy</span>
+</div>
+</div>
+</section>
+<!-- Linked Documents (High Density ERP Style) -->
+<section>
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-6">Linked Documents</h3>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-high">
+<th class="px-4 py-3 text-[9px] font-bold text-on-surface-variant uppercase tracking-widest">Document</th>
+<th class="px-4 py-3 text-[9px] font-bold text-on-surface-variant uppercase tracking-widest">Type</th>
+<th class="px-4 py-3 text-[9px] font-bold text-on-surface-variant uppercase tracking-widest">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="px-4 py-3">
+<p class="text-xs font-bold text-on-surface">PRD: Core Ledger</p>
+</td>
+<td class="px-4 py-3 text-[10px] text-on-surface-variant">Specs</td>
+<td class="px-4 py-3">
+<span class="text-[8px] font-black bg-blue-100 text-blue-700 px-2 py-0.5 rounded uppercase">Draft</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="px-4 py-3">
+<p class="text-xs font-bold text-on-surface">Figma: Design System</p>
+</td>
+<td class="px-4 py-3 text-[10px] text-on-surface-variant">Design</td>
+<td class="px-4 py-3">
+<span class="text-[8px] font-black bg-green-100 text-green-700 px-2 py-0.5 rounded uppercase">Active</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="px-4 py-3">
+<p class="text-xs font-bold text-on-surface">Security Audit A4</p>
+</td>
+<td class="px-4 py-3 text-[10px] text-on-surface-variant">Legal</td>
+<td class="px-4 py-3">
+<span class="text-[8px] font-black bg-amber-100 text-amber-700 px-2 py-0.5 rounded uppercase">Pending</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Event Timeline / History -->
+<section>
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-6">Activity Timeline</h3>
+<div class="relative pl-6 space-y-8 before:content-[''] before:absolute before:left-0 before:top-1 before:bottom-1 before:w-[2px] before:bg-outline-variant/30">
+<div class="relative">
+<div class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-primary border-4 border-surface shadow-sm"></div>
+<p class="text-[10px] font-bold text-primary uppercase tracking-widest mb-1">Today, 08:30 AM</p>
+<p class="text-xs font-bold text-on-surface">Sarah Sterling updated the agenda</p>
+<p class="text-xs text-on-surface-variant mt-1">"Added focus on architectural modularity."</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-outline-variant border-4 border-surface shadow-sm"></div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Yesterday, 04:15 PM</p>
+<p class="text-xs font-bold text-on-surface">Meeting created by Marcus Chen</p>
+<p class="text-xs text-on-surface-variant mt-1">Series A4 stakeholder distribution group invited.</p>
+</div>
+<div class="relative opacity-60">
+<div class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-outline-variant border-4 border-surface shadow-sm"></div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Oct 22, 11:00 AM</p>
+<p class="text-xs font-bold text-on-surface">Recursive sync scheduled</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Floating Action Surface (Bottom Corner) -->
+<div class="fixed bottom-8 right-8 z-50 flex items-center gap-4">
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl px-6 py-4 rounded-2xl shadow-2xl shadow-on-surface/10 border border-outline-variant/10 flex items-center gap-6">
+<div class="flex -space-x-3">
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="professional headshot of a male engineer in casual attire against urban background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgo2Fz0N3rwBeyQVyElw9mCv2VUbsu7uNH7t16lCdlA2RBjVkS7e36LREbblO_AFcCQRBTgla9p8ayygQ7C5JzDO_avWBgHW5uAJ9hZNc9fM2S2WSluZjVuGFoKc24h20sGT5lmr8d--2TKnMMEHsKpeAp-WQmMySEjypmurydLcoz9goMtDf1YWctOGmuDuPPf8P-8TKws6W7DxEK4wdRZSJvpjaCcRSFKUNoagbRPRSIOSus-FwI_Q2gm6vsQC2Jsu0fbqmCbtA"/>
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="close-up portrait of a thoughtful woman with natural light in a creative studio space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSmOWG7p8RngSkOoftwj_4BCmMnVIgVLsA_uVm7V1_qCFzsDStCMCIJbLB7RgZXt5r605GAi6v_p5BWqj6bHb53XlFy12rR8PAnDnnMFYLNPJt05c_zxTZhFLvhELg46IFh2_5OnBdW_h9XGwpNDgshynAfA2e4MS_vVaqm-pFL4waclw1pRuWrNGsRlZkK0MJj4nFSa0xS8mAKTTFmUrq_F0dMnpi4Uao9p9hNdGySsAPTm5H155J70oThhedKEdaOc1rqRouGdY"/>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border-2 border-white flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+3</div>
+</div>
+<div class="h-6 w-[1px] bg-outline-variant/30"></div>
+<p class="text-xs font-bold text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                Marcus &amp; 2 others are active
+            </p>
+<button class="signature-gradient w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-lg shadow-primary/30 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</div>
+</div>
+</body></html>

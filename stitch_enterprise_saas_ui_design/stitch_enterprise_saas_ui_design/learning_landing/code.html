@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#bcc3ff",
+                    "surface": "#f8f9fa",
+                    "on-secondary-container": "#fffbff",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1d",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#5467ea",
+                    "primary-container": "#2036bd",
+                    "primary": "#001c9d",
+                    "surface-dim": "#d9dadb",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "outline-variant": "#c5c5d7",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#2e3132",
+                    "secondary": "#384dd0",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "primary-fixed": "#dfe0ff",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "background": "#f8f9fa",
+                    "surface-container-high": "#e7e8e9",
+                    "on-tertiary-container": "#ff9f83",
+                    "on-primary-fixed": "#000d60",
+                    "tertiary": "#621700",
+                    "on-primary-container": "#a9b3ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "secondary-fixed": "#dfe0ff",
+                    "outline": "#757686",
+                    "surface-variant": "#e1e3e4",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#892400",
+                    "surface-container-low": "#f3f4f5",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-fixed": "#000d60",
+                    "surface-tint": "#3b4fd3",
+                    "surface-bright": "#f8f9fa",
+                    "on-background": "#191c1d",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-surface-variant": "#454654",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<!-- Top Navigation -->
+<header class="w-full sticky top-0 z-40 bg-slate-50/70 backdrop-blur-md flex justify-between items-center px-8 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-900 font-headline">StepUp</span>
+<div class="hidden md:flex gap-6 items-center">
+<nav class="flex gap-6 text-sm font-medium tracking-wide font-headline">
+<a class="text-blue-700 font-semibold" href="#">Dashboard</a>
+<a class="text-slate-500 hover:bg-slate-200/50 transition-colors px-2 py-1" href="#">Courses</a>
+<a class="text-slate-500 hover:bg-slate-200/50 transition-colors px-2 py-1" href="#">Certifications</a>
+<a class="text-slate-500 hover:bg-slate-200/50 transition-colors px-2 py-1" href="#">Teams</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="bg-surface-container-lowest border-none rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="Search courses..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant/20">
+<img alt="User Profile" data-alt="professional headshot of a corporate executive with a neutral background and warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbZwgdlr6IcaVfKZmRE78_lLqk3XLx3pl-odrbkssS7jCQnCyZT3ljFOkO138YS9ExuGJx1oj7KZCbhDIEchclBqJTtZpQZaZ--YXLsRTyQczXhW4704ScRAx2_n3pIt5vmHRXlLerFfVJHvZqPNfzy1tfARV6ZaMDwiWAc9PLgbDvA_eoyVlNIxPMBZjOjnmOcQ9aHRfUbUAIQ3sB8nZv6CG41ndaPJ6k-CMLll8_qmFsLSEYxwniklnJekwVWAv-_LFS8g6bd4Y"/>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- Sidebar Navigation -->
+<aside class="hidden lg:flex h-[calc(100vh-4rem)] w-64 sticky top-16 flex-col py-6 px-4 gap-4 bg-slate-100 border-none">
+<div class="mb-4">
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 signature-gradient rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<div>
+<p class="text-lg font-black text-blue-800 leading-none">Architectural Ledger</p>
+<p class="text-[10px] text-slate-500 tracking-[0.2em] uppercase font-bold mt-1">Enterprise Suite</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium tracking-wide uppercase text-blue-700 font-bold border-r-4 border-blue-700 bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium tracking-wide uppercase text-slate-600 hover:bg-slate-200 transition-all scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">account_balance</span> Finance
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium tracking-wide uppercase text-slate-600 hover:bg-slate-200 transition-all scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">precision_manufacturing</span> Operations
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium tracking-wide uppercase text-slate-600 hover:bg-slate-200 transition-all scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">groups</span> HR
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium tracking-wide uppercase text-slate-600 hover:bg-slate-200 transition-all scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">monitoring</span> Analytics
+                </a>
+</nav>
+<div class="mt-auto flex flex-col gap-1">
+<button class="signature-gradient text-on-primary font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 mb-4 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm">add</span> New Report
+                </button>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium tracking-wide uppercase text-slate-600 hover:bg-slate-200 transition-all scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">contact_support</span> Support
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium tracking-wide uppercase text-slate-600 hover:bg-slate-200 transition-all scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">manage_accounts</span> Account
+                </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-h-screen bg-surface p-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div class="max-w-2xl">
+<span class="text-xs font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-2 block">Learning Ecosystem</span>
+<h1 class="text-6xl font-black text-on-surface tracking-tighter leading-none mb-4">Empower Your Intellectual Growth.</h1>
+<p class="text-on-surface-variant text-lg leading-relaxed">Systemic professional development tracking for the modern enterprise. Monitor certifications, mastery, and the architectural flow of knowledge.</p>
+</div>
+<div class="flex flex-col items-end">
+<p class="text-6xl font-black text-primary tracking-tighter leading-none">84%</p>
+<p class="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mt-1">COMPLIANCE READINESS</p>
+</div>
+</div>
+<!-- Bento Grid - Analytics & Progress -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-12">
+<!-- Course Enrollment Progress -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-xl font-bold tracking-tight mb-1">Enrollment Trajectory</h3>
+<p class="text-sm text-on-surface-variant">Active course completion over the current fiscal quarter.</p>
+</div>
+<button class="text-primary font-bold text-xs tracking-widest uppercase flex items-center gap-2 hover:underline">
+                            DETAILED VIEW <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="flex items-end gap-2 h-48 mb-4">
+<div class="flex-1 bg-surface-container h-[20%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-container h-[45%] rounded-t-sm"></div>
+<div class="flex-1 signature-gradient h-[85%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-container h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-container h-[30%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-container h-[55%] rounded-t-sm"></div>
+<div class="flex-1 signature-gradient h-[100%] rounded-t-sm"></div>
+</div>
+<div class="flex justify-between text-[10px] font-bold text-outline uppercase tracking-widest">
+<span>WK 01</span>
+<span>WK 02</span>
+<span>WK 03</span>
+<span>WK 04</span>
+<span>WK 05</span>
+<span>WK 06</span>
+<span>WK 07</span>
+</div>
+</div>
+<!-- Top Rated Skills -->
+<div class="md:col-span-4 bg-surface-container-low rounded-xl p-8 flex flex-col justify-between">
+<div>
+<h3 class="text-xl font-bold tracking-tight mb-6">Competency Map</h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-xs font-bold tracking-widest uppercase">Structural Analysis</span>
+<span class="text-xs font-bold">92%</span>
+</div>
+<div class="h-1 bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="h-full signature-gradient w-[92%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-xs font-bold tracking-widest uppercase">Project Management</span>
+<span class="text-xs font-bold">78%</span>
+</div>
+<div class="h-1 bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="h-full signature-gradient w-[78%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-xs font-bold tracking-widest uppercase">Risk Assessment</span>
+<span class="text-xs font-bold">64%</span>
+</div>
+<div class="h-1 bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[64%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant/20">
+<p class="text-sm text-on-surface-variant italic">"Precision is the foundation of all excellence."</p>
+</div>
+</div>
+</div>
+<!-- Featured Course Library -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-8 border-l-4 border-primary pl-6">
+<h2 class="text-3xl font-black tracking-tighter uppercase">Architectural Library</h2>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 border border-outline-variant rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Course Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] mb-4 overflow-hidden rounded-xl">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="monochrome architectural detail of a glass skyscraper against a clear sky with sharp angles and clean lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO-C9ITOtQpQCuM657eEwlLWrIaO4JhOj4uJ0EUSpKt-uN1cxX7lHjTVvHEsbkw3sskdeKEigC0hSUFmaOraUWA8iE2ssGUgcEi3VHHlIPOLmM0_uPOh5k2r4QtWhtCh7VKwLeB4M8bm4k9VrMl1rRH6N7rARJeAeWEzov5_xG6N76NHs6nx_ZuZq-MLXf2zsXhzBjHc9phOIIYqS-zaVc7X7hhFrK84csowJj_wsr2Mi6lihhWsguh80i-GC8O-1GhayL2Zok6Vo"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="px-3 py-1 bg-white/90 backdrop-blur text-[10px] font-bold tracking-widest uppercase rounded-full">Foundation</span>
+</div>
+</div>
+<h4 class="text-xl font-bold tracking-tight mb-2">Sustainable Systems Design</h4>
+<p class="text-sm text-on-surface-variant mb-4 line-clamp-2">Master the core principles of high-efficiency architectural planning and resource allocation.</p>
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold tracking-widest text-primary uppercase">12 Modules</span>
+<span class="text-xs font-bold tracking-widest text-outline uppercase">4.8 Rating</span>
+</div>
+</div>
+<!-- Course Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] mb-4 overflow-hidden rounded-xl">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="minimalist interior view of a modern gallery with white walls, concrete floors, and dramatic sunlight filtering through overhead skylights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5ckpFcC3OKsyFXUCW0wVQjpl--4FGUoL3cAPx2VJ781cO40X7S1B9z2ldrwjf7z3XZSc2ml9wnTjq9IeikcYvAgMbqqm5WafS7ApT3GfZJOcLTbIXc_yp0xWErZzQI8_ais574hez7gSzF6WULc5wmliyzt0MWb6PzEC19xT95am1x69lgmWO6N7yGhyNwgR8dAPniN42pCUjCX9q88aRrUKFrCcILMG4iUu2aDO0RkNABFk41xlEm5woSNip-NZJqfcQhTQvQTk"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="px-3 py-1 bg-white/90 backdrop-blur text-[10px] font-bold tracking-widest uppercase rounded-full">Leadership</span>
+</div>
+</div>
+<h4 class="text-xl font-bold tracking-tight mb-2">The Ledger: Financial Integrity</h4>
+<p class="text-sm text-on-surface-variant mb-4 line-clamp-2">Exploring the ethics and logistics of enterprise-scale project accounting and oversight.</p>
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold tracking-widest text-primary uppercase">8 Modules</span>
+<span class="text-xs font-bold tracking-widest text-outline uppercase">4.9 Rating</span>
+</div>
+</div>
+<!-- Course Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] mb-4 overflow-hidden rounded-xl">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="wide shot of a clean modern boardroom with high-end furniture and panoramic city views during twilight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs3MKCb418kqWkI38X6PR5sIeXvw5O1bp0JhcfVD9tpt-53DO69_vWC5StkEYK4HCG388xj2XCkwAnc_Qr3cj2a4MmQHX259olxtBOQeuhUZROGrS35TNFMbk8-JuG54gNspZvuG7f8OCT1N0CTTFebH-o_rLLza1U5D6gNTp5QIu7JwK9kmb4Tyaefu6IzuOMGuZZ9Ul4fwzZXrkpkTLBOXI5TFpIKt2ioSZ8Uo6kcJgjRW_V5h8eubr6A_AWu465PJcFUR8DaeA"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="px-3 py-1 bg-white/90 backdrop-blur text-[10px] font-bold tracking-widest uppercase rounded-full">Strategic</span>
+</div>
+</div>
+<h4 class="text-xl font-bold tracking-tight mb-2">Urban Planning Dynamics</h4>
+<p class="text-sm text-on-surface-variant mb-4 line-clamp-2">A technical deep-dive into high-density environment management and population scaling.</p>
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold tracking-widest text-primary uppercase">20 Modules</span>
+<span class="text-xs font-bold tracking-widest text-outline uppercase">4.7 Rating</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Employee Certification Status - ERP Style Table -->
+<section class="bg-surface-container p-8 rounded-xl">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-xl font-bold tracking-tight">Certification Ledger</h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold tracking-widest uppercase rounded-full">14 Active</span>
+<span class="px-3 py-1 bg-error-container text-on-error-container text-[10px] font-bold tracking-widest uppercase rounded-full">2 Expiring</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-separate border-spacing-y-1">
+<thead>
+<tr class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">
+<th class="pb-4 px-4">Subject Name</th>
+<th class="pb-4 px-4">Credential</th>
+<th class="pb-4 px-4">Issued Date</th>
+<th class="pb-4 px-4">Status</th>
+<th class="pb-4 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="bg-surface-container-lowest group hover:bg-surface-bright transition-colors">
+<td class="py-4 px-4 font-bold">Arthur Sterling</td>
+<td class="py-4 px-4">Senior Structural Architect</td>
+<td class="py-4 px-4 text-on-surface-variant font-mono">12 NOV 2023</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-xs font-bold uppercase tracking-wide">Validated</span>
+</div>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary">more_vert</button>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest group hover:bg-surface-bright transition-colors">
+<td class="py-4 px-4 font-bold">Eleanor Vance</td>
+<td class="py-4 px-4">Materials Compliance III</td>
+<td class="py-4 px-4 text-on-surface-variant font-mono">08 JAN 2024</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-xs font-bold uppercase tracking-wide">Validated</span>
+</div>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary">more_vert</button>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest group hover:bg-surface-bright transition-colors">
+<td class="py-4 px-4 font-bold">Julian Thorne</td>
+<td class="py-4 px-4">LEED Platinum Lead</td>
+<td class="py-4 px-4 text-on-surface-variant font-mono">24 FEB 2024</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+<span class="text-xs font-bold uppercase tracking-wide">In Progress</span>
+</div>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary">more_vert</button>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest group hover:bg-surface-bright transition-colors">
+<td class="py-4 px-4 font-bold">Beatrix Finch</td>
+<td class="py-4 px-4">Fiscal Risk Management</td>
+<td class="py-4 px-4 text-on-surface-variant font-mono">15 MAR 2023</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-xs font-bold uppercase tracking-wide">Expiring</span>
+</div>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<!-- Sticky Bottom Bar for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 glass-panel h-16 flex items-center justify-around z-50">
+<button class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[8px] font-bold uppercase tracking-widest">Home</span>
+</button>
+<button class="flex flex-col items-center text-slate-500">
+<span class="material-symbols-outlined">school</span>
+<span class="text-[8px] font-bold uppercase tracking-widest">Learn</span>
+</button>
+<button class="flex flex-col items-center text-slate-500">
+<span class="material-symbols-outlined">workspace_premium</span>
+<span class="text-[8px] font-bold uppercase tracking-widest">Certify</span>
+</button>
+<button class="flex flex-col items-center text-slate-500">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[8px] font-bold uppercase tracking-widest">Profile</span>
+</button>
+</nav>
+</body></html>

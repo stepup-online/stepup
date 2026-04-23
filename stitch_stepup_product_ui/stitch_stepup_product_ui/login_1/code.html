@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#eaedff",
+                        "surface-container-highest": "#dae2fd",
+                        "on-secondary": "#ffffff",
+                        "primary": "#2036bd",
+                        "tertiary-fixed": "#ffdbcc",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "background": "#faf8ff",
+                        "surface": "#faf8ff",
+                        "on-primary-container": "#d7daff",
+                        "surface-container-low": "#f2f3ff",
+                        "outline-variant": "#c5c5d7",
+                        "on-tertiary-fixed": "#351000",
+                        "secondary-fixed": "#d5e3fc",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "inverse-primary": "#bbc3ff",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#a44200",
+                        "primary-fixed": "#dfe0ff",
+                        "on-surface": "#131b2e",
+                        "secondary": "#515f74",
+                        "primary-container": "#3e52d5",
+                        "on-surface-variant": "#454654",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#d5e3fc",
+                        "on-primary-fixed-variant": "#1d34ba",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#57657a",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#faf8ff",
+                        "on-tertiary-fixed-variant": "#7a2f00",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "surface-dim": "#d2d9f4",
+                        "on-primary": "#ffffff",
+                        "outline": "#757686",
+                        "on-tertiary-container": "#ffd3bf",
+                        "on-primary-fixed": "#000d60",
+                        "inverse-surface": "#283044",
+                        "surface-variant": "#dae2fd",
+                        "surface-tint": "#3b4fd2",
+                        "on-background": "#131b2e",
+                        "tertiary": "#7e3100",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-secondary-fixed": "#0d1c2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["DM Sans", "sans-serif"],
+                        "body": ["DM Sans", "sans-serif"],
+                        "label": ["DM Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+        }
+        .glass-overlay {
+            background: rgba(250, 248, 255, 0.8);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen flex flex-col">
+<!-- TopNavBar Suppression: Login is a task-focused screen -->
+<main class="flex-grow flex items-center justify-center p-6 relative overflow-hidden">
+<!-- Background Architectural Elements -->
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-surface-container-highest/20 blur-[120px] -z-10"></div>
+<div class="absolute bottom-[-5%] right-[-5%] w-[30%] h-[30%] rounded-full bg-primary/5 blur-[100px] -z-10"></div>
+<div class="w-full max-w-[480px]">
+<!-- Brand Anchor -->
+<div class="text-center mb-10">
+<div class="inline-flex items-center justify-center w-12 h-12 rounded-xl signature-gradient mb-4">
+<span class="material-symbols-outlined text-white text-2xl" data-icon="step">step</span>
+</div>
+<h1 class="font-headline text-3xl font-extrabold tracking-tighter text-on-surface">StepUp</h1>
+<p class="text-on-surface-variant mt-2 font-medium">Kinetic Ledger Authentication</p>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-container-lowest rounded-xl p-8 md:p-10 shadow-[0_32px_64px_-12px_rgba(19,27,46,0.06)] relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="text-xl font-semibold tracking-tight text-on-surface mb-8">Access Workspace</h2>
+<form class="space-y-6">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="block text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant" for="email">Work Email</label>
+<div class="relative">
+<input class="w-full h-12 px-4 bg-surface-container-low border-none rounded-lg text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all duration-200 outline-none" id="email" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant" for="password">Password</label>
+<a class="text-[0.6875rem] font-bold uppercase tracking-widest text-primary hover:text-primary-container transition-colors" href="#">Forgot Password?</a>
+</div>
+<div class="relative">
+<input class="w-full h-12 px-4 bg-surface-container-low border-none rounded-lg text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all duration-200 outline-none" id="password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="w-full h-12 signature-gradient text-white font-bold rounded-lg hover:brightness-110 active:scale-[0.98] transition-all duration-200" type="submit">
+                            Continue to Ledger
+                        </button>
+</form>
+<!-- Divider -->
+<div class="relative my-8 text-center">
+<div class="absolute inset-0 flex items-center">
+<span class="w-full border-t border-outline-variant/15"></span>
+</div>
+<span class="relative px-4 text-[0.6875rem] font-bold uppercase tracking-widest text-outline bg-surface-container-lowest">Or authenticate with</span>
+</div>
+<!-- SSO Options -->
+<div class="grid grid-cols-3 gap-3">
+<button class="flex items-center justify-center h-12 bg-surface-container-high/50 hover:bg-surface-container-high text-on-surface rounded-lg transition-colors group">
+<img alt="Google" class="w-5 h-5" data-alt="Official Google multicolor G logo on transparent background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKFahOYorBnEUSIeYPOpupTZGxQXi29pEird90Pll9nfm9CxZ0iGjwMT8pX_SFji97mOD42Xrt2n-8EKlvwZAcPJtX5o7PE9IR7BwebDYATyWXrhbg3IYj7DqebsyUPb_LOYCtGueSbwT4ZJHo-GjSR7KrWzGstq0_6Rh4KZlOCobJxerLf90Bj3E2HVveJ8LGeoSa8DSl2S84sJhODsnzLuh5rpN6VWwAfFKVVQZP6wm4vB69pS2o9CB-QTvPE0xvj-NcpROdwqfz"/>
+</button>
+<button class="flex items-center justify-center h-12 bg-surface-container-high/50 hover:bg-surface-container-high text-on-surface rounded-lg transition-colors group">
+<img alt="Microsoft" class="w-5 h-5" data-alt="Official Microsoft four-color square logo on transparent background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMSLkHdUsHaHTPTEEa7kWl9dCbTboU5ek_5c9MkmSIrp2h1YsUAIY0yrKrN3hoaXWpnKIGAzkeLPgeftG7yLO316z9jVVd7jMO_DYP9r7zKTk3VvZXFlN7GwlbjjTIkhxNOmgOVE9NZ-qqL0x6_MUREczf_HY3OJSSpOcr2w8pN_9AeEsin6mHF4LXPhqbz7awSxUDkvMHMg44O3h1fFnOSkW-iCBNA41EYi4OUa0L3km2h9R92rnmpqG0ZTSe_rAUYCFSdWBkwQmK"/>
+</button>
+<button class="flex items-center justify-center h-12 bg-surface-container-high/50 hover:bg-surface-container-high text-on-surface rounded-lg transition-colors group">
+<img alt="Okta" class="w-8 h-auto" data-alt="Official Okta black typographic logo on transparent background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRNh-87zq17AVOLomizoZsSl5ZwZ7HvIzKlBPK1J83rkUiIrpPNJXrmw3COh-w6qGFElVBGbP3Rconsa-viDyXDK8GyhVtfxZngLkDMkSZvPZIpzZKHLsG6qnO9AxiF_OVUiVcJTjCgE6DHi_NPBMxxXAAwi8X3Nkih0liv4mVSPj2zx0tD5tK6QyN0NpXYhMHEu7PQKUmlk6YHFwPh6HPTkh3T4woKcmcrcnDQwJ_W8GIdTvZMFl-uVNE36iDCj3HsQjkOar8MewN"/>
+</button>
+</div>
+<div class="mt-10 pt-6 border-t border-outline-variant/15 text-center">
+<p class="text-sm text-on-surface-variant font-medium">
+                            New to StepUp? 
+                            <a class="text-primary font-bold hover:underline underline-offset-4" href="#">Create an Account</a>
+</p>
+</div>
+</div>
+<!-- Subtle Decorative Element -->
+<div class="absolute bottom-0 left-0 w-full h-1 signature-gradient opacity-20"></div>
+</div>
+<!-- Trust Footer -->
+<div class="mt-12 flex flex-col items-center gap-6">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2 text-on-surface-variant/40">
+<span class="material-symbols-outlined text-sm" data-icon="shield">shield</span>
+<span class="text-[0.625rem] font-bold uppercase tracking-widest">AES-256 Encrypted</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant/40">
+<span class="material-symbols-outlined text-sm" data-icon="verified_user">verified_user</span>
+<span class="text-[0.625rem] font-bold uppercase tracking-widest">SOC2 Type II</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer from JSON (Contextual Suppression Filter Applied: Kept as secondary anchor) -->
+<footer class="w-full py-12 bg-slate-50 dark:bg-slate-950 flex flex-col md:flex-row justify-between items-center px-12 border-t border-slate-200/10">
+<div class="text-lg font-black text-slate-900 dark:text-slate-100 mb-4 md:mb-0">StepUp</div>
+<div class="flex flex-col md:flex-row gap-6 items-center">
+<div class="flex gap-6">
+<a class="font-['DM_Sans'] text-xs font-medium uppercase tracking-widest text-slate-500 hover:text-indigo-500 transition-all" href="#">Privacy Policy</a>
+<a class="font-['DM_Sans'] text-xs font-medium uppercase tracking-widest text-slate-500 hover:text-indigo-500 transition-all" href="#">Terms of Service</a>
+<a class="font-['DM_Sans'] text-xs font-medium uppercase tracking-widest text-slate-500 hover:text-indigo-500 transition-all" href="#">Security Whitepaper</a>
+</div>
+<div class="font-['DM_Sans'] text-xs font-medium uppercase tracking-widest text-slate-500 opacity-80">© 2024 StepUp Kinetic Ledger. Architectural Precision.</div>
+</div>
+</footer>
+</body></html>

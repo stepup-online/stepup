@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#eaedff",
+                        "surface-container-highest": "#dae2fd",
+                        "on-secondary": "#ffffff",
+                        "primary": "#2036bd",
+                        "tertiary-fixed": "#ffdbcc",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "background": "#faf8ff",
+                        "surface": "#faf8ff",
+                        "on-primary-container": "#d7daff",
+                        "surface-container-low": "#f2f3ff",
+                        "outline-variant": "#c5c5d7",
+                        "on-tertiary-fixed": "#351000",
+                        "secondary-fixed": "#d5e3fc",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "inverse-primary": "#bbc3ff",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#a44200",
+                        "primary-fixed": "#dfe0ff",
+                        "on-surface": "#131b2e",
+                        "secondary": "#515f74",
+                        "primary-container": "#3e52d5",
+                        "on-surface-variant": "#454654",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#d5e3fc",
+                        "on-primary-fixed-variant": "#1d34ba",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#57657a",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#faf8ff",
+                        "on-tertiary-fixed-variant": "#7a2f00",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "surface-dim": "#d2d9f4",
+                        "on-primary": "#ffffff",
+                        "outline": "#757686",
+                        "on-tertiary-container": "#ffd3bf",
+                        "on-primary-fixed": "#000d60",
+                        "inverse-surface": "#283044",
+                        "surface-variant": "#dae2fd",
+                        "surface-tint": "#3b4fd2",
+                        "on-background": "#131b2e",
+                        "tertiary": "#7e3100",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-secondary-fixed": "#0d1c2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["DM Sans"],
+                        "body": ["DM Sans"],
+                        "label": ["DM Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(24px);
+            background-color: rgba(250, 248, 255, 0.8);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl flex justify-between items-center px-8 h-16 max-w-full mx-auto tonal-shift bg-slate-100 dark:bg-slate-800 flat no shadows">
+<div class="flex items-center gap-2">
+<span class="text-xl font-bold tracking-tighter text-indigo-900 dark:text-indigo-100 font-headline">StepUp</span>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-['DM_Sans'] text-sm tracking-tight text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition-colors duration-300" href="#">About</a>
+<a class="font-['DM_Sans'] text-sm tracking-tight text-indigo-700 dark:text-indigo-400 font-semibold border-b-2 border-indigo-600" href="#">Security</a>
+<a class="font-['DM_Sans'] text-sm tracking-tight text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition-colors duration-300" href="#">Contact</a>
+</div>
+<div class="flex items-center">
+<button class="bg-primary text-on-primary px-5 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition-all active:scale-95 duration-200 ease-in-out">
+                Login
+            </button>
+</div>
+</nav>
+<main class="pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto">
+<!-- Hero Section -->
+<header class="mb-24 text-center">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-high mb-6">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant font-label">Security Whitepaper 2024</span>
+</div>
+<h1 class="text-5xl md:text-7xl font-bold text-on-surface tracking-tight mb-8 font-headline leading-[1.1]">
+                Enterprise-Grade Security
+            </h1>
+<p class="text-xl text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+                StepUp is engineered with the most stringent cryptographic protocols and regulatory compliance standards to ensure your kinetic ledger data remains uncompromised.
+            </p>
+</header>
+<!-- Bento Grid: Core Posture -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-24">
+<!-- Encryption Card -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 flex flex-col justify-between overflow-hidden relative group">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">lock_open</span>
+<h3 class="text-2xl font-semibold mb-4 text-on-surface">AES-256 Bit Encryption</h3>
+<p class="text-on-surface-variant leading-relaxed max-w-md">
+                        All data at rest is encrypted using FIPS 140-2 compliant AES-256 algorithms. Our unique kinetic ledger technology utilizes per-user encryption keys managed via Hardware Security Modules (HSMs).
+                    </p>
+</div>
+<div class="absolute -right-16 -bottom-16 opacity-10 group-hover:opacity-20 transition-opacity duration-700">
+<span class="material-symbols-outlined text-[20rem]" style="font-variation-settings: 'wght' 100;">admin_panel_settings</span>
+</div>
+</div>
+<!-- SOC2 Status -->
+<div class="md:col-span-4 bg-primary text-on-primary rounded-xl p-8 signature-gradient flex flex-col items-center justify-center text-center">
+<div class="w-24 h-24 rounded-full bg-white/10 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-5xl">shield</span>
+</div>
+<h3 class="text-2xl font-bold mb-2">SOC 2 Type II</h3>
+<p class="text-on-primary-container text-sm leading-relaxed">
+                    Independently audited and certified for Security, Availability, and Confidentiality.
+                </p>
+</div>
+<!-- Compliance Claims -->
+<div class="md:col-span-4 bg-surface-container-low rounded-xl p-8">
+<h4 class="text-[0.6875rem] font-bold uppercase tracking-widest text-primary mb-6 font-label">Compliance Stack</h4>
+<ul class="space-y-4">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">done_all</span>
+<span class="text-on-surface font-medium">GDPR Compliant</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">done_all</span>
+<span class="text-on-surface font-medium">CCPA Data Privacy</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">done_all</span>
+<span class="text-on-surface font-medium">HIPAA Readiness</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">done_all</span>
+<span class="text-on-surface font-medium">ISO 27001 Certified</span>
+</li>
+</ul>
+</div>
+<!-- Auth Note -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 border-outline-variant/15 border">
+<div class="grid md:grid-cols-2 gap-8">
+<div>
+<h3 class="text-2xl font-semibold mb-4 text-on-surface">Zero-Trust Authentication</h3>
+<p class="text-on-surface-variant leading-relaxed mb-6">
+                            Multi-factor authentication (MFA) is mandatory for all administrative access. We support SAML 2.0 and OIDC integrations for enterprise SSO.
+                        </p>
+<div class="flex gap-4">
+<div class="px-3 py-1 rounded bg-surface-container text-[0.6875rem] font-bold text-primary">OKTA</div>
+<div class="px-3 py-1 rounded bg-surface-container text-[0.6875rem] font-bold text-primary">AZURE AD</div>
+<div class="px-3 py-1 rounded bg-surface-container text-[0.6875rem] font-bold text-primary">DUO</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 flex items-center justify-center">
+<img alt="Security diagram" class="rounded-lg grayscale mix-blend-multiply opacity-50" data-alt="Technical architectural diagram showing secure data flow between servers and encrypted databases with glowing blue light effects" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX5cIJJM4cjImSDlqkil8GsaG-_EC8vCglJykXmzq7tWFhAiQMtcZuQ0lG16SzAI79tbK8_AOfBmvPXzyz7lmYoAFK2ez8aj2SkISLUQ_7dX72BUvYUdtDHEYftwStxzU_o5wcnPH1LGqfmNtr-LGVTvnQkqWnnBaT9RazDnP8IdbkcsIPjZ4-HlgBG-R0Zi2xjbJJgNXMeA62oqMo7SCak0tmEOgCeQmMhCm92Kx30BWvU-Jfgqz-ZRLPfL39lWAc7YnquD2i3dBb"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Handling Summary -->
+<section class="mb-24">
+<div class="mb-12">
+<h2 class="text-3xl font-bold mb-4 font-headline">Data Handling &amp; Resiliency</h2>
+<div class="h-1 w-20 bg-primary rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="space-y-4">
+<div class="w-12 h-12 flex items-center justify-center bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-primary">cloud_sync</span>
+</div>
+<h4 class="text-xl font-bold">Continuous Backups</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                        Point-in-time recovery (PITR) is available for up to 35 days. Backups are geo-replicated across three distinct availability zones to ensure 99.99% durability.
+                    </p>
+</div>
+<div class="space-y-4">
+<div class="w-12 h-12 flex items-center justify-center bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-primary">security_update_good</span>
+</div>
+<h4 class="text-xl font-bold">Vulnerability Management</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                        Automated weekly dependency scanning and quarterly third-party penetration testing. We maintain a public Bug Bounty program to incentivize security research.
+                    </p>
+</div>
+<div class="space-y-4">
+<div class="w-12 h-12 flex items-center justify-center bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-primary">gavel</span>
+</div>
+<h4 class="text-xl font-bold">Incident Response</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                        Our 24/7 Security Operations Center (SOC) maintains a sub-15 minute response time for all P0 critical security incidents with fully documented post-mortems.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Technical Diagram Placeholder Section -->
+<section class="bg-surface-container rounded-3xl p-12 mb-24 relative overflow-hidden">
+<div class="max-w-3xl relative z-10">
+<h2 class="text-4xl font-bold mb-6 font-headline tracking-tight">Kinetic Ledger Architecture</h2>
+<p class="text-on-surface-variant text-lg mb-8">
+                    Our proprietary ledger uses ephemeral keys and per-transaction hashing to ensure that even in the event of a perimeter breach, your historical data remains mathematically isolated.
+                </p>
+<button class="bg-on-surface text-surface px-6 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-opacity-90 transition-all">
+<span class="material-symbols-outlined">description</span>
+                    Download Technical Specs
+                </button>
+</div>
+<div class="hidden lg:block absolute right-0 top-0 bottom-0 w-1/3 bg-cover bg-center" data-alt="Abstract visualization of high-speed digital data streams and fiber optic networks in a dark futuristic server environment" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCr4-8gEKcY0uERdpkjvPppiksaknZjZb4u2jxoHLi0pTRuJ3035an87mTJaQBImUfC6euGAPpBWrR10WQ0DEQI_mc18EuOV6iguca8qckcd9KIFiEo1PfiZhaZmTRUS7SMpmJLuNHYIbPT-zK603vbHH-pp66fS7eTqQtxQaDQZYR-k7Z9u10_-5e4hGUZ0dTOiusA0gu8xL6YINM77o_bv4zYOWwQM7TrWxw3I1gINgQPlA0kFxXNmYOOBRagH3k0Azyex_MJY5f1')">
+</div>
+</section>
+<!-- Contact Path -->
+<section class="text-center max-w-2xl mx-auto py-12">
+<h2 class="text-3xl font-bold mb-4 font-headline">Request a Security Review</h2>
+<p class="text-on-surface-variant mb-10">
+                Are you an enterprise customer needing a customized security assessment or access to our full SOC 2 Type II report? Our security team is ready to assist.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<a class="inline-flex items-center justify-center px-8 py-4 bg-primary text-on-primary rounded-xl font-bold hover:opacity-90 transition-all" href="mailto:security@stepup.io">
+                    Contact Security Team
+                </a>
+<a class="inline-flex items-center justify-center px-8 py-4 bg-surface-container-high text-on-surface rounded-xl font-bold hover:bg-surface-container-highest transition-all" href="#">
+                    Trust Center Portal
+                </a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-slate-50 dark:bg-slate-950 flex flex-col md:flex-row justify-between items-center px-12 border-t border-slate-200/10 tonal-stacking-bg-shift flat no shadows">
+<div class="flex flex-col items-center md:items-start mb-8 md:mb-0">
+<span class="text-lg font-black text-slate-900 dark:text-slate-100 font-headline mb-2">StepUp</span>
+<p class="font-['DM_Sans'] text-xs font-medium uppercase tracking-widest text-slate-500 dark:text-slate-500">
+                © 2024 StepUp Kinetic Ledger. Architectural Precision.
+            </p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-['DM_Sans'] text-xs font-medium uppercase tracking-widest text-slate-500 dark:text-slate-500 hover:text-indigo-500 transition-all opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-['DM_Sans'] text-xs font-medium uppercase tracking-widest text-slate-500 dark:text-slate-500 hover:text-indigo-500 transition-all opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-['DM_Sans'] text-xs font-medium uppercase tracking-widest text-indigo-600 dark:text-indigo-400 transition-all opacity-80 hover:opacity-100" href="#">Security Whitepaper</a>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,156 @@
+import { existsSync } from "node:fs";
+import puppeteer from "puppeteer";
+
+type InvoicePdfParty = {
+  name: string;
+  email?: string | null;
+};
+
+type InvoicePdfItem = {
+  description: string;
+  quantity: number;
+  unitPrice: number;
+  taxRate: number;
+  lineTotal: number;
+  hsnSacCode?: string | null;
+};
+
+export type InvoicePdfData = {
+  invoiceNumber: string;
+  issuedAt: string;
+  dueDate?: string | null;
+  seller: InvoicePdfParty;
+  buyer: InvoicePdfParty;
+  currency: string;
+  subtotal: number;
+  taxAmount: number;
+  totalAmount: number;
+  notes?: string | null;
+  items: InvoicePdfItem[];
+};
+
+function resolveBrowserExecutablePath() {
+  const explicitPath = process.env.PUPPETEER_EXECUTABLE_PATH?.trim();
+  if (explicitPath && existsSync(explicitPath)) {
+    return explicitPath;
+  }
+
+  const candidates = [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium-browser",
+    "/usr/bin/chromium"
+  ];
+
+  return candidates.find((candidate) => existsSync(candidate));
+}
+
+function money(currency: string, amount: number) {
+  return `${currency} ${amount.toFixed(2)}`;
+}
+
+export async function generateInvoicePdf(data: InvoicePdfData): Promise<Buffer> {
+  const executablePath = resolveBrowserExecutablePath();
+  const browser = await puppeteer.launch({
+    headless: true,
+    ...(executablePath ? { executablePath } : {})
+  });
+
+  try {
+    const page = await browser.newPage();
+    const rows = data.items
+      .map(
+        (item, index) => `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${item.description}</td>
+            <td>${item.hsnSacCode ?? "-"}</td>
+            <td>${item.quantity}</td>
+            <td>${money(data.currency, item.unitPrice)}</td>
+            <td>${item.taxRate}%</td>
+            <td>${money(data.currency, item.lineTotal)}</td>
+          </tr>
+        `
+      )
+      .join("");
+
+    await page.setContent(
+      `<!doctype html>
+      <html>
+        <head>
+          <style>
+            body { font-family: Arial, sans-serif; color: #16110a; padding: 24px; font-size: 12px; }
+            .header { display:flex; justify-content:space-between; margin-bottom:16px; }
+            .eyebrow { font-size:11px; letter-spacing:0.08em; font-weight:700; color:#7b5c2e; }
+            .title { font-size:26px; font-weight:700; margin:4px 0; }
+            .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px; }
+            .card { border:1px solid #ccb78c; border-radius:10px; padding:12px; }
+            table { width:100%; border-collapse:collapse; }
+            th, td { border:1px solid #ccb78c; padding:6px; text-align:left; vertical-align:top; }
+            th { background:#f2e4c7; font-size:11px; }
+            .totals { margin-top:16px; margin-left:auto; width:320px; }
+            .totals td:first-child { font-weight:700; width:55%; }
+            .footer { margin-top:18px; font-size:10px; color:#5f4d35; }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <div>
+              <div class="eyebrow">StepUp Invoice</div>
+              <div class="title">Invoice ${data.invoiceNumber}</div>
+              <div>Issued: <strong>${data.issuedAt}</strong></div>
+              <div>Due: <strong>${data.dueDate ?? "-"}</strong></div>
+            </div>
+            <div style="text-align:right;">
+              <div><strong>${data.seller.name}</strong></div>
+              <div>${data.seller.email ?? ""}</div>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <strong>Bill To</strong>
+              <div style="margin-top:8px;">${data.buyer.name}</div>
+              <div>${data.buyer.email ?? ""}</div>
+            </div>
+            <div class="card">
+              <strong>Notes</strong>
+              <div style="margin-top:8px;">${data.notes ?? "No additional notes."}</div>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Sr</th>
+                <th>Description</th>
+                <th>HSN/SAC</th>
+                <th>Qty</th>
+                <th>Rate</th>
+                <th>Tax</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <table class="totals">
+            <tbody>
+              <tr><td>Subtotal</td><td>${money(data.currency, data.subtotal)}</td></tr>
+              <tr><td>Tax</td><td>${money(data.currency, data.taxAmount)}</td></tr>
+              <tr><td>Total</td><td>${money(data.currency, data.totalAmount)}</td></tr>
+            </tbody>
+          </table>
+          <div class="footer">
+            Generated by StepUp Invoicing. Customer reminders, accounting sync, and downloads are managed from the tenant workspace.
+          </div>
+        </body>
+      </html>`,
+      { waitUntil: "networkidle0" }
+    );
+
+    return Buffer.from(await page.pdf({ format: "A4", printBackground: true }));
+  } finally {
+    await browser.close();
+  }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.StepUpAndroid" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/stepup_primary</item>
+        <item name="colorPrimaryVariant">@color/stepup_primary_variant</item>
+        <item name="colorSecondary">@color/stepup_accent</item>
+        <item name="android:statusBarColor">@color/stepup_primary_variant</item>
+        <item name="android:navigationBarColor">@color/stepup_primary_variant</item>
+        <item name="android:windowBackground">@color/stepup_surface</item>
+        <item name="colorSurface">@color/stepup_surface</item>
+        <item name="colorOnSurface">@color/stepup_on_surface</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
+</resources>

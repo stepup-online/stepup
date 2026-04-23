@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Ledger Blog | StepUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "on-tertiary-container": "#ffd3bf",
+                        "on-secondary-container": "#57657a",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "on-primary-fixed-variant": "#1d34ba",
+                        "surface-container-high": "#e2e7ff",
+                        "primary": "#2036bd",
+                        "surface-container": "#eaedff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#bbc3ff",
+                        "surface-variant": "#dae2fd",
+                        "surface-tint": "#3b4fd2",
+                        "surface-container-highest": "#dae2fd",
+                        "on-surface-variant": "#454654",
+                        "primary-container": "#3e52d5",
+                        "inverse-surface": "#283044",
+                        "tertiary-fixed": "#ffdbcc",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#7e3100",
+                        "surface-container-low": "#f2f3ff",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "secondary-container": "#d5e3fc",
+                        "on-tertiary-fixed-variant": "#7a2f00",
+                        "on-background": "#131b2e",
+                        "inverse-on-surface": "#eef0ff",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d2d9f4",
+                        "tertiary-container": "#a44200",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#000d60",
+                        "primary-fixed": "#dfe0ff",
+                        "outline-variant": "#c5c5d7",
+                        "background": "#faf8ff",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "secondary-fixed": "#d5e3fc",
+                        "outline": "#757686",
+                        "on-surface": "#131b2e",
+                        "secondary": "#515f74",
+                        "on-primary-container": "#d7daff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "on-tertiary-fixed": "#351000",
+                        "surface": "#faf8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["DM Sans"],
+                        "body": ["DM Sans"],
+                        "label": ["DM Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .glass-nav { backdrop-filter: blur(24px); }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Top Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
+<div class="flex items-center justify-between px-6 py-3 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">StepUp</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-['DM_Sans'] text-sm tracking-tight text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 duration-300 ease-in-out" href="#">Solutions</a>
+<a class="font-['DM_Sans'] text-sm tracking-tight text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 duration-300 ease-in-out" href="#">Docs</a>
+<a class="font-['DM_Sans'] text-sm tracking-tight text-indigo-600 dark:text-indigo-400 font-semibold border-b-2 border-indigo-600 duration-300 ease-in-out" href="#">Blog</a>
+<a class="font-['DM_Sans'] text-sm tracking-tight text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 duration-300 ease-in-out" href="#">Careers</a>
+<a class="font-['DM_Sans'] text-sm tracking-tight text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 duration-300 ease-in-out" href="#">Pricing</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-slate-50 rounded-full transition-colors">search</button>
+<button class="bg-primary text-white px-5 py-2 rounded-lg text-sm font-semibold signature-gradient shadow-sm">Get Started</button>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-20 max-w-[1440px] mx-auto px-6">
+<!-- Editorial Header -->
+<header class="mb-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<span class="text-label-sm font-semibold uppercase tracking-[0.2em] text-primary mb-4 block">Archive 2024</span>
+<h1 class="text-5xl md:text-7xl font-bold tracking-tighter text-on-surface leading-tight">The Ledger Blog</h1>
+</div>
+<p class="max-w-md text-on-surface-variant text-lg leading-relaxed">
+                    A chronicle of engineering precision, product philosophy, and the architecture of the modern workspace.
+                </p>
+</div>
+</header>
+<!-- Featured Post: Architectural Imagery -->
+<section class="mb-24">
+<div class="group relative grid md:grid-cols-12 gap-0 overflow-hidden rounded-xl bg-surface-container-lowest shadow-2xl shadow-on-surface/5">
+<div class="md:col-span-8 overflow-hidden aspect-[16/10] md:aspect-auto">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Modernist architectural building with sharp concrete angles and vast glass windows during blue hour with dramatic interior warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxsv5pPs4-RZECzhfPFUK4Te_eIXCv6nRgtlX_JvE6AT22EHunouWvKRGbaAPZozGq2u8l5qy0B2ocS2LIY1grE2rUKBXXKNVc3zP4CZ7O8DXCYltldKbMgB6LyO4DIEjDPashvTMQzjBegjeL0euuVH6FEdxLd88WLu6y7cc-7yEdUVKJlCPgGlsgi9jnhaaPwN9ieCyem_0zE9BzC0jEMjiG80KvDpGWzent97YLtQcf6rhSmH8NeklZW-daJfGPucyFc26mDANK"/>
+</div>
+<div class="md:col-span-4 p-8 md:p-12 flex flex-col justify-center bg-surface-container-lowest">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container/10 text-primary text-[10px] font-bold uppercase tracking-widest mb-6 w-fit">Featured Insight</span>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface mb-6 leading-tight">
+                        The Geometry of Scale: How We Rebuilt Our Infrastructure for 10M Concurrent Users
+                    </h2>
+<p class="text-on-surface-variant mb-8 line-clamp-3">
+                        Deep dive into the architectural principles that guided our migration from monolithic legacy systems to a high-performance ledger-based architecture.
+                    </p>
+<div class="flex items-center gap-4 mt-auto">
+<img class="w-10 h-10 rounded-full border-2 border-surface-container-high" data-alt="Close up professional portrait of a senior software engineer with a confident smile and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzhbXVcj0ub2SS2z21lz46pgBAws4eVRRCWG6VHjDArAsmnOEO79OP8odC8RFMCrNXukXU3qgSK83bBK1sh5uhk_BmkdRQe1ge-_XygKZ8f5KWi-aSlzhwBB3WhbXYX2WA7fW6uDS4Oq6sVkEmBXaNKwghJAjlQiqsCdNmR8h6nKGPqIRYjhGjLPyp2Y8_AaqJHI7kjmqkHCrB4nq_GeeBGTYFKElQImLbNqHHzDF8365owgFighaRWoNk0GVMDnvKAoEh--7kgF05"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Elena Rodriguez</p>
+<p class="text-[11px] text-on-surface-variant">Lead Architect • 12 min read</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Category Filters -->
+<div class="flex flex-wrap items-center gap-3 mb-12 border-b border-outline-variant/15 pb-8">
+<button class="px-6 py-2 rounded-full bg-primary text-white text-sm font-semibold transition-colors">All Stories</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface text-sm font-medium hover:bg-surface-container-highest transition-colors">Engineering</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface text-sm font-medium hover:bg-surface-container-highest transition-colors">Product</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface text-sm font-medium hover:bg-surface-container-highest transition-colors">Security</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface text-sm font-medium hover:bg-surface-container-highest transition-colors">Design</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface text-sm font-medium hover:bg-surface-container-highest transition-colors">Updates</button>
+</div>
+<!-- Recent Articles Grid (Asymmetric Layout) -->
+<div class="grid md:grid-cols-3 gap-10">
+<!-- Article 1 -->
+<article class="flex flex-col group">
+<div class="relative overflow-hidden rounded-lg mb-6 aspect-video bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Abstract macro shot of interconnected crystalline structures with blue and purple refraction" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkiM4DvS01CAQEdDU28RIoqVlMFuWFGekFubVr8L_11f0Nx3I-4Q91TUK0onQaLAHyf5QC8b4Ib9D5LlSjMUk98JkUb5ENq6kKGcJJ6aZvjS6QG8RZ0BNXh0NJKQ7OcMr9TQFPHLQp8RwhQGXg5NaaDzJuaMpT2c2RNa4pGnOuTOfhQAeNwtc7XqJWXS5TU0kH2UMlqbpegGyc-SoP1PMDR9HV6KnqrmC_V9BA_WHvkG2Upm9Xz_fEBKgeN0pgGlTVfolMIdIFVokl"/>
+<span class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur rounded-full text-[10px] font-bold text-primary uppercase tracking-widest">Engineering</span>
+</div>
+<h3 class="text-xl font-bold tracking-tight text-on-surface mb-3 group-hover:text-primary transition-colors">The Latency Ledger: Optimizing for Sub-10ms Global State</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6 line-clamp-3">Exploring the physics of data propagation across multi-region deployments and how we solved for clock skew.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-[11px] font-bold uppercase tracking-tighter text-on-surface-variant">May 14, 2024</span>
+<a class="text-primary text-sm font-bold flex items-center gap-1" href="#">Read Post <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</article>
+<!-- Article 2 -->
+<article class="flex flex-col group">
+<div class="relative overflow-hidden rounded-lg mb-6 aspect-video bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Clean minimalist desk setup with high-end designer lamp and architectural drawing tools" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqgcQCgzOSke6JKsaROFWhQBW70IuYGSo3LFrbpYvjbhiNOFDF04PnD2JOlC7m8xqy3evxKhbDFyNqZ2cC1nyVdaYtABHyQw-rURz3Shcgsd2X-N8wFVeTevXoWX-YneVaD9A1LKSfSKfkm0I6BHVhuG-Ul33pEeElzHMPibxZl-jZLgZ3yqp3HA2jQHxdfu96bFjqpKIFrh4n1ugbkLjQMYUNJ7CrNjvxI5h62orc9peX-O5y3pSVGjyvxH_RUmR2UYG7upWdnClt"/>
+<span class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur rounded-full text-[10px] font-bold text-primary uppercase tracking-widest">Product</span>
+</div>
+<h3 class="text-xl font-bold tracking-tight text-on-surface mb-3 group-hover:text-primary transition-colors">Designing the Silent Interface: Lessons in Product Minimalism</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6 line-clamp-3">Why removing features is harder than adding them, and how we arrived at our "Architectural Ledger" philosophy.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-[11px] font-bold uppercase tracking-tighter text-on-surface-variant">May 11, 2024</span>
+<a class="text-primary text-sm font-bold flex items-center gap-1" href="#">Read Post <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</article>
+<!-- Article 3 -->
+<article class="flex flex-col group">
+<div class="relative overflow-hidden rounded-lg mb-6 aspect-video bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Sophisticated hardware security module with glowing blue status indicators in a dark server room environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr3ATAYehkGobhpEw7uvf_5utjio1acmc8DNIsjg74KDgzpMNMCD3qC6RNUJ2pHTLsnZB6GBfP8xNIeMplJ2WmR8-YXrMWkAHb1NEdT4qe3mXaR4b5FvUAK2dcy_q7td_PsTWMBe8gEJe3Dtok886GAs-mY3StgNAEZTKxt_DuFliSDU8miJ_O8qwrxiYYxduwTmsCcFJrAaEKmLfS5DBvfciBz_Xzd-s2-gj78zN97WhzlI3GQqVHPOuhBYkbb4X0zzmus6U2Le5B"/>
+<span class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur rounded-full text-[10px] font-bold text-primary uppercase tracking-widest">Security</span>
+</div>
+<h3 class="text-xl font-bold tracking-tight text-on-surface mb-3 group-hover:text-primary transition-colors">Zero-Trust as Foundation: Our Security First Protocol</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6 line-clamp-3">A transparent look at how we protect customer data using advanced encryption at the edge and hardware-level isolation.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-[11px] font-bold uppercase tracking-tighter text-on-surface-variant">May 08, 2024</span>
+<a class="text-primary text-sm font-bold flex items-center gap-1" href="#">Read Post <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</article>
+<!-- Article 4 (Bento Span) -->
+<article class="md:col-span-2 flex flex-col md:flex-row gap-8 group bg-surface-container-low p-6 rounded-xl">
+<div class="md:w-1/2 overflow-hidden rounded-lg aspect-[4/3]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="High-contrast black and white photograph of spiral stairs from an overhead perspective" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ7GCWVlHlVwyMsYvb2NWdin56VdHe9wrlTIYYYJgiRoi0DIy-U93bOG3BCBqBe4vCZ0nJEWkkc82Rh_EBGhzrZxMT50o_5uc5uAd6mAHW5i7BGJmfLWEjvQ74VcQI7MYkVe5EixNMqJzW5AW44wM3yn3cRy-FcEkI6HFS9k8A94_yGXaXCPlxMNK7I52g0ng6zC1s5Od72Rht5MBPK257RImQJMEFla3aVt2o1gWwxuz_zzem9mg54xGX0ypUolNfnqrFbV9oQdrN"/>
+</div>
+<div class="md:w-1/2 flex flex-col justify-center">
+<span class="px-3 py-1 bg-primary/10 rounded-full text-[10px] font-bold text-primary uppercase tracking-widest mb-4 w-fit">Engineering</span>
+<h3 class="text-2xl font-bold tracking-tight text-on-surface mb-4 leading-tight group-hover:text-primary transition-colors">The Evolution of StepUp's Search Engine: Beyond Simple Indexing</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">How semantic search and vector embeddings changed the way our users discover their own data across large workspaces.</p>
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full" data-alt="Portrait of a young software engineer with glasses in a modern office with greenery" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW8hU0U0kQQ4-ZQRyhdMGr0ROdveuZS0hWmQ03yTxFOf0DQPqqE2Cnj7HZEiscGfmBCEymCQIbyMlCwqSL7GacLE3-_3HZ3JrwA0QY6qQUd_hE2ctCRANopyduH-Rxu2up7sZL7QrGSIV3WoiyNEk_H6WG-DVuWH0XCFhunYfFYcph1CBM3cLEYA9LmTY19F_yyxF9gGSCLbBbhhSqfwv-K7L_y1hLa7Wl2vwJHVInZNkGpv1AkoNfVJkgv7KS9VWZIR2SehUrUgDM"/>
+<span class="text-xs font-semibold">Marcus Chen • 8 min read</span>
+</div>
+</div>
+</article>
+<!-- Sidebar Content / Ad-hoc Newsletter for Grid layout -->
+<div class="flex flex-col bg-surface-container-high p-8 rounded-xl justify-center">
+<h4 class="text-xl font-bold mb-4 tracking-tight">Stay Precise.</h4>
+<p class="text-sm text-on-surface-variant mb-6">Join 20,000+ engineers receiving our weekly ledger of technical insights and architectural deep-dives.</p>
+<form class="space-y-3">
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-lowest border-none focus:ring-2 focus:ring-primary/40 text-sm" placeholder="work@email.com" type="email"/>
+<button class="w-full signature-gradient text-white py-3 rounded-lg font-bold text-sm shadow-md">Subscribe</button>
+</form>
+<p class="text-[10px] text-on-surface-variant mt-4 text-center">No spam. Only high-signal engineering updates.</p>
+</div>
+</div>
+<!-- Newsletter CTA Section (Large Impact) -->
+<section class="mt-32 rounded-2xl overflow-hidden relative">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-10" data-alt="Macro texture of fine grey concrete with subtle shadows and organic imperfections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqbkkbQcHxkFabER4p8f1bi-du7CX8eYtIkrjAOKCPor4jYb6qeZQJ72WNkdHE2g3Sma3UMlotYZ0kgTYd3tVZ736rtA6TzdJ8tad5Fv9qo9ZQyU_JyWQ3TOAwWNVAmOA0eDytgLCLO1MUZ_FHMHkcy1kNpjXau7vKwKmtcuEL2jo2rvGVp2z_6lKqdWsRA7xUkca67KhStWhItPI6xbBoXxMjnclLS7reRDcgDTATLVPGrfhsDbVO3qUXdoNTfIoNx1-00ecXJUsA"/>
+</div>
+<div class="relative z-10 signature-gradient p-12 md:p-24 text-center">
+<h2 class="text-4xl md:text-5xl font-bold text-white tracking-tighter mb-6">Architecture in your inbox.</h2>
+<p class="text-on-primary-container text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                    Get the monthly edition of The Ledger, featuring curated articles, community highlights, and a look behind the scenes of our engineering roadmap.
+                </p>
+<div class="flex flex-col md:flex-row max-w-xl mx-auto gap-3">
+<input class="flex-grow px-6 py-4 rounded-xl border-none text-on-surface text-sm focus:ring-4 focus:ring-white/20" placeholder="Enter your email" type="email"/>
+<button class="bg-white text-primary px-8 py-4 rounded-xl font-bold transition-transform hover:scale-105">Get Access</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-slate-50 dark:bg-slate-950">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 border-t border-slate-100 dark:border-slate-800 max-w-[1440px] mx-auto pt-12">
+<div class="flex flex-col gap-2 items-center md:items-start mb-8 md:mb-0">
+<span class="text-lg font-black text-slate-400">StepUp</span>
+<p class="font-['DM_Sans'] text-xs uppercase tracking-widest text-slate-400 dark:text-slate-600">© 2024 StepUp Inc. Precision in every pixel.</p>
+</div>
+<div class="flex flex-wrap gap-8 justify-center">
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors" href="#">Privacy Policy</a>
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors" href="#">Terms of Service</a>
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors" href="#">Cookie Settings</a>
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors" href="#">System Status</a>
+</div>
+</div>
+</footer>
+</body></html>

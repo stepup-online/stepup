@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Ledger | Payroll Operations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#000d60",
+                        "secondary-container": "#5467ea",
+                        "tertiary": "#621700",
+                        "surface-dim": "#d9dadb",
+                        "outline-variant": "#c5c5d7",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-error-container": "#93000a",
+                        "background": "#f8f9fa",
+                        "tertiary-container": "#892400",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e1e3e4",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#2036bd",
+                        "on-surface-variant": "#454654",
+                        "primary": "#001c9d",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "surface-container": "#edeeef",
+                        "surface-bright": "#f8f9fa",
+                        "inverse-primary": "#bcc3ff",
+                        "surface": "#f8f9fa",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "secondary-fixed": "#dfe0ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "on-background": "#191c1d",
+                        "inverse-surface": "#2e3132",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary-fixed": "#000d60",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-error": "#ffffff",
+                        "outline": "#757686",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "secondary": "#384dd0",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed": "#dfe0ff",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary-container": "#a9b3ff",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "surface-tint": "#3b4fd3",
+                        "on-tertiary-container": "#ff9f83"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    fontFamily: {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-900 flex flex-col py-6 z-50">
+<div class="px-6 mb-10">
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">StepUp</h1>
+<p class="font-public-sans text-xs font-medium text-slate-500 uppercase tracking-widest">Finance &amp; Operations</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1 px-3">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-public-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-public-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">payments</span> Spend Management
+            </a>
+<!-- Active State: Payroll -->
+<a class="flex items-center gap-3 px-3 py-2 text-blue-700 dark:text-blue-400 font-bold border-r-4 border-blue-700 dark:border-blue-400 bg-slate-200 dark:bg-slate-800 font-public-sans text-sm" href="#">
+<span class="material-symbols-outlined">receipt_long</span> Payroll
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-public-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">account_balance</span> Bank Reconciliation
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-public-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">inventory_2</span> Inventory
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-public-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+</nav>
+<div class="mt-auto px-6 space-y-4">
+<button class="w-full signature-gradient text-white py-2.5 rounded-lg font-bold text-sm shadow-sm transition-all active:opacity-80">
+                New Transaction
+            </button>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 py-2 text-slate-500 hover:text-slate-900 transition-colors text-sm" href="#">
+<span class="material-symbols-outlined">help</span> Support
+                </a>
+<a class="flex items-center gap-3 py-2 text-slate-500 hover:text-slate-900 transition-colors text-sm" href="#">
+<span class="material-symbols-outlined">person</span> Account
+                </a>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-white/70 backdrop-blur-xl flex justify-between items-center h-16 px-8 ml-64 shadow-sm">
+<div class="flex items-center gap-8">
+<span class="text-lg font-black text-slate-900 tracking-tight">StepUp Ledger</span>
+<div class="hidden md:flex gap-6">
+<a class="font-public-sans text-xs tracking-widest uppercase text-slate-500 hover:text-blue-600" href="#">Directives</a>
+<a class="font-public-sans text-xs tracking-widest uppercase text-slate-500 hover:text-blue-600" href="#">Audit Log</a>
+<a class="font-public-sans text-xs tracking-widest uppercase text-slate-500 hover:text-blue-600" href="#">Policies</a>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<div class="relative group">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="bg-surface-container-low border-none rounded-lg py-1.5 pl-9 pr-4 text-[10px] tracking-widest font-bold focus:ring-1 focus:ring-primary w-48 transition-all" placeholder="SEARCH ENTITIES..." type="text"/>
+</div>
+<div class="flex gap-3 text-slate-500">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">history</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">help_outline</span>
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-slate-200">
+<img class="w-full h-full object-cover" data-alt="portrait of a professional executive in business attire with soft natural lighting and corporate office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGadTovgVOyBUiIvW3EWau1T7hdQ7RgUPlOJ7BpYikFEZ5aJaTptQ5oO_Q5nbYGMc8Xz0Gk3W1HtrSRlqQuNkaFrNBIvJzb5RQqIk7gn1PWXwxN94jey2af88M5gYNsridkLrbHK4pDwsqtrKvDmaIIqcOycc6XBmZxnlIi_bbrLnTxlnSepieedqM45tpzEzxFdv9nOOlsbm2D1or7ZaYuW6cG7ha1jC4W9aqD4tJz9b65G5OTA4SKvgV4A1nk9nmwGuB9wZtKMg"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-12 px-10">
+<!-- Header & Dramatic Metric Section -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+<div>
+<span class="font-public-sans text-xs font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-2 block">Payroll Overview</span>
+<h2 class="text-4xl font-extrabold tracking-tight text-on-surface">Financial Cycles</h2>
+</div>
+<div class="flex flex-wrap gap-12 border-l-0 lg:border-l border-outline-variant/20 lg:pl-12">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold tracking-widest text-on-surface-variant mb-1">NEXT PAY DATE</span>
+<span class="text-3xl font-black tracking-tighter text-primary">OCT 28, 2023</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold tracking-widest text-on-surface-variant mb-1">TOTAL PAYROLL COST</span>
+<span class="text-3xl font-black tracking-tighter text-on-surface">$482,900.00</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold tracking-widest text-on-surface-variant mb-1">EMPLOYEE COUNT</span>
+<span class="text-3xl font-black tracking-tighter text-on-surface">1,422</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Main Run Queue (Large Column) -->
+<section class="col-span-12 lg:col-span-8 space-y-6">
+<div class="bg-surface-container-lowest p-8 rounded-xl">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-lg font-bold tracking-tight">Payroll Run Queue</h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-low text-[10px] font-bold rounded-full text-on-surface-variant tracking-wider uppercase">Active Cycles</span>
+</div>
+</div>
+<!-- Task Items - Professional List with Tonal Shifting -->
+<div class="space-y-4">
+<!-- Run 1: Draft -->
+<div class="group flex items-center justify-between p-5 bg-surface-container-low hover:bg-surface-container transition-all rounded-lg">
+<div class="flex items-center gap-5">
+<div class="h-12 w-12 flex items-center justify-center bg-surface-container-lowest rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant">edit_note</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">Monthly Salaries - Corporate HQ</h4>
+<p class="text-xs text-on-surface-variant mt-1">Pay Period: Oct 01 - Oct 31 • 450 Employees</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="flex flex-col items-end">
+<span class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">STATUS</span>
+<span class="text-xs font-semibold text-on-surface uppercase">Draft</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors cursor-pointer">chevron_right</span>
+</div>
+</div>
+<!-- Run 2: Processing -->
+<div class="group flex items-center justify-between p-5 bg-surface-container-low hover:bg-surface-container transition-all rounded-lg relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex items-center gap-5">
+<div class="h-12 w-12 flex items-center justify-center bg-primary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">sync</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">Contractor Disbursements - Global</h4>
+<p class="text-xs text-on-surface-variant mt-1">Processing ACH Transfers • 122 Recipients</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="flex flex-col items-end">
+<span class="text-[10px] font-bold tracking-widest text-primary uppercase">STATUS</span>
+<span class="text-xs font-semibold text-primary uppercase">Processing</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors cursor-pointer">chevron_right</span>
+</div>
+</div>
+<!-- Run 3: Completed -->
+<div class="group flex items-center justify-between p-5 bg-surface-container-low hover:bg-surface-container transition-all rounded-lg opacity-70">
+<div class="flex items-center gap-5">
+<div class="h-12 w-12 flex items-center justify-center bg-surface-container-lowest rounded-lg">
+<span class="material-symbols-outlined text-green-600">check_circle</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">Q3 Bonus Distribution</h4>
+<p class="text-xs text-on-surface-variant mt-1">Finalized on Oct 15 • 850 Employees</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="flex flex-col items-end">
+<span class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">STATUS</span>
+<span class="text-xs font-semibold text-on-surface uppercase">Completed</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors cursor-pointer">chevron_right</span>
+</div>
+</div>
+</div>
+<button class="mt-8 text-xs font-bold tracking-widest text-primary uppercase flex items-center gap-2 hover:opacity-70">
+                        View Full Queue History <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Secondary Metric Layer -->
+<div class="grid grid-cols-2 gap-6">
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant/10">
+<span class="text-[10px] font-bold tracking-widest text-on-surface-variant mb-4 block uppercase">Tax Withholdings (YTD)</span>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-black text-on-surface">$1,244,902</span>
+<span class="text-xs font-bold text-green-600">+4.2% YoY</span>
+</div>
+</div>
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant/10">
+<span class="text-[10px] font-bold tracking-widest text-on-surface-variant mb-4 block uppercase">Benefits Contributions</span>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-black text-on-surface">$312,050</span>
+<span class="text-xs font-bold text-on-surface-variant">Est. Oct</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar Info/Reminders (Small Column) -->
+<aside class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Reminders & Notifications -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">error</span>
+<h3 class="text-md font-bold tracking-tight">Critical Reminders</h3>
+</div>
+<div class="space-y-5">
+<div class="p-4 bg-error-container/30 rounded-lg">
+<p class="text-sm font-bold text-on-error-container">Missing Tax Information</p>
+<p class="text-xs text-on-error-container mt-1 opacity-80">14 employees in CA have not submitted updated W-4 forms for 2023.</p>
+<button class="mt-3 text-[10px] font-black tracking-widest uppercase text-error">Resolve Now</button>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg">
+<p class="text-sm font-bold">Pending Bank Transfers</p>
+<p class="text-xs text-on-surface-variant mt-1">ACH Verification required for 3 new payroll accounts.</p>
+<button class="mt-3 text-[10px] font-black tracking-widest uppercase text-primary">Verify Accounts</button>
+</div>
+</div>
+</div>
+<!-- Calendar View Minimal -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<h3 class="text-xs font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-6">Upcoming Milestones</h3>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="flex flex-col items-center justify-center w-12 h-12 bg-surface-container rounded-lg shrink-0">
+<span class="text-[10px] font-bold text-on-surface-variant leading-none">OCT</span>
+<span class="text-lg font-black leading-none">24</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Payroll Approval Deadline</h4>
+<p class="text-xs text-on-surface-variant">Review all timesheets by 5:00 PM EST.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-center justify-center w-12 h-12 bg-surface-container rounded-lg shrink-0">
+<span class="text-[10px] font-bold text-on-surface-variant leading-none">OCT</span>
+<span class="text-lg font-black leading-none">31</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">State Tax Filing</h4>
+<p class="text-xs text-on-surface-variant">Quarterly filings due for NY, TX, and CA.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Ad/Promotion Area with Gradient -->
+<div class="signature-gradient p-8 rounded-xl text-white relative overflow-hidden group">
+<div class="relative z-10">
+<h4 class="text-xl font-black leading-tight mb-2">Automate Compliance</h4>
+<p class="text-xs text-on-primary-container leading-relaxed mb-6">Connect our new AI Auditor to automatically flag tax discrepancies before processing.</p>
+<button class="px-5 py-2 bg-white text-primary text-[10px] font-black tracking-widest uppercase rounded-lg hover:bg-opacity-90 transition-all">Enable Auditor</button>
+</div>
+<!-- Decorative Background Element -->
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:scale-125 transition-transform duration-700"></div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Contextual FAB - Restricted as per Shell visibility rules, but kept for Payroll Run intent -->
+<button class="fixed bottom-10 right-10 w-16 h-16 rounded-full signature-gradient text-white flex items-center justify-center shadow-2xl z-50 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

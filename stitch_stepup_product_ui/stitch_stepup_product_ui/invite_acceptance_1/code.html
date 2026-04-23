@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Accept Invitation | StepUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#d7daff",
+                        "outline": "#757686",
+                        "surface-container": "#eaedff",
+                        "primary-fixed": "#dfe0ff",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#1d34ba",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-dim": "#d2d9f4",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#454654",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "inverse-primary": "#bbc3ff",
+                        "secondary-fixed": "#d5e3fc",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "surface-bright": "#faf8ff",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-primary-fixed": "#000d60",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "on-tertiary-fixed-variant": "#7a2f00",
+                        "surface": "#faf8ff",
+                        "on-background": "#131b2e",
+                        "outline-variant": "#c5c5d7",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "tertiary-container": "#a44200",
+                        "primary-container": "#3e52d5",
+                        "surface-tint": "#3b4fd2",
+                        "background": "#faf8ff",
+                        "secondary": "#515f74",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#dae2fd",
+                        "surface-container-highest": "#dae2fd",
+                        "primary": "#2036bd",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#351000",
+                        "on-tertiary-container": "#ffd3bf",
+                        "inverse-surface": "#283044",
+                        "secondary-container": "#d5e3fc",
+                        "tertiary": "#7e3100",
+                        "on-secondary-container": "#57657a",
+                        "on-surface": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["DM Sans"],
+                        "body": ["DM Sans"],
+                        "label": ["DM Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col">
+<!-- TopNavBar (Suppressed for focused transactional flow as per Shell Visibility Rule) -->
+<main class="flex-grow flex items-center justify-center p-6 md:p-12">
+<div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Column: Architectural Context Preview -->
+<div class="lg:col-span-7 space-y-12">
+<div class="space-y-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-primary font-label text-[10px] tracking-widest uppercase">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                        Secure Invitation
+                    </div>
+<h1 class="text-5xl md:text-6xl font-bold tracking-tight text-on-surface leading-[1.1]">
+                        Welcome to the <br/>
+<span class="text-primary">Acme Global</span> Ledger.
+                    </h1>
+<p class="text-on-surface-variant text-lg max-w-md leading-relaxed">
+                        Sarah Chen has invited you to join the Architectural Precision team. Access your workspace and begin collaborating on the Q4 Kinetic Roadmap.
+                    </p>
+</div>
+<!-- Asymmetric Bento-style Preview Cards -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_32px_64px_-12px_rgba(19,27,46,0.06)] flex flex-col justify-between aspect-square">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="domain">domain</span>
+</div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Workspace</p>
+<h3 class="text-xl font-bold text-on-surface">Acme Global</h3>
+<p class="text-xs text-on-surface-variant">124 Active Contributors</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container-low p-6 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="professional headshot of a smiling woman with glasses in a modern bright office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0tSM_0SbdfaFRHczu4IrsGTr6gdoQMsgkv_kb-mf_Rn_XkZQ-8kppUDHJGfr6YLpXNsditMdpUzKr0Im3KoCu-YBgEC27T9F91pwDqbAAUVJ-imh2BM33PjhasaO34CQLvnMEu0q3HPToyQER8SeFGhJgLj-BPY8qeiEO28AkDhSTD44UhhnFwyApySAg7PtTWt_6S-JQsRVWk4hd2JHCowkYbha0wOyGvXbbpb-gT7Doj9M3azKwTcHHESv1iSGzQNqdbxa0khuj"/>
+</div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Invited By</p>
+<p class="text-sm font-bold">Sarah Chen</p>
+</div>
+</div>
+<div class="bg-surface-container-high p-6 rounded-xl flex flex-col justify-center">
+<p class="text-[10px] font-bold uppercase tracking-widest text-primary mb-2">Assigned Role</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="shield_person">shield_person</span>
+<p class="text-sm font-bold text-on-surface">Project Architect</p>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">Full edit access to Kinetic Ledgers</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Account Creation / Sign In -->
+<div class="lg:col-span-5">
+<div class="bg-surface-container-lowest p-8 md:p-10 rounded-xl shadow-[0_48px_80px_-16px_rgba(19,27,46,0.08)] border border-outline-variant/15">
+<div class="mb-8">
+<h2 class="text-2xl font-bold text-on-surface">Join StepUp</h2>
+<p class="text-sm text-on-surface-variant mt-1">Accept your invitation to begin.</p>
+</div>
+<form class="space-y-5" onsubmit="return false;">
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant ml-1">Full Name</label>
+<input class="w-full bg-surface-container-low border-none rounded-md px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all" placeholder="Alex Sterling" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant ml-1">Work Email</label>
+<input class="w-full bg-surface-container-low/50 border-none rounded-md px-4 py-3 text-sm text-on-surface-variant cursor-not-allowed" readonly="" type="email" value="alex.sterling@acme-global.com"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant ml-1">Choose Password</label>
+<input class="w-full bg-surface-container-low border-none rounded-md px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all" placeholder="••••••••••••" type="password"/>
+</div>
+<div class="pt-4 space-y-4">
+<button class="w-full signature-gradient text-on-primary py-4 rounded-md font-bold text-sm shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity flex items-center justify-center gap-2" type="button">
+                                Accept Invitation
+                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<div class="relative flex items-center py-2">
+<div class="flex-grow border-t border-outline-variant/20"></div>
+<span class="flex-shrink mx-4 text-[10px] font-bold uppercase tracking-widest text-outline">or continue with</span>
+<div class="flex-grow border-t border-outline-variant/20"></div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 bg-surface-container-low hover:bg-surface-container-high py-3 rounded-md transition-colors">
+<img alt="Google" class="w-4 h-4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_QZHy0mjoLM8mG7pz1ARRJtSULlvK0O8_j36brWCOA1jW7Xbvwf8t4nGZJZXVMnGnEFXLFhci3vPTyg68pCljulrzm5B3UDCvLbAFwUxiAXPDASmidSnBGxPhBuyaa7lGM7gb4auJF6-y0AXr2QP0pe5_p76t2IaOV4V-EozvhO0T4ooEI4g61dumT-uvDB5bFuHn4ujXn2hMiLjw9U9sx1GdpMcLbE_iCCcVyN3n1ePKv_2sMswjtieQYtMTahJtYgvqekmy07zj"/>
+<span class="text-xs font-bold">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 bg-surface-container-low hover:bg-surface-container-high py-3 rounded-md transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="fingerprint">fingerprint</span>
+<span class="text-xs font-bold">SSO</span>
+</button>
+</div>
+</div>
+</form>
+<p class="mt-8 text-center text-[11px] text-on-surface-variant leading-relaxed">
+                        By joining, you agree to the StepUp <a class="text-primary font-bold hover:underline" href="#">Terms of Service</a> and <a class="text-primary font-bold hover:underline" href="#">Privacy Policy</a>.
+                    </p>
+</div>
+<div class="mt-6 flex justify-center gap-6">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Enterprise Encrypted</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">99.9% Uptime</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Component from JSON -->
+<footer class="w-full py-12 bg-[#faf8ff] dark:bg-slate-950 border-t border-slate-200/20 dark:border-slate-800/20">
+<div class="w-full max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-4 font-['DM_SANS']">
+<div class="text-slate-900 dark:text-slate-100 font-bold">StepUp</div>
+<div class="flex gap-6">
+<a class="text-xs text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all" href="#">Privacy Policy</a>
+<a class="text-xs text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all" href="#">Terms of Service</a>
+<a class="text-xs text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all" href="#">Security</a>
+<a class="text-xs text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all" href="#">Status</a>
+</div>
+<p class="text-xs text-slate-500">© 2024 StepUp Kinetic Ledger. Architectural Precision for Enterprise.</p>
+</div>
+</footer>
+</body></html>

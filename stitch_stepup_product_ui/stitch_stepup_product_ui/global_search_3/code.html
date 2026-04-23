@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Global Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#1d34ba",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "on-tertiary-container": "#ffd3bf",
+                        "on-secondary-container": "#57657a",
+                        "surface-bright": "#faf8ff",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#3b4fd2",
+                        "surface-variant": "#dae2fd",
+                        "inverse-primary": "#bbc3ff",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#eaedff",
+                        "surface-container-high": "#e2e7ff",
+                        "primary": "#2036bd",
+                        "tertiary": "#7e3100",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "primary-container": "#3e52d5",
+                        "inverse-surface": "#283044",
+                        "surface-container-highest": "#dae2fd",
+                        "on-surface-variant": "#454654",
+                        "on-tertiary-fixed-variant": "#7a2f00",
+                        "secondary-container": "#d5e3fc",
+                        "surface-container-low": "#f2f3ff",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "tertiary-container": "#a44200",
+                        "surface-dim": "#d2d9f4",
+                        "error-container": "#ffdad6",
+                        "on-background": "#131b2e",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-primary-fixed": "#000d60",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#d5e3fc",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "background": "#faf8ff",
+                        "outline-variant": "#c5c5d7",
+                        "primary-fixed": "#dfe0ff",
+                        "surface": "#faf8ff",
+                        "on-tertiary-fixed": "#351000",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "secondary": "#515f74",
+                        "on-primary-container": "#d7daff",
+                        "error": "#ba1a1a",
+                        "on-surface": "#131b2e",
+                        "outline": "#757686"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Dm Sans"],
+                        "body": ["Dm Sans"],
+                        "label": ["Dm Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-overlay {
+            background: rgba(250, 248, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopAppBar - Shared Component Execution -->
+<header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/15 dark:border-slate-800/15 docked full-width top-0 sticky z-50 flex justify-between items-center px-6 py-2 w-full">
+<div class="flex items-center gap-6">
+<span class="text-xl font-bold tracking-tighter text-slate-950 dark:text-white">StepUp</span>
+<div class="hidden md:flex gap-4">
+<nav class="flex gap-4 font-['DM_Sans'] text-sm tracking-tight">
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-all duration-200 px-2 py-1" href="#">Mail</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-all duration-200 px-2 py-1" href="#">Chat</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-all duration-200 px-2 py-1" href="#">Finance</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-all duration-200 px-2 py-1" href="#">Ops</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400 text-lg">search</span>
+<input class="bg-surface-container-low border-none rounded-md pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all" placeholder="Press / to search" type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-all"><span class="material-symbols-outlined text-slate-600">notifications</span></button>
+<button class="p-2 rounded-full hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-all"><span class="material-symbols-outlined text-slate-600">help</span></button>
+<img alt="User Workspace Profile" class="w-8 h-8 rounded-full border border-slate-200" data-alt="close-up portrait of a professional woman in a modern office with soft natural lighting and minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClADd8f5hsG-1n7J4Tz7s3-qKfa536mFEyTRDEHiZNBX3UPacjZ1FCN2e7c4TjfG2S0rzh41LddrcHGsGiXpRXkpOlrj11EyyCCiHxu3SizZsT1UuV4ER02OSANqoH7cNkS2bkpJvNfLxyagIJsPnOGak-x7zqiWuHlRjjiaYn_LSdqb3yTxpKi0XHnxGT9A33Hte22ep6p0Yl8FSTIOn_aO_m0RXPz79oaume2gBn2OieMET6NcOEpsZnEKD_30l7BOTsg-WhlUnG"/>
+</div>
+</div>
+</header>
+<!-- Global Command Palette Overlay -->
+<main class="fixed inset-0 z-[100] flex items-start justify-center pt-24 px-4 bg-on-surface/10 backdrop-blur-sm">
+<div class="w-full max-w-3xl bg-surface-container-lowest rounded-xl shadow-[0_32px_64px_-12px_rgba(19,27,46,0.12)] overflow-hidden flex flex-col max-h-[819px]">
+<!-- Search Input Header -->
+<div class="p-5 flex items-center gap-4 border-b border-outline-variant/15">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="search">search</span>
+<input autofocus="" class="flex-1 bg-transparent border-none text-xl focus:ring-0 placeholder:text-on-surface-variant/40 font-medium" placeholder="Search records, people, or commands..." type="text"/>
+<div class="flex items-center gap-2 px-2 py-1 bg-surface-container-low rounded-md border border-outline-variant/10">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest">ESC</span>
+</div>
+</div>
+<!-- Scrollable Content Shell -->
+<div class="flex-1 overflow-y-auto p-2">
+<!-- Recent Items Section -->
+<section class="mb-6">
+<header class="px-4 py-3">
+<h3 class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.15em]">Recent Items</h3>
+</header>
+<div class="grid grid-cols-1 gap-1">
+<button class="group flex items-center justify-between px-4 py-3 rounded-lg hover:bg-surface-container-low transition-colors text-left">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary-container/10 text-primary">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Q3 Financial Projections.pdf</p>
+<p class="text-xs text-on-surface-variant">Modified 2h ago • Finance</p>
+</div>
+</div>
+<span class="hidden group-hover:block text-[10px] font-bold text-outline uppercase tracking-wider">Jump to</span>
+</button>
+<button class="group flex items-center justify-between px-4 py-3 rounded-lg hover:bg-surface-container-low transition-colors text-left">
+<div class="flex items-center gap-4">
+<img class="w-10 h-10 rounded-lg object-cover" data-alt="professional headshot of a team member with a friendly smile, clean studio lighting, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWIqf7tsiMVNZKjc3uTqBEvvL2-XCGmzWdZ9h4F59rRupKw99frkv7TmkBFPjfijeEVKHIov9u-KcQiFgS_6LeEp5pTvp9iRnlDYuTT56_3LZhwR1Rsi4jKvJ5NSowFepm6PXb_XfIfLc54ur_ikY6uKGRCVvpT0gBmiTwPXdsPeaecSC_xRrPeYTYeSusKdnKZs0m9l8unUJIKzTp0156cCXD_aaQTrOvI38TsM9vh3WYL85RrTOe9Eivnz8F_Ypq3lK5yXZbSp8W"/>
+<div>
+<p class="text-sm font-semibold text-on-surface">Jordan Smith</p>
+<p class="text-xs text-on-surface-variant">Operations Lead • Active now</p>
+</div>
+</div>
+<span class="hidden group-hover:block text-[10px] font-bold text-outline uppercase tracking-wider">Chat</span>
+</button>
+</div>
+</section>
+<!-- Categories Bento Layout -->
+<section>
+<header class="px-4 py-3">
+<h3 class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.15em]">Quick Access</h3>
+</header>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-2 px-2">
+<!-- Category: Records -->
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-tertiary mb-3 block" data-icon="database">database</span>
+<p class="text-sm font-bold text-on-surface">Records</p>
+<p class="text-[11px] text-on-surface-variant">Ledger entries &amp; logs</p>
+</div>
+<!-- Category: People -->
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary mb-3 block" data-icon="groups">groups</span>
+<p class="text-sm font-bold text-on-surface">People</p>
+<p class="text-[11px] text-on-surface-variant">Team &amp; stakeholders</p>
+</div>
+<!-- Category: Documents -->
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-secondary mb-3 block" data-icon="folder_open">folder_open</span>
+<p class="text-sm font-bold text-on-surface">Documents</p>
+<p class="text-[11px] text-on-surface-variant">Reports &amp; assets</p>
+</div>
+<!-- Category: Apps -->
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-on-primary-fixed-variant mb-3 block" data-icon="widgets">widgets</span>
+<p class="text-sm font-bold text-on-surface">Apps</p>
+<p class="text-[11px] text-on-surface-variant">Connected tools</p>
+</div>
+</div>
+</section>
+<!-- Command Suggestions -->
+<section class="mt-4 pb-4">
+<header class="px-4 py-3">
+<h3 class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.15em]">Global Commands</h3>
+</header>
+<div class="space-y-1">
+<div class="flex items-center justify-between px-4 py-2 hover:bg-surface-container-low rounded-lg group cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="add_circle">add_circle</span>
+<span class="text-sm text-on-surface">Create new financial record</span>
+</div>
+<div class="flex items-center gap-1 opacity-40 group-hover:opacity-100 transition-opacity">
+<span class="px-1.5 py-0.5 rounded border border-outline-variant text-[9px] font-bold bg-surface-container-lowest">⌘</span>
+<span class="px-1.5 py-0.5 rounded border border-outline-variant text-[9px] font-bold bg-surface-container-lowest">N</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-4 py-2 hover:bg-surface-container-low rounded-lg group cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="sync">sync</span>
+<span class="text-sm text-on-surface">Sync ledger with Finance module</span>
+</div>
+<div class="flex items-center gap-1 opacity-40 group-hover:opacity-100 transition-opacity">
+<span class="px-1.5 py-0.5 rounded border border-outline-variant text-[9px] font-bold bg-surface-container-lowest">⌘</span>
+<span class="px-1.5 py-0.5 rounded border border-outline-variant text-[9px] font-bold bg-surface-container-lowest">S</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-4 py-2 hover:bg-surface-container-low rounded-lg group cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="settings">settings</span>
+<span class="text-sm text-on-surface">Open StepUp settings</span>
+</div>
+<div class="flex items-center gap-1 opacity-40 group-hover:opacity-100 transition-opacity">
+<span class="px-1.5 py-0.5 rounded border border-outline-variant text-[9px] font-bold bg-surface-container-lowest">⌘</span>
+<span class="px-1.5 py-0.5 rounded border border-outline-variant text-[9px] font-bold bg-surface-container-lowest">,</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Keyboard Hints -->
+<footer class="px-6 py-3 bg-surface-container-low border-t border-outline-variant/15 flex items-center justify-between text-[11px] font-medium text-on-surface-variant">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1.5"><span class="bg-surface-container-lowest px-1.5 py-0.5 rounded border border-outline-variant/20 shadow-sm text-[9px]">↑↓</span> to navigate</span>
+<span class="flex items-center gap-1.5"><span class="bg-surface-container-lowest px-1.5 py-0.5 rounded border border-outline-variant/20 shadow-sm text-[9px]">↵</span> to select</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+<span>Precision Search Enabled</span>
+</div>
+</footer>
+</div>
+</main>
+<!-- SideNavBar - Shared Component Execution (Hidden on Mobile) -->
+<aside class="hidden md:flex bg-slate-50/50 dark:bg-slate-950 h-screen w-64 flex-col border-r border-slate-200/10 fixed left-0 top-0 p-4 gap-y-1 z-40">
+<div class="flex items-center gap-3 mb-8 px-2">
+<img alt="StepUp Logo" class="w-8 h-8 rounded-lg" data-alt="minimalist geometric logo icon in indigo and white on a soft gradient background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmPyS1X16_d86jbTx7kc-0gFrP9HaoH8tDwZfhXHkxAfLomXJj7tWm3PLOTbmRB65BHWlkAZNWA_Qgi1j5Vr6GPJcz6JQ6J0cbWvLORI0MGNFbM-QbtSHhTfvRRvP85yngto0tzc9-DmCDcsSXVoAx6b2g4htiZDY7aUmkAXprDmhxjSMUMDqZ3PvgdEbFB0kGsseVozJKP6MygHS7WYVqLgL_fj_hUJTov133HmRY4CWfcKqGxYEVPXpOXdK9kAQZS_wDpfu5nn95"/>
+<div>
+<h1 class="text-lg font-black text-indigo-700 dark:text-indigo-300 leading-none">StepUp</h1>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold mt-1">Precision Ledger</p>
+</div>
+</div>
+<nav class="space-y-1 flex-1 font-['DM_Sans'] text-[13px] font-medium">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-white/40 dark:hover:bg-slate-900/40 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="mail">mail</span> Mail
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-white/40 dark:hover:bg-slate-900/40 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="chat_bubble">chat_bubble</span> Chat
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-white/40 dark:hover:bg-slate-900/40 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance_wallet">account_balance_wallet</span> Finance
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-white/40 dark:hover:bg-slate-900/40 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="insights">insights</span> Ops
+            </a>
+</nav>
+<div class="border-t border-slate-200/10 pt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span> Settings
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="contact_support">contact_support</span> Support
+            </a>
+</div>
+</aside>
+<!-- Main Content Background (Mockup Context) -->
+<div class="pl-0 md:pl-64 pt-16 min-h-screen">
+<div class="p-8 max-w-6xl mx-auto opacity-20 pointer-events-none">
+<h2 class="text-3xl font-headline font-bold text-on-surface mb-8">Dashboard Overview</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="h-48 bg-surface-container rounded-2xl shadow-sm"></div>
+<div class="h-48 bg-surface-container rounded-2xl shadow-sm"></div>
+<div class="h-48 bg-surface-container rounded-2xl shadow-sm"></div>
+<div class="md:col-span-2 h-96 bg-surface-container rounded-2xl shadow-sm"></div>
+<div class="h-96 bg-surface-container rounded-2xl shadow-sm"></div>
+</div>
+</div>
+</div>
+</body></html>

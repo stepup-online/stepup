@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#ffdbcc",
+            "on-tertiary-fixed-variant": "#7a2f00",
+            "surface-variant": "#dae2fd",
+            "surface-container-highest": "#dae2fd",
+            "surface-container-high": "#e2e7ff",
+            "on-primary-container": "#d7daff",
+            "tertiary": "#7e3100",
+            "primary": "#2036bd",
+            "on-secondary-container": "#57657a",
+            "secondary-fixed": "#d5e3fc",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed-variant": "#3a485b",
+            "tertiary-container": "#a44200",
+            "secondary-container": "#d5e3fc",
+            "on-secondary": "#ffffff",
+            "inverse-on-surface": "#eef0ff",
+            "surface-container-low": "#f2f3ff",
+            "surface": "#faf8ff",
+            "inverse-surface": "#283044",
+            "background": "#faf8ff",
+            "inverse-primary": "#bbc3ff",
+            "tertiary-fixed-dim": "#ffb694",
+            "secondary": "#515f74",
+            "outline": "#757686",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#351000",
+            "on-secondary-fixed": "#0d1c2e",
+            "surface-container": "#eaedff",
+            "on-primary-fixed": "#000d60",
+            "outline-variant": "#c5c5d7",
+            "surface-bright": "#faf8ff",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#b9c7df",
+            "on-primary-fixed-variant": "#1d34ba",
+            "on-background": "#131b2e",
+            "surface-dim": "#d2d9f4",
+            "primary-fixed": "#dfe0ff",
+            "primary-fixed-dim": "#bbc3ff",
+            "surface-tint": "#3b4fd2",
+            "on-tertiary-container": "#ffd3bf",
+            "on-surface": "#131b2e",
+            "on-surface-variant": "#454654",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#3e52d5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "fontFamily": {
+            "headline": ["DM Sans"],
+            "body": ["DM Sans"],
+            "label": ["DM Sans"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'DM Sans', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-effect {
+      background: rgba(250, 248, 255, 0.8);
+      backdrop-filter: blur(24px);
+    }
+    .signature-gradient {
+      background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopAppBar Shell -->
+<nav class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm shadow-indigo-900/5">
+<div class="max-w-7xl mx-auto flex items-center justify-between px-8 py-4 w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-extrabold tracking-tighter text-indigo-700 dark:text-indigo-300">StepUp</span>
+<div class="hidden md:flex gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-indigo-600 transition-colors font-['DM_Sans'] text-sm font-medium tracking-tight" href="#">Product</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-indigo-600 transition-colors font-['DM_Sans'] text-sm font-medium tracking-tight" href="#">Solutions</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-indigo-600 transition-colors font-['DM_Sans'] text-sm font-medium tracking-tight" href="#">Pricing</a>
+<a class="text-indigo-700 dark:text-indigo-300 border-b-2 border-indigo-600 pb-1 font-['DM_Sans'] text-sm font-medium tracking-tight" href="#">Resources</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-600 dark:text-slate-400 hover:text-indigo-600 transition-colors font-['DM_Sans'] text-sm font-medium">Sign In</button>
+<button class="signature-gradient text-white px-5 py-2 rounded-md font-medium text-sm shadow-lg shadow-primary/20">Get Started</button>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-20">
+<!-- Hero Section -->
+<header class="max-w-7xl mx-auto px-8 mb-20 text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full mb-6">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span class="text-label-sm font-bold tracking-widest text-primary uppercase text-[10px]">Enterprise Trust Center</span>
+</div>
+<h1 class="text-[3.5rem] font-bold tracking-tight text-on-surface mb-6 leading-tight">Security Posture</h1>
+<p class="text-[1.125rem] text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+        StepUp is engineered with a security-first philosophy. We employ rigid architectural standards and continuous monitoring to ensure your enterprise data remains resilient and confidential.
+      </p>
+</header>
+<!-- Bento Grid: Compliance & Encryption -->
+<section class="max-w-7xl mx-auto px-8 mb-24">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Main Compliance Card -->
+<div class="md:col-span-8 bg-surface-container-lowest p-10 rounded-xl relative overflow-hidden group">
+<div class="relative z-10">
+<h2 class="text-headline-md font-semibold mb-4">SOC2 Type II Certified</h2>
+<p class="text-body-md text-on-surface-variant max-w-lg mb-8 leading-relaxed">
+              Our infrastructure and internal processes are rigorously audited to meet the highest standards for security, availability, and confidentiality. We maintain a posture of "Continuous Compliance" rather than periodic checks.
+            </p>
+<div class="flex gap-4">
+<div class="px-6 py-4 bg-surface-container-low rounded-lg text-center">
+<p class="text-[24px] font-bold text-primary">99.99%</p>
+<p class="text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">Uptime SLA</p>
+</div>
+<div class="px-6 py-4 bg-surface-container-low rounded-lg text-center">
+<p class="text-[24px] font-bold text-primary">24/7</p>
+<p class="text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">Threat Hunting</p>
+</div>
+</div>
+</div>
+<div class="absolute right-0 bottom-0 opacity-10 transform translate-x-10 translate-y-10 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-[320px]" data-icon="shield_person">shield_person</span>
+</div>
+</div>
+<!-- Encryption Card -->
+<div class="md:col-span-4 signature-gradient p-10 rounded-xl text-on-primary">
+<span class="material-symbols-outlined text-[48px] mb-6" data-icon="enhanced_encryption">enhanced_encryption</span>
+<h2 class="text-[1.5rem] font-semibold mb-4">AES-256 Encryption</h2>
+<p class="text-sm opacity-90 leading-relaxed mb-6">
+            All data at rest is encrypted using the industry-standard AES-256 algorithm. Data in transit is protected via TLS 1.3 with Perfect Forward Secrecy.
+          </p>
+<ul class="space-y-3">
+<li class="flex items-center gap-2 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> End-to-End Encryption
+            </li>
+<li class="flex items-center gap-2 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> FIPS 140-2 Compliant
+            </li>
+<li class="flex items-center gap-2 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Automatic Key Rotation
+            </li>
+</ul>
+</div>
+<!-- Data Sovereignty -->
+<div class="md:col-span-5 bg-surface-container-high p-8 rounded-xl">
+<h3 class="text-title-sm font-semibold mb-4">Data Sovereignty</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+            Choose your data residency. StepUp supports regional data pinning across North America, EU, and APAC to comply with local privacy regulations including GDPR and CCPA.
+          </p>
+</div>
+<!-- Infrastructure -->
+<div class="md:col-span-7 bg-surface-container-low p-8 rounded-xl border border-outline-variant/15 flex items-center justify-between overflow-hidden">
+<div>
+<h3 class="text-title-sm font-semibold mb-2">Cloud Infrastructure</h3>
+<p class="text-sm text-on-surface-variant max-w-sm">
+              Built on multi-region AWS availability zones with redundant architecture and automated failover capabilities.
+            </p>
+</div>
+<div class="hidden sm:block">
+<div class="w-24 h-24 rounded-full border-4 border-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[40px]" data-icon="cloud_sync">cloud_sync</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Handling Summary Section -->
+<section class="max-w-7xl mx-auto px-8 mb-24">
+<div class="bg-surface-container-lowest p-1 border border-outline-variant/15 rounded-2xl">
+<div class="p-12">
+<div class="mb-12">
+<h2 class="text-[2rem] font-bold mb-4">Data Handling Summary</h2>
+<p class="text-on-surface-variant max-w-xl">Our transparent approach to data management ensures you always know how information flows through the StepUp ecosystem.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="space-y-4">
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="input">input</span>
+</div>
+<h4 class="font-bold text-lg">Collection</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                We only collect minimal required metadata to optimize your experience. PII is tokenized at the ingestion point.
+              </p>
+</div>
+<div class="space-y-4">
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="settings_ethernet">settings_ethernet</span>
+</div>
+<h4 class="font-bold text-lg">Processing</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                All processing happens in isolated VPCs with zero public internet ingress. Automated scrubbing of logs for sensitive info.
+              </p>
+</div>
+<div class="space-y-4">
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="delete_sweep">delete_sweep</span>
+</div>
+<h4 class="font-bold text-lg">Retention</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                Granular retention policies. Data is permanently purged within 30 days of account termination or upon request.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Security Ledger CTA -->
+<section class="max-w-7xl mx-auto px-8">
+<div class="relative rounded-2xl overflow-hidden bg-inverse-surface text-inverse-on-surface p-16">
+<div class="absolute inset-0 opacity-20">
+<div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_30%_50%,_#3e52d5_0%,_transparent_50%)]"></div>
+</div>
+<div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
+<div class="max-w-2xl">
+<h2 class="text-[2.5rem] font-bold leading-tight mb-4">Request a full security review</h2>
+<p class="text-lg opacity-80 mb-0">Our dedicated security team is available to assist with vendor risk assessments, penetration test summaries, and architecture deep-dives.</p>
+</div>
+<div class="shrink-0">
+<button class="bg-primary text-white px-10 py-5 rounded-md font-bold text-lg hover:bg-primary/90 transition-all flex items-center gap-3">
+              Contact Security Team
+              <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full py-12 px-8 bg-slate-100 dark:bg-slate-950">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<span class="text-xl font-bold text-slate-900 dark:text-slate-100">StepUp</span>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-slate-500 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 underline decoration-2 underline-offset-4 transition-all font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold" href="#">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 underline decoration-2 underline-offset-4 transition-all font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold" href="#">Terms of Service</a>
+<a class="text-slate-500 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 underline decoration-2 underline-offset-4 transition-all font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold" href="#">About Us</a>
+<a class="text-slate-500 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 underline decoration-2 underline-offset-4 transition-all font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold" href="#">Contact</a>
+<a class="text-slate-500 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 underline decoration-2 underline-offset-4 transition-all font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold" href="#">Careers</a>
+</div>
+<p class="text-slate-500 dark:text-slate-500 font-['DM_Sans'] text-xs uppercase tracking-widest font-semibold">© 2024 StepUp Inc. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pricing | StepUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Dm+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-primary-fixed-variant": "#1d34ba", "surface-container-highest": "#dae2fd", surface: "#faf8ff", "surface-container-lowest": "#ffffff", "surface-container-high": "#e2e7ff", "inverse-on-surface": "#eef0ff", secondary: "#515f74", "on-primary-fixed": "#000d60", "surface-container-low": "#f2f3ff", "surface-container": "#eaedff", "outline-variant": "#c5c5d7", "on-tertiary-fixed-variant": "#7a2f00", "inverse-primary": "#bbc3ff", "secondary-fixed": "#d5e3fc", "on-secondary-fixed": "#0d1c2e", "on-primary": "#ffffff", "on-tertiary": "#ffffff", "on-secondary": "#ffffff", tertiary: "#7e3100", "tertiary-container": "#a44200", "surface-variant": "#dae2fd", "surface-tint": "#3b4fd2", "primary-container": "#3e52d5", "surface-bright": "#faf8ff", "primary-fixed": "#dfe0ff", "inverse-surface": "#283044", "on-tertiary-container": "#ffd3bf", "on-error": "#ffffff", primary: "#2036bd", "tertiary-fixed": "#ffdbcc", "on-surface-variant": "#454654", "on-secondary-fixed-variant": "#3a485b", background: "#faf8ff", "on-primary-container": "#d7daff", "on-error-container": "#93000a", error: "#ba1a1a", "on-secondary-container": "#57657a", "on-tertiary-fixed": "#351000", "surface-dim": "#d2d9f4", "secondary-fixed-dim": "#b9c7df", outline: "#757686", "secondary-container": "#d5e3fc", "on-background": "#131b2e", "primary-fixed-dim": "#bbc3ff", "tertiary-fixed-dim": "#ffb694", "on-surface": "#131b2e", "error-container": "#ffdad6"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, fontFamily: {headline: ["Dm Sans"], body: ["Dm Sans"], label: ["Dm Sans"], display: "Dm Sans"}}}};</script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+        }
+        .glass-header {
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="fixed top-0 w-full z-50 bg-[#faf8ff] dark:bg-slate-950 backdrop-blur-md bg-opacity-80">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-16">
+<div class="text-2xl font-bold tracking-tighter text-[#2036bd] dark:text-[#3E52D5]">StepUp</div>
+<nav class="hidden md:flex items-center gap-8 font-['Inter'] text-sm font-medium tracking-tight">
+<a class="text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-colors" href="#">Product</a>
+<a class="text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-colors" href="#">Solutions</a>
+<a class="text-[#2036bd] dark:text-[#3E52D5] font-semibold border-b-2 border-[#2036bd] pb-1" href="#">Pricing</a>
+<a class="text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-colors" href="#">Resources</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="font-['Inter'] text-sm font-medium text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-all duration-200">Log In</button>
+<button class="signature-gradient text-white px-5 py-2 rounded-lg font-['Inter'] text-sm font-medium shadow-sm hover:scale-95 transition-transform">Sign Up</button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-20">
+<section class="max-w-7xl mx-auto px-6 text-center mb-16">
+<h1 class="text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6">Scale with <span class="text-primary">Precision</span></h1>
+<p class="text-on-surface-variant text-lg max-w-2xl mx-auto mb-10">Choose the ledger plan that matches your operational architectural needs. Transparent pricing for teams of every scale.</p>
+<div class="inline-flex items-center p-1 bg-surface-container-low rounded-xl mb-12">
+<button class="px-6 py-2 text-sm font-semibold text-on-surface transition-all">Monthly</button>
+<button class="px-6 py-2 text-sm font-semibold bg-surface-container-lowest text-primary rounded-lg shadow-sm">Yearly <span class="text-tertiary ml-1 text-xs">-20%</span></button>
+</div>
+</section>
+<section class="max-w-7xl mx-auto px-6 mb-24">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Starter -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col group hover:bg-surface-container transition-colors duration-300">
+<div class="mb-8">
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4 block">Personal</span>
+<h3 class="text-2xl font-bold text-on-surface mb-2">Starter</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-black text-on-surface">$0</span>
+<span class="text-on-surface-variant text-sm">/mo</span>
+</div>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="check_circle">check_circle</span>
+                            Up to 3 projects
+                        </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="check_circle">check_circle</span>
+                            Basic analytics ledger
+                        </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="check_circle">check_circle</span>
+                            Community support
+                        </li>
+</ul>
+<button class="w-full py-3 bg-surface-container-high text-on-surface font-semibold rounded-lg hover:bg-surface-container-highest transition-colors">Start for free</button>
+</div>
+<!-- Pro -->
+<div class="relative bg-surface-container-lowest p-8 rounded-xl flex flex-col ring-2 ring-primary ring-offset-4 ring-offset-background shadow-xl">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 signature-gradient text-white px-4 py-1 rounded-full text-xs font-bold tracking-wide">MOST POPULAR</div>
+<div class="mb-8">
+<span class="text-xs font-bold uppercase tracking-widest text-primary mb-4 block">Growth</span>
+<h3 class="text-2xl font-bold text-on-surface mb-2">Pro</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-black text-on-surface">$29</span>
+<span class="text-on-surface-variant text-sm">/mo</span>
+</div>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="check_circle">check_circle</span>
+                            Unlimited projects
+                        </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="check_circle">check_circle</span>
+                            Advanced architectural tools
+                        </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="check_circle">check_circle</span>
+                            Priority email support
+                        </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="check_circle">check_circle</span>
+                            Custom integrations
+                        </li>
+</ul>
+<button class="w-full py-3 signature-gradient text-white font-semibold rounded-lg hover:opacity-90 transition-opacity">Get Started</button>
+</div>
+<!-- Enterprise -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col group hover:bg-surface-container transition-colors duration-300">
+<div class="mb-8">
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4 block">Enterprise</span>
+<h3 class="text-2xl font-bold text-on-surface mb-2">Architect</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-black text-on-surface">Custom</span>
+</div>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="check_circle">check_circle</span>
+                            Unlimited members
+                        </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="check_circle">check_circle</span>
+                            SSO &amp; Advanced Security
+                        </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="check_circle">check_circle</span>
+                            Dedicated account manager
+                        </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="check_circle">check_circle</span>
+                            SLA guarantees
+                        </li>
+</ul>
+<button class="w-full py-3 bg-on-surface text-surface font-semibold rounded-lg hover:bg-opacity-90 transition-all">Contact Sales</button>
+</div>
+</div>
+</section>
+<!-- Bento Comparison Grid -->
+<section class="max-w-7xl mx-auto px-6 mb-32">
+<h2 class="text-3xl font-bold text-center mb-16 text-on-surface">Detailed Feature Matrix</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-0.5 bg-outline-variant/15 rounded-2xl overflow-hidden shadow-sm">
+<!-- Header Row -->
+<div class="bg-surface-container-low p-6 font-bold text-on-surface-variant text-sm uppercase tracking-wider">Features</div>
+<div class="bg-surface-container-low p-6 text-center font-bold text-on-surface">Starter</div>
+<div class="bg-surface-container-low p-6 text-center font-bold text-primary">Pro</div>
+<div class="bg-surface-container-low p-6 text-center font-bold text-on-surface">Enterprise</div>
+<!-- Row 1 -->
+<div class="bg-surface-container-lowest p-6 text-on-surface font-medium border-b border-outline-variant/10">Ledger Auditing</div>
+<div class="bg-surface-container-lowest p-6 text-center border-b border-outline-variant/10"><span class="material-symbols-outlined text-primary" data-icon="check">check</span></div>
+<div class="bg-surface-container-lowest p-6 text-center border-b border-outline-variant/10"><span class="material-symbols-outlined text-primary" data-icon="check">check</span></div>
+<div class="bg-surface-container-lowest p-6 text-center border-b border-outline-variant/10"><span class="material-symbols-outlined text-primary" data-icon="check">check</span></div>
+<!-- Row 2 -->
+<div class="bg-surface-container-lowest p-6 text-on-surface font-medium border-b border-outline-variant/10">Architecture Exports</div>
+<div class="bg-surface-container-lowest p-6 text-center border-b border-outline-variant/10 text-on-surface-variant text-sm">JSON only</div>
+<div class="bg-surface-container-lowest p-6 text-center border-b border-outline-variant/10 text-on-surface-variant text-sm">All Formats</div>
+<div class="bg-surface-container-lowest p-6 text-center border-b border-outline-variant/10 text-on-surface-variant text-sm">Direct API</div>
+<!-- Row 3 -->
+<div class="bg-surface-container-lowest p-6 text-on-surface font-medium border-b border-outline-variant/10">API Access</div>
+<div class="bg-surface-container-lowest p-6 text-center border-b border-outline-variant/10 text-on-surface-variant text-sm">-</div>
+<div class="bg-surface-container-lowest p-6 text-center border-b border-outline-variant/10 text-on-surface-variant text-sm">1k calls/day</div>
+<div class="bg-surface-container-lowest p-6 text-center border-b border-outline-variant/10 text-on-surface-variant text-sm">Unlimited</div>
+<!-- Row 4 -->
+<div class="bg-surface-container-lowest p-6 text-on-surface font-medium">SSO Integration</div>
+<div class="bg-surface-container-lowest p-6 text-center">-</div>
+<div class="bg-surface-container-lowest p-6 text-center">-</div>
+<div class="bg-surface-container-lowest p-6 text-center"><span class="material-symbols-outlined text-primary" data-icon="check">check</span></div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="max-w-4xl mx-auto px-6 mb-32">
+<h2 class="text-3xl font-bold text-center mb-12 text-on-surface">Frequently Asked Questions</h2>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl hover:bg-surface-container transition-all cursor-pointer">
+<div class="flex justify-between items-center">
+<h4 class="font-bold text-on-surface">Can I change plans at any time?</h4>
+<span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</div>
+<p class="mt-4 text-on-surface-variant text-sm leading-relaxed">Yes, you can upgrade or downgrade your plan at any time from your account settings. Changes are reflected immediately on your billing cycle.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl hover:bg-surface-container transition-all cursor-pointer">
+<div class="flex justify-between items-center">
+<h4 class="font-bold text-on-surface">Do you offer discounts for non-profits?</h4>
+<span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl hover:bg-surface-container transition-all cursor-pointer">
+<div class="flex justify-between items-center">
+<h4 class="font-bold text-on-surface">What kind of support is included?</h4>
+<span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="max-w-7xl mx-auto px-6">
+<div class="relative bg-on-surface rounded-3xl overflow-hidden p-12 md:p-20 text-center flex flex-col items-center">
+<div class="absolute inset-0 opacity-10" data-alt="subtle abstract geometric pattern with fine thin lines on a dark background representing architectural blueprints" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCtT44MgrEyTig8J8l30i8uc2BeCqh6fJeL5UHvgxSskdoe2M9LxVfr6x9OJ48d8AHMhOs-yfKT3moE8SXLo8DzvPi9WDSbVOckr0ZY_g5iA6quCR4y9HkgR_xrgceus4jxJFjuM2dGCvns_8-EY0g7iVsHtlFPqrScPp14boq8YKx5M8gmYkVd_l3J7I9bBPyDFrHDX8uZd8hYK9TYHnlSVZjzNkTcoQj3OEU2g-T5qZmMV3RkAijw4hVQeP-4wo5RrCKxpHYwiCv0');"></div>
+<h2 class="text-surface text-4xl md:text-5xl font-black mb-8 relative z-10">Need a Custom Solution?</h2>
+<p class="text-surface-container-highest text-lg max-w-2xl mb-12 relative z-10">For organizations requiring advanced compliance, dedicated infrastructure, or volume pricing, our enterprise team is ready to architect a bespoke package.</p>
+<div class="flex flex-col sm:flex-row gap-4 relative z-10">
+<button class="px-8 py-4 bg-primary text-white font-bold rounded-xl shadow-lg hover:bg-primary-container transition-colors">Talk to Sales</button>
+<button class="px-8 py-4 bg-surface/10 text-white font-bold rounded-xl backdrop-blur-md border border-white/10 hover:bg-surface/20 transition-colors">View Demo</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-[#f2f3ff] dark:bg-slate-900 w-full border-t border-[#c5c5d7] border-opacity-15">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto px-8 py-12">
+<div>
+<div class="text-lg font-black text-[#2036bd] dark:text-[#3E52D5] mb-6">StepUp</div>
+<p class="font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400 leading-relaxed max-w-xs">Elevating architectural standards through precision digital ledgers and intelligent organizational tooling.</p>
+</div>
+<div>
+<h5 class="text-[#2036bd] dark:text-[#5c6df5] font-bold text-sm mb-4">Product</h5>
+<ul class="space-y-2">
+<li><a class="font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-all" href="#">Features</a></li>
+<li><a class="font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-all" href="#">Integrations</a></li>
+<li><a class="font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-all" href="#">Enterprise</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-[#2036bd] dark:text-[#5c6df5] font-bold text-sm mb-4">Company</h5>
+<ul class="space-y-2">
+<li><a class="font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-all" href="#">About Us</a></li>
+<li><a class="font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-all" href="#">Careers</a></li>
+<li><a class="font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-all" href="#">Blog</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-[#2036bd] dark:text-[#5c6df5] font-bold text-sm mb-4">Legal</h5>
+<ul class="space-y-2">
+<li><a class="font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-all" href="#">Privacy Policy</a></li>
+<li><a class="font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-all" href="#">Terms of Service</a></li>
+<li><a class="font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400 hover:text-[#2036bd] transition-all" href="#">Security</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 py-6 border-t border-outline-variant/10 text-center md:text-left">
+<span class="font-['Inter'] text-xs font-normal text-[#454654] dark:text-slate-400">© 2024 StepUp Technologies Inc. All rights reserved.</span>
+</div>
+</footer>
+</body></html>

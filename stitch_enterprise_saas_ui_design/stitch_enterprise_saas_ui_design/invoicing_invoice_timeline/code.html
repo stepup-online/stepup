@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Invoice Detail Timeline - StepUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed": "#000d60",
+                        "surface-container": "#edeeef",
+                        "secondary-container": "#5467ea",
+                        "surface-dim": "#d9dadb",
+                        "inverse-primary": "#bcc3ff",
+                        "on-primary-container": "#a9b3ff",
+                        "tertiary": "#621700",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "on-background": "#191c1d",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#fffbff",
+                        "tertiary-container": "#892400",
+                        "secondary": "#384dd0",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary-fixed": "#dfe0ff",
+                        "primary": "#001c9d",
+                        "on-tertiary-container": "#ff9f83",
+                        "outline-variant": "#c5c5d7",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "surface": "#f8f9fa",
+                        "surface-container-low": "#f3f4f5",
+                        "outline": "#757686",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-surface": "#2e3132",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "surface-tint": "#3b4fd3",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-primary-fixed": "#000d60",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#2036bd",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-surface-variant": "#454654",
+                        "secondary-fixed": "#dfe0ff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    fontFamily: {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(248, 249, 250, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed">
+<!-- TopNavBar -->
+<header class="bg-slate-50/70 backdrop-blur-md sticky top-0 z-40 flex justify-between items-center w-full px-6 h-14">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-800">StepUp</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 font-public-sans tracking-tight text-sm hover:bg-slate-200/50 transition-colors px-2 py-1 rounded" href="#">Ledger</a>
+<a class="text-blue-700 font-bold border-b-2 border-blue-700 font-public-sans tracking-tight text-sm px-2 py-1" href="#">Invoices</a>
+<a class="text-slate-500 font-public-sans tracking-tight text-sm hover:bg-slate-200/50 transition-colors px-2 py-1 rounded" href="#">Finance</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="bg-surface-container-lowest border-none rounded-lg pl-9 pr-4 py-1.5 text-sm focus:ring-1 focus:ring-primary w-64 transition-all" placeholder="Search ledger..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-slate-200/50 rounded-full transition-colors">notifications</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-slate-200/50 rounded-full transition-colors">settings</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs overflow-hidden">
+<img alt="User Profile" data-alt="professional headshot of a middle-aged male architect in a minimal grey studio setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3grd79HfOt5cymwkzoSrz2_eDGPzLlGAa62uFh4vnuU_hD_AyLE6mjgrJeSy36LsuHWYSx3Hx5Oim2Gx9I0i_ok85Kj-boVHkfVGg24FkXmyySyTCDMLy84hGl54Z54t7XaYLkQrgFXZmidLg3enva-DnS5EYdvxptt-AIc7f-2zGzxthDk5n-kLUsGBewltftwPWX1MfidjDUZcteB4798Z8TRp1RlKr8KE75ll8uszEZCMlxnUEv7nOvbWpnXZvaEy6NrwMIgs"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- SideNavBar (Suppressed for Detail View as per UX Goal - focused journey) -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-12 lg:px-12">
+<!-- Breadcrumbs -->
+<nav class="mb-8 flex items-center gap-2 text-label-sm text-on-surface-variant uppercase tracking-widest text-[10px] font-medium">
+<a class="hover:text-primary" href="#">Ledger</a>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<a class="hover:text-primary" href="#">Invoices</a>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-on-surface">INV-2024-0892</span>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left Column: Invoice Summary Data -->
+<aside class="lg:col-span-4 space-y-8">
+<div class="bg-surface-container-lowest p-8 rounded-xl space-y-6">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-2">Invoice Identifier</p>
+<h1 class="text-4xl font-bold tracking-tighter text-on-surface">INV-2024-0892</h1>
+</div>
+<div class="space-y-4 pt-4 border-t border-outline-variant/20">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">Client</p>
+<p class="text-lg font-semibold">Aetheric Studios LLC</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">Issue Date</p>
+<p class="text-sm">Oct 12, 2023</p>
+</div>
+</div>
+<div class="pt-2">
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">Project</p>
+<p class="text-sm font-medium">Harborfront Redevelopment Phase 1</p>
+</div>
+</div>
+<div class="bg-surface-container-low -mx-8 px-8 py-6 space-y-4">
+<div class="flex justify-between items-center">
+<p class="text-sm text-on-surface-variant">Base Amount</p>
+<p class="text-sm font-medium">$12,450.00</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-sm text-on-surface-variant">Tax (8%)</p>
+<p class="text-sm font-medium">$996.00</p>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-outline-variant/30">
+<p class="text-sm font-bold">Total Balance</p>
+<p class="text-2xl font-extrabold tracking-tight text-primary">$13,446.00</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pt-2">
+<button class="w-full py-3 bg-gradient-to-br from-primary-container to-secondary-container text-on-primary font-bold rounded-lg text-sm shadow-md flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span>
+                                Download PDF
+                            </button>
+<button class="w-full py-3 bg-surface-container-highest text-primary font-bold rounded-lg text-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">mail</span>
+                                Resend Invoice
+                            </button>
+</div>
+</div>
+<!-- Small Map/Location Context for Architectural Project -->
+<div class="rounded-xl overflow-hidden grayscale contrast-125 opacity-80 h-48 bg-surface-container relative">
+<img alt="Project Location Map" class="w-full h-full object-cover" data-alt="minimalist architectural site map of a coastal redevelopment project with clean lines and muted blue tones" data-location="Seattle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCILCEwXc6N3gT-g1M8b2_a1FiTzG7_MLcc8tCkZIaQOUlRpX6Xld3KK4m05PiwHAPI_nFv0zKXrC-QDY79BoXDToNUMjrOrMgybMIt8MbN-Iz68yCRnP86zv6l6ybOvySrL0WafI5W2zDGc7q0s6HVGGnk7jyv0Cckk_vnYnQhXukGnqmitXn_viIVbkS3WDxFUp2H3LMa--phG0VR6EIHKVIZTvXhKivL_w_kQX7K7Z6HMV0TVUJJnAPoIZP1yXEK0z36bMm_C9E"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/40 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<p class="text-white text-[10px] font-bold uppercase tracking-widest">Site Coordinates</p>
+<p class="text-white text-xs font-medium">47.6062° N, 122.3321° W</p>
+</div>
+</div>
+</aside>
+<!-- Right Column: Audit Trail Timeline -->
+<section class="lg:col-span-8">
+<div class="flex items-center justify-between mb-10">
+<h2 class="text-2xl font-bold tracking-tight">Audit Trail</h2>
+<div class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-widest rounded-full">
+                            Fully Paid
+                        </div>
+</div>
+<div class="relative space-y-12">
+<!-- Timeline Vertical Line -->
+<div class="absolute left-[19px] top-2 bottom-2 w-[2px] bg-outline-variant/30"></div>
+<!-- Step 5: Fully Paid -->
+<div class="relative pl-12">
+<!-- Dot -->
+<div class="absolute left-0 top-1 w-10 h-10 rounded-full bg-primary flex items-center justify-center z-10 border-4 border-surface shadow-sm">
+<span class="material-symbols-outlined text-on-primary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+<div>
+<h3 class="text-lg font-bold">Fully Paid</h3>
+<p class="text-xs text-on-surface-variant">System Confirmation • Transaction #TXN-90210</p>
+</div>
+<span class="text-xs font-medium bg-surface-container px-2 py-1 rounded">Oct 28, 2023 · 09:12 AM</span>
+</div>
+<div class="flex items-center gap-4 p-4 bg-surface-container-low rounded-lg group hover:bg-surface-container-high transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary text-3xl">receipt_long</span>
+<div class="flex-1">
+<p class="text-sm font-bold">Payment_Receipt_Final.pdf</p>
+<p class="text-[10px] text-on-surface-variant uppercase">428 KB • PDF Document</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">download</span>
+</div>
+</div>
+</div>
+<!-- Step 4: Partial Payment -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-1 w-10 h-10 rounded-full bg-surface-container-highest border-4 border-surface flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-primary text-xl">payments</span>
+</div>
+<div class="p-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2 gap-2">
+<h3 class="text-lg font-bold">Partial Payment</h3>
+<span class="text-xs font-medium text-on-surface-variant">Oct 20, 2023 · 02:45 PM</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-4 max-w-xl leading-relaxed">
+                                    Initial deposit of <span class="font-bold text-on-surface">$5,000.00</span> received via Wire Transfer. Authenticated by <span class="underline decoration-primary/30">Sarah Jenkins (Accounts Payable)</span>.
+                                </p>
+</div>
+</div>
+<!-- Step 3: Viewed -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-1 w-10 h-10 rounded-full bg-surface-container-highest border-4 border-surface flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-primary text-xl">visibility</span>
+</div>
+<div class="p-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2 gap-2">
+<h3 class="text-lg font-bold">Viewed</h3>
+<span class="text-xs font-medium text-on-surface-variant">Oct 14, 2023 · 11:30 AM</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Client Avatar" data-alt="close-up profile photo of a young creative professional woman with glasses in a modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6n8qMYPdtLRmeMieto9bssygq91H5kgkzhdnMyEzHXra2pKQEj2F4mG-2dRU0nUnsAVHdU0i-IikNfZ3tQivdoamFA0-9B02rNfXKCGHX0gt_dB6gVZqbkCzolgoAfAKF6O1VE8Tp2NeicIyZWdhF_kp4gY3wxqwrJ9xXOK4KfQyIcbhYBrZ2gfSvXkSOF1HkdVQxiZ_WnYZ6EI1cKosdKD_ciDylFevdH77CAM4j80BVrbHa5491FPnoIYrfJsYr0NXWU4m6C-g"/>
+</div>
+<p class="text-sm text-on-surface-variant">
+                                        Opened by <span class="font-medium text-on-surface">Marcus Chen</span> (Client Lead) from IP 192.168.1.45 (New York, US).
+                                    </p>
+</div>
+</div>
+</div>
+<!-- Step 2: Sent -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-1 w-10 h-10 rounded-full bg-surface-container-highest border-4 border-surface flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-primary text-xl">send</span>
+</div>
+<div class="p-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+<h3 class="text-lg font-bold">Sent</h3>
+<span class="text-xs font-medium text-on-surface-variant">Oct 12, 2023 · 05:00 PM</span>
+</div>
+<div class="border border-outline-variant/20 rounded-lg p-4 bg-surface-container-lowest shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-on-surface-variant">mail</span>
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Email Dispatch</p>
+</div>
+<span class="text-[10px] font-bold text-primary uppercase">Delivered</span>
+</div>
+<p class="text-sm italic text-on-surface-variant">"Please find the attached invoice for Harborfront Redevelopment Phase 1 design services..."</p>
+</div>
+</div>
+</div>
+<!-- Step 1: Created -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-1 w-10 h-10 rounded-full bg-surface-container-highest border-4 border-surface flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-primary text-xl">edit_note</span>
+</div>
+<div class="p-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2 gap-2">
+<h3 class="text-lg font-bold">Created</h3>
+<span class="text-xs font-medium text-on-surface-variant">Oct 12, 2023 · 04:45 PM</span>
+</div>
+<p class="text-sm text-on-surface-variant">
+                                    Drafted by <span class="font-medium text-on-surface">System Admin</span> based on Project Timesheet #TS-772.
+                                </p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom NavBar (Visible only on mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 glass-header flex justify-around items-center h-16 px-4 z-50">
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Ledger</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-blue-700">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Invoices</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">chat</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Chat</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Finance</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">HR</span>
+</button>
+</nav>
+</body></html>

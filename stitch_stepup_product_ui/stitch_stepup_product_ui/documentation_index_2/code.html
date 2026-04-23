@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#d7daff",
+                        "outline": "#757686",
+                        "surface-container": "#eaedff",
+                        "primary-fixed": "#dfe0ff",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#1d34ba",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-dim": "#d2d9f4",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#454654",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "inverse-primary": "#bbc3ff",
+                        "secondary-fixed": "#d5e3fc",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "surface-bright": "#faf8ff",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-primary-fixed": "#000d60",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "on-tertiary-fixed-variant": "#7a2f00",
+                        "surface": "#faf8ff",
+                        "on-background": "#131b2e",
+                        "outline-variant": "#c5c5d7",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "tertiary-container": "#a44200",
+                        "primary-container": "#3e52d5",
+                        "surface-tint": "#3b4fd2",
+                        "background": "#faf8ff",
+                        "secondary": "#515f74",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#dae2fd",
+                        "surface-container-highest": "#dae2fd",
+                        "primary": "#2036bd",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#351000",
+                        "on-tertiary-container": "#ffd3bf",
+                        "inverse-surface": "#283044",
+                        "secondary-container": "#d5e3fc",
+                        "tertiary": "#7e3100",
+                        "on-secondary-container": "#57657a",
+                        "on-surface": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["DM Sans"],
+                        "body": ["DM Sans"],
+                        "label": ["DM Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .blueprint-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(197, 197, 215, 0.2) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background blueprint-bg min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl dark:bg-slate-950/80 border-none shadow-none bg-surface-container-lowest">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-100">StepUp</span>
+<div class="hidden md:flex gap-6">
+<a class="font-['DM_SANS'] text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors" href="#">Product</a>
+<a class="font-['DM_SANS'] text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors" href="#">Solutions</a>
+<a class="font-['DM_SANS'] text-sm font-medium tracking-tight text-indigo-700 dark:text-indigo-400 font-semibold border-b-2 border-indigo-600" href="#">Resources</a>
+<a class="font-['DM_SANS'] text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors" href="#">Pricing</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-indigo-700 dark:text-indigo-400 font-['DM_SANS'] text-sm font-medium tracking-tight px-4 py-2 hover:opacity-80 duration-150">Sign In</button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-md font-['DM_SANS'] text-sm font-medium tracking-tight shadow-sm hover:opacity-90 duration-150">Get Started</button>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-16 px-6 max-w-screen-xl mx-auto">
+<!-- Hero Search Section -->
+<header class="relative mb-16 py-12">
+<div class="flex flex-col items-center text-center mb-10">
+<span class="label-sm text-primary tracking-[0.2em] mb-4 uppercase font-bold">The Technical Ledger</span>
+<h1 class="headline-md lg:text-5xl font-semibold text-on-background mb-6 tracking-tight">Documentation</h1>
+<p class="body-md text-on-surface-variant max-w-2xl mx-auto mb-10">
+                    Comprehensive guides, API specifications, and architectural blueprints for the StepUp Kinetic Ledger ecosystem.
+                </p>
+<!-- Prominent Search Bar -->
+<div class="w-full max-w-2xl relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all shadow-sm text-on-background" placeholder="Search product docs, API references, or quick starts..." type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
+<kbd class="px-2 py-1 bg-surface-variant text-[10px] rounded border border-outline-variant text-outline">CMD</kbd>
+<kbd class="px-2 py-1 bg-surface-variant text-[10px] rounded border border-outline-variant text-outline">K</kbd>
+</div>
+</div>
+</div>
+</header>
+<!-- Bento Grid Index -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Quick Start - Primary Visual Card -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 relative overflow-hidden group shadow-[0_32px_64px_-12px_rgba(19,27,46,0.06)]">
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none transition-transform group-hover:scale-105 duration-700">
+<img class="w-full h-full object-cover" data-alt="Technical architectural blueprint schematic of a ledger system with clean lines and geometric shapes on a light blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyqssNL1eF0D_aRwscxnf3C8jO11aZOeUDFc6U8-v6px9GhhPL9Dd6HByPPWE9DX6JbWvkbC9MtE4KptHfRq5_W-dafhe06_xg8u_r8jKsFUPBJIDPEqyCK_noiMpUholfevz3VHO82-mCyvDxnpTnYnWT0C_kcwGrRvKj_ygoBpq-hcElTreLwqA-4ZaneRFsnvQmbejdOfwE8bNUGTTfuAyEoyzuMhhKbNs285aveBvf_cDKUspN3mOxKQYmZ0yrw00IoN4VEbOF"/>
+</div>
+<div class="relative z-10 max-w-md">
+<span class="inline-flex items-center gap-2 text-primary bg-primary-fixed/30 px-3 py-1 rounded-full text-xs font-bold mb-4">
+<span class="material-symbols-outlined text-sm">bolt</span> QUICK START
+                    </span>
+<h2 class="headline-md font-bold mb-4">Initial Setup &amp; Configuration</h2>
+<p class="body-md text-on-surface-variant mb-8">Get your Kinetic Ledger environment running in under 5 minutes. Includes CLI installation, authentication setup, and your first transaction.</p>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded-lg flex items-center gap-2 text-sm font-medium hover:bg-primary-container transition-colors">
+                            Launch Guide <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Side Reference Column -->
+<div class="md:col-span-4 bg-surface-container-low rounded-xl p-6 flex flex-col gap-6">
+<h3 class="title-sm font-bold text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bookmark</span>
+                    Core Concepts
+                </h3>
+<nav class="space-y-1">
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-lowest transition-all group" href="#">
+<span class="body-md text-on-surface-variant group-hover:text-primary">Ledger Architecture</span>
+<span class="material-symbols-outlined text-outline text-sm group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-lowest transition-all group" href="#">
+<span class="body-md text-on-surface-variant group-hover:text-primary">Data Immutability</span>
+<span class="material-symbols-outlined text-outline text-sm group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-lowest transition-all group" href="#">
+<span class="body-md text-on-surface-variant group-hover:text-primary">Consensus Engines</span>
+<span class="material-symbols-outlined text-outline text-sm group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-lowest transition-all group" href="#">
+<span class="body-md text-on-surface-variant group-hover:text-primary">Node Orchestration</span>
+<span class="material-symbols-outlined text-outline text-sm group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+</nav>
+</div>
+<!-- API Docs Card -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-6 shadow-[0_32px_64px_-12px_rgba(19,27,46,0.06)] border border-outline-variant/10">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-tertiary">code</span>
+</div>
+<h3 class="title-sm font-bold mb-2">API Reference</h3>
+<p class="body-md text-on-surface-variant mb-6 leading-relaxed">Full REST and gRPC specifications for enterprise integration and custom ledger interaction.</p>
+<div class="space-y-3">
+<div class="flex items-center gap-3 text-sm text-outline">
+<span class="material-symbols-outlined text-sm">terminal</span> SDKs for JS, Go, Python
+                    </div>
+<div class="flex items-center gap-3 text-sm text-outline">
+<span class="material-symbols-outlined text-sm">api</span> Webhook Catalog
+                    </div>
+</div>
+</div>
+<!-- Platform Card -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-6 shadow-[0_32px_64px_-12px_rgba(19,27,46,0.06)] border border-outline-variant/10">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary">dns</span>
+</div>
+<h3 class="title-sm font-bold mb-2">Platform Docs</h3>
+<p class="body-md text-on-surface-variant mb-6 leading-relaxed">Cloud hosting, private clusters, and on-premise deployment patterns for critical infra.</p>
+<div class="space-y-3">
+<div class="flex items-center gap-3 text-sm text-outline">
+<span class="material-symbols-outlined text-sm">shield</span> Security Compliance
+                    </div>
+<div class="flex items-center gap-3 text-sm text-outline">
+<span class="material-symbols-outlined text-sm">monitoring</span> Performance Tuning
+                    </div>
+</div>
+</div>
+<!-- App References -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-6 shadow-[0_32px_64px_-12px_rgba(19,27,46,0.06)] border border-outline-variant/10">
+<div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">apps</span>
+</div>
+<h3 class="title-sm font-bold mb-2">App References</h3>
+<p class="body-md text-on-surface-variant mb-6 leading-relaxed">Framework for building StepUp compatible dApps and marketplace extensions.</p>
+<div class="space-y-3">
+<div class="flex items-center gap-3 text-sm text-outline">
+<span class="material-symbols-outlined text-sm">palette</span> Design System Tokens
+                    </div>
+<div class="flex items-center gap-3 text-sm text-outline">
+<span class="material-symbols-outlined text-sm">extension</span> Plugin Marketplace
+                    </div>
+</div>
+</div>
+</div>
+<!-- Latest Updates / Changelog Section -->
+<section class="mt-20">
+<div class="flex items-center justify-between mb-8">
+<h3 class="headline-md text-xl font-bold">Latest Technical Updates</h3>
+<a class="text-primary text-sm font-bold hover:underline" href="#">View Changelog</a>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container-low p-5 rounded-lg flex items-center justify-between border-l-4 border-primary">
+<div>
+<span class="label-sm text-primary mb-1 block">v2.4.1 Release</span>
+<h4 class="title-sm font-medium">Consensus Engine Latency Optimization</h4>
+</div>
+<span class="body-md text-outline">Oct 12, 2024</span>
+</div>
+<div class="bg-surface-container-low p-5 rounded-lg flex items-center justify-between">
+<div>
+<span class="label-sm text-outline mb-1 block">Security Patch</span>
+<h4 class="title-sm font-medium">Enhanced Auth-Token Encryption Layer</h4>
+</div>
+<span class="body-md text-outline">Oct 08, 2024</span>
+</div>
+<div class="bg-surface-container-low p-5 rounded-lg flex items-center justify-between">
+<div>
+<span class="label-sm text-outline mb-1 block">Documentation</span>
+<h4 class="title-sm font-medium">Added gRPC Streaming Guide</h4>
+</div>
+<span class="body-md text-outline">Oct 05, 2024</span>
+</div>
+</div>
+</section>
+</main>
+<!-- SideNavBar (Suppressed on this focus documentation index, but structure preserved if needed) -->
+<!-- According to Shell Visibility Rule, we prioritize the canvas for documentation index. TopNavBar and Footer only. -->
+<!-- Footer -->
+<footer class="bg-[#faf8ff] dark:bg-slate-950 w-full py-12 border-t border-slate-200/20 dark:border-slate-800/20">
+<div class="w-full max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col gap-2">
+<span class="font-bold text-slate-900 font-['DM_SANS'] text-lg">StepUp</span>
+<p class="font-['DM_SANS'] text-xs text-slate-500 max-w-xs">© 2024 StepUp Kinetic Ledger. Architectural Precision for Enterprise.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-['DM_SANS'] text-xs text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Privacy Policy</a>
+<a class="font-['DM_SANS'] text-xs text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Terms of Service</a>
+<a class="font-['DM_SANS'] text-xs text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Security</a>
+<a class="font-['DM_SANS'] text-xs text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Status</a>
+</div>
+</div>
+</footer>
+</body></html>

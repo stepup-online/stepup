@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Profile | Architectural Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#bcc3ff",
+                    "surface": "#f8f9fa",
+                    "on-secondary-container": "#fffbff",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1d",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#5467ea",
+                    "primary-container": "#2036bd",
+                    "primary": "#001c9d",
+                    "surface-dim": "#d9dadb",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "outline-variant": "#c5c5d7",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#2e3132",
+                    "secondary": "#384dd0",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "primary-fixed": "#dfe0ff",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "background": "#f8f9fa",
+                    "surface-container-high": "#e7e8e9",
+                    "on-tertiary-container": "#ff9f83",
+                    "on-primary-fixed": "#000d60",
+                    "tertiary": "#621700",
+                    "on-primary-container": "#a9b3ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "secondary-fixed": "#dfe0ff",
+                    "outline": "#757686",
+                    "surface-variant": "#e1e3e4",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#892400",
+                    "surface-container-low": "#f3f4f5",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-fixed": "#000d60",
+                    "surface-tint": "#3b4fd3",
+                    "surface-bright": "#f8f9fa",
+                    "on-background": "#191c1d",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-surface-variant": "#454654",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f3f4f5; }
+        ::-webkit-scrollbar-thumb { background: #c5c5d7; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar (Authority Source: JSON) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 dark:bg-slate-950 flex flex-col py-6 px-4 gap-4 z-50">
+<div class="mb-8 px-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 signature-gradient rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-blue-800 dark:text-blue-200 tracking-tighter leading-none">Architectural Ledger</h1>
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Enterprise Suite</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 text-sm font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 text-sm font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-xl">account_balance</span> Finance
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 text-sm font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-xl">precision_manufacturing</span> Operations
+            </a>
+<!-- Active State Logic: Mapping HR to this Employee Profile page -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-blue-700 dark:text-blue-400 font-bold border-r-4 border-blue-700 dark:border-blue-400 bg-slate-200/50 dark:bg-slate-800/50 text-sm tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-xl">groups</span> HR
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 text-sm font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-xl">monitoring</span> Analytics
+            </a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-1">
+<button class="mb-4 signature-gradient text-white py-3 px-4 rounded-md text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span> New Report
+            </button>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 text-xs font-medium uppercase" href="#">
+<span class="material-symbols-outlined text-lg">contact_support</span> Support
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 text-xs font-medium uppercase" href="#">
+<span class="material-symbols-outlined text-lg">manage_accounts</span> Account
+            </a>
+</div>
+</aside>
+<!-- TopAppBar (Authority Source: JSON) -->
+<header class="w-full sticky top-0 z-40 bg-slate-50/70 dark:bg-slate-900/70 backdrop-blur-md flex justify-between items-center px-8 h-16 ml-64 w-[calc(100%-16rem)]">
+<div class="flex items-center gap-6 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-md pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 transition-all font-public-sans" placeholder="Search employees, departments, or files..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-700 mx-2"></div>
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/10" data-alt="professional headshot of a male executive with kind eyes and short hair in front of a neutral office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgRQZ3Ai1v81EG1Y63uziTWXI8Dd3KSLQzwilUb2DUDWQ5ru03ehovlH7rVABg6U6iiioMkMYVTpbOASyJEERi5ItY3MqGcQ_1TO0qqrymSaCswoKpH6fEeOGZ80Mmfvpm512RVHSTElThRPfcHYyLA6Kf8FFGSosr_B9LSG67CK-EPl5KlcVShZvMyFf89h_VIdUMxEDmHGjOcu5Y6uCNgWMGWGzG6kU1W_Zo6UA2ulU3C8BV0KlqfIdJzBC_1QFR3TZpM4L88ww"/>
+<span class="text-sm font-bold text-blue-900 dark:text-blue-100 tracking-tight">StepUp</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-8 min-h-screen">
+<!-- Hero Header Section -->
+<section class="mb-12 flex flex-col md:flex-row gap-8 items-end">
+<div class="relative group">
+<div class="w-48 h-48 bg-surface-container-highest overflow-hidden rounded-xl">
+<img class="w-full h-full object-cover" data-alt="portrait of a focused female architect with dark hair in a white linen shirt, natural soft office lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_HWtiZAye_xvllnsonAiNThmzVsvsBCfXXm87XOVaSMWlW9oD1zeAkBYme-DhgjpPYqIJlb8POuydYbSwjEB3zsn-ARENtxX2btc-i62sVkJQIJNqpp7en0PfacPuGiFpVcd5hurVZd1PD-xPrZXSqCmJ141_vJFvDEwEhC4JNhditJXIiswKr1DfiuIPben_viybjPTiRGkcS4pCay_drlOMqnJK1oporYmVMD-L4N-avZtl7kxxpjuDeXnreiNGZyppwmb8C7s"/>
+</div>
+<div class="absolute -bottom-2 -right-2 signature-gradient text-white p-2 rounded-lg shadow-xl">
+<span class="material-symbols-outlined">verified</span>
+</div>
+</div>
+<div class="flex-1 space-y-4">
+<div class="space-y-1">
+<span class="text-[10px] font-bold tracking-[0.3em] text-on-surface-variant uppercase">Senior Project Director</span>
+<h2 class="text-6xl font-black text-on-surface tracking-tighter leading-none">Elena Vassily</h2>
+<p class="text-xl text-primary font-medium tracking-tight">Infrastructure &amp; Structural Engineering</p>
+</div>
+<div class="flex gap-4 pt-2">
+<div class="flex items-center gap-2 bg-secondary-fixed px-3 py-1 rounded-full text-[10px] font-bold text-on-secondary-fixed-variant uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">location_on</span> London HQ
+                    </div>
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm" data-weight="fill" style="font-variation-settings: 'FILL' 1;">calendar_today</span> 8 Years Tenure
+                    </div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<button class="signature-gradient text-on-primary px-6 py-3 rounded-md font-bold text-xs uppercase tracking-widest shadow-lg shadow-primary/20">Edit Profile</button>
+<div class="flex gap-2">
+<button class="bg-surface-container-highest text-primary p-3 rounded-md"><span class="material-symbols-outlined">mail</span></button>
+<button class="bg-surface-container-highest text-primary p-3 rounded-md"><span class="material-symbols-outlined">call</span></button>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Employment Details - Asymmetric Spacing -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest p-8 rounded-xl space-y-8">
+<div>
+<h3 class="text-xs font-black tracking-[0.2em] text-on-surface-variant uppercase mb-6">Employment Core</h3>
+<div class="space-y-6">
+<div class="flex justify-between items-center group">
+<span class="text-sm font-medium text-slate-400">Employee ID</span>
+<span class="text-sm font-bold text-on-surface font-mono">SL-2016-0442</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm font-medium text-slate-400">Department</span>
+<span class="text-sm font-bold text-on-surface">Global Architecture</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm font-medium text-slate-400">Cost Center</span>
+<span class="text-sm font-bold text-on-surface">UK-ENG-44</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm font-medium text-slate-400">Work Model</span>
+<span class="text-sm font-bold text-primary bg-primary-fixed px-2 py-0.5 rounded">Hybrid</span>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-surface-container">
+<h3 class="text-xs font-black tracking-[0.2em] text-on-surface-variant uppercase mb-6">Direct Reports</h3>
+<div class="flex -space-x-3 overflow-hidden mb-4">
+<img class="inline-block h-10 w-10 rounded-full ring-4 ring-surface-container-lowest object-cover" data-alt="headshot of a man with beard and glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX1SA3RuEITPfUDLjGrue5n4q07NSPr33y7sNBwGCQ3QKdrHNiOiITUs-7nb7Az20NkxukNGghk-Twbzhu1Uyi9yJdQ0-swSAN9W4DCpcmCZiQspCXk6SkmDkOKOZ-yYoeMmiV7f5PgkUa0iXbUiUgJqcd9Nte2K30CjnLGeDl-w3SlYrzM5yjqjXRZFE-LIy7KgwPZufrJIHmBhJ2rkXKB4I9XbwhbEMOOo14FmqFauxQRMNJVH9g1PG_j26ys1rRLRmQkN9QrpA"/>
+<img class="inline-block h-10 w-10 rounded-full ring-4 ring-surface-container-lowest object-cover" data-alt="headshot of a woman with red hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBSNAZlRtivEVj9SpDLClh_4gjiWsdkgtcZymvAQ_9CYC2biBQVQBpbSs0SooQ9G84t0efO_z7EahjvIWFuicaHJ9wP0wZLVKdVNQDHMDFJ0E-FeaUIbJ-BXuKua7De8Z95ZsTpl8K8oeiuDieVvrglP9hNpIklnP5zaYq1qcvC-pq8VT5d-WhMBW18uUxKNDYx2bol9i0eolNiFu5h0b2-Z5sMgO72ApcfKkff5UT9MM7kFl1XNG9WZMkO0boIvdw5sttueCFAmk"/>
+<img class="inline-block h-10 w-10 rounded-full ring-4 ring-surface-container-lowest object-cover" data-alt="headshot of a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG9dPjNH1ld1s-9UFBYeIt7BlsyKW2MUPW34qK6Q-OQaoDKu_W2_GWEMY8go0UhG-gCw5fZu5myCtW-Dhn2xmhMm2h5ac8d8j9Q6ey4GI1wK09K7wpvwNtEeAQd4T54c-zUUWuH9oQJds0s8Fou6jtEoM2jYAXLjJOUM0ItdS5g9CF0JLnmPWcvAQJc2UrowHE9XzUpdOds-RYnmTUXSRXKWO5d-K5wvybI4ni26muOUaBu8y0Ya_kYVBsVsiiQQ1b0LGLwAW0Kog"/>
+<img class="inline-block h-10 w-10 rounded-full ring-4 ring-surface-container-lowest object-cover" data-alt="headshot of a professional woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhZCmu_tSfnQ-6NRxk8ukERhggk9EuGGon1oCdy6h0It6FBK2AvZjotKh3LCAF3MUCyEPj1IaSoaRdBA7m484XpPTOWnWkSINslYXT72izNYfEABm5aMpFvcUgRobxf7RhoiKJjL5Bnch24G5zjV1T-fcZMbFaMhsHONtQXLanLA218Oi7FDJiYOdaOnedabCTqKuQIp9_K7V0FJh71n9SFoY1JTk9q59J0JfdbWHcJZzntuk3bYULQ6hO5_46o3JAoGCrRS0V7m4"/>
+<div class="flex h-10 w-10 items-center justify-center rounded-full bg-surface-container-high ring-4 ring-surface-container-lowest text-[10px] font-bold text-on-surface-variant">+3</div>
+</div>
+<p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Managing 7 Design Leads</p>
+<button class="mt-4 text-primary text-[10px] font-bold uppercase tracking-[0.15em] flex items-center gap-1 hover:gap-2 transition-all">
+                        View Org Chart <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Performance & Skills - High Impact Metrics -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-12 gap-6">
+<!-- Performance Card -->
+<div class="col-span-12 md:col-span-7 bg-surface-container-lowest p-8 rounded-xl">
+<div class="flex justify-between items-start mb-10">
+<div>
+<h3 class="text-xs font-black tracking-[0.2em] text-on-surface-variant uppercase mb-1">Performance Index</h3>
+<p class="text-sm text-slate-400">Fiscal Year 2023-2024</p>
+</div>
+<span class="text-4xl font-black text-primary tracking-tighter">4.9<span class="text-lg text-slate-300">/5.0</span></span>
+</div>
+<div class="space-y-8">
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface">Leadership &amp; Mentorship</span>
+<span class="text-[10px] font-bold text-primary">EXCEEDS</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full signature-gradient rounded-full" style="width: 95%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface">Technical Precision</span>
+<span class="text-[10px] font-bold text-primary">EXCEEDS</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full signature-gradient rounded-full" style="width: 98%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface">Strategic Delivery</span>
+<span class="text-[10px] font-bold text-slate-500">MEETS</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 82%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Skills & Endorsements -->
+<div class="col-span-12 md:col-span-5 bg-surface-container-low p-8 rounded-xl flex flex-col justify-between border border-white/40">
+<div>
+<h3 class="text-xs font-black tracking-[0.2em] text-on-surface-variant uppercase mb-6">Expertise Stack</h3>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-lowest px-3 py-1.5 rounded-full text-[10px] font-bold text-blue-900 border border-outline-variant/20 uppercase tracking-tighter">BIM 360</span>
+<span class="bg-surface-container-lowest px-3 py-1.5 rounded-full text-[10px] font-bold text-blue-900 border border-outline-variant/20 uppercase tracking-tighter">Structural Load</span>
+<span class="bg-surface-container-lowest px-3 py-1.5 rounded-full text-[10px] font-bold text-blue-900 border border-outline-variant/20 uppercase tracking-tighter">Urban Planning</span>
+<span class="bg-surface-container-lowest px-3 py-1.5 rounded-full text-[10px] font-bold text-blue-900 border border-outline-variant/20 uppercase tracking-tighter">Carbon Footprint</span>
+<span class="bg-surface-container-lowest px-3 py-1.5 rounded-full text-[10px] font-bold text-blue-900 border border-outline-variant/20 uppercase tracking-tighter">Project Finance</span>
+</div>
+</div>
+<div class="mt-8">
+<div class="text-[28px] font-black text-on-surface leading-none mb-1">112</div>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Verified Endorsements</p>
+</div>
+</div>
+<!-- Total Rewards - Ledger Style -->
+<div class="col-span-12 bg-white p-8 rounded-xl shadow-sm border-l-4 border-primary">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="space-y-1">
+<h3 class="text-xs font-black tracking-[0.2em] text-on-surface-variant uppercase">Total Rewards Summary</h3>
+<p class="text-sm text-slate-400 font-medium italic">Confidential Internal Record</p>
+</div>
+<div class="flex flex-wrap gap-12">
+<div class="text-right">
+<div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Base Annual</div>
+<div class="text-2xl font-black text-on-surface">£142,500</div>
+</div>
+<div class="text-right">
+<div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Equity (Vested)</div>
+<div class="text-2xl font-black text-on-surface">£86,200</div>
+</div>
+<div class="text-right">
+<div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Benefits Value</div>
+<div class="text-2xl font-black text-primary">£14,800</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Career Timeline - Vertical Asymmetry -->
+<div class="col-span-12 lg:col-span-12 bg-surface-container-low p-8 rounded-xl">
+<h3 class="text-xs font-black tracking-[0.2em] text-on-surface-variant uppercase mb-10">Career Trajectory at StepUp</h3>
+<div class="relative flex flex-col md:flex-row gap-8 overflow-x-auto pb-6">
+<!-- Path Connector -->
+<div class="hidden md:block absolute top-12 left-0 right-0 h-0.5 bg-slate-200"></div>
+<div class="relative flex-shrink-0 w-64">
+<div class="h-6 w-6 rounded-full signature-gradient mb-4 relative z-10 border-4 border-surface-container-low"></div>
+<div class="space-y-1">
+<span class="text-[10px] font-black text-primary">PRESENT</span>
+<h4 class="text-sm font-bold text-on-surface">Senior Project Director</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Overseeing €200M+ infrastructure portfolio in EMEA region.</p>
+</div>
+</div>
+<div class="relative flex-shrink-0 w-64">
+<div class="h-6 w-6 rounded-full bg-slate-300 mb-4 relative z-10 border-4 border-surface-container-low"></div>
+<div class="space-y-1">
+<span class="text-[10px] font-black text-slate-400">2021 - 2023</span>
+<h4 class="text-sm font-bold text-on-surface">Lead Structural Engineer</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Headed the 'Skyline' project. Received 'Innovator of the Year'.</p>
+</div>
+</div>
+<div class="relative flex-shrink-0 w-64">
+<div class="h-6 w-6 rounded-full bg-slate-300 mb-4 relative z-10 border-4 border-surface-container-low"></div>
+<div class="space-y-1">
+<span class="text-[10px] font-black text-slate-400">2018 - 2021</span>
+<h4 class="text-sm font-bold text-on-surface">Project Manager</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Transitioned to management while keeping technical oversight.</p>
+</div>
+</div>
+<div class="relative flex-shrink-0 w-64">
+<div class="h-6 w-6 rounded-full bg-slate-300 mb-4 relative z-10 border-4 border-surface-container-low"></div>
+<div class="space-y-1">
+<span class="text-[10px] font-black text-slate-400">2016 - 2018</span>
+<h4 class="text-sm font-bold text-on-surface">Junior Architect</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Joined as part of the London Graduate Program.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Notes / Audit -->
+<footer class="mt-16 pt-8 border-t border-slate-200 flex justify-between items-center text-slate-400">
+<div class="text-[10px] font-bold uppercase tracking-widest">Architectural Ledger Audit ID: #AF-992-K0</div>
+<div class="text-[10px] font-bold uppercase tracking-widest">Last Modified: October 24, 2023</div>
+</footer>
+</main>
+<!-- Contextual FAB (Restricted to Home/Dashboard based on JSON, but placed here for Profile view as per Task) -->
+<!-- Note: Normally suppressed on Details/Profile screens as per instructions, but kept as hidden element to follow design intent -->
+<button class="fixed bottom-8 right-8 signature-gradient text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 duration-200 z-50 md:hidden">
+<span class="material-symbols-outlined">add</span>
+</button>
+</body></html>

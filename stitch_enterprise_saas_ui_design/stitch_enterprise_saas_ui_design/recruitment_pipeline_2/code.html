@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#d9dadb",
+                    "inverse-primary": "#bcc3ff",
+                    "tertiary": "#621700",
+                    "on-primary-container": "#a9b3ff",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "on-background": "#191c1d",
+                    "on-surface": "#191c1d",
+                    "surface-container": "#edeeef",
+                    "on-secondary-fixed": "#000d60",
+                    "secondary-container": "#5467ea",
+                    "tertiary-container": "#892400",
+                    "secondary": "#384dd0",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed": "#dfe0ff",
+                    "primary": "#001c9d",
+                    "on-tertiary-container": "#ff9f83",
+                    "outline-variant": "#c5c5d7",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-secondary-container": "#fffbff",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e7e8e9",
+                    "inverse-surface": "#2e3132",
+                    "outline": "#757686",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "surface": "#f8f9fa",
+                    "surface-container-low": "#f3f4f5",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#2036bd",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#e1e3e4",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#dfe0ff",
+                    "on-surface-variant": "#454654",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "surface-tint": "#3b4fd3",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "background": "#f8f9fa",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-primary-fixed": "#000d60"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl flex items-center justify-between px-8 h-16 w-full shadow-xl shadow-slate-200/50">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900">StepUp Enterprise</span>
+<div class="hidden md:flex items-center gap-6 font-['Public_Sans'] text-sm tracking-tight">
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Ledger</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Finance</a>
+<a class="text-[#2036BD] font-semibold border-b-2 border-[#2036BD] py-5" href="#">Operations</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-600" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-600" data-icon="settings">settings</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant/20" data-alt="professional portrait of a corporate executive in a modern office setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD63s2fFGFfz8QToVytQ7L4mcVXHjHY912gkwZz7TJlBMR5AmYbSMdgV13qXI-GDqnorJzIqUO7KbRKEaOEFccI369ojAWs_yZiN8Y80GoLqX-mHgGhwG3qrbKcNekEXt_RVvztXhPTlIyt_Gi1CyIzBHO1VToxqMVR7B4yLNzmc9KShzfKLVLU4VLGIKLFfRzJiDD3DqwUnN0Rv6rsIBk33xIC49RjnJAyseQWo1c0zPy3kcC8pPUX6140iRAesFRMXVDOZ09U5vo"/>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 h-full w-64 pt-16 z-40 bg-[#f3f4f5] flex flex-col py-6 px-4 gap-2">
+<div class="mb-8 px-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="corporate_fare">corporate_fare</span>
+</div>
+<div>
+<div class="text-lg font-black text-slate-900">StepUp Suite</div>
+<div class="text-[10px] font-medium uppercase tracking-[0.05em] text-on-surface-variant">Enterprise Admin</div>
+</div>
+</div>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all rounded-r-lg font-medium uppercase text-xs tracking-[0.05em]" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span> Ledger
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all rounded-r-lg font-medium uppercase text-xs tracking-[0.05em]" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span> Mail
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all rounded-r-lg font-medium uppercase text-xs tracking-[0.05em]" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span> Chat
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all rounded-r-lg font-medium uppercase text-xs tracking-[0.05em]" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span> Finance
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#2036BD] bg-white shadow-sm rounded-r-lg font-medium uppercase text-xs tracking-[0.05em]" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span> HR
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all rounded-r-lg font-medium uppercase text-xs tracking-[0.05em]" href="#">
+<span class="material-symbols-outlined" data-icon="settings_applications">settings_applications</span> Operations
+            </a>
+</div>
+<div class="mt-auto border-t border-slate-200 pt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all rounded-r-lg font-medium uppercase text-xs tracking-[0.05em]" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span> Support
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all rounded-r-lg font-medium uppercase text-xs tracking-[0.05em]" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span> Account
+            </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="pl-64 pt-16 min-h-screen">
+<header class="px-10 py-12 flex items-end justify-between">
+<div>
+<span class="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-2 block">Enterprise Talent Acquisition</span>
+<h1 class="text-5xl font-black tracking-tighter text-slate-900 leading-none">Recruitment Pipeline</h1>
+</div>
+<div class="flex gap-4">
+<div class="flex -space-x-2">
+<img alt="Recruiter 1" class="w-8 h-8 rounded-full ring-2 ring-surface" data-alt="professional headshot of a woman recruiter smiling in a creative office space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVWo4_2xfi-VxPvyXphe8mOrPHnU3VyYOUvPZRs_N_ezQv8vuHzGSXssgbqU-Id8RZgbH0edQUyXiDP_jLUL6QUZTBb87VH5XeLyfz3Hf-7eWt3aK98arnWAEcfA-OCgEuFY7_cuqKVh_zy7ZNkuIu9Vd35-Rpe6cskdmzc1-j-pDxM1vWFvR7wOyBF9PQI2uVY7qKHMUIYll68f4gK0ACmvAUabp1hrfeoqAeHsAIRNhf3LY2bvaRT1AHLG5ETJlhKSt4IZ-HGTM"/>
+<img alt="Recruiter 2" class="w-8 h-8 rounded-full ring-2 ring-surface" data-alt="portrait of a male talent manager with a warm expression and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqFXDaRMZJRO7DAF4BFqV7gW6l3L7WMuP6-U6297MW93h3GGQ_W75nscyKFT4P27XNeECldeRL4ppGHVKPhaUH0eu3RnBxnnIP4PTc4pLNqnp37QAghN7DnCBNJHSRyUI1sGRMQQyMrJ9sEgpb91YZqfRsyh5y9kB3mhoPMVOhmwNs6d7qF4JspC6d6PBfLdUkubcuFEvRzhUOjhBQj2P1XveVR4oz1ui5r2JXjahz-uB9OIkThb5DyNuQeLJznGlIlqfIoEAa6Lo"/>
+<div class="w-8 h-8 rounded-full ring-2 ring-surface bg-surface-container-high flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+4</div>
+</div>
+<button class="bg-gradient-to-br from-primary-container to-secondary-container text-white px-6 py-2.5 rounded-md font-semibold text-sm flex items-center gap-2 shadow-lg shadow-primary-container/20 hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> Post Job
+                </button>
+</div>
+</header>
+<!-- Pipeline Board -->
+<div class="px-10 pb-20 overflow-x-auto">
+<div class="flex gap-6 min-w-[1200px]">
+<!-- Column: Applied -->
+<div class="flex-1 min-w-[280px]">
+<div class="flex items-center justify-between mb-6 px-2">
+<div class="flex items-center gap-2">
+<span class="text-xs font-black uppercase tracking-widest text-on-surface-variant">Applied</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded-full text-[10px] font-bold">14</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/40 text-lg" data-icon="more_horiz">more_horiz</span>
+</div>
+<div class="space-y-4">
+<!-- Candidate Card -->
+<div class="bg-surface-container-lowest p-5 rounded-lg group cursor-grab active:cursor-grabbing hover:translate-y-[-2px] transition-all duration-200">
+<div class="flex justify-between items-start mb-4">
+<div class="bg-secondary-fixed text-primary px-2 py-0.5 rounded-full text-[9px] font-bold tracking-tighter">REFERRAL</div>
+<span class="material-symbols-outlined text-outline-variant/30 text-sm group-hover:text-outline-variant transition-colors" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<h3 class="font-bold text-slate-900 mb-1">Adrian Thorne</h3>
+<p class="text-[11px] text-on-surface-variant font-medium uppercase tracking-wider mb-4">Senior UX Architect</p>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-1.5 text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="work_history">work_history</span> 8Y EXP
+                                </div>
+<div class="text-[10px] font-medium text-slate-400">2h ago</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-lg group cursor-grab active:cursor-grabbing hover:translate-y-[-2px] transition-all duration-200">
+<div class="flex justify-between items-start mb-4">
+<div class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full text-[9px] font-bold tracking-tighter">LINKEDIN</div>
+<span class="material-symbols-outlined text-outline-variant/30 text-sm group-hover:text-outline-variant transition-colors" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<h3 class="font-bold text-slate-900 mb-1">Elena Rodrigues</h3>
+<p class="text-[11px] text-on-surface-variant font-medium uppercase tracking-wider mb-4">Principal Lead Dev</p>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-1.5 text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="work_history">work_history</span> 12Y EXP
+                                </div>
+<div class="text-[10px] font-medium text-slate-400">5h ago</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Screening -->
+<div class="flex-1 min-w-[280px]">
+<div class="flex items-center justify-between mb-6 px-2">
+<div class="flex items-center gap-2">
+<span class="text-xs font-black uppercase tracking-widest text-on-surface-variant">Screening</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded-full text-[10px] font-bold">08</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/40 text-lg" data-icon="more_horiz">more_horiz</span>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-5 rounded-lg group cursor-grab active:cursor-grabbing hover:translate-y-[-2px] transition-all duration-200">
+<div class="flex justify-between items-start mb-4">
+<div class="bg-primary-fixed text-primary px-2 py-0.5 rounded-full text-[9px] font-bold tracking-tighter">URGENT</div>
+<span class="material-symbols-outlined text-outline-variant/30 text-sm group-hover:text-outline-variant transition-colors" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<h3 class="font-bold text-slate-900 mb-1">Marcus Chen</h3>
+<p class="text-[11px] text-on-surface-variant font-medium uppercase tracking-wider mb-4">Product Director</p>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-1.5 text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="work_history">work_history</span> 15Y EXP
+                                </div>
+<div class="flex -space-x-1">
+<img alt="assignee" class="w-5 h-5 rounded-full border border-surface-container-lowest" data-alt="close-up of a female team member looking at the camera with a neutral studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy5q5JOQ1msZxW-ma7nvmv56dO8sKY5QC14HGINCwT4ZnKbBRPRFqLN5JdlMLL0EMXg86lNcGC7UvxmB5EMvQOMsZf9yod3j-uAUnaPYcuXLYw7aFDcM1Jay4-1H8KIT_ATpzKB-76XhTWSDTTqbbpnUWZnWAs1KlPtpcbGJHfxX5oAFJiFgbX8t3KQjxYSTt2ROYDdBjTu_3AoQUoVy5GF7herhbeI-mxenSJ_QZ_IyCWuvSVjdqvMjjTxlmP6HGAbz32Fb6QGOQ"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Interview -->
+<div class="flex-1 min-w-[280px]">
+<div class="flex items-center justify-between mb-6 px-2">
+<div class="flex items-center gap-2">
+<span class="text-xs font-black uppercase tracking-widest text-[#2036BD]">Interview</span>
+<span class="bg-[#2036BD] text-white px-2 py-0.5 rounded-full text-[10px] font-bold">04</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/40 text-lg" data-icon="more_horiz">more_horiz</span>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-5 rounded-lg group cursor-grab active:cursor-grabbing hover:translate-y-[-2px] transition-all duration-200 border-l-4 border-[#2036BD]">
+<div class="flex justify-between items-start mb-4">
+<div class="text-[10px] font-bold text-[#2036BD]">ROUND 2: TECHNICAL</div>
+<span class="material-symbols-outlined text-outline-variant/30 text-sm group-hover:text-outline-variant transition-colors" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<h3 class="font-bold text-slate-900 mb-1">Sophia Vane</h3>
+<p class="text-[11px] text-on-surface-variant font-medium uppercase tracking-wider mb-4">Security Engineer</p>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-1.5 text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="schedule">schedule</span> TODAY 2PM
+                                </div>
+<div class="flex -space-x-1">
+<img alt="assignee" class="w-5 h-5 rounded-full border border-surface-container-lowest" data-alt="executive male professional sitting in a contemporary boardroom with glass walls" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2bJnRxNNfpD5Qp4gVPQwUs4nfSvqn7dcUgdEWGw4sINocaaBU0dortNExILzNjgbIUGW51eTp2YbAtkMvBUoQ1tPN-ypQ7-5GGDm9zASdZcRTzgKfRxnvmkb91HCvS5mWmb7nYRVgvKTCh_prTzTagvMIEKS715TliY2mpJplYFtFC2Hz1G0cO0VdbJRtlQc9SiiLYtWnchcWx7FIwtBM3TYWQAvma-l65qennPiEXMaVgMTB7KT6zAYWgEZMLinm_SP8GZNoxpE"/>
+<img alt="assignee" class="w-5 h-5 rounded-full border border-surface-container-lowest" data-alt="headshot of a male professional with spectacles in a bright office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfIqgBCFrmm2N6DQMVEAd9t7eoMzNF5L0IWA5LMwpfdMxGe4PBLiBJQqIMOXYts4qYa-yqG2MFGw9mWSYu5fdvxrF_3jEZI1bS6DiiNe1-FwaPiXkmVc5XuDZ224yLbdFDi1re0QPHmIEoXfLR6IrdPFghWfLKl5VR4LPKQzQZmhYKt1kHVutJbam3cRB7b_66vfUonpXaa4oAI01I4_-_iVQ3tEcokQ1VP-gNx2UlifwaTwIl0AASH_G6aXp287AKXdhPzTHcveQ"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Offer -->
+<div class="flex-1 min-w-[280px]">
+<div class="flex items-center justify-between mb-6 px-2">
+<div class="flex items-center gap-2">
+<span class="text-xs font-black uppercase tracking-widest text-on-surface-variant">Offer</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded-full text-[10px] font-bold">02</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/40 text-lg" data-icon="more_horiz">more_horiz</span>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-5 rounded-lg group cursor-grab active:cursor-grabbing hover:translate-y-[-2px] transition-all duration-200">
+<div class="flex justify-between items-start mb-4">
+<div class="bg-tertiary-fixed text-tertiary-container px-2 py-0.5 rounded-full text-[9px] font-bold tracking-tighter">PENDING APPROVAL</div>
+<span class="material-symbols-outlined text-outline-variant/30 text-sm group-hover:text-outline-variant transition-colors" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<h3 class="font-bold text-slate-900 mb-1">Julian Gray</h3>
+<p class="text-[11px] text-on-surface-variant font-medium uppercase tracking-wider mb-4">VP of Sales</p>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-1.5 text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="payments">payments</span> $210K / YR
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Hired -->
+<div class="flex-1 min-w-[280px]">
+<div class="flex items-center justify-between mb-6 px-2">
+<div class="flex items-center gap-2">
+<span class="text-xs font-black uppercase tracking-widest text-on-surface-variant">Hired</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded-full text-[10px] font-bold">25</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/40 text-lg" data-icon="more_horiz">more_horiz</span>
+</div>
+<div class="space-y-4 opacity-70 grayscale">
+<div class="bg-surface-container-low p-5 rounded-lg group border-t-2 border-secondary-container">
+<h3 class="font-bold text-slate-900 mb-1 line-through">Alice Winston</h3>
+<p class="text-[11px] text-on-surface-variant font-medium uppercase tracking-wider mb-4">CFO Advisor</p>
+<div class="flex items-center justify-between pt-4">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="text-[10px] font-medium text-slate-400">Oct 12</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Asymmetric Analytics Section -->
+<section class="px-10 py-16 grid grid-cols-12 gap-8">
+<div class="col-span-12 lg:col-span-7 bg-surface-container-low rounded-xl p-8">
+<h2 class="text-xs font-black tracking-[0.2em] uppercase text-on-surface-variant mb-8">Pipeline Velocity</h2>
+<div class="flex items-end justify-between h-48 gap-4">
+<div class="w-full bg-surface-container-highest rounded-t-sm relative group h-[40%]">
+<div class="absolute inset-0 bg-primary-container/20 group-hover:bg-primary-container/30 transition-colors"></div>
+<div class="absolute -bottom-8 left-0 right-0 text-[9px] font-bold text-center">APPLIED</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-t-sm relative group h-[60%]">
+<div class="absolute inset-0 bg-primary-container/30 group-hover:bg-primary-container/40 transition-colors"></div>
+<div class="absolute -bottom-8 left-0 right-0 text-[9px] font-bold text-center">SCREEN</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-t-sm relative group h-[30%]">
+<div class="absolute inset-0 bg-primary-container/40 group-hover:bg-primary-container/50 transition-colors"></div>
+<div class="absolute -bottom-8 left-0 right-0 text-[9px] font-bold text-center">INTERVIEW</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-t-sm relative group h-[15%]">
+<div class="absolute inset-0 bg-primary-container/60 group-hover:bg-primary-container/70 transition-colors"></div>
+<div class="absolute -bottom-8 left-0 right-0 text-[9px] font-bold text-center">OFFER</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-t-sm relative group h-[5%]">
+<div class="absolute inset-0 bg-primary-container group-hover:opacity-90 transition-colors"></div>
+<div class="absolute -bottom-8 left-0 right-0 text-[9px] font-bold text-center">HIRED</div>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-8">
+<div class="bg-[#2036BD] text-white p-8 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/10 -mr-12 -mt-12 rounded-full blur-2xl"></div>
+<div class="relative z-10">
+<div class="text-[10px] font-bold tracking-widest opacity-60 uppercase mb-2">Target Hires Q4</div>
+<div class="text-4xl font-black mb-4">42 / 60</div>
+<div class="w-full h-1 bg-white/20 rounded-full">
+<div class="h-full bg-white w-2/3 rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container p-8 rounded-xl">
+<div class="flex items-center justify-between mb-4">
+<div class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">Time to Hire</div>
+<span class="material-symbols-outlined text-on-primary-container" data-icon="trending_down">trending_down</span>
+</div>
+<div class="text-3xl font-black text-slate-900">18.4 Days</div>
+<div class="text-[10px] text-on-surface-variant mt-2">−2.4 days from last month</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Background Blur Surface -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-white/80 backdrop-blur-2xl px-6 py-3 rounded-full shadow-2xl flex items-center gap-6 border border-white/20 z-50">
+<button class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span> Filter
+        </button>
+<div class="w-px h-4 bg-slate-200"></div>
+<button class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="sort">sort</span> Sort
+        </button>
+<div class="w-px h-4 bg-slate-200"></div>
+<button class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="search">search</span> Search
+        </button>
+</div>
+</body></html>

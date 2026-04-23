@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Campaign List | StepUp Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#bcc3ff",
+                    "on-background": "#191c1d",
+                    "secondary-fixed": "#dfe0ff",
+                    "surface-dim": "#d9dadb",
+                    "primary": "#001c9d",
+                    "inverse-surface": "#2e3132",
+                    "on-tertiary-container": "#ff9f83",
+                    "on-surface": "#191c1d",
+                    "outline-variant": "#c5c5d7",
+                    "surface-variant": "#e1e3e4",
+                    "on-secondary-container": "#fffbff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#dfe0ff",
+                    "surface-container": "#edeeef",
+                    "primary-container": "#2036bd",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#621700",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "secondary-container": "#5467ea",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-secondary-fixed": "#000d60",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-surface-variant": "#454654",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "outline": "#757686",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#3b4fd3",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary-container": "#892400",
+                    "secondary": "#384dd0",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "on-primary-container": "#a9b3ff",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-primary-fixed": "#000d60",
+                    "tertiary-fixed": "#ffdbd1",
+                    "background": "#f8f9fa",
+                    "surface": "#f8f9fa",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-bright": "#f8f9fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen flex flex-row">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 left-0 sticky bg-[#f3f4f5] dark:bg-slate-900 flex flex-col py-6">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg signature-gradient flex items-center justify-center text-white">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-[#191c1d] dark:text-white leading-tight">Architectural Ledger</h1>
+<p class="font-['Public_Sans'] text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">Enterprise Suite</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full signature-gradient text-on-primary py-3 rounded-lg font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>New Entry</span>
+</button>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-[#454654] dark:text-slate-400 px-6 py-3 flex items-center gap-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span>Mail</span>
+</a>
+<a class="bg-[#ffffff] dark:bg-slate-800 text-[#2036BD] dark:text-white rounded-l-lg ml-2 shadow-sm px-6 py-3 flex items-center gap-3 transition-all font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span>Chat</span>
+</a>
+<a class="text-[#454654] dark:text-slate-400 px-6 py-3 flex items-center gap-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>Calendar</span>
+</a>
+<a class="text-[#454654] dark:text-slate-400 px-6 py-3 flex items-center gap-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Finance</span>
+</a>
+<a class="text-[#454654] dark:text-slate-400 px-6 py-3 flex items-center gap-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">settings_applications</span>
+<span>Operations</span>
+</a>
+<a class="text-[#454654] dark:text-slate-400 px-6 py-3 flex items-center gap-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>HR</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/10">
+<a class="text-[#454654] dark:text-slate-400 px-6 py-3 flex items-center gap-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<a class="text-[#454654] dark:text-slate-400 px-6 py-3 flex items-center gap-3 hover:bg-[#edeeef] dark:hover:bg-slate-800 transition-all font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 bg-[#f8f9fa] dark:bg-slate-950 flex justify-between items-center px-6 py-3">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#191c1d] dark:text-white">StepUp Enterprise</span>
+<div class="hidden md:flex items-center gap-6 font-['Public_Sans'] text-sm tracking-tight">
+<a class="text-[#454654] dark:text-slate-400 hover:text-[#191c1d] transition-colors" href="#">Modules</a>
+<a class="text-[#454654] dark:text-slate-400 hover:text-[#191c1d] transition-colors" href="#">Reports</a>
+<a class="text-[#2036BD] dark:text-[#5467ea] border-b-2 border-[#2036BD] pb-1" href="#">Directory</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-lg">search</span>
+<input class="bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 w-64 transition-all" placeholder="Search campaigns..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-[#f3f4f5] rounded-full text-on-surface-variant transition-colors"><span class="material-symbols-outlined">mail</span></button>
+<button class="p-2 hover:bg-[#f3f4f5] rounded-full text-on-surface-variant transition-colors"><span class="material-symbols-outlined">chat</span></button>
+<button class="p-2 hover:bg-[#f3f4f5] rounded-full text-on-surface-variant transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden ml-2 ring-2 ring-outline-variant/20">
+<img alt="User profile" data-alt="professional headshot of a marketing executive in a clean studio setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD9ozSLp6j8UtKC7gGeOGi1Gxi2LC2J2CxvoAsndcCJ-UR9sEqGk52qUutkqxITWhtAjN_ipuHYH0e13cRGY0iybT7Jz1ZAOPAnN--Wt-V2z8LJWxkLuvpQxKih54hws3liRVWh3QCaPRInKQy6J6kdy_ggAzrWnIq0Yer2e7UsaEzDidXjPwjrtZospDhu9gRtSwS_zoXV2zJ7Z8lAgdk1TY34VurL4j2lBt0GE_KliK_tF28NgK6HoGWKkbCMctMNoAmhqrdoXo"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-10 space-y-12">
+<!-- Hero Stats Section -->
+<section class="grid grid-cols-12 gap-6">
+<div class="col-span-12 lg:col-span-8 flex flex-col justify-end">
+<span class="text-on-surface-variant font-['Public_Sans'] text-[10px] font-semibold uppercase tracking-[0.2em] mb-2">Operational Overview</span>
+<h2 class="text-6xl font-black text-on-surface leading-none tracking-tighter">Marketing <br/>Command Center</h2>
+</div>
+<div class="col-span-12 lg:col-span-4 grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<p class="text-on-surface-variant text-[10px] font-semibold uppercase tracking-widest mb-4">Total Sent</p>
+<p class="text-3xl font-bold text-on-surface">1.2M</p>
+<p class="text-xs text-primary mt-2 flex items-center gap-1"><span class="material-symbols-outlined text-xs">trending_up</span> 12% vs last month</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<p class="text-on-surface-variant text-[10px] font-semibold uppercase tracking-widest mb-4">Avg. Open Rate</p>
+<p class="text-3xl font-bold text-on-surface">24.8%</p>
+<p class="text-xs text-tertiary-container mt-2 flex items-center gap-1"><span class="material-symbols-outlined text-xs">trending_flat</span> Stable</p>
+</div>
+</div>
+</section>
+<!-- Campaign View - Asymmetric Layout -->
+<section class="space-y-6">
+<div class="flex items-baseline justify-between border-b border-outline-variant/10 pb-4">
+<h3 class="text-2xl font-bold text-on-surface">Active Campaigns</h3>
+<div class="flex gap-4">
+<button class="text-xs font-semibold uppercase tracking-widest text-primary border-b-2 border-primary pb-1">All Channels</button>
+<button class="text-xs font-semibold uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors pb-1">Email</button>
+<button class="text-xs font-semibold uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors pb-1">SMS</button>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Campaign Item 1 -->
+<div class="group bg-surface-container-lowest hover:bg-surface-bright transition-all p-1 flex items-center gap-6 rounded-xl ring-1 ring-outline-variant/5">
+<div class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="abstract vibrant purple and blue fluid gradient background with smooth organic shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOIdlzq78QNOT206BuS44alcrsPG_3sbyBZJZj84v5DOQwvlLEdHQcD-0ioFmEDrriL_8ZZFtPhDFQFGTi8-p_VIDIc_tzsLmeDItH2VS4DT45E-27viIYMpEyRt4hiKOOZNbAxv7QPTPAgL0Bcq_zmdqAhqpwiORjcqAySP9JSO9Gcm6SObTGSO-1AlMHT8IOPX33UjjyGdGAvEchRsduUOMevuYuEnp5YAsu5bgIK9XTlKaJGwQ3Hx8ZcmUxTcrdkbvhud38eWI"/>
+</div>
+<div class="flex-1 grid grid-cols-12 items-center gap-4 px-4">
+<div class="col-span-4">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-[#34C759]"></span>
+<span class="text-[10px] font-bold text-[#34C759] uppercase tracking-widest">Active</span>
+</div>
+<h4 class="text-lg font-bold text-on-surface leading-tight">Summer Solstice VIP Preview</h4>
+<p class="text-xs text-on-surface-variant mt-1 italic">Email • Created Jun 12, 2024</p>
+</div>
+<div class="col-span-2 text-center">
+<p class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Open Rate</p>
+<p class="text-2xl font-bold text-on-surface">32.4%</p>
+</div>
+<div class="col-span-2 text-center">
+<p class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Click Rate</p>
+<p class="text-2xl font-bold text-on-surface">4.8%</p>
+</div>
+<div class="col-span-2">
+<p class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Delivery</p>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full" style="width: 98.2%"></div>
+</div>
+<p class="text-[10px] font-bold text-on-surface mt-1 text-right">98.2%</p>
+</div>
+<div class="col-span-2 flex justify-end gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">bar_chart</span>
+</button>
+<button class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Campaign Item 2 -->
+<div class="group bg-surface-container-low hover:bg-surface-container transition-all p-1 flex items-center gap-6 rounded-xl">
+<div class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="minimalist aesthetic workspace with vintage electronics and soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABAL_G4_qrcAe6JFMyy8QOFNAmh3TB-GnUzG7H1YhmHsLqbytyrIjMwVF8-BMYP02GuposfPcwnKOztcFu8blUXG_-5T8zFCdVrxGoR2RN_Jvu1PTeRLharlOrq-zx3nT4wumQlL1mPfo7ImC5UboXbn90jLLaEvM68ZP5CWNF3f4J-Znmcel7S00STHtE8-xQo-pBEjTzUORcam6e4Qrfs9Ny9X5prYUOdxfV3qSPBHrgoD8qOujGPkWemEDjVbG9ct7ftpZt4sQ"/>
+</div>
+<div class="flex-1 grid grid-cols-12 items-center gap-4 px-4">
+<div class="col-span-4">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Scheduled</span>
+</div>
+<h4 class="text-lg font-bold text-on-surface leading-tight">Product Drop 04 Alert</h4>
+<p class="text-xs text-on-surface-variant mt-1 italic">SMS • Scheduled for Jul 01</p>
+</div>
+<div class="col-span-2 text-center">
+<p class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Predicted</p>
+<p class="text-2xl font-bold text-outline">--</p>
+</div>
+<div class="col-span-2 text-center">
+<p class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Target</p>
+<p class="text-2xl font-bold text-on-surface">12.5k</p>
+</div>
+<div class="col-span-2">
+<p class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Readiness</p>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary h-full" style="width: 100%"></div>
+</div>
+<p class="text-[10px] font-bold text-on-surface mt-1 text-right">Drafted</p>
+</div>
+<div class="col-span-2 flex justify-end gap-2">
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Campaign Item 3 -->
+<div class="group bg-surface-container-lowest hover:bg-surface-bright transition-all p-1 flex items-center gap-6 rounded-xl ring-1 ring-outline-variant/5">
+<div class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="vibrant neon geometric patterns on a dark background with glass-like reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_dQwOTkBatixLnRzzw8tq5wYFRkWqxz-UhoZ9REva9Z4O6mCbSW3rilAr6ujXAn6O-8EnaeKsGFXCoAM3w2DtRSW-ORo3xEdMe_WFOBupLVuKqtMzPqES1bM9Svq4q9LbJrQDCzy1F0sJzNQ2hkmYajcn6UDhTdJ-V1IsG3z0tTcZk3-Zq9V6sC8b_wOB9lL9RBeIjWoYanSMk9FMOmEFo74-rwNnbQxb4ynsnd-uVBN9ZFI-Jws1Pfj7tEL2lZcrS6MBpWrG-lA"/>
+</div>
+<div class="flex-1 grid grid-cols-12 items-center gap-4 px-4">
+<div class="col-span-4">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+<span class="text-[10px] font-bold text-tertiary-container uppercase tracking-widest">Completed</span>
+</div>
+<h4 class="text-lg font-bold text-on-surface leading-tight">Re-engagement Series A</h4>
+<p class="text-xs text-on-surface-variant mt-1 italic">Email Flow • Finished May 28</p>
+</div>
+<div class="col-span-2 text-center">
+<p class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Open Rate</p>
+<p class="text-2xl font-bold text-on-surface">18.9%</p>
+</div>
+<div class="col-span-2 text-center">
+<p class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Click Rate</p>
+<p class="text-2xl font-bold text-on-surface">2.1%</p>
+</div>
+<div class="col-span-2">
+<p class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Delivery</p>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full" style="width: 99.1%"></div>
+</div>
+<p class="text-[10px] font-bold text-on-surface mt-1 text-right">99.1%</p>
+</div>
+<div class="col-span-2 flex justify-end gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+<button class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Bento Grid for Insights -->
+<section class="grid grid-cols-12 gap-6 pb-12">
+<div class="col-span-12 md:col-span-4 bg-surface-container p-8 rounded-2xl flex flex-col justify-between">
+<div>
+<h5 class="text-on-surface-variant text-[10px] font-semibold uppercase tracking-widest mb-6">Channel Performance</h5>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-xs font-bold mb-1">
+<span>Email</span>
+<span>72%</span>
+</div>
+<div class="w-full h-1.5 bg-surface rounded-full overflow-hidden">
+<div class="h-full signature-gradient" style="width: 72%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold mb-1">
+<span>SMS</span>
+<span>28%</span>
+</div>
+<div class="w-full h-1.5 bg-surface rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container" style="width: 28%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant/10">
+<p class="text-xs text-on-surface-variant">Email remains the dominant conversion driver this quarter.</p>
+</div>
+</div>
+<div class="col-span-12 md:col-span-8 bg-inverse-surface text-inverse-on-surface p-8 rounded-2xl relative overflow-hidden">
+<div class="relative z-10">
+<span class="text-[10px] font-semibold uppercase tracking-widest text-inverse-primary mb-4 block">AI Recommendation</span>
+<h4 class="text-2xl font-bold mb-4 max-w-md">Boost re-engagement by 14% with SMS follow-ups.</h4>
+<p class="text-sm text-surface-variant/80 max-w-lg mb-8 leading-relaxed">Our data suggests users who did not open "Summer Solstice VIP" are 4x more likely to respond to a concise SMS reminder sent tomorrow between 10am-12pm.</p>
+<button class="bg-inverse-primary text-on-primary-fixed px-6 py-2 rounded-lg text-sm font-bold hover:opacity-90 transition-all">Generate Automation</button>
+</div>
+<!-- Decorative element -->
+<div class="absolute -right-10 -bottom-10 w-64 h-64 bg-primary-container opacity-20 rounded-full blur-3xl"></div>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB Suppression: Context is Dashboard/List, so FAB is appropriate here -->
+<button class="fixed bottom-8 right-8 w-14 h-14 rounded-2xl signature-gradient text-white shadow-2xl flex items-center justify-center hover:scale-105 transition-transform active:scale-95 z-50">
+<span class="material-symbols-outlined text-3xl">rocket_launch</span>
+</button>
+</body></html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Budget Detail | StepUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f8f9fa",
+                    "on-surface-variant": "#454654",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary": "#621700",
+                    "primary": "#001c9d",
+                    "surface-variant": "#e1e3e4",
+                    "outline-variant": "#c5c5d7",
+                    "tertiary-container": "#892400",
+                    "background": "#f8f9fa",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "surface-container-low": "#f3f4f5",
+                    "primary-fixed": "#dfe0ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#fffbff",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "surface": "#f8f9fa",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e7e8e9",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#ff9f83",
+                    "on-surface": "#191c1d",
+                    "on-primary-fixed": "#000d60",
+                    "on-primary-container": "#a9b3ff",
+                    "primary-container": "#2036bd",
+                    "inverse-primary": "#bcc3ff",
+                    "on-secondary-fixed": "#000d60",
+                    "surface-tint": "#3b4fd3",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "surface-dim": "#d9dadb",
+                    "secondary-fixed": "#dfe0ff",
+                    "inverse-surface": "#2e3132",
+                    "on-primary": "#ffffff",
+                    "secondary": "#384dd0",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#5467ea",
+                    "surface-container-highest": "#e1e3e4",
+                    "outline": "#757686"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 dark:bg-slate-900 flex flex-col py-6 px-4 shadow-[inset_-1px_0_0_0_rgba(0,0,0,0.05)] font-['Public_Sans'] antialiased">
+<div class="mb-8 px-2">
+<h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">The Ledger</h1>
+<p class="text-xs text-on-surface-variant/60 uppercase tracking-widest mt-1">Architectural Finance</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-sm font-medium">GST Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-sm font-medium">Reporting</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-blue-700 dark:text-blue-400 font-semibold border-r-2 border-blue-700 dark:border-blue-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-sm font-medium">Budgeting</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="text-sm font-medium">Bank Reconciliation</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-sm font-medium">Inventory</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 border-t border-slate-200 dark:border-slate-800 pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-sm font-medium">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen bg-surface flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-50 w-full h-16 bg-white/70 backdrop-blur-xl flex justify-between items-center px-8 font-['Public_Sans'] text-sm tracking-wide">
+<div class="flex items-center gap-8">
+<span class="text-base font-black uppercase tracking-widest text-slate-900">Finance &amp; Operations</span>
+<nav class="flex gap-6">
+<a class="text-slate-500 hover:text-blue-600 transition-all cursor-pointer" href="#">Dashboard</a>
+<a class="text-blue-700 border-b-2 border-blue-700 pb-1 cursor-pointer" href="#">Ledger</a>
+<a class="text-slate-500 hover:text-blue-600 transition-all cursor-pointer" href="#">Entities</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative flex items-center bg-surface-container rounded-lg px-3 py-1.5 w-64">
+<span class="material-symbols-outlined text-outline text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs ml-2 w-full" placeholder="Search ledger..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img alt="Administrator" class="w-full h-full object-cover" data-alt="professional portrait of a financial administrator in a corporate setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbjbqzHHhrqo5pclEDsqjPO4MY2aYfgeABb23tMQ5-qflyTJzq_GEC5K-W0MaYAWonEGHf2qPh2XnDiA3ODCeqAJLXF08dEycmiSYFUghi-9aNJgOt7WSacUa4_sNueuB0-J6y-NB51Nu2f0Uj1W4uiq_SJNFkCUmnwIg6-fNhWoVL1furMIuOvWP_ec8eU01NCGzFJ5VTxmMc1J411eHpvFQKKD0MN44TnC4P2vbGABKY7K5wP8JXfPZOTuaUh4zdB3gfb9yNfvM"/>
+</div>
+</div>
+</header>
+<section class="flex-1 flex overflow-hidden">
+<!-- Content Canvas -->
+<div class="flex-1 p-8 overflow-y-auto space-y-8">
+<!-- Page Header & Key Metrics -->
+<div class="flex flex-col gap-6">
+<div class="flex justify-between items-end">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5 rounded-full text-[10px] font-bold tracking-tighter uppercase">Departmental Budget</span>
+<span class="text-outline text-[10px] font-bold tracking-widest uppercase">FY2024 Q3</span>
+</div>
+<h2 class="text-4xl font-extrabold tracking-tight text-on-surface">Digital Infrastructure</h2>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 rounded-md bg-surface-container-highest text-primary text-sm font-semibold hover:bg-surface-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="swap_horiz">swap_horiz</span>
+                                Approve Transfer
+                            </button>
+<button class="px-5 py-2.5 rounded-md bg-gradient-to-br from-primary-container to-secondary-container text-on-primary text-sm font-semibold shadow-md hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit_note">edit_note</span>
+                                Propose Revision
+                            </button>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl space-y-2 shadow-sm border border-outline-variant/10">
+<p class="text-[10px] font-bold text-on-surface-variant/70 tracking-widest uppercase">Total Allocation</p>
+<p class="text-3xl font-black tracking-tighter">$1,240,000</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl space-y-2 shadow-sm border border-outline-variant/10">
+<p class="text-[10px] font-bold text-on-surface-variant/70 tracking-widest uppercase">Actual Expenditure</p>
+<p class="text-3xl font-black tracking-tighter text-secondary">$842,500</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl space-y-2 shadow-sm border border-outline-variant/10">
+<p class="text-[10px] font-bold text-on-surface-variant/70 tracking-widest uppercase">Remaining Balance</p>
+<p class="text-3xl font-black tracking-tighter text-primary">$397,500</p>
+</div>
+<div class="bg-surface-container p-1 rounded-xl flex">
+<div class="bg-surface-container-lowest flex-1 p-5 rounded-lg flex flex-col justify-center items-center">
+<p class="text-[10px] font-bold text-on-surface-variant/70 tracking-widest uppercase mb-1">Burn Rate</p>
+<span class="text-xl font-black">67.9%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- High Density Table -->
+<div class="bg-surface-container-low rounded-2xl overflow-hidden flex flex-col">
+<div class="grid grid-cols-12 px-6 py-4 bg-surface-container-high">
+<div class="col-span-5 text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Line Item Description</div>
+<div class="col-span-2 text-[10px] font-bold text-on-surface-variant tracking-widest uppercase text-right">Allocation</div>
+<div class="col-span-2 text-[10px] font-bold text-on-surface-variant tracking-widest uppercase text-right">Actuals</div>
+<div class="col-span-2 text-[10px] font-bold text-on-surface-variant tracking-widest uppercase text-right">Remaining</div>
+<div class="col-span-1 text-[10px] font-bold text-on-surface-variant tracking-widest uppercase text-right">Util.</div>
+</div>
+<div class="p-2 space-y-1">
+<!-- Table Row 1 -->
+<div class="grid grid-cols-12 px-4 py-4 rounded-lg bg-surface-container-lowest hover:bg-surface-bright transition-colors cursor-pointer group">
+<div class="col-span-5 flex flex-col">
+<span class="text-sm font-bold text-on-surface">AWS Infrastructure - Primary Region</span>
+<span class="text-xs text-on-surface-variant">Cloud compute, storage, and networking (Global Ops)</span>
+</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm">$450,000</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm text-secondary">$312,400</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm text-primary">$137,600</div>
+<div class="col-span-1 flex items-center justify-end">
+<span class="text-[11px] font-bold bg-primary-fixed px-1.5 py-0.5 rounded">69%</span>
+</div>
+</div>
+<!-- Table Row 2 -->
+<div class="grid grid-cols-12 px-4 py-4 rounded-lg bg-surface hover:bg-surface-bright transition-colors cursor-pointer group">
+<div class="col-span-5 flex flex-col">
+<span class="text-sm font-bold text-on-surface">Software Licensing - CRM/ERP</span>
+<span class="text-xs text-on-surface-variant">Salesforce, Oracle NetSuite Annual Renewals</span>
+</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm">$220,000</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm text-secondary">$218,000</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm text-primary">$2,000</div>
+<div class="col-span-1 flex items-center justify-end">
+<span class="text-[11px] font-bold bg-error-container text-on-error-container px-1.5 py-0.5 rounded">99%</span>
+</div>
+</div>
+<!-- Table Row 3 -->
+<div class="grid grid-cols-12 px-4 py-4 rounded-lg bg-surface-container-lowest hover:bg-surface-bright transition-colors cursor-pointer group">
+<div class="col-span-5 flex flex-col">
+<span class="text-sm font-bold text-on-surface">Security Operations Center (SOC)</span>
+<span class="text-xs text-on-surface-variant">Managed 24/7 threat detection and response</span>
+</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm">$180,000</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm text-secondary">$95,000</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm text-primary">$85,000</div>
+<div class="col-span-1 flex items-center justify-end">
+<span class="text-[11px] font-bold bg-primary-fixed px-1.5 py-0.5 rounded">52%</span>
+</div>
+</div>
+<!-- Table Row 4 -->
+<div class="grid grid-cols-12 px-4 py-4 rounded-lg bg-surface hover:bg-surface-bright transition-colors cursor-pointer group">
+<div class="col-span-5 flex flex-col">
+<span class="text-sm font-bold text-on-surface">Hardware Lifecycle Management</span>
+<span class="text-xs text-on-surface-variant">Employee workstation refreshes (Laptops/Monitors)</span>
+</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm">$300,000</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm text-secondary">$180,500</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm text-primary">$119,500</div>
+<div class="col-span-1 flex items-center justify-end">
+<span class="text-[11px] font-bold bg-primary-fixed px-1.5 py-0.5 rounded">60%</span>
+</div>
+</div>
+<!-- Table Row 5 -->
+<div class="grid grid-cols-12 px-4 py-4 rounded-lg bg-surface-container-lowest hover:bg-surface-bright transition-colors cursor-pointer group">
+<div class="col-span-5 flex flex-col">
+<span class="text-sm font-bold text-on-surface">Telecom &amp; Fiber Connectivity</span>
+<span class="text-xs text-on-surface-variant">Dedicated office fiber and backup satellite links</span>
+</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm">$90,000</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm text-secondary">$36,600</div>
+<div class="col-span-2 flex items-center justify-end font-medium text-sm text-primary">$53,400</div>
+<div class="col-span-1 flex items-center justify-end">
+<span class="text-[11px] font-bold bg-primary-fixed px-1.5 py-0.5 rounded">40%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Visualization Section -->
+<div class="grid grid-cols-3 gap-6">
+<div class="col-span-2 bg-surface-container-lowest p-8 rounded-2xl shadow-sm space-y-6">
+<div class="flex justify-between items-center">
+<h3 class="text-lg font-bold tracking-tight">Spending Velocity</h3>
+<span class="text-xs text-on-surface-variant font-medium">Monthly Trend Analysis</span>
+</div>
+<div class="h-48 flex items-end justify-between gap-4 px-4">
+<!-- Simple Bar Visualizer -->
+<div class="flex-1 bg-surface-container rounded-t-lg relative group h-[40%]">
+<div class="absolute inset-0 bg-primary/20 rounded-t-lg group-hover:bg-primary/40 transition-colors"></div>
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold text-on-surface-variant opacity-0 group-hover:opacity-100 uppercase tracking-widest">Jul</span>
+</div>
+<div class="flex-1 bg-surface-container rounded-t-lg relative group h-[55%]">
+<div class="absolute inset-0 bg-primary/20 rounded-t-lg group-hover:bg-primary/40 transition-colors"></div>
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold text-on-surface-variant opacity-0 group-hover:opacity-100 uppercase tracking-widest">Aug</span>
+</div>
+<div class="flex-1 bg-surface-container rounded-t-lg relative group h-[70%]">
+<div class="absolute inset-0 bg-primary/20 rounded-t-lg group-hover:bg-primary/40 transition-colors"></div>
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold text-on-surface-variant opacity-0 group-hover:opacity-100 uppercase tracking-widest">Sep</span>
+</div>
+<div class="flex-1 bg-surface-container rounded-t-lg relative group h-[62%]">
+<div class="absolute inset-0 bg-primary/20 rounded-t-lg group-hover:bg-primary/40 transition-colors"></div>
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold text-on-surface-variant opacity-0 group-hover:opacity-100 uppercase tracking-widest">Oct</span>
+</div>
+<div class="flex-1 bg-surface-container rounded-t-lg relative group h-[85%]">
+<div class="absolute inset-0 bg-primary/30 rounded-t-lg group-hover:bg-primary/50 transition-colors"></div>
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold text-on-surface-variant opacity-0 group-hover:opacity-100 uppercase tracking-widest">Nov</span>
+</div>
+<div class="flex-1 bg-surface-container rounded-t-lg relative group h-[45%]">
+<div class="absolute inset-0 bg-primary/20 rounded-t-lg group-hover:bg-primary/40 transition-colors"></div>
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold text-on-surface-variant opacity-0 group-hover:opacity-100 uppercase tracking-widest">Dec</span>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-br from-primary-container to-secondary-container p-8 rounded-2xl shadow-lg flex flex-col justify-between text-on-primary">
+<div class="space-y-1">
+<span class="text-[10px] font-black uppercase tracking-[0.2em] opacity-70">Forecast Confidence</span>
+<h3 class="text-3xl font-bold tracking-tight">High Reliability</h3>
+</div>
+<p class="text-sm opacity-80 leading-relaxed">Financial models suggest a 94% probability of staying within +/- 2.5% of the year-end target based on current burn rates.</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="verified">verified</span>
+<span class="text-xs font-bold uppercase tracking-widest">Audit Ready</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Revision History Side Panel -->
+<aside class="w-80 bg-surface-container-low border-l border-outline-variant/10 flex flex-col p-6 overflow-y-auto">
+<div class="mb-8">
+<h4 class="text-sm font-black uppercase tracking-widest text-on-surface mb-6">Revision History</h4>
+<div class="relative space-y-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant/30">
+<!-- Timeline Item 1 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-primary-container flex items-center justify-center ring-4 ring-surface-container-low z-10">
+<span class="material-symbols-outlined text-[12px] text-white" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-wider uppercase">Oct 14, 2024 • 14:22</span>
+<p class="text-xs font-bold">Approved Budget Increase</p>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Reallocation of $45k from Hardware to Cloud Infrastructure approved by CFO.</p>
+<div class="flex items-center gap-2 mt-2">
+<div class="w-5 h-5 rounded-full bg-surface-variant"></div>
+<span class="text-[10px] font-medium opacity-60">S. Richardson</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-secondary flex items-center justify-center ring-4 ring-surface-container-low z-10">
+<span class="material-symbols-outlined text-[12px] text-white" data-icon="history_edu">history_edu</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-wider uppercase">Sep 28, 2024 • 09:15</span>
+<p class="text-xs font-bold">Proposed Revision #04</p>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Requested $12,000 emergency fund for security patch deployment.</p>
+<div class="flex items-center gap-2 mt-2">
+<div class="w-5 h-5 rounded-full bg-surface-variant"></div>
+<span class="text-[10px] font-medium opacity-60">M. Tanaka</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center ring-4 ring-surface-container-low z-10">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant" data-icon="flag">flag</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-wider uppercase">Aug 01, 2024 • 08:00</span>
+<p class="text-xs font-bold">Q3 Initial Baseline Set</p>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Fiscal Year Q3 targets established and locked for monitoring.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-6">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Active Alerts</span>
+<span class="w-2 h-2 rounded-full bg-error"></span>
+</div>
+<p class="text-[11px] font-medium text-error">CRM License reaching 99% usage. Action required before next billing cycle.</p>
+</div>
+</div>
+</aside>
+</section>
+</main>
+</body></html>

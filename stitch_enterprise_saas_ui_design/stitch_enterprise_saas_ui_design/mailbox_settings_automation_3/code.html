@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp | Mailbox Settings &amp; Automation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed": "#000d60",
+                        "surface-container": "#edeeef",
+                        "secondary-container": "#5467ea",
+                        "surface-dim": "#d9dadb",
+                        "inverse-primary": "#bcc3ff",
+                        "on-primary-container": "#a9b3ff",
+                        "tertiary": "#621700",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "on-background": "#191c1d",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#fffbff",
+                        "tertiary-container": "#892400",
+                        "secondary": "#384dd0",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary-fixed": "#dfe0ff",
+                        "primary": "#001c9d",
+                        "on-tertiary-container": "#ff9f83",
+                        "outline-variant": "#c5c5d7",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "surface": "#f8f9fa",
+                        "surface-container-low": "#f3f4f5",
+                        "outline": "#757686",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-surface": "#2e3132",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "surface-tint": "#3b4fd3",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-primary-fixed": "#000d60",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#2036bd",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-surface-variant": "#454654",
+                        "secondary-fixed": "#dfe0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 flex flex-col fixed left-0 top-0 z-50 bg-slate-100 dark:bg-slate-950 flex flex-col py-6 px-4 gap-2 tonal shift against surface background">
+<div class="mb-8 px-2">
+<h1 class="text-primary font-bold text-xl tracking-tighter">StepUp</h1>
+<p class="font-public-sans font-medium text-[10px] uppercase tracking-widest text-slate-500">Architectural Ledger</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 font-public-sans font-medium text-xs uppercase tracking-widest hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span>Ledger</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 font-bold shadow-sm font-public-sans text-xs uppercase tracking-widest transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span>Mail</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 font-public-sans font-medium text-xs uppercase tracking-widest hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span>Chat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 font-public-sans font-medium text-xs uppercase tracking-widest hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Finance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 font-public-sans font-medium text-xs uppercase tracking-widest hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>HR</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 border-t border-slate-200 pt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 font-public-sans font-medium text-xs uppercase tracking-widest hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 font-public-sans font-medium text-xs uppercase tracking-widest hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen bg-surface">
+<!-- TopNavBar (Shared Component) -->
+<header class="docked full-width top-0 sticky z-40 bg-slate-50/70 dark:bg-slate-900/70 backdrop-blur-md flex justify-between items-center w-full px-8 h-14 no borders tonal layering with surface-container-low">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tighter text-blue-800 dark:text-blue-200">StepUp</span>
+<div class="h-6 w-px bg-outline-variant/30 mx-2"></div>
+<h2 class="text-sm font-medium text-on-surface-variant tracking-tight uppercase">Mailbox Automation</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer hover:bg-slate-200/50 p-1 rounded transition-colors" data-icon="notifications">notifications</span>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer hover:bg-slate-200/50 p-1 rounded transition-colors" data-icon="settings">settings</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-[10px] font-bold text-on-primary">JD</div>
+</div>
+</header>
+<div class="p-12 max-w-7xl mx-auto space-y-16">
+<!-- Hero Header Section -->
+<section class="flex flex-col gap-2">
+<span class="font-label text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase">Workspace Architecture</span>
+<h3 class="text-5xl font-extrabold tracking-tighter text-on-surface">Automation Ledger</h3>
+<p class="max-w-2xl text-on-surface-variant text-sm mt-4 leading-relaxed">
+                    Configure the architectural logic of your communication flows. Define how incoming data is routed, filtered, and responded to across the enterprise ecosystem.
+                </p>
+</section>
+<!-- Bento Grid - Automation Overview -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Routing Rules (The Table) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-8 shadow-sm rounded-none">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h4 class="text-xl font-bold tracking-tight">Routing Rules</h4>
+<p class="text-[10px] text-on-surface-variant uppercase font-semibold mt-1">Priority Sequence Execution</p>
+</div>
+<button class="bg-primary px-4 py-2 text-on-primary text-xs font-bold rounded-md hover:bg-primary-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                            NEW RULE
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant">
+<th class="py-3 px-4 text-[10px] font-bold tracking-widest uppercase">Trigger Conditions</th>
+<th class="py-3 px-4 text-[10px] font-bold tracking-widest uppercase">Action Taken</th>
+<th class="py-3 px-4 text-[10px] font-bold tracking-widest uppercase text-center">Status</th>
+<th class="py-3 px-4"></th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="bg-surface hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-4">
+<div class="font-bold text-primary">Subject contains "Invoice"</div>
+<div class="text-xs text-on-surface-variant">Incoming from external vendors</div>
+</td>
+<td class="py-4 px-4 font-medium text-on-surface">Route to <span class="bg-secondary-fixed px-2 py-0.5 rounded-full text-[10px] text-on-secondary-fixed">Accounts Payable</span></td>
+<td class="py-4 px-4 text-center">
+<span class="material-symbols-outlined text-emerald-600" data-icon="check_circle">check_circle</span>
+</td>
+<td class="py-4 px-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 cursor-pointer" data-icon="more_vert">more_vert</span>
+</td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors group">
+<td class="py-4 px-4">
+<div class="font-bold text-primary">Attachment &gt; 10MB</div>
+<div class="text-xs text-on-surface-variant">Heavy architectural blueprints</div>
+</td>
+<td class="py-4 px-4 font-medium text-on-surface">Store in <span class="bg-secondary-fixed px-2 py-0.5 rounded-full text-[10px] text-on-secondary-fixed">Cloud Vault</span></td>
+<td class="py-4 px-4 text-center">
+<span class="material-symbols-outlined text-emerald-600" data-icon="check_circle">check_circle</span>
+</td>
+<td class="py-4 px-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 cursor-pointer" data-icon="more_vert">more_vert</span>
+</td>
+</tr>
+<tr class="bg-surface hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-4">
+<div class="font-bold text-primary">Sender in "Blacklist"</div>
+<div class="text-xs text-on-surface-variant">Known spam domains</div>
+</td>
+<td class="py-4 px-4 font-medium text-on-surface text-error">Permanent Deletion</td>
+<td class="py-4 px-4 text-center">
+<span class="material-symbols-outlined text-outline-variant" data-icon="pause_circle">pause_circle</span>
+</td>
+<td class="py-4 px-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 cursor-pointer" data-icon="more_vert">more_vert</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Metrics Panel (Asymmetric touch) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<div class="bg-primary-container p-8 text-on-primary flex flex-col justify-between h-48 relative overflow-hidden shadow-sm">
+<div class="z-10">
+<p class="text-[10px] font-bold tracking-[0.2em] uppercase opacity-70">Efficiency Ratio</p>
+<h5 class="text-4xl font-extrabold mt-2 tracking-tighter">94.2%</h5>
+</div>
+<div class="z-10 text-xs font-medium opacity-80">
+                            +12% compared to manual routing
+                        </div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-9xl" data-icon="bolt">bolt</span>
+</div>
+</div>
+<div class="bg-surface-container-high p-8 flex-1 shadow-sm">
+<p class="text-[10px] font-bold tracking-[0.2em] uppercase text-on-surface-variant mb-4">Storage Insight</p>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-xs">
+<span class="font-medium">Auto-Archived</span>
+<span class="font-bold">2.4 GB</span>
+</div>
+<div class="w-full bg-outline-variant/30 h-1 rounded-full">
+<div class="bg-primary h-full w-3/4"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant leading-tight">System cleaned 452 ghost threads in the last 24 hours.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Auto-Replies & Logic Builder Section -->
+<div class="grid grid-cols-12 gap-12">
+<!-- Auto-Replies Editor -->
+<div class="col-span-12 md:col-span-7 space-y-8">
+<div class="border-l-4 border-primary pl-6">
+<h4 class="text-2xl font-bold tracking-tight">Auto-Replies</h4>
+<p class="text-xs text-on-surface-variant mt-1">Smart response engine and out-of-office logic.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-4">
+<div class="flex gap-4 mb-4">
+<button class="bg-surface-container-highest px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-primary">Standard OOO</button>
+<button class="bg-surface px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant hover:bg-surface-container transition-colors">Project Delay</button>
+<button class="bg-surface px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant hover:bg-surface-container transition-colors">Vendor Intake</button>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold uppercase text-on-surface-variant tracking-widest">Reply Context</label>
+<input class="w-full border-none bg-surface p-3 text-sm font-medium focus:ring-0 focus:bg-surface-bright transition-all" type="text" value="Default Professional Response"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold uppercase text-on-surface-variant tracking-widest">Message Payload</label>
+<div class="bg-surface p-4 min-h-[200px] text-sm leading-relaxed text-on-surface border-none">
+                                Dear <span class="bg-primary-fixed text-primary px-1 font-bold">{sender_name}</span>,<br/><br/>
+                                Thank you for your inquiry regarding <span class="bg-primary-fixed text-primary px-1 font-bold">{subject_project_id}</span>. This is an automated confirmation that your architectural files have been received and queued for review.<br/><br/>
+                                Our team will respond within 4 business hours.<br/><br/>
+                                Regards,<br/>
+<strong>StepUp Ledger Automation</strong>
+</div>
+</div>
+<div class="flex justify-end gap-3 pt-4 border-t border-surface-container">
+<button class="px-6 py-2 text-xs font-bold text-on-surface-variant hover:underline transition-all">PREVIEW</button>
+<button class="bg-primary px-6 py-2 text-on-primary text-xs font-bold shadow-md hover:scale-95 transition-all">SAVE SEQUENCE</button>
+</div>
+</div>
+</div>
+<!-- Advanced Logic Builder -->
+<div class="col-span-12 md:col-span-5 flex flex-col gap-6">
+<div class="bg-surface-container-low p-8 h-full">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="account_tree">account_tree</span>
+<h4 class="text-xl font-bold tracking-tight">Advanced Filters</h4>
+</div>
+<div class="space-y-6">
+<p class="text-xs text-on-surface-variant leading-relaxed mb-8">
+                                Build complex logical gates using boolean operators to handle high-density mailing scenarios.
+                            </p>
+<!-- Logic Rule 1 -->
+<div class="bg-surface-container-lowest p-4 space-y-3 shadow-sm border-l-2 border-primary/20">
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-bold text-primary uppercase">If All Conditions Meet</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant cursor-pointer" data-icon="close">close</span>
+</div>
+<div class="p-2 bg-surface text-[11px] font-medium text-on-surface border border-outline-variant/10">
+                                    Subject → contains → [PROJECT-A]
+                                </div>
+<div class="flex justify-center -my-2 relative z-10">
+<span class="bg-primary text-on-primary px-2 py-0.5 text-[9px] font-bold tracking-tighter">AND</span>
+</div>
+<div class="p-2 bg-surface text-[11px] font-medium text-on-surface border border-outline-variant/10">
+                                    Priority → equals → High
+                                </div>
+</div>
+<!-- Operator Add -->
+<div class="flex justify-center">
+<button class="h-8 w-8 rounded-full border border-dashed border-outline text-outline hover:text-primary hover:border-primary transition-all flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+<!-- Action -->
+<div class="bg-secondary-container/10 p-4 space-y-2 border-l-2 border-secondary">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest">Execute Action</span>
+<div class="text-sm font-bold text-on-surface">Notify Workspace Owner via SMS</div>
+</div>
+</div>
+<div class="mt-12 flex items-center justify-center">
+<button class="w-full bg-surface-container-highest text-on-surface-variant py-3 text-[10px] font-extrabold tracking-[0.2em] uppercase hover:bg-primary-fixed hover:text-primary transition-all">
+                                Deploy Logic Branch
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Tonal Section -->
+<footer class="mt-20 pt-12 border-t border-surface-container-highest">
+<div class="grid grid-cols-12 gap-8 items-center">
+<div class="col-span-12 md:col-span-6">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">Enterprise Compliance Mode</p>
+<p class="text-[10px] text-on-surface-variant">All automation rules are logged in the immutable audit ledger.</p>
+</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-6 flex justify-end gap-8">
+<div class="text-right">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Active Rules</p>
+<p class="text-2xl font-extrabold text-on-surface tracking-tighter">42</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Last Update</p>
+<p class="text-2xl font-extrabold text-on-surface tracking-tighter">04:12 PM</p>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</main>
+<!-- Contextual FAB (Hidden as per hierarchy on details page, but shown for automation triggers) -->
+<button class="fixed bottom-8 right-8 h-14 w-14 bg-gradient-to-br from-primary-container to-secondary-container text-on-primary rounded-xl shadow-[0_32px_64px_-12px_rgba(32,54,189,0.2)] flex items-center justify-center hover:scale-110 transition-transform z-50">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</button>
+</body></html>

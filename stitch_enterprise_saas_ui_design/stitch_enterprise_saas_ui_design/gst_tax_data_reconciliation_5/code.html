@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GST: Tax Data and Reconciliation | StepUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e1e3e4",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fa",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-secondary-container": "#fffbff",
+                        "primary-container": "#2036bd",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "surface-container": "#edeeef",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f3f4f5",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#892400",
+                        "primary": "#001c9d",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#bcc3ff",
+                        "outline": "#757686",
+                        "on-tertiary-container": "#ff9f83",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-surface-variant": "#454654",
+                        "tertiary": "#621700",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#dfe0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdbd1",
+                        "surface-tint": "#3b4fd3",
+                        "on-primary-container": "#a9b3ff",
+                        "outline-variant": "#c5c5d7",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary": "#384dd0",
+                        "on-surface": "#191c1d",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "on-secondary-fixed": "#000d60",
+                        "inverse-surface": "#2e3132",
+                        "primary-fixed": "#dfe0ff",
+                        "on-background": "#191c1d",
+                        "secondary-container": "#5467ea",
+                        "on-primary-fixed": "#000d60"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        body {
+            font-family: 'Public Sans', sans-serif;
+            background-color: #f8f9fa;
+            color: #191c1d;
+        }
+    </style>
+</head>
+<body class="flex bg-surface min-h-screen overflow-hidden">
+<!-- SideNavBar Anchor -->
+<aside class="fixed left-0 top-0 h-full flex flex-col items-center z-40 bg-slate-100 dark:bg-slate-950 h-screen w-20 py-6 border-r-0">
+<div class="mb-8 flex flex-col items-center">
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center rounded-xl mb-1 shadow-sm">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<span class="font-['Public_Sans'] text-[10px] uppercase tracking-[0.05em] font-bold text-blue-800 text-center">StepUp</span>
+</div>
+<nav class="flex flex-col gap-2">
+<div class="flex flex-col items-center justify-center text-slate-500 w-16 h-16 rounded-lg mb-2 hover:bg-slate-200 transition-all">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-['Public_Sans'] text-[11px] uppercase tracking-[0.05em] font-bold">Ledger</span>
+</div>
+<!-- Active State: Finance (Mapping GST Reconciliation here) -->
+<div class="flex flex-col items-center justify-center bg-white text-blue-700 w-16 h-16 rounded-lg mb-2 shadow-sm">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-['Public_Sans'] text-[11px] uppercase tracking-[0.05em] font-bold">Finance</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 w-16 h-16 rounded-lg mb-2 hover:bg-slate-200 transition-all">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-['Public_Sans'] text-[11px] uppercase tracking-[0.05em] font-bold">Chat</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 w-16 h-16 rounded-lg mb-2 hover:bg-slate-200 transition-all">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-['Public_Sans'] text-[11px] uppercase tracking-[0.05em] font-bold">Assets</span>
+</div>
+</nav>
+<div class="mt-auto flex flex-col gap-2 border-t border-slate-200 pt-6">
+<div class="flex flex-col items-center justify-center text-slate-500 w-16 h-16 rounded-lg mb-2 hover:bg-slate-200 transition-all">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+<span class="font-['Public_Sans'] text-[11px] uppercase tracking-[0.05em] font-bold">Help</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 w-16 h-16 rounded-lg mb-2 hover:bg-slate-200 transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Public_Sans'] text-[11px] uppercase tracking-[0.05em] font-bold">Setup</span>
+</div>
+</div>
+</aside>
+<main class="ml-20 flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar Anchor -->
+<header class="bg-slate-50/70 backdrop-blur-xl sticky top-0 z-50 flex justify-between items-center w-full px-6 py-3 border-b-0 shadow-none">
+<div class="flex items-center gap-6">
+<h1 class="text-xl font-bold tracking-tight text-blue-800 font-headline uppercase">GST Reconciliation</h1>
+<div class="flex items-center gap-4 ml-4">
+<span class="text-xs font-bold text-on-surface-variant tracking-[0.1em] uppercase">QUARTER: Q3 FY24</span>
+<div class="h-4 w-[1px] bg-outline-variant/30"></div>
+<span class="text-xs font-bold text-on-surface-variant tracking-[0.1em] uppercase">STATUS: 84% MATCHED</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center bg-surface-container-low px-3 py-1.5 rounded-lg border-0">
+<span class="material-symbols-outlined text-outline text-sm mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-label w-48 text-on-surface" placeholder="Search Invoices..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg hover:bg-slate-200/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-slate-200/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="help_outline">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 bg-secondary-fixed flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a financial analyst in business attire with soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClfKwNnKaUJxiAE-gWB7u-ELzc-CKGVAu66qNz3A7xhRaYHM4fNx1qDwOUCxLRqZwd-iWJkVW2nz8AxbnXAdPrO2TkALEvwouOK7sB3FGteGPJzot_Mq5vL4XSW09HFgEFGsdYcQYi3w-7gXOeFCdxnQU4ANSBlA93i0tbeMz9UQnQRMi95U9BqWNkBGYkNno9lVaoUgwG8dizB75zb2uZE9PrZuH6JCPIfoWgB2p-P5UxjhdPBX1eUg4zJnsuXDTpqPB_W_wJTxY"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 p-6 overflow-hidden flex flex-col gap-6">
+<!-- Contextual Filters and Bulk Actions -->
+<section class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="flex flex-col">
+<label class="text-[10px] font-bold text-on-surface-variant tracking-wider uppercase mb-1">Date Range</label>
+<div class="flex items-center bg-surface-container-lowest px-3 py-2 rounded-lg shadow-sm border-0 gap-3">
+<span class="text-sm font-medium">Oct 01, 2023 - Dec 31, 2023</span>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="calendar_today">calendar_today</span>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="text-[10px] font-bold text-on-surface-variant tracking-wider uppercase mb-1">GSTIN Filter</label>
+<div class="flex items-center bg-surface-container-lowest px-3 py-2 rounded-lg shadow-sm border-0 gap-3">
+<span class="text-sm font-medium">All Units</span>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="text-[10px] font-bold text-on-surface-variant tracking-wider uppercase mb-1">Difference</label>
+<div class="flex items-center bg-surface-container-lowest px-3 py-2 rounded-lg shadow-sm border-0 gap-3">
+<span class="text-sm font-medium">&gt; ₹10.00</span>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="filter_list">filter_list</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-5">
+<button class="px-4 py-2 bg-surface-container-highest text-primary text-xs font-bold rounded-md hover:bg-surface-dim transition-all uppercase tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="flag">flag</span>
+                        Flag for Review
+                    </button>
+<button class="px-4 py-2 bg-gradient-to-br from-primary-container to-secondary-container text-on-primary text-xs font-bold rounded-md shadow-lg hover:opacity-90 transition-all uppercase tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+                        Accept Differences
+                    </button>
+<button class="p-2 bg-surface-container-lowest rounded-md shadow-sm border-0">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="file_download">file_download</span>
+</button>
+</div>
+</section>
+<!-- Dual-Table Split View -->
+<section class="flex-1 grid grid-cols-2 gap-4 overflow-hidden">
+<!-- Internal Sales Register -->
+<div class="bg-surface-container-low rounded-xl flex flex-col overflow-hidden shadow-sm">
+<div class="bg-surface-container-high px-4 py-3 flex justify-between items-center">
+<h3 class="text-sm font-bold tracking-tight text-on-surface uppercase">Internal Sales Register</h3>
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded-full">1,248 ENTRIES</span>
+</div>
+<div class="flex-1 overflow-y-auto scrollbar-hide">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-high z-10">
+<tr>
+<th class="px-4 py-3 text-[10px] font-bold text-on-surface-variant tracking-[0.05em] uppercase">Voucher Date</th>
+<th class="px-4 py-3 text-[10px] font-bold text-on-surface-variant tracking-[0.05em] uppercase">Invoice No.</th>
+<th class="px-4 py-3 text-[10px] font-bold text-on-surface-variant tracking-[0.05em] uppercase">Taxable Value</th>
+<th class="px-4 py-3 text-[10px] font-bold text-on-surface-variant tracking-[0.05em] uppercase text-right">GST Total</th>
+</tr>
+</thead>
+<tbody class="text-sm font-body">
+<tr class="bg-surface-container-lowest hover:bg-secondary-fixed/20 transition-colors border-b border-surface-container/30">
+<td class="px-4 py-3 font-medium">12 Oct 2023</td>
+<td class="px-4 py-3 font-bold text-primary">INV-23001</td>
+<td class="px-4 py-3">₹4,50,000.00</td>
+<td class="px-4 py-3 text-right font-bold">₹81,000.00</td>
+</tr>
+<tr class="bg-surface hover:bg-secondary-fixed/20 transition-colors border-b border-surface-container/30">
+<td class="px-4 py-3 font-medium">15 Oct 2023</td>
+<td class="px-4 py-3 font-bold text-primary">INV-23005</td>
+<td class="px-4 py-3">₹1,25,000.00</td>
+<td class="px-4 py-3 text-right font-bold">₹22,500.00</td>
+</tr>
+<tr class="bg-surface-container-lowest hover:bg-secondary-fixed/20 transition-colors border-b border-surface-container/30">
+<td class="px-4 py-3 font-medium">18 Oct 2023</td>
+<td class="px-4 py-3 font-bold text-primary">INV-23012</td>
+<td class="px-4 py-3">₹89,400.00</td>
+<td class="px-4 py-3 text-right font-bold">₹16,092.00</td>
+</tr>
+<tr class="bg-surface hover:bg-secondary-fixed/20 transition-colors border-b border-surface-container/30">
+<td class="px-4 py-3 font-medium">21 Oct 2023</td>
+<td class="px-4 py-3 font-bold text-primary">INV-23020</td>
+<td class="px-4 py-3">₹2,10,000.00</td>
+<td class="px-4 py-3 text-right font-bold">₹37,800.00</td>
+</tr>
+<tr class="bg-surface-container-lowest hover:bg-secondary-fixed/20 transition-colors border-b border-surface-container/30">
+<td class="px-4 py-3 font-medium">22 Oct 2023</td>
+<td class="px-4 py-3 font-bold text-primary">INV-23021</td>
+<td class="px-4 py-3">₹15,000.00</td>
+<td class="px-4 py-3 text-right font-bold">₹2,700.00</td>
+</tr>
+<!-- More density -->
+<tr class="bg-surface hover:bg-secondary-fixed/20 transition-colors border-b border-surface-container/30">
+<td class="px-4 py-3 font-medium">24 Oct 2023</td>
+<td class="px-4 py-3 font-bold text-primary">INV-23024</td>
+<td class="px-4 py-3">₹67,500.00</td>
+<td class="px-4 py-3 text-right font-bold">₹12,150.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Tax Portal Data (GSTR-2B) -->
+<div class="bg-surface-container-low rounded-xl flex flex-col overflow-hidden shadow-sm relative">
+<!-- Comparison Indicator Icons between tables -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-surface-container flex flex-col items-center justify-around z-20 py-12 pointer-events-none">
+<span class="material-symbols-outlined text-green-600 bg-white rounded-full text-xs shadow-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="material-symbols-outlined text-orange-600 bg-white rounded-full text-xs shadow-sm" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="material-symbols-outlined text-red-600 bg-white rounded-full text-xs shadow-sm" style="font-variation-settings: 'FILL' 1;">cancel</span>
+<span class="material-symbols-outlined text-green-600 bg-white rounded-full text-xs shadow-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="material-symbols-outlined text-blue-600 bg-white rounded-full text-xs shadow-sm" style="font-variation-settings: 'FILL' 1;">sync_alt</span>
+</div>
+<div class="bg-surface-container-high px-4 py-3 flex justify-between items-center">
+<h3 class="text-sm font-bold tracking-tight text-on-surface uppercase">Tax Portal (GSTR-2B)</h3>
+<div class="flex gap-2">
+<span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full uppercase">Live Sync</span>
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded-full">1,232 ENTRIES</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto scrollbar-hide">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-high z-10">
+<tr>
+<th class="px-4 py-3 text-[10px] font-bold text-on-surface-variant tracking-[0.05em] uppercase">Filing Date</th>
+<th class="px-4 py-3 text-[10px] font-bold text-on-surface-variant tracking-[0.05em] uppercase">Invoice No.</th>
+<th class="px-4 py-3 text-[10px] font-bold text-on-surface-variant tracking-[0.05em] uppercase">Status</th>
+<th class="px-4 py-3 text-[10px] font-bold text-on-surface-variant tracking-[0.05em] uppercase text-right">GST Total</th>
+</tr>
+</thead>
+<tbody class="text-sm font-body">
+<tr class="bg-surface-container-lowest border-b border-surface-container/30">
+<td class="px-4 py-3 font-medium">13 Oct 2023</td>
+<td class="px-4 py-3 font-bold">INV-23001</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-700 uppercase tracking-tight">Matched</span>
+</td>
+<td class="px-4 py-3 text-right font-bold">₹81,000.00</td>
+</tr>
+<tr class="bg-surface border-b border-surface-container/30">
+<td class="px-4 py-3 font-medium">16 Oct 2023</td>
+<td class="px-4 py-3 font-bold">INV-23005</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-700 uppercase tracking-tight">Mismatch in Amount</span>
+</td>
+<td class="px-4 py-3 text-right font-bold text-orange-700">₹22,480.00</td>
+</tr>
+<tr class="bg-surface-container-lowest border-b border-surface-container/30">
+<td class="px-4 py-3 font-medium">-</td>
+<td class="px-4 py-3 font-bold text-error">Missing</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-error-container text-error uppercase tracking-tight">Missing in Portal</span>
+</td>
+<td class="px-4 py-3 text-right font-bold">₹0.00</td>
+</tr>
+<tr class="bg-surface border-b border-surface-container/30">
+<td class="px-4 py-3 font-medium">22 Oct 2023</td>
+<td class="px-4 py-3 font-bold">INV-23020</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-700 uppercase tracking-tight">Matched</span>
+</td>
+<td class="px-4 py-3 text-right font-bold">₹37,800.00</td>
+</tr>
+<tr class="bg-surface-container-lowest border-b border-surface-container/30">
+<td class="px-4 py-3 font-medium">25 Oct 2023</td>
+<td class="px-4 py-3 font-bold">INV-23021</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 uppercase tracking-tight">Reconciled</span>
+</td>
+<td class="px-4 py-3 text-right font-bold">₹2,700.00</td>
+</tr>
+<tr class="bg-surface border-b border-surface-container/30">
+<td class="px-4 py-3 font-medium">26 Oct 2023</td>
+<td class="px-4 py-3 font-bold">INV-23024</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-700 uppercase tracking-tight">Matched</span>
+</td>
+<td class="px-4 py-3 text-right font-bold">₹12,150.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Bottom Stats / Summary Glass Pane -->
+<footer class="bg-surface-container-lowest/80 backdrop-blur-xl border-t border-outline-variant/20 -mx-6 -mb-6 px-8 py-4 flex items-center justify-between shadow-[0_-8px_32px_-8px_rgba(0,0,0,0.06)]">
+<div class="flex gap-8">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Total Matched</span>
+<div class="flex items-end gap-2">
+<span class="text-xl font-bold text-on-surface">₹42.8M</span>
+<span class="text-[10px] font-bold text-green-600 mb-1">+2.4%</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Pending Reconciliation</span>
+<div class="flex items-end gap-2">
+<span class="text-xl font-bold text-orange-600">₹4.2M</span>
+<span class="text-[10px] font-bold text-on-surface-variant mb-1">12 Invoices</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Mismatch Delta</span>
+<div class="flex items-end gap-2">
+<span class="text-xl font-bold text-error">₹1.18M</span>
+<span class="text-[10px] font-bold text-on-surface-variant mb-1">Critical</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close-up of a smiling professional woman working in a modern office with soft daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiahOglx8mYFXcOmwOqbGIJ6bZP5szEXr4Ba6FCwyAWzSPlX1ufYD_eSfF9Zt1nuXBnryNx6b2CDMYk3d240PeYLI4rQyLkGbTf3TcAJqhK1IjLl6rjNAcfdEz0LiLJUXcLbrHlOr5652Dq1xmL1Fu0IxxdjGwakPspNQTzSDwfORnoupGjCTgAex8L6fPICaKSkXuVZsIknSeGt0VNqzY_QxMvqvS3WS9Ct9Tx5_t0cklBYYRPTE6HvizKcPbjASj57QnFl6N-iM"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional male accountant focused on his laptop screen in a high-tech financial office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWSjhG8FTss7My8l32DkSyAsmqVF7xz_N3G5oKWT4FUcNk5quc2OaM-HZ3a9VeZxpscyDmELgU3AhffZRFV45FTNrmW0FC21wnXpRjj1k_ZlrnxNVgkJj93JN0uzUsTwMyfCfvkUpsDaO_gbD-VGYANZYCOKv2g07etGTXij3mVehnFdzm4kAipnMXV2-al8Mz6Oigk-HiNRmfKwUHZG5AxzcYzlcso1wN5tVeDPUi9H7WKQ4lqwB9bEUJsmEZJ9VMj3-wUWWwwjs"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-primary-container flex items-center justify-center text-[10px] font-bold text-on-primary">
+                            +4
+                        </div>
+</div>
+<button class="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider bg-secondary-fixed px-4 py-2 rounded-lg hover:bg-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="share">share</span>
+                        Share Report
+                    </button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-xl transition-all">
+                        Finalize Q3 Filing
+                    </button>
+</div>
+</footer>
+</div>
+</main>
+<!-- FAB Anchor -->
+<button class="fixed right-8 bottom-24 w-14 h-14 bg-gradient-to-br from-primary-container to-secondary-container rounded-full shadow-2xl flex items-center justify-center text-on-primary hover:scale-105 transition-transform z-50">
+<span class="material-symbols-outlined text-2xl" data-icon="add" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mailbox Settings | StepUp Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f0f1f2",
+                    "outline-variant": "#c5c5d7",
+                    "secondary-container": "#5467ea",
+                    "on-secondary-fixed": "#000d60",
+                    "surface": "#f8f9fa",
+                    "primary-container": "#2036bd",
+                    "tertiary-container": "#892400",
+                    "surface-dim": "#d9dadb",
+                    "on-primary-fixed": "#000d60",
+                    "primary-fixed": "#dfe0ff",
+                    "primary": "#001c9d",
+                    "on-primary-container": "#a9b3ff",
+                    "background": "#f8f9fa",
+                    "surface-tint": "#3b4fd3",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container": "#edeeef",
+                    "on-secondary-container": "#fffbff",
+                    "on-tertiary-container": "#ff9f83",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "on-error-container": "#93000a",
+                    "on-background": "#191c1d",
+                    "on-surface-variant": "#454654",
+                    "surface-bright": "#f8f9fa",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "inverse-primary": "#bcc3ff",
+                    "on-surface": "#191c1d",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#621700",
+                    "secondary-fixed": "#dfe0ff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "outline": "#757686",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary": "#384dd0",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-primary">
+
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 py-3 h-16 bg-white/70 backdrop-blur-xl shadow-sm font-public-sans tracking-tight">
+        <div class="flex items-center gap-8">
+            <span class="text-xl font-bold tracking-tighter text-[#191c1d]">StepUp Enterprise</span>
+            <div class="hidden md:flex gap-6 items-center">
+                <a href="#" class="text-slate-500 font-medium hover:text-[#2036BD] transition-colors duration-200 cursor-pointer active:opacity-80">Dashboard</a>
+                <a href="#" class="text-slate-500 font-medium hover:text-[#2036BD] transition-colors duration-200 cursor-pointer active:opacity-80">Reports</a>
+                <a href="#" class="text-[#2036BD] border-b-2 border-[#2036BD] pb-1 font-medium cursor-pointer active:opacity-80">Settings</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="bg-[#2036BD] text-white px-4 py-1.5 rounded-lg text-sm font-semibold hover:opacity-90 transition-opacity">Create New</button>
+            <div class="flex gap-3 text-slate-500">
+                <span class="material-symbols-outlined cursor-pointer hover:text-[#2036BD]" data-icon="notifications">notifications</span>
+                <span class="material-symbols-outlined cursor-pointer hover:text-[#2036BD]" data-icon="apps">apps</span>
+            </div>
+            <img src="https://openui.fly.dev/openui/24x24.svg?text=👤" alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant">
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="pt-24 pb-12 px-8 max-w-7xl mx-auto">
+        <!-- Editorial Header -->
+        <header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <span class="text-xs font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-2 block">Enterprise Infrastructure</span>
+                <h1 class="text-5xl font-extrabold tracking-tighter text-on-surface">Orchestration & Rules</h1>
+            </div>
+            <div class="flex gap-4 items-center">
+                <div class="text-right">
+                    <span class="block text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Global Status</span>
+                    <span class="text-sm font-semibold text-primary flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-[#2036BD] animate-pulse"></span>
+                        Active Protocol
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Bento Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            
+            <!-- Health Metrics - Top Row -->
+            <section class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 border-none shadow-[0_32px_64px_-15px_rgba(0,0,0,0.06)] flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xs font-bold tracking-[0.1em] text-on-surface-variant uppercase mb-8">System Health Metrics</h2>
+                    <div class="grid grid-cols-3 gap-12">
+                        <div>
+                            <span class="text-4xl font-extrabold text-on-surface tracking-tighter">99.98<span class="text-lg text-on-surface-variant">%</span></span>
+                            <span class="block text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mt-1">Uptime SLA</span>
+                        </div>
+                        <div>
+                            <span class="text-4xl font-extrabold text-on-surface tracking-tighter">1.2<span class="text-lg text-on-surface-variant">M</span></span>
+                            <span class="block text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mt-1">Monthly Volume</span>
+                        </div>
+                        <div>
+                            <span class="text-4xl font-extrabold text-on-surface tracking-tighter">42<span class="text-lg text-on-surface-variant">ms</span></span>
+                            <span class="block text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mt-1">Avg Latency</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 h-24 relative overflow-hidden rounded-lg bg-surface-container-low">
+                    <div class="absolute inset-0 flex items-end justify-between px-2 gap-1">
+                        <div class="w-full bg-primary/20 h-[60%] rounded-t-sm"></div>
+                        <div class="w-full bg-primary/20 h-[75%] rounded-t-sm"></div>
+                        <div class="w-full bg-primary/20 h-[65%] rounded-t-sm"></div>
+                        <div class="w-full bg-primary h-[90%] rounded-t-sm"></div>
+                        <div class="w-full bg-primary/20 h-[70%] rounded-t-sm"></div>
+                        <div class="w-full bg-primary/20 h-[55%] rounded-t-sm"></div>
+                        <div class="w-full bg-primary/20 h-[80%] rounded-t-sm"></div>
+                        <div class="w-full bg-primary/20 h-[60%] rounded-t-sm"></div>
+                        <div class="w-full bg-primary/20 h-[70%] rounded-t-sm"></div>
+                        <div class="w-full bg-primary/20 h-[65%] rounded-t-sm"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Spam Aggression - Top Right -->
+            <section class="md:col-span-4 bg-primary-container text-on-primary-container rounded-xl p-8 relative overflow-hidden flex flex-col justify-between">
+                <div class="relative z-10">
+                    <h2 class="text-xs font-bold tracking-[0.1em] text-primary-fixed uppercase mb-2">Spam Aggression</h2>
+                    <p class="text-2xl font-bold tracking-tight mb-8 text-white">Hyper-Vigilant Filter</p>
+                    
+                    <div class="space-y-6">
+                        <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                            <div class="w-[85%] h-full bg-white rounded-full"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] font-bold uppercase tracking-widest text-primary-fixed">
+                            <span>Lax</span>
+                            <span>Standard</span>
+                            <span>Aggressive</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative z-10 pt-8 border-t border-white/10 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-primary-fixed">False Positives</span>
+                        <span class="block text-xl font-bold text-white">0.02%</span>
+                    </div>
+                    <span class="material-symbols-outlined text-4xl opacity-50" data-icon="shield">shield</span>
+                </div>
+                <!-- Signature Gradient Background -->
+                <div class="absolute inset-0 bg-gradient-to-br from-[#2036bd] to-[#5467ea] opacity-100 -z-0"></div>
+            </section>
+
+            <!-- Routing Rules - Large Bottom Left -->
+            <section class="md:col-span-7 bg-surface-container-low rounded-xl p-8">
+                <div class="flex justify-between items-center mb-10">
+                    <h2 class="text-xs font-bold tracking-[0.1em] text-on-surface-variant uppercase">Routing Infrastructure</h2>
+                    <button class="text-xs font-bold text-primary flex items-center gap-1 uppercase tracking-widest">
+                        <span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                        Insert Rule
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <!-- Rule Item 1 -->
+                    <div class="bg-surface-container-lowest p-5 rounded-lg flex items-center justify-between group hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center font-bold text-primary-container">01</div>
+                            <div>
+                                <h3 class="font-bold text-on-surface tracking-tight">High Priority Escalation</h3>
+                                <p class="text-xs text-on-surface-variant font-medium">Subject contains "Critical" or "Urgent"</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-extrabold uppercase rounded tracking-widest">P1 Tier</span>
+                            <div class="w-12 h-6 bg-[#2036BD] rounded-full p-1 flex justify-end cursor-pointer">
+                                <div class="w-4 h-4 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Rule Item 2 -->
+                    <div class="bg-surface-container-lowest p-5 rounded-lg flex items-center justify-between group hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center font-bold text-on-surface-variant">02</div>
+                            <div>
+                                <h3 class="font-bold text-on-surface tracking-tight">Financial Routing</h3>
+                                <p class="text-xs text-on-surface-variant font-medium">Sender matches domain: corporate.fin</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <span class="px-2 py-1 bg-surface-variant text-on-surface-variant text-[10px] font-extrabold uppercase rounded tracking-widest">Finance</span>
+                            <div class="w-12 h-6 bg-[#2036BD] rounded-full p-1 flex justify-end cursor-pointer">
+                                <div class="w-4 h-4 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Rule Item 3 -->
+                    <div class="bg-surface-container-lowest/50 p-5 rounded-lg flex items-center justify-between opacity-70">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center font-bold text-on-surface-variant">03</div>
+                            <div>
+                                <h3 class="font-bold text-on-surface tracking-tight">Weekend Suppression</h3>
+                                <p class="text-xs text-on-surface-variant font-medium">Internal comms on Saturday/Sunday</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <span class="px-2 py-1 bg-surface-variant text-on-surface-variant text-[10px] font-extrabold uppercase rounded tracking-widest">Inactive</span>
+                            <div class="w-12 h-6 bg-surface-dim rounded-full p-1 flex justify-start cursor-pointer">
+                                <div class="w-4 h-4 bg-white rounded-full shadow-sm"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Auto-Replies & Weekend Protocol - Right Section -->
+            <section class="md:col-span-5 flex flex-col gap-6">
+                <!-- Auto Reply Card -->
+                <div class="bg-surface-container-lowest border-none shadow-[0_32px_64px_-15px_rgba(0,0,0,0.06)] rounded-xl p-8">
+                    <h2 class="text-xs font-bold tracking-[0.1em] text-on-surface-variant uppercase mb-6">Auto-Reply Logic</h2>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-surface rounded-lg border border-outline-variant/10">
+                            <span class="text-[10px] font-bold text-primary uppercase tracking-widest block mb-2">Standard Response</span>
+                            <p class="text-sm font-medium text-on-surface-variant italic">"Thank you for contacting StepUp Enterprise support. We have logged your request..."</p>
+                        </div>
+                        <div class="flex items-center justify-between text-sm py-2 border-b border-surface-container-low">
+                            <span class="font-bold text-on-surface tracking-tight">Active Hours</span>
+                            <span class="text-on-surface-variant">08:00 — 18:00 EST</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekend Protocol Editor -->
+                <div class="bg-white rounded-xl p-8 border-none shadow-[0_32px_64px_-15px_rgba(0,0,0,0.06)] flex-grow">
+                    <div class="flex items-start justify-between mb-8">
+                        <div>
+                            <h2 class="text-xs font-bold tracking-[0.1em] text-on-surface-variant uppercase">Weekend Protocol</h2>
+                            <p class="text-xl font-extrabold tracking-tighter text-on-surface mt-1">Off-Peak Management</p>
+                        </div>
+                        <span class="material-symbols-outlined text-[#2036BD]" data-icon="event_busy">event_busy</span>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-3">Protocol Level</label>
+                            <div class="flex gap-2">
+                                <button class="flex-1 py-2 text-[10px] font-bold uppercase rounded-lg border border-[#2036BD] text-[#2036BD] bg-[#2036BD]/5">Silent</button>
+                                <button class="flex-1 py-2 text-[10px] font-bold uppercase rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface transition-colors">Emergency Only</button>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-3">Fallback Destination</label>
+                            <div class="bg-surface p-4 rounded-lg flex items-center gap-3">
+                                <span class="material-symbols-outlined text-on-surface-variant" data-icon="alternate_email">alternate_email</span>
+                                <input type="text" value="on-call-manager@stepup.com" class="bg-transparent border-none focus:ring-0 text-sm font-bold text-on-surface w-full p-0">
+                            </div>
+                        </div>
+
+                        <div class="pt-4">
+                            <button class="w-full bg-surface-container-highest text-on-surface text-xs font-bold uppercase tracking-widest py-3 rounded-lg hover:bg-surface-dim transition-colors">
+                                Review Escalation Path
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- System Log Overlay - Editorial Style -->
+        <footer class="mt-12 pt-8 border-t border-outline-variant/10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex gap-8">
+                    <div>
+                        <span class="block text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Last Orchestration</span>
+                        <span class="text-xs font-semibold">2023.10.24 — 14:32:01 UTC</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">API Endpoint</span>
+                        <span class="text-xs font-semibold font-mono">v4.secure.mailbox.prod</span>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#2036BD]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#2036BD]/40"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#2036BD]/20"></span>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- SideNavBar (Suppressed as per rules for settings sub-page, but TopNavBar handles the anchor) -->
+    
+</body>
+</html></style></head><body></body></html>

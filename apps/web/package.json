@@ -1,0 +1,36 @@
+{
+  "name": "@stepup/web",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "dev:reset": "node -e \"require('fs').rmSync('.next',{ recursive: true, force: true })\" && next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc -p tsconfig.typecheck.json --noEmit",
+    "lint": "tsc -p tsconfig.typecheck.json --noEmit"
+  },
+  "dependencies": {
+    "@splinetool/react-spline": "^4.1.0",
+    "@splinetool/runtime": "^1.12.70",
+    "@stepup/app-registry": "workspace:*",
+    "@stepup/i18n": "workspace:*",
+    "@tailwindcss/postcss": "^4.2.2",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.38.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.577.0",
+    "next": "15.3.1",
+    "postcss": "^8.5.8",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "socket.io-client": "^4.8.3",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss": "^4.2.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.10",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "typescript": "^5.8.3"
+  }
+}

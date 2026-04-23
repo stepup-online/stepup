@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Invoice Timeline | StepUp Ecosystem</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#892400",
+                        "primary-fixed": "#dfe0ff",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "inverse-primary": "#bcc3ff",
+                        "secondary-fixed": "#dfe0ff",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "surface-container-low": "#f3f4f5",
+                        "outline-variant": "#c5c5d7",
+                        "on-primary-container": "#a9b3ff",
+                        "background": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "tertiary-fixed": "#ffdbd1",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "primary": "#001c9d",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container": "#edeeef",
+                        "on-secondary-fixed": "#000d60",
+                        "on-background": "#191c1d",
+                        "tertiary": "#621700",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-variant": "#e1e3e4",
+                        "surface-tint": "#3b4fd3",
+                        "inverse-surface": "#2e3132",
+                        "outline": "#757686",
+                        "on-tertiary-container": "#ff9f83",
+                        "on-primary-fixed": "#000d60",
+                        "surface-dim": "#d9dadb",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#5467ea",
+                        "secondary": "#384dd0",
+                        "primary-container": "#2036bd",
+                        "on-surface-variant": "#454654",
+                        "surface-container-high": "#e7e8e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar (Shared Component) -->
+<header class="w-full top-0 sticky bg-[#f8f9fa] dark:bg-[#191c1d] transition-colors duration-300 z-50">
+<div class="flex justify-between items-center px-8 h-16 w-full max-w-[1920px] mx-auto">
+<div class="text-xl font-bold tracking-tighter text-[#191c1d] dark:text-[#f8f9fa] flex items-center gap-2">
+<span class="material-symbols-outlined text-[#2036bd]">account_balance</span>
+                StepUp Ecosystem
+            </div>
+<nav class="hidden md:flex items-center space-x-8 font-['Public_Sans'] antialiased tracking-tight">
+<a class="text-[#454654] dark:text-[#c5c5d7] hover:text-[#2036bd] transition-all" href="#">Ledger</a>
+<a class="text-[#454654] dark:text-[#c5c5d7] hover:text-[#2036bd] transition-all" href="#">Tax</a>
+<a class="text-[#454654] dark:text-[#c5c5d7] hover:text-[#2036bd] transition-all" href="#">Reports</a>
+<a class="text-[#454654] dark:text-[#c5c5d7] hover:text-[#2036bd] transition-all" href="#">Budget</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#454654] cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-[#454654] cursor-pointer">settings</span>
+<img alt="User avatar" class="w-8 h-8 rounded-full" data-alt="Professional headshot of a financial executive in a modern office environment with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCErHF6NBm_SkVPahxb_O-mLOz74TCjE7MGuYsQ4WKHHXRxKxOd8mCjt1n0BhvWQQtrXeYHqIGnEDsts3YyIUTwuquv0K8UR2ghrluHHYWr5SKsh34fxWkf5L0NkhG-QqkeGvND_2xU87zVdqD7WbZ67s7iFHC9WmK1ywf0hzrapbYuKnLMW49gK8wFV_Mi8pLyAN4oBCwmVMhOjDWnKjzxAAUhPrSCN9qrLLclBlexjTumvM4SGba3v9mjFVgpiFJBnnKXoV1O23M"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden md:flex flex-col h-screen w-64 left-0 sticky bg-[#f3f4f5] dark:bg-[#1f2122] py-6 px-4 space-y-2">
+<div class="mb-8 px-4">
+<h2 class="text-lg font-black text-[#191c1d] dark:text-[#f8f9fa]">StepUp Corp</h2>
+<p class="text-xs text-[#454654] dark:text-[#c5c5d7] opacity-70">Financial Ledger</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 py-3 px-4 text-[#454654] dark:text-[#c5c5d7] hover:bg-[#edeeef] hover:pl-6 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+                </a>
+<a class="flex items-center gap-3 py-3 px-4 text-[#191c1d] dark:text-[#ffffff] font-bold bg-[#ffffff] dark:bg-[#2a2d2f] rounded-l-lg hover:pl-6 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">receipt_long</span> Invoicing
+                </a>
+<a class="flex items-center gap-3 py-3 px-4 text-[#454654] dark:text-[#c5c5d7] hover:bg-[#edeeef] hover:pl-6 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">mail</span> Mailbox
+                </a>
+<a class="flex items-center gap-3 py-3 px-4 text-[#454654] dark:text-[#c5c5d7] hover:bg-[#edeeef] hover:pl-6 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">calendar_today</span> Calendar
+                </a>
+<a class="flex items-center gap-3 py-3 px-4 text-[#454654] dark:text-[#c5c5d7] hover:bg-[#edeeef] hover:pl-6 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">account_balance</span> Tax Center
+                </a>
+<a class="flex items-center gap-3 py-3 px-4 text-[#454654] dark:text-[#c5c5d7] hover:bg-[#edeeef] hover:pl-6 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">insert_chart</span> Analytics
+                </a>
+</nav>
+<div class="pt-4 mt-auto border-t border-[#c5c5d7]/20">
+<a class="flex items-center gap-3 py-2 px-4 text-xs text-[#454654]" href="#"><span class="material-symbols-outlined text-sm">help</span> Support</a>
+<a class="flex items-center gap-3 py-2 px-4 text-xs text-[#454654]" href="#"><span class="material-symbols-outlined text-sm">person_outline</span> Account</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto pb-24 md:pb-8">
+<!-- Header Section with Asymmetry -->
+<div class="px-8 pt-12 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<span class="text-[10px] uppercase tracking-[0.2em] font-bold text-on-surface-variant mb-2 block">Ledger / Invoices / Detail</span>
+<h1 class="text-4xl md:text-5xl font-black tracking-tighter text-on-surface">INV-2026-004</h1>
+<div class="flex items-center gap-4 mt-4">
+<div class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-xs font-bold uppercase tracking-wider">Fully Paid</div>
+<span class="text-on-surface-variant font-medium">Acme Corp Global</span>
+</div>
+</div>
+<div class="flex flex-col items-start md:items-end">
+<span class="text-[10px] uppercase tracking-[0.2em] font-bold text-on-surface-variant mb-1">Total Outstanding</span>
+<span class="text-3xl font-black text-primary">$0.00</span>
+<span class="text-xs text-on-surface-variant mt-1 italic">Settled on Oct 24, 2026</span>
+</div>
+</div>
+<!-- Bento Grid Summary -->
+<div class="px-8 grid grid-cols-1 md:grid-cols-4 gap-4 mb-12">
+<div class="col-span-1 md:col-span-2 bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between">
+<div>
+<span class="text-[10px] font-bold tracking-[0.1em] uppercase text-on-surface-variant">Recipient Entity</span>
+<h3 class="text-xl font-bold mt-2">Acme Corp Global Holdings</h3>
+<p class="text-sm text-on-surface-variant mt-1">123 Financial District, Suite 400<br/>New York, NY 10004</p>
+</div>
+<div class="mt-8 flex gap-8">
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Terms</span>
+<p class="text-sm font-semibold">Net 30</p>
+</div>
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Method</span>
+<p class="text-sm font-semibold">ACH Transfer</p>
+</div>
+</div>
+</div>
+<div class="bg-primary-container text-white p-8 rounded-xl flex flex-col justify-center items-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container to-secondary-container opacity-90 transition-opacity"></div>
+<span class="relative z-10 text-[10px] font-bold tracking-[0.1em] uppercase opacity-80">Invoice Value</span>
+<span class="relative z-10 text-4xl font-black mt-2">$12,450.00</span>
+<span class="relative z-10 text-[10px] mt-2 opacity-60">Tax inclusive (VAT 15%)</span>
+</div>
+<div class="bg-surface-container p-8 rounded-xl flex flex-col justify-center items-start border border-transparent">
+<span class="text-[10px] font-bold tracking-[0.1em] uppercase text-on-surface-variant">Lifecycle Duration</span>
+<span class="text-3xl font-black mt-2 text-on-surface">14 Days</span>
+<span class="text-xs text-on-surface-variant mt-1">Draft to Settlement</span>
+</div>
+</div>
+<!-- Lifecycle Timeline: Vertical Chronological -->
+<div class="px-8 max-w-4xl">
+<h2 class="text-lg font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined">history</span> 
+                    Audit Trail &amp; Lifecycle Timeline
+                </h2>
+<div class="relative space-y-0">
+<!-- Vertical Line Connector -->
+<div class="absolute left-[23px] top-4 bottom-4 w-px bg-outline-variant/30"></div>
+<!-- State: Fully Paid -->
+<div class="relative pl-16 pb-12">
+<div class="absolute left-0 top-0 w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-white z-10 shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div>
+<h3 class="text-lg font-bold text-on-surface">Invoice Fully Paid</h3>
+<p class="text-sm text-on-surface-variant">Balance cleared via automated ACH settlement.</p>
+<div class="mt-3 flex items-center gap-3">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest border-2 border-surface flex items-center justify-center text-[10px] font-bold">SYS</div>
+</div>
+<span class="text-xs text-on-surface-variant">System Log: Transaction #ACH-9921-X</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-sm font-bold text-on-surface">Oct 24, 2026</span>
+<p class="text-xs text-on-surface-variant">09:12 AM EST</p>
+</div>
+</div>
+</div>
+<!-- State: Partial Payment Received -->
+<div class="relative pl-16 pb-12">
+<div class="absolute left-4 top-2 w-4 h-4 rounded-full bg-primary ring-4 ring-background z-10"></div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
+<div>
+<h3 class="text-base font-bold text-on-surface">Partial Payment Received</h3>
+<p class="text-sm text-on-surface-variant font-medium">Amount: $5,000.00</p>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold text-on-surface">Oct 20, 2026</span>
+<p class="text-[10px] text-on-surface-variant">02:45 PM EST</p>
+</div>
+</div>
+<div class="border-t border-outline-variant/10 pt-4">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">comment</span>
+<div class="text-xs italic text-on-surface-variant">
+                                        "Client noted they are splitting this over two tranches due to quarterly budget cycle. Remaining balance expected next week." — <span class="font-bold">Sarah Miller (Account Exec)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- State: Reminder Sent -->
+<div class="relative pl-16 pb-12">
+<div class="absolute left-4 top-2 w-4 h-4 rounded-full bg-outline ring-4 ring-background z-10"></div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div>
+<h3 class="text-base font-bold text-on-surface">Payment Reminder Sent</h3>
+<p class="text-sm text-on-surface-variant">First automated reminder dispatched via system-mail.</p>
+<div class="mt-2 flex items-center gap-2 px-3 py-1 bg-surface-container-highest w-fit rounded-lg">
+<span class="material-symbols-outlined text-sm">mail</span>
+<span class="text-[10px] font-bold">DELIVERED: oct_reminder_template.html</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold text-on-surface">Oct 18, 2026</span>
+<p class="text-[10px] text-on-surface-variant">08:00 AM EST</p>
+</div>
+</div>
+</div>
+<!-- State: Viewed -->
+<div class="relative pl-16 pb-12">
+<div class="absolute left-4 top-2 w-4 h-4 rounded-full bg-secondary-fixed-dim ring-4 ring-background z-10"></div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div>
+<h3 class="text-base font-bold text-on-surface">Invoice Viewed</h3>
+<p class="text-sm text-on-surface-variant">Document opened by <span class="font-bold">finance@acmecorp.com</span> from New York, US.</p>
+<p class="text-[10px] text-on-surface-variant mt-1 uppercase tracking-widest font-bold">IP: 192.168.1.45 • Chrome 118.0</p>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold text-on-surface">Oct 11, 2026</span>
+<p class="text-[10px] text-on-surface-variant">11:34 AM EST</p>
+</div>
+</div>
+</div>
+<!-- State: Sent to Client -->
+<div class="relative pl-16 pb-12">
+<div class="absolute left-4 top-2 w-4 h-4 rounded-full bg-primary-fixed ring-4 ring-background z-10"></div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-sm">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div>
+<h3 class="text-base font-bold text-on-surface">Sent to Client</h3>
+<p class="text-sm text-on-surface-variant">Invoice finalized and dispatched via secure portal link.</p>
+<div class="mt-4 grid grid-cols-2 gap-4">
+<div class="p-3 bg-surface-container rounded">
+<span class="text-[10px] font-bold text-on-surface-variant block uppercase">Sender</span>
+<p class="text-xs font-semibold">billing@stepup.io</p>
+</div>
+<div class="p-3 bg-surface-container rounded">
+<span class="text-[10px] font-bold text-on-surface-variant block uppercase">Recipient</span>
+<p class="text-xs font-semibold">finance@acmecorp.com</p>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold text-on-surface">Oct 10, 2026</span>
+<p class="text-[10px] text-on-surface-variant">04:50 PM EST</p>
+</div>
+</div>
+</div>
+</div>
+<!-- State: Drafted -->
+<div class="relative pl-16">
+<div class="absolute left-4 top-2 w-4 h-4 rounded-full bg-outline-variant ring-4 ring-background z-10"></div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div>
+<h3 class="text-base font-bold text-on-surface">Invoice Created (Draft)</h3>
+<p class="text-sm text-on-surface-variant">Initial draft generated from recurring schedule.</p>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold text-on-surface">Oct 10, 2026</span>
+<p class="text-[10px] text-on-surface-variant">10:00 AM EST</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Shared Component - Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 pb-6 pt-3 bg-[#ffffff]/70 dark:bg-[#191c1d]/70 backdrop-blur-xl border-t border-[#c5c5d7]/15 rounded-t-2xl shadow-[0_-8px_32px_0_rgba(25,28,29,0.06)]">
+<a class="flex flex-col items-center justify-center text-[#454654] dark:text-[#c5c5d7] p-2" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] uppercase tracking-[0.05em] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#2036bd] text-white rounded-xl p-2 scale-110" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="text-[10px] uppercase tracking-[0.05em] font-bold">Ledger</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#454654] dark:text-[#c5c5d7] p-2" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="text-[10px] uppercase tracking-[0.05em] font-bold">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#454654] dark:text-[#c5c5d7] p-2" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="text-[10px] uppercase tracking-[0.05em] font-bold">Menu</span>
+</a>
+</nav>
+<!-- FAB Suppression Rule Active: No FAB on Detail screens -->
+</body></html>

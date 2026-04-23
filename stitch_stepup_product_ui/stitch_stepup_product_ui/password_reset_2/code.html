@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#bbc3ff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#d5e3fc",
+                    "surface-bright": "#faf8ff",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "surface-container-low": "#f2f3ff",
+                    "primary-fixed": "#dfe0ff",
+                    "surface-container-highest": "#dae2fd",
+                    "tertiary-fixed": "#ffdbcc",
+                    "primary-container": "#3e52d5",
+                    "on-surface-variant": "#454654",
+                    "inverse-surface": "#283044",
+                    "secondary-container": "#d5e3fc",
+                    "error": "#ba1a1a",
+                    "primary": "#2036bd",
+                    "tertiary": "#7e3100",
+                    "on-surface": "#131b2e",
+                    "surface-tint": "#3b4fd2",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "outline": "#757686",
+                    "on-tertiary-container": "#ffd3bf",
+                    "on-background": "#131b2e",
+                    "on-primary-fixed": "#000d60",
+                    "on-primary-container": "#d7daff",
+                    "surface-dim": "#d2d9f4",
+                    "secondary": "#515f74",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e2e7ff",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-tertiary-fixed": "#351000",
+                    "surface": "#faf8ff",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#dae2fd",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#bbc3ff",
+                    "background": "#faf8ff",
+                    "surface-container": "#eaedff",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "outline-variant": "#c5c5d7",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "tertiary-container": "#a44200",
+                    "on-secondary-container": "#57657a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans"],
+                    "body": ["DM Sans"],
+                    "label": ["DM Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        background: rgba(250, 248, 255, 0.8);
+        backdrop-filter: blur(24px);
+      }
+      .signature-gradient {
+        background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+      }
+      .ambient-shadow {
+        box-shadow: 0 10px 32px -4px rgba(19, 27, 46, 0.06);
+      }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopNavBar Suppression: Page intent is Transactional (Reset Password) -->
+<main class="flex-grow flex items-center justify-center px-6 py-20">
+<div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Branding & Narrative Section -->
+<div class="lg:col-span-5 space-y-8">
+<div>
+<h1 class="text-3xl font-extrabold tracking-tighter text-primary mb-2">StepUp</h1>
+<div class="h-1 w-12 signature-gradient rounded-full"></div>
+</div>
+<div class="space-y-6">
+<h2 class="text-4xl lg:text-5xl font-semibold leading-[1.1] text-on-surface">
+                        Restoring access to your <span class="text-primary-container">Workspace.</span>
+</h2>
+<p class="text-on-surface-variant text-lg max-w-md">
+                        Our Architectural Ledger system ensures your account remains secure through every transition. Follow the verified steps to regain entry.
+                    </p>
+</div>
+<div class="pt-8 space-y-4">
+<div class="flex items-center gap-4 group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">shield_lock</span>
+</div>
+<div>
+<p class="text-sm font-semibold">End-to-End Encryption</p>
+<p class="text-xs text-on-surface-variant">Your new credentials are never stored in plain text.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<div>
+<p class="text-sm font-semibold">Multi-Factor Readiness</p>
+<p class="text-xs text-on-surface-variant">We'll prompt for your secondary device if enabled.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Form Interaction Area -->
+<div class="lg:col-span-7 flex justify-center">
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-xl ambient-shadow p-10 lg:p-12 relative overflow-hidden">
+<!-- Subtle Background Pattern -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+<!-- State: Forgot Password (Default) -->
+<div class="space-y-8" id="step-email-capture">
+<div class="space-y-2">
+<span class="label-sm text-primary font-bold tracking-widest uppercase text-[10px]">Step 01 / Security</span>
+<h3 class="text-2xl font-bold">Reset Password</h3>
+<p class="text-on-surface-variant text-sm">Enter the email associated with your account and we'll send a recovery link.</p>
+</div>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant ml-1" for="email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-lg">mail</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all placeholder:text-outline/60 text-sm" id="email" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<button class="w-full py-4 px-6 signature-gradient text-on-primary font-bold rounded-lg ambient-shadow hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2" type="button">
+                                Send Recovery Link
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</form>
+<div class="pt-4 flex items-center justify-center">
+<a class="text-sm font-semibold text-on-surface-variant hover:text-primary flex items-center gap-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+                                Back to login
+                            </a>
+</div>
+</div>
+<!-- Hidden State Example: Password Reset (Visible for UI Preview) -->
+<div class="hidden space-y-8" id="step-new-password">
+<div class="space-y-2">
+<span class="label-sm text-tertiary font-bold tracking-widest uppercase text-[10px]">Step 02 / Identity</span>
+<h3 class="text-2xl font-bold">Create New Password</h3>
+<p class="text-on-surface-variant text-sm">Ensure your new password is unique and meets the ledger security standards.</p>
+</div>
+<form class="space-y-6">
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant ml-1" for="password">New Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-lg">lock</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all text-sm" id="password" type="password" value="S3cureP@ss"/>
+</div>
+<!-- Strength Indicator -->
+<div class="px-1 space-y-2">
+<div class="flex gap-1 h-1">
+<div class="flex-1 rounded-full bg-primary-container"></div>
+<div class="flex-1 rounded-full bg-primary-container"></div>
+<div class="flex-1 rounded-full bg-primary-container"></div>
+<div class="flex-1 rounded-full bg-surface-container-high"></div>
+</div>
+<p class="text-[10px] font-bold text-primary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-weight="fill">check_circle</span>
+                                            Strong Password
+                                        </p>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant ml-1" for="confirm-password">Confirm Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-lg">verified</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all text-sm" id="confirm-password" placeholder="Re-enter password" type="password"/>
+</div>
+</div>
+</div>
+<button class="w-full py-4 px-6 signature-gradient text-on-primary font-bold rounded-lg ambient-shadow hover:opacity-90 active:scale-[0.98] transition-all" type="submit">
+                                Update Password
+                            </button>
+</form>
+</div>
+<!-- Hidden State Example: Success (Visible for UI Preview) -->
+<div class="hidden text-center space-y-6" id="step-success">
+<div class="w-20 h-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">mark_email_read</span>
+</div>
+<div class="space-y-2">
+<h3 class="text-2xl font-bold">Check your inbox</h3>
+<p class="text-on-surface-variant text-sm">
+                                We've sent a recovery link to <span class="text-on-surface font-semibold">a.ledger@stepup.io</span>. 
+                                The link will expire in 15 minutes.
+                            </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/15 space-y-4">
+<p class="text-xs text-on-surface-variant">Didn't receive the email?</p>
+<button class="text-sm font-bold text-primary hover:underline">Resend Email</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-surface-container-low/50 py-12 px-8">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 signature-gradient rounded-sm"></div>
+<span class="font-headline font-bold text-lg tracking-tighter">StepUp</span>
+</div>
+<p class="text-xs text-on-surface-variant font-label uppercase tracking-widest leading-loose">
+                    © 2024 StepUp Platform. The Architectural Ledger.
+                </p>
+</div>
+<div class="flex gap-8">
+<a class="text-xs font-semibold text-outline hover:text-primary transition-colors uppercase tracking-widest" href="#">Privacy Policy</a>
+<a class="text-xs font-semibold text-outline hover:text-primary transition-colors uppercase tracking-widest" href="#">Terms of Service</a>
+<a class="text-xs font-semibold text-outline hover:text-primary transition-colors uppercase tracking-widest" href="#">System Status</a>
+</div>
+</div>
+</footer>
+<!-- Imagery Decoration (Hidden for Layout but providing context via data-alt) -->
+<div class="fixed bottom-0 right-0 p-12 pointer-events-none opacity-10 hidden lg:block">
+<div class="w-64 h-64 bg-primary-container rounded-full blur-3xl"></div>
+</div>
+<img alt="" class="hidden" data-alt="abstract architectural geometry with clean white lines and soft blue shadows reflecting precision and depth" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN5mfoH4G2_SRPViDrnJqtdmcz4r407IrYlQEqgirRJAQtZyw42vBM9fUUNYX_stByor49D8Eqtoo3l3quYMFgb4DHmu8coZywEuePSFP3JBcG3GYJRXqE9N4IVnp_57ktcj0ZUy8A3qHO0lg5Us21sYhmMVaymd-bUd006C60z3f7lxe66fi2LuNCSy74230VBUPRd7nU9cDekKk-2bNKKxRMsdbe2emtY1uZDD-HHwqFVX43fe0DRwvdt6sr4jOMjTVrE9xNfMSD"/>
+</body></html>

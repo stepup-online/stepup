@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Booking &amp; Availability Setup | StepUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#862300",
+                        "surface": "#f8f9fa",
+                        "primary-container": "#2036bd",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdbd1",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#bcc3ff",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "secondary": "#384dd0",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9fa",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "on-background": "#191c1d",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#454654",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "outline-variant": "#c5c5d7",
+                        "tertiary-container": "#892400",
+                        "surface-tint": "#3b4fd3",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "primary-fixed": "#dfe0ff",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "surface-container-high": "#e7e8e9",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#dfe0ff",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-fixed": "#000d60",
+                        "on-primary-container": "#a9b3ff",
+                        "outline": "#757686",
+                        "tertiary": "#621700",
+                        "on-primary-fixed": "#000d60",
+                        "secondary-container": "#5467ea",
+                        "primary": "#001c9d",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#edeeef",
+                        "on-tertiary-container": "#ff9f83"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- SideNavBar (The Anchor) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 border-r border-transparent bg-slate-100 dark:bg-slate-950 docked left-0 h-screen w-64 z-50">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 signature-gradient rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-slate-900 dark:text-slate-100 leading-tight">StepUp Enterprise</h1>
+<p class="font-sans text-[10px] font-semibold tracking-widest uppercase text-slate-500">Architectural Ledger</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span> Finance
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-blue-700 dark:text-blue-400 bg-white dark:bg-slate-900 rounded-l-lg ml-2 shadow-sm font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="settings_applications">settings_applications</span> Operations
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span> HR
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span> Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span> Marketing
+            </a>
+</nav>
+<div class="mt-auto px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span> Help Center
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all font-sans text-xs font-semibold tracking-widest uppercase" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span> Account
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 min-h-screen">
+<!-- TopAppBar (Floating Glass Header) -->
+<header class="sticky top-0 z-40 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl flex justify-between items-center w-full px-8 py-4">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-800 dark:text-blue-500">StepUp</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 font-sans text-sm tracking-tight hover:text-blue-600 transition-colors" href="#">Dashboard</a>
+<a class="text-slate-500 font-sans text-sm tracking-tight hover:text-blue-600 transition-colors" href="#">Reports</a>
+<a class="text-blue-700 border-b-2 border-blue-700 pb-1 font-sans text-sm tracking-tight" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="help">help</span>
+<div class="h-8 w-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="professional portrait of a corporate executive in a light-filled office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNntN6DYMS9qZW_ESYR-LNxvmG693qzesbJkN9vR7LdkI-AfD9Mmq56xfS3pD83cUwJuQVk7J-LscgdB304nzsugZa12tP_OrU1baDv-7dNrgruM9fDYIY6btDBcVrjLTiczbUg6ysKWoFi0Uh4hsaXa0fDF8_NKh1wyz8Y3GBN_KKAlOGZR3qur3CHTx11t-twTqT1oWqU39I1eFjUQB0Z1-aDKrVdB5t-o9NAcc7dKIyNYzh_Y_nUryqQB_mM0b8ZWDI-meUg3w"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-10 max-w-7xl mx-auto space-y-12">
+<!-- Hero Section / Header -->
+<section class="flex justify-between items-end">
+<div class="space-y-2">
+<p class="font-sans text-xs font-bold tracking-[0.2em] text-on-surface-variant uppercase">Configuration Portal</p>
+<h2 class="text-5xl font-extrabold tracking-tighter text-on-surface">Booking &amp; Availability</h2>
+<p class="text-on-surface-variant text-lg max-w-xl">Architect your scheduling workflow. Define meeting parameters and lead capture architecture.</p>
+</div>
+<button class="signature-gradient text-on-primary px-6 py-3 rounded-md font-bold text-sm shadow-lg hover:shadow-xl transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="publish">publish</span>
+                    PUBLISH CHANGES
+                </button>
+</section>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Availability Setup (Left Column) -->
+<div class="col-span-12 lg:col-span-7 space-y-8">
+<!-- Availability Card -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm transition-all hover:shadow-md">
+<div class="flex justify-between items-center mb-8">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="event_available">event_available</span>
+<h3 class="text-xl font-bold tracking-tight">Global Availability</h3>
+</div>
+<span class="text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full uppercase tracking-widest">Active Schedule</span>
+</div>
+<div class="space-y-4">
+<!-- Weekdays Grid -->
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-4">
+<input checked="" class="w-4 h-4 text-primary rounded border-outline-variant focus:ring-primary" type="checkbox"/>
+<span class="w-24 font-bold text-sm uppercase tracking-wider text-on-surface">Monday</span>
+</div>
+<div class="flex items-center gap-3">
+<input class="bg-surface-container-lowest border-none text-xs font-bold w-24 rounded-md focus:ring-2 focus:ring-primary" type="text" value="09:00 AM"/>
+<span class="text-on-surface-variant">-</span>
+<input class="bg-surface-container-lowest border-none text-xs font-bold w-24 rounded-md focus:ring-2 focus:ring-primary" type="text" value="05:00 PM"/>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-error transition-colors" data-icon="delete">delete</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-4">
+<input checked="" class="w-4 h-4 text-primary rounded border-outline-variant focus:ring-primary" type="checkbox"/>
+<span class="w-24 font-bold text-sm uppercase tracking-wider text-on-surface">Tuesday</span>
+</div>
+<div class="flex items-center gap-3">
+<input class="bg-surface-container-lowest border-none text-xs font-bold w-24 rounded-md focus:ring-2 focus:ring-primary" type="text" value="09:00 AM"/>
+<span class="text-on-surface-variant">-</span>
+<input class="bg-surface-container-lowest border-none text-xs font-bold w-24 rounded-md focus:ring-2 focus:ring-primary" type="text" value="05:00 PM"/>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-error transition-colors" data-icon="delete">delete</span>
+</div>
+</div>
+<!-- Wednesday (Closed example) -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low/50 rounded-lg opacity-60">
+<div class="flex items-center gap-4">
+<input class="w-4 h-4 text-primary rounded border-outline-variant focus:ring-primary" type="checkbox"/>
+<span class="w-24 font-bold text-sm uppercase tracking-wider text-on-surface">Wednesday</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant italic">Unavailable</span>
+</div>
+</div>
+<button class="w-full py-3 border-2 border-dashed border-outline-variant rounded-lg text-xs font-bold text-on-surface-variant hover:bg-surface-container-low transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> ADD SPECIFIC DATE OVERRIDE
+                            </button>
+</div>
+</div>
+<!-- Meeting Types -->
+<div class="space-y-4">
+<div class="flex justify-between items-end px-2">
+<h3 class="text-2xl font-bold tracking-tight">Meeting Types</h3>
+<p class="text-xs font-bold text-primary cursor-pointer hover:underline">VIEW ALL TYPES</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Meeting Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-primary space-y-4">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-primary-fixed rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="video_call">video_call</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="more_vert">more_vert</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">Discovery Call</h4>
+<p class="text-xs text-on-surface-variant">15 mins • One-on-One</p>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-surface-container">
+<span class="material-symbols-outlined text-xs text-on-surface-variant" data-icon="link">link</span>
+<span class="text-[10px] font-mono text-primary truncate">stepup.com/j-doe/discovery</span>
+</div>
+</div>
+<!-- Meeting Card 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-secondary space-y-4">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-secondary-fixed rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="architecture">architecture</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="more_vert">more_vert</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">Design Audit</h4>
+<p class="text-xs text-on-surface-variant">60 mins • Group Session</p>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-surface-container">
+<span class="material-symbols-outlined text-xs text-on-surface-variant" data-icon="link">link</span>
+<span class="text-[10px] font-mono text-secondary truncate">stepup.com/j-doe/audit</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Setup Panels (Right Column) -->
+<div class="col-span-12 lg:col-span-5 space-y-8">
+<!-- Lead Capture Form Setup -->
+<div class="bg-slate-900 text-white rounded-xl p-8 shadow-2xl relative overflow-hidden">
+<!-- Background Texture -->
+<div class="absolute top-0 right-0 w-32 h-32 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="dynamic_form">dynamic_form</span>
+</div>
+<div class="relative z-10 space-y-6">
+<div class="space-y-1">
+<p class="text-blue-400 text-[10px] font-bold tracking-widest uppercase">Lead Intelligence</p>
+<h3 class="text-2xl font-bold">Booking Form Designer</h3>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-white/10 rounded-lg border border-white/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm" data-icon="drag_indicator">drag_indicator</span>
+<span class="text-sm font-medium">Full Name</span>
+</div>
+<span class="text-[10px] text-white/50 uppercase">Required</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/10 rounded-lg border border-white/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm" data-icon="drag_indicator">drag_indicator</span>
+<span class="text-sm font-medium">Work Email</span>
+</div>
+<span class="text-[10px] text-white/50 uppercase">Required</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/10 rounded-lg border border-white/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm" data-icon="drag_indicator">drag_indicator</span>
+<span class="text-sm font-medium">Company Size</span>
+</div>
+<span class="text-[10px] text-blue-400 font-bold uppercase">Dropdown</span>
+</div>
+</div>
+<button class="w-full py-3 bg-white text-slate-900 rounded-lg font-bold text-xs hover:bg-blue-50 transition-colors">
+                                ADD CUSTOM FIELD
+                            </button>
+</div>
+</div>
+<!-- Visual Preview Placeholder -->
+<div class="bg-surface-container p-6 rounded-xl space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="visibility">visibility</span>
+<h4 class="text-sm font-bold uppercase tracking-wider text-on-surface-variant">Live Preview</h4>
+</div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 aspect-[4/3] overflow-hidden flex flex-col items-center justify-center p-8 text-center">
+<div class="w-16 h-16 rounded-full bg-surface-container mb-4 overflow-hidden">
+<img alt="Preview Placeholder" class="w-full h-full object-cover" data-alt="close up of minimalist studio interior with abstract art and warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2QDD4AcrhvSnc6DNyaGkVHUJqcAdmFPZB4ALQ6fF-Ee8LnCgaVgLvw1chOxRY0wbe1KO1LMtd76XhQ8rmoyiwJE9KW7IoccqtwoittlYVNjBtBBq3RUIB_TgviGQfifrAG33zBAeHw64pRMrNBVrVot81Wr5ggDf8StMmNXg5fe2No8YhU9ZQ02x35zVkIZLsmDU8X1sfw8uRxuYdbzJb1GwYBRxOK7pVONrksOHnqZs4Z4IfxiypCb9dvDdB_pIpNzY-qt1Wblw"/>
+</div>
+<h5 class="text-lg font-bold">Book a Discovery Call</h5>
+<p class="text-xs text-on-surface-variant mb-6">Select a date and time that works for you.</p>
+<div class="grid grid-cols-7 gap-1 w-full opacity-30 pointer-events-none">
+<div class="h-8 bg-surface-container rounded-sm"></div>
+<div class="h-8 bg-surface-container rounded-sm"></div>
+<div class="h-8 bg-primary-container rounded-sm"></div>
+<div class="h-8 bg-surface-container rounded-sm"></div>
+<div class="h-8 bg-surface-container rounded-sm"></div>
+<div class="h-8 bg-surface-container rounded-sm"></div>
+<div class="h-8 bg-surface-container rounded-sm"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for Quick Actions (Suppressed on this transactional page as per rules, but shown for context of layout structure if needed. Since the rules say MUST suppress on Transactional/Setup screens, it is omitted.) -->
+</body></html>

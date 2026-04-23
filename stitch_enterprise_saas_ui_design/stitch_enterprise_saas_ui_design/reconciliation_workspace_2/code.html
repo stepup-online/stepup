@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bank Reconciliation Workspace | The Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#5467ea",
+                    "primary": "#001c9d",
+                    "surface-container-low": "#f3f4f5",
+                    "on-secondary-container": "#fffbff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed": "#dfe0ff",
+                    "tertiary-container": "#892400",
+                    "tertiary": "#621700",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#191c1d",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "surface-tint": "#3b4fd3",
+                    "outline": "#757686",
+                    "surface-bright": "#f8f9fa",
+                    "on-tertiary-container": "#ff9f83",
+                    "surface-container-highest": "#e1e3e4",
+                    "inverse-primary": "#bcc3ff",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#2036bd",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "secondary-fixed": "#dfe0ff",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2e3132",
+                    "outline-variant": "#c5c5d7",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "surface-variant": "#e1e3e4",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "secondary": "#384dd0",
+                    "surface-dim": "#d9dadb",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#454654",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container": "#edeeef",
+                    "background": "#f8f9fa",
+                    "on-secondary-fixed": "#000d60",
+                    "on-primary-fixed": "#000d60",
+                    "on-primary-container": "#a9b3ff",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "tertiary-fixed": "#ffdbd1",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-error-container": "#93000a",
+                    "surface": "#f8f9fa",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-900 flex flex-col py-6 px-4 z-50">
+<div class="mb-10 px-2">
+<h1 class="text-lg font-bold tracking-widest text-slate-900 dark:text-white uppercase">The Ledger</h1>
+<p class="text-[10px] text-slate-500 font-sans tracking-tight uppercase">Institutional Finance</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Reconciliation is ACTIVE -->
+<a class="flex items-center gap-3 px-3 py-2 text-blue-700 dark:text-blue-400 font-semibold border-r-2 border-blue-700 dark:border-blue-400 transition-colors duration-200 font-sans text-sm tracking-tight bg-slate-200/50" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span>Reconciliation</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 transition-colors duration-200 font-sans text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 transition-colors duration-200 font-sans text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Budget</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 transition-colors duration-200 font-sans text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>Spend</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 transition-colors duration-200 font-sans text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="person_pin">person_pin</span>
+<span>Payroll</span>
+</a>
+</nav>
+<div class="mt-auto px-2 pt-4 border-t border-slate-200/50 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Executive Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0O_afpLYL0D_N3BlwjziH2JgeInL5BIStM-MSJ7_HG9C48XBHw5KK1ZBcKAqvZMRyzTpy7EguF1s8TuGfL94mIfBHj9ldfVg-3LRgl9GQMyWYpHRrOhy7BJJd7pwMQlla0bMBnxJ_z43oQ7LKkwZldO6rQdR4qqHc09mviTO2jx4nYZunx16AQSTzNjPgCukBXaAywIYn4UBvNWUQkLwlMqpldH-oU3pp43XHKZvjtbK9sSBS8VYjOFtHUVlNUSnHrzb7uf8frx0"/>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">M. ARCHER</span>
+<span class="text-[9px] text-on-surface-variant uppercase tracking-tighter">Controller</span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="ml-64 h-screen flex flex-col relative">
+<!-- TopNavBar (Shared Component Style) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl shadow-sm h-16 flex justify-between items-center px-8">
+<div class="flex items-center gap-6 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 font-sans text-xs uppercase tracking-widest focus:ring-1 focus:ring-primary placeholder:text-outline/50 transition-all duration-300" placeholder="SEARCH TRANSACTIONS..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:text-blue-700 transition-all" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:text-blue-700 transition-all" data-icon="settings">settings</button>
+<button class="material-symbols-outlined text-slate-500 hover:text-blue-700 transition-all" data-icon="help">help</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] font-bold text-primary tracking-widest">WORKSPACE: ALPHA</span>
+<span class="text-[8px] text-on-surface-variant uppercase">Updated 2m ago</span>
+</div>
+</div>
+</header>
+<!-- Reconciliation Dashboard Header -->
+<section class="mt-16 px-8 py-6 bg-surface-container-low/30">
+<div class="flex justify-between items-end mb-8">
+<div>
+<span class="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase block mb-1">RECONCILIATION WORKSPACE</span>
+<h2 class="text-4xl font-extrabold tracking-tighter text-on-surface">Chase Operating ****4920</h2>
+</div>
+<div class="flex gap-12">
+<div class="text-right">
+<span class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase block">UNRECONCILED DIFFERENCE</span>
+<span class="text-2xl font-bold text-error tracking-tight">$12,482.10</span>
+</div>
+<div class="text-right">
+<span class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase block">MATCHED ENTRIES</span>
+<span class="text-2xl font-bold text-primary tracking-tight">84.2%</span>
+</div>
+</div>
+</div>
+<!-- Action Ribbon -->
+<div class="flex justify-between items-center bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex gap-4">
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-md font-bold text-[10px] uppercase tracking-widest flex items-center gap-2 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="rule">rule</span>
+                        Auto-Match Rules
+                    </button>
+<button class="bg-surface-container-highest text-primary px-6 py-2 rounded-md font-bold text-[10px] uppercase tracking-widest flex items-center gap-2 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="file_upload">file_upload</span>
+                        Import Statement
+                    </button>
+</div>
+<div class="flex items-center gap-4 text-xs font-medium text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary"></span> BANK ENTRIES (42)</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tertiary-container"></span> BOOK ENTRIES (38)</span>
+</div>
+</div>
+</section>
+<!-- Split View Ledger -->
+<section class="flex-1 overflow-hidden grid grid-cols-2 gap-px bg-outline-variant/20">
+<!-- Left: Bank Statement -->
+<div class="flex flex-col bg-surface overflow-hidden">
+<div class="sticky top-0 bg-surface-container-high px-8 py-3 flex justify-between items-center z-10">
+<h3 class="text-[11px] font-black tracking-[0.15em] text-on-surface uppercase">Bank Statement Entries</h3>
+<div class="flex gap-2">
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-lg" data-icon="sort">sort</span></button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto scrollbar-hide px-6 py-4 space-y-1">
+<!-- High Density Ledger Rows -->
+<!-- Entry 1: Unmatched -->
+<div class="group flex items-center gap-4 p-3 bg-surface-container-lowest rounded-lg hover:shadow-md transition-all duration-300 border-l-4 border-error">
+<div class="flex-1 grid grid-cols-12 items-center gap-2">
+<span class="col-span-2 text-[10px] font-mono text-on-surface-variant">OCT 24</span>
+<div class="col-span-6 flex flex-col">
+<span class="text-xs font-bold text-on-surface">Amazon Web Services</span>
+<span class="text-[9px] text-on-surface-variant uppercase tracking-tight">Transaction ID: 82910-AMZ</span>
+</div>
+<span class="col-span-4 text-right text-sm font-bold text-on-surface">$1,420.00</span>
+</div>
+<div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded bg-surface-container-highest text-primary flex items-center justify-center hover:bg-primary hover:text-white" title="Match"><span class="material-symbols-outlined text-sm" data-icon="check">check</span></button>
+<button class="w-8 h-8 rounded bg-surface-container-highest text-error flex items-center justify-center hover:bg-error hover:text-white" title="Exclude"><span class="material-symbols-outlined text-sm" data-icon="close">close</span></button>
+</div>
+</div>
+<!-- Entry 2: Potential Match (Tonal Highlight) -->
+<div class="group flex items-center gap-4 p-3 bg-primary-fixed/30 rounded-lg border-l-4 border-primary">
+<div class="flex-1 grid grid-cols-12 items-center gap-2">
+<span class="col-span-2 text-[10px] font-mono text-on-surface-variant">OCT 24</span>
+<div class="col-span-6 flex flex-col">
+<span class="text-xs font-bold text-on-surface">Stripe Transfer</span>
+<span class="text-[9px] text-on-surface-variant uppercase tracking-tight">Payout ID: PO_8812</span>
+</div>
+<span class="col-span-4 text-right text-sm font-bold text-primary">$8,211.50</span>
+</div>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded bg-primary text-white flex items-center justify-center" title="Confident Match"><span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span></button>
+</div>
+</div>
+<!-- Repeated Rows for effect -->
+<div class="group flex items-center gap-4 p-3 bg-surface-container-lowest rounded-lg border-l-4 border-transparent hover:bg-surface-container-low transition-all">
+<div class="flex-1 grid grid-cols-12 items-center gap-2">
+<span class="col-span-2 text-[10px] font-mono text-on-surface-variant">OCT 23</span>
+<div class="col-span-6 flex flex-col">
+<span class="text-xs font-bold text-on-surface">Office Depot #129</span>
+<span class="text-[9px] text-on-surface-variant uppercase tracking-tight">POS Purchase</span>
+</div>
+<span class="col-span-4 text-right text-sm font-bold text-on-surface">$248.12</span>
+</div>
+<div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded bg-surface-container-highest text-primary flex items-center justify-center hover:bg-primary hover:text-white"><span class="material-symbols-outlined text-sm" data-icon="add">add</span></button>
+</div>
+</div>
+<div class="group flex items-center gap-4 p-3 bg-surface-container-lowest rounded-lg border-l-4 border-transparent">
+<div class="flex-1 grid grid-cols-12 items-center gap-2">
+<span class="col-span-2 text-[10px] font-mono text-on-surface-variant">OCT 22</span>
+<div class="col-span-6 flex flex-col">
+<span class="text-xs font-bold text-on-surface">Gusto Payroll</span>
+<span class="text-[9px] text-on-surface-variant uppercase tracking-tight">Employee Net Pay</span>
+</div>
+<span class="col-span-4 text-right text-sm font-bold text-on-surface">$12,420.00</span>
+</div>
+</div>
+<!-- Add more rows to fill visual space -->
+<div class="h-24 bg-surface-container-low/50 rounded-lg border border-dashed border-outline-variant/30 flex items-center justify-center">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-[0.2em] uppercase">End of Bank Statement</span>
+</div>
+</div>
+</div>
+<!-- Right: Book Entries -->
+<div class="flex flex-col bg-surface overflow-hidden">
+<div class="sticky top-0 bg-surface-container-high px-8 py-3 flex justify-between items-center z-10">
+<h3 class="text-[11px] font-black tracking-[0.15em] text-on-surface uppercase">Internal Ledger Entries</h3>
+<div class="flex gap-2">
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-lg" data-icon="search">search</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-lg" data-icon="tune">tune</span></button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto scrollbar-hide px-6 py-4 space-y-1">
+<!-- Book Entry 1: Unmatched -->
+<div class="group flex items-center gap-4 p-3 bg-surface-container-lowest rounded-lg hover:shadow-md transition-all duration-300 border-r-4 border-transparent">
+<div class="flex-1 grid grid-cols-12 items-center gap-2">
+<span class="col-span-4 text-right text-sm font-bold text-on-surface">$1,420.00</span>
+<div class="col-span-6 flex flex-col text-right">
+<span class="text-xs font-bold text-on-surface">AWS Monthly Billing</span>
+<span class="text-[9px] text-on-surface-variant uppercase tracking-tight">GL Code: 60100-IT</span>
+</div>
+<span class="col-span-2 text-right text-[10px] font-mono text-on-surface-variant">OCT 24</span>
+</div>
+<div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded bg-surface-container-highest text-primary flex items-center justify-center" title="Adjust"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+</div>
+</div>
+<!-- Book Entry 2: Confident Match -->
+<div class="group flex items-center gap-4 p-3 bg-primary-fixed/30 rounded-lg border-r-4 border-primary">
+<div class="flex-1 grid grid-cols-12 items-center gap-2">
+<span class="col-span-4 text-right text-sm font-bold text-primary">$8,211.50</span>
+<div class="col-span-6 flex flex-col text-right">
+<span class="text-xs font-bold text-on-surface">Stripe Payout Oct-24</span>
+<span class="text-[9px] text-on-surface-variant uppercase tracking-tight">GL Code: 11000-CASH</span>
+</div>
+<span class="col-span-2 text-right text-[10px] font-mono text-on-surface-variant">OCT 24</span>
+</div>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="link">link</span>
+</div>
+</div>
+<div class="group flex items-center gap-4 p-3 bg-surface-container-lowest rounded-lg border-r-4 border-transparent">
+<div class="flex-1 grid grid-cols-12 items-center gap-2">
+<span class="col-span-4 text-right text-sm font-bold text-on-surface">$248.12</span>
+<div class="col-span-6 flex flex-col text-right">
+<span class="text-xs font-bold text-on-surface">Supplies - HQ</span>
+<span class="text-[9px] text-on-surface-variant uppercase tracking-tight">GL Code: 60500-OFF</span>
+</div>
+<span class="col-span-2 text-right text-[10px] font-mono text-on-surface-variant">OCT 22</span>
+</div>
+</div>
+<!-- Mismatched amount -->
+<div class="group flex items-center gap-4 p-3 bg-tertiary-fixed/40 rounded-lg border-r-4 border-tertiary">
+<div class="flex-1 grid grid-cols-12 items-center gap-2">
+<span class="col-span-4 text-right text-sm font-bold text-tertiary-container">$12,418.00</span>
+<div class="col-span-6 flex flex-col text-right">
+<span class="text-xs font-bold text-on-surface">Payroll - Net Pay</span>
+<span class="text-[9px] text-on-surface-variant uppercase tracking-tight">GL Code: 61000-PAY</span>
+</div>
+<span class="col-span-2 text-right text-[10px] font-mono text-on-surface-variant">OCT 21</span>
+</div>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="priority_high">priority_high</span>
+</div>
+</div>
+<!-- Manual Entry Card -->
+<div class="p-6 mt-4 border-2 border-dashed border-outline-variant/30 rounded-xl bg-surface-container-lowest flex flex-col items-center gap-3">
+<span class="material-symbols-outlined text-3xl text-outline-variant" data-icon="post_add">post_add</span>
+<div class="text-center">
+<p class="text-[11px] font-bold text-on-surface uppercase tracking-widest">Entry Missing?</p>
+<p class="text-[9px] text-on-surface-variant">Manually create a journal entry to match this bank line.</p>
+</div>
+<button class="text-[10px] font-black text-primary uppercase tracking-[0.2em] border-b-2 border-primary/20 hover:border-primary transition-all">Create Adjustment</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Reconciliation Bar (Sticky Glass) -->
+<footer class="h-20 bg-surface/80 backdrop-blur-xl border-t border-outline-variant/20 flex items-center px-8 justify-between z-40">
+<div class="flex gap-10">
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-on-surface-variant uppercase tracking-widest">Bank Total</span>
+<span class="text-lg font-bold text-on-surface">$1,482,901.42</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-on-surface-variant uppercase tracking-widest">Book Total</span>
+<span class="text-lg font-bold text-on-surface">$1,470,419.32</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="h-2 w-24 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[84%]"></div>
+</div>
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest">84% DONE</span>
+</div>
+<button class="bg-primary text-white h-12 px-10 rounded-md font-bold text-xs uppercase tracking-widest shadow-lg shadow-primary/20 hover:-translate-y-0.5 transition-transform">
+                    Finalize Reconciliation
+                </button>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB (Only for specific pages, shown here for adding entry) -->
+<button class="fixed bottom-24 right-8 w-14 h-14 bg-gradient-to-br from-primary-container to-secondary-container text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all z-50">
+<span class="material-symbols-outlined text-2xl" data-icon="add" data-weight="fill">add</span>
+</button>
+</body></html>

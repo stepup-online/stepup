@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Statutory Summary | The Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#5467ea",
+                    "primary": "#001c9d",
+                    "surface-container-low": "#f3f4f5",
+                    "on-secondary-container": "#fffbff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed": "#dfe0ff",
+                    "tertiary-container": "#892400",
+                    "tertiary": "#621700",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#191c1d",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "surface-tint": "#3b4fd3",
+                    "outline": "#757686",
+                    "surface-bright": "#f8f9fa",
+                    "on-tertiary-container": "#ff9f83",
+                    "surface-container-highest": "#e1e3e4",
+                    "inverse-primary": "#bcc3ff",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#2036bd",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "secondary-fixed": "#dfe0ff",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2e3132",
+                    "outline-variant": "#c5c5d7",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "surface-variant": "#e1e3e4",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "secondary": "#384dd0",
+                    "surface-dim": "#d9dadb",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#454654",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container": "#edeeef",
+                    "background": "#f8f9fa",
+                    "on-secondary-fixed": "#000d60",
+                    "on-primary-fixed": "#000d60",
+                    "on-primary-container": "#a9b3ff",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "tertiary-fixed": "#ffdbd1",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "on-error-container": "#93000a",
+                    "surface": "#f8f9fa",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-overlay {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-900 flex flex-col h-full py-6 px-4 font-sans text-sm tracking-tight z-50">
+<div class="mb-10 px-2">
+<div class="text-lg font-bold tracking-widest text-slate-900 dark:text-white uppercase mb-1">The Ledger</div>
+<div class="text-[10px] uppercase tracking-[0.2em] text-slate-400">Institutional Finance</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Budget</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+<span>Reconciliation</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Spend</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors duration-200 text-blue-700 dark:text-blue-400 font-semibold border-r-2 border-blue-700 dark:border-blue-400 bg-slate-200/50 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-[20px]">person_pin</span>
+<span>Payroll</span>
+</a>
+</nav>
+<div class="mt-auto px-2 pt-4 border-t border-slate-200/50">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close up professional portrait of a financial executive in a sharp navy suit with neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVY_avT935Wdj8tpBOnt9JEd2jQ6OITpp8o-gRWzS5bDhgGgU6p1NbeM6PY9cZrtrAWP3SvnQG1-YdPdWHXRtodGD4SfDszNC5Y7rJwZ58ldAbwyVyNHUVlXNANyUdY5AKbEx1JHbJ3EGf6GND2mkK1lhALPy3eE_8Ze8fDovJFZrGQAC2PIp7T6mfwBdikPpnrA1YkeY5-xwafa5zrr9H6IM5xNC3UUYN-5utr7Hb23FOeSjUjIw-DsD5bXZj_UNhkTfpbFMX6W0"/>
+</div>
+<div>
+<div class="text-xs font-semibold">Alex Chen</div>
+<div class="text-[10px] text-slate-400 uppercase tracking-tighter">Compliance Lead</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl flex justify-between items-center px-8 h-16 shadow-sm dark:shadow-none">
+<div class="flex items-center bg-surface-container-low px-4 py-2 rounded-lg w-96 group transition-all duration-300">
+<span class="material-symbols-outlined text-outline text-[20px] mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs font-medium tracking-widest w-full uppercase placeholder:text-outline-variant" placeholder="SEARCH COMPLIANCE RECORDS..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:text-blue-700 transition-all duration-300 ease-in-out text-[22px]">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:text-blue-700 transition-all duration-300 ease-in-out text-[22px]">settings</button>
+<button class="material-symbols-outlined text-slate-500 hover:text-blue-700 transition-all duration-300 ease-in-out text-[22px]">help</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="text-[10px] uppercase tracking-widest font-bold text-primary transition-all duration-300 ease-in-out">
+                Q3 FISCAL COMPLIANCE
+            </div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 p-8 min-h-screen space-y-8">
+<!-- Header Section with Asymmetrical Layout -->
+<section class="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
+<div class="max-w-2xl">
+<span class="text-[10px] font-bold tracking-[0.3em] text-on-surface-variant uppercase mb-4 block">Statutory Summary — Fiscal Year 2024</span>
+<h1 class="text-5xl font-black tracking-tighter text-on-surface leading-[0.9]">Payroll Compliance <br/>&amp; Tax Liabilities</h1>
+<p class="mt-4 text-on-surface-variant text-sm leading-relaxed max-w-lg">
+                    Real-time synchronization with institutional tax authorities. Monitor social security thresholds, income tax withholdings, and mandatory corporate filings.
+                </p>
+</div>
+<div class="flex gap-3">
+<button class="signature-gradient text-on-primary px-6 py-2.5 rounded-md text-xs font-bold tracking-widest uppercase flex items-center gap-2 shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined text-[18px]">file_export</span>
+                    Export Ledger
+                </button>
+<button class="bg-surface-container-highest text-primary px-6 py-2.5 rounded-md text-xs font-bold tracking-widest uppercase">
+                    Audit Log
+                </button>
+</div>
+</section>
+<!-- Bento Grid Layout for Key Metrics -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Major Metric Card -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 flex flex-col justify-between min-h-[320px] relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/5 rounded-full -mr-20 -mt-20 group-hover:bg-primary-container/10 transition-colors duration-500"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase">Total Statutory Liability</span>
+<div class="text-6xl font-black tracking-tighter text-primary mt-2">$1,248,392.40</div>
+</div>
+<div class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase">
+                            Next Pay Cycle: Oct 15
+                        </div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-8 pt-8 border-t border-outline-variant/10 relative z-10">
+<div>
+<div class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase mb-1">Federal Income Tax</div>
+<div class="text-xl font-bold">$742,010.00</div>
+<div class="w-full bg-surface-container h-1 mt-3 rounded-full overflow-hidden">
+<div class="bg-primary w-[65%] h-full"></div>
+</div>
+</div>
+<div>
+<div class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase mb-1">Social Security</div>
+<div class="text-xl font-bold">$312,180.40</div>
+<div class="w-full bg-surface-container h-1 mt-3 rounded-full overflow-hidden">
+<div class="bg-primary w-[42%] h-full"></div>
+</div>
+</div>
+<div>
+<div class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase mb-1">State Disability</div>
+<div class="text-xl font-bold">$194,202.00</div>
+<div class="w-full bg-surface-container h-1 mt-3 rounded-full overflow-hidden">
+<div class="bg-primary w-[28%] h-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Deadlines Editorial Card -->
+<div class="col-span-12 lg:col-span-4 bg-tertiary-container rounded-xl p-8 text-on-tertiary-container flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+<span class="text-[10px] font-bold tracking-[0.2em] uppercase">Critical Deadlines</span>
+</div>
+<div class="space-y-6">
+<div class="flex items-baseline gap-4 group">
+<div class="text-4xl font-black italic tracking-tighter opacity-40 group-hover:opacity-100 transition-opacity">12</div>
+<div>
+<div class="text-xs font-bold uppercase tracking-widest text-white">October</div>
+<div class="text-[10px] uppercase tracking-tighter opacity-70">Form 941 Quarterly Return</div>
+</div>
+</div>
+<div class="flex items-baseline gap-4 group">
+<div class="text-4xl font-black italic tracking-tighter opacity-100 text-white">15</div>
+<div>
+<div class="text-xs font-bold uppercase tracking-widest text-white">October</div>
+<div class="text-[10px] uppercase tracking-tighter opacity-70">Monthly Deposit Requirement</div>
+</div>
+</div>
+<div class="flex items-baseline gap-4 group">
+<div class="text-4xl font-black italic tracking-tighter opacity-40 group-hover:opacity-100 transition-opacity">31</div>
+<div>
+<div class="text-xs font-bold uppercase tracking-widest text-white">October</div>
+<div class="text-[10px] uppercase tracking-tighter opacity-70">FUTA Annual Filing</div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full py-4 mt-8 bg-white/10 hover:bg-white/20 rounded-md text-[10px] font-bold tracking-[0.3em] uppercase text-white transition-all">
+                    View All Filings
+                </button>
+</div>
+</div>
+<!-- Compliance List with ERP Density -->
+<section class="bg-surface-container rounded-xl overflow-hidden">
+<div class="p-6 bg-surface-container-high flex justify-between items-center">
+<h3 class="text-sm font-bold tracking-widest uppercase text-on-surface">Compliance Tracking Ledger</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 bg-surface-container-lowest px-3 py-1.5 rounded text-[10px] font-bold uppercase tracking-wider cursor-pointer">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+                        Filter All
+                    </div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-6 py-4 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Contribution Type</th>
+<th class="px-6 py-4 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Reference ID</th>
+<th class="px-6 py-4 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant text-right">Liability</th>
+<th class="px-6 py-4 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Frequency</th>
+<th class="px-6 py-4 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant text-center">Status</th>
+<th class="px-6 py-4 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant">Action Required</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="bg-surface-container-lowest hover:bg-surface-bright transition-colors">
+<td class="px-6 py-4">
+<div class="text-xs font-bold">Federal Income Tax Withholding</div>
+<div class="text-[10px] text-on-surface-variant">Form 941 Series</div>
+</td>
+<td class="px-6 py-4 text-[10px] font-mono text-on-surface-variant">FT-2024-00891</td>
+<td class="px-6 py-4 text-xs font-bold text-right">$412,201.50</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded-full uppercase">Monthly</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold text-on-surface-variant/40 uppercase">None</span>
+</td>
+</tr>
+<tr class="bg-surface-container hover:bg-surface-bright transition-colors">
+<td class="px-6 py-4">
+<div class="text-xs font-bold">State Unemployment Insurance</div>
+<div class="text-[10px] text-on-surface-variant">SUI-NY Division</div>
+</td>
+<td class="px-6 py-4 text-[10px] font-mono text-on-surface-variant">SUI-NY-09-A2</td>
+<td class="px-6 py-4 text-xs font-bold text-right">$88,410.22</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded-full uppercase">Quarterly</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="material-symbols-outlined text-tertiary text-[18px]">error</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="h-1.5 w-1.5 rounded-full bg-tertiary"></div>
+<span class="text-[10px] font-bold text-tertiary uppercase tracking-tight">Reconciliation Pending</span>
+</div>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest hover:bg-surface-bright transition-colors">
+<td class="px-6 py-4">
+<div class="text-xs font-bold">Social Security (Employer)</div>
+<div class="text-[10px] text-on-surface-variant">FICA Contribution</div>
+</td>
+<td class="px-6 py-4 text-[10px] font-mono text-on-surface-variant">FICA-SOC-8821</td>
+<td class="px-6 py-4 text-xs font-bold text-right">$156,090.20</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded-full uppercase">Semi-Weekly</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold text-on-surface-variant/40 uppercase">None</span>
+</td>
+</tr>
+<tr class="bg-surface-container hover:bg-surface-bright transition-colors">
+<td class="px-6 py-4">
+<div class="text-xs font-bold">Employee Pension Scheme</div>
+<div class="text-[10px] text-on-surface-variant">Retirement Board Vol.</div>
+</td>
+<td class="px-6 py-4 text-[10px] font-mono text-on-surface-variant">PENS-RE-4402</td>
+<td class="px-6 py-4 text-xs font-bold text-right">$52,100.00</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded-full uppercase">Monthly</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="material-symbols-outlined text-primary text-[18px]">pending</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="h-1.5 w-1.5 rounded-full bg-primary"></div>
+<span class="text-[10px] font-bold text-primary uppercase tracking-tight">Review Thresholds</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Dynamic Insights Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/5">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">insights</span>
+<h3 class="text-xs font-bold tracking-widest uppercase">Legislative Drift Analysis</h3>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-surface-container-lowest rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<div class="text-[10px] font-bold text-primary uppercase">New Regulation — Jan 2025</div>
+<div class="text-[10px] font-mono text-on-surface-variant">REF: IRS-SEC-2.0</div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                            Section 2.0 of the Secure Act increases mandatory employer contribution thresholds for 401(k) matching starting Q1 2025. Projected liability increase: <span class="font-bold text-on-surface">2.4%</span>.
+                        </p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/5">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">history</span>
+<h3 class="text-xs font-bold tracking-widest uppercase">Recent Filing History</h3>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
+<div class="text-[10px] font-bold uppercase tracking-tight">Q2 Form 941 Submission</div>
+<div class="text-[10px] font-mono text-emerald-600">SUCCESS — SEP 28</div>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
+<div class="text-[10px] font-bold uppercase tracking-tight">Social Security Deposit (Wk 39)</div>
+<div class="text-[10px] font-mono text-emerald-600">SUCCESS — SEP 30</div>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
+<div class="text-[10px] font-bold uppercase tracking-tight">State Withholding (NY-102)</div>
+<div class="text-[10px] font-mono text-emerald-600">SUCCESS — OCT 02</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Contextual FAB for Reconciliation -->
+<button class="fixed bottom-8 right-8 signature-gradient w-14 h-14 rounded-xl flex items-center justify-center text-white shadow-2xl shadow-primary/40 group overflow-hidden">
+<div class="absolute inset-0 bg-white/10 group-hover:bg-transparent transition-colors"></div>
+<span class="material-symbols-outlined text-[28px] relative z-10" style="font-variation-settings: 'FILL' 1;">verified</span>
+</button>
+</body></html>

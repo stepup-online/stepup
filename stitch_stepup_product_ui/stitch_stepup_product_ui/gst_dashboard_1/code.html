@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "primary-fixed": "#dfe0ff",
+                  "on-error-container": "#93000a",
+                  "surface-container-high": "#e2e7ff",
+                  "on-primary-fixed-variant": "#1d34ba",
+                  "on-primary-container": "#d7daff",
+                  "surface-container": "#eaedff",
+                  "outline": "#757686",
+                  "secondary-fixed": "#d5e3fc",
+                  "on-secondary-fixed-variant": "#3a485b",
+                  "inverse-primary": "#bbc3ff",
+                  "surface-dim": "#d2d9f4",
+                  "on-tertiary": "#ffffff",
+                  "on-surface-variant": "#454654",
+                  "surface-bright": "#faf8ff",
+                  "inverse-on-surface": "#eef0ff",
+                  "secondary-fixed-dim": "#b9c7df",
+                  "on-secondary": "#ffffff",
+                  "surface-container-low": "#f2f3ff",
+                  "surface": "#faf8ff",
+                  "on-background": "#131b2e",
+                  "outline-variant": "#c5c5d7",
+                  "error-container": "#ffdad6",
+                  "tertiary-fixed-dim": "#ffb694",
+                  "on-primary-fixed": "#000d60",
+                  "on-tertiary-fixed-variant": "#7a2f00",
+                  "tertiary-fixed": "#ffdbcc",
+                  "surface-tint": "#3b4fd2",
+                  "tertiary-container": "#a44200",
+                  "primary-container": "#3e52d5",
+                  "on-secondary-fixed": "#0d1c2e",
+                  "on-primary": "#ffffff",
+                  "primary-fixed-dim": "#bbc3ff",
+                  "surface-container-lowest": "#ffffff",
+                  "secondary": "#515f74",
+                  "background": "#faf8ff",
+                  "error": "#ba1a1a",
+                  "primary": "#2036bd",
+                  "surface-container-highest": "#dae2fd",
+                  "surface-variant": "#dae2fd",
+                  "secondary-container": "#d5e3fc",
+                  "on-tertiary-container": "#ffd3bf",
+                  "inverse-surface": "#283044",
+                  "on-surface": "#131b2e",
+                  "tertiary": "#7e3100",
+                  "on-secondary-container": "#57657a",
+                  "on-error": "#ffffff",
+                  "on-tertiary-fixed": "#351000"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.25rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "fontFamily": {
+                  "headline": ["DM Sans", "sans-serif"],
+                  "body": ["DM Sans", "sans-serif"],
+                  "label": ["DM Sans", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(24px);
+    }
+    .signature-gradient {
+      background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+    }
+    .ambient-shadow {
+      shadow-color: rgba(19, 27, 46, 0.06);
+      box-shadow: 0 10px 32px -4px rgba(19, 27, 46, 0.06);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 h-screen w-64 border-r-0 bg-[#f2f3ff] dark:bg-slate-900 font-['DM_SANS'] text-sm font-medium z-50">
+<div class="mb-10 flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-lg signature-gradient flex items-center justify-center text-white shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-[#131b2e] dark:text-white leading-none">StepUp</h1>
+<p class="text-[10px] text-on-surface-variant/70 font-semibold tracking-widest uppercase mt-1">Internal Ledger</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#454654] dark:text-slate-400 hover:bg-white/30 dark:hover:bg-slate-800/30 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Ledger</span>
+</a>
+<!-- Active Tab: GST Dashboard -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#3E52D5] font-semibold bg-white/50 dark:bg-slate-800/50 scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>GST Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#454654] dark:text-slate-400 hover:bg-white/30 dark:hover:bg-slate-800/30 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span>Mail</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#454654] dark:text-slate-400 hover:bg-white/30 dark:hover:bg-slate-800/30 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+<span>Transactions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#454654] dark:text-slate-400 hover:bg-white/30 dark:hover:bg-slate-800/30 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/15 space-y-1">
+<button class="w-full signature-gradient text-white py-3 rounded-xl font-semibold text-sm shadow-lg shadow-primary/20 mb-4 hover:opacity-90 transition-opacity">
+        Compose Mail
+      </button>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#454654] dark:text-slate-400 hover:bg-white/30 dark:hover:bg-slate-800/30 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#454654] dark:text-slate-400 hover:bg-white/30 dark:hover:bg-slate-800/30 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="archive">archive</span>
+<span>Archive</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center h-16 w-full pl-72 pr-8 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="absolute inset-y-0 left-3 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+</span>
+<input class="bg-surface-container-low border-none rounded-xl py-2 pl-10 pr-4 w-80 text-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search GSTIN, Filings, or Ledgers..." type="text"/>
+</div>
+<nav class="flex gap-8">
+<a class="text-sm font-medium text-[#454654] dark:text-slate-400 hover:text-[#3E52D5] transition-colors" href="#">Overview</a>
+<a class="text-sm font-semibold text-[#3E52D5] border-b-2 border-[#3E52D5] pb-1" href="#">Reports</a>
+<a class="text-sm font-medium text-[#454654] dark:text-slate-400 hover:text-[#3E52D5] transition-colors" href="#">History</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full hover:bg-surface-container transition-colors flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container transition-colors flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="apps">apps</span>
+</button>
+<div class="h-8 w-px bg-outline-variant/30 mx-1"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface leading-none">Ramesh Khanna</p>
+<p class="text-[10px] text-on-surface-variant font-medium mt-1">Compliance Head</p>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-container-high border-2 border-white ring-1 ring-primary/10 overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="professional portrait of a man in formal wear, clean corporate photography with neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCioDTBtaXjTK-xJf-2yYIOPgiub5_sPUb8RRMuoPybrFHe-EdX5h8zPf7DaOBY1I2wl42XLdyRQoREOz-GvCA0gzB979NkHaxTymY1HGDUQWZHyNzQjxCf72vVJU2wEF218J5czicvihqE1JIKj302YjkcflN8dmWayuLZ1Npne4CS_5SKaCaQ7AGY8tu9vVb8_MlOoytgsMqWEU8sIQ1MB2WSADrTgjH0aHqEu_3IfYif3Jb9g66kbaG9MSAN5FL9kiVE2jNj5jA4"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pl-64 pt-6 pr-8 pb-12 min-h-screen">
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Page Header -->
+<section class="flex justify-between items-end mb-4">
+<div>
+<nav class="flex items-center gap-2 text-on-surface-variant text-xs font-medium mb-2">
+<span>Compliance</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">GST Dashboard</span>
+</nav>
+<h2 class="text-3xl font-headline font-bold text-on-background tracking-tight">Tax Compliance Hub</h2>
+<p class="text-on-surface-variant mt-1">GSTIN: 27AABCS1234F1Z5 • Financial Year 2024-25</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-high px-4 py-2.5 rounded-xl text-on-surface font-semibold text-sm hover:bg-surface-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+            Export Reports
+          </button>
+<button class="signature-gradient text-white px-6 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 ambient-shadow">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+            Initiate Filing
+          </button>
+</div>
+</section>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Liability Snapshot -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl ambient-shadow flex flex-col">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Total Liability</span>
+<span class="text-2xl font-bold text-on-surface">₹42,85,200</span>
+<div class="mt-auto flex items-center gap-1 text-error text-xs font-bold pt-4">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>12.4% vs prev month</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl ambient-shadow flex flex-col">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Available ITC</span>
+<span class="text-2xl font-bold text-on-surface">₹38,12,000</span>
+<div class="mt-auto flex items-center gap-1 text-primary text-xs font-bold pt-4">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>Fully Reconciled</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl ambient-shadow flex flex-col">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Cash Ledger</span>
+<span class="text-2xl font-bold text-on-surface">₹5,20,450</span>
+<div class="mt-auto flex items-center gap-1 text-on-surface-variant text-xs font-bold pt-4">
+<span class="material-symbols-outlined text-[14px]">history</span>
+<span>Refreshed 2m ago</span>
+</div>
+</div>
+<!-- Main Chart Area -->
+<div class="col-span-3 bg-surface-container-lowest p-8 rounded-xl ambient-shadow min-h-[340px] relative overflow-hidden">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-lg font-bold text-on-surface">Liability vs. ITC Trend</h3>
+<p class="text-sm text-on-surface-variant">Comparative analysis for the last 6 months</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-xs font-bold text-on-surface-variant uppercase">Liability</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-surface-container-high"></span>
+<span class="text-xs font-bold text-on-surface-variant uppercase">ITC Claimed</span>
+</div>
+</div>
+</div>
+<div class="h-48 flex items-end justify-between gap-4">
+<!-- Visual Mockup of Chart -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full flex items-end justify-center gap-1 h-full">
+<div class="w-6 bg-surface-container-high rounded-t-sm" style="height: 60%;"></div>
+<div class="w-6 bg-primary rounded-t-sm" style="height: 65%;"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Oct</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full flex items-end justify-center gap-1 h-full">
+<div class="w-6 bg-surface-container-high rounded-t-sm" style="height: 75%;"></div>
+<div class="w-6 bg-primary rounded-t-sm" style="height: 80%;"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Nov</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full flex items-end justify-center gap-1 h-full">
+<div class="w-6 bg-surface-container-high rounded-t-sm" style="height: 45%;"></div>
+<div class="w-6 bg-primary rounded-t-sm" style="height: 55%;"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Dec</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full flex items-end justify-center gap-1 h-full">
+<div class="w-6 bg-surface-container-high rounded-t-sm" style="height: 90%;"></div>
+<div class="w-6 bg-primary rounded-t-sm" style="height: 85%;"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Jan</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full flex items-end justify-center gap-1 h-full">
+<div class="w-6 bg-surface-container-high rounded-t-sm" style="height: 70%;"></div>
+<div class="w-6 bg-primary rounded-t-sm" style="height: 75%;"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Feb</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full flex items-end justify-center gap-1 h-full">
+<div class="w-6 bg-surface-container-high rounded-t-sm" style="height: 85%;"></div>
+<div class="w-6 bg-primary rounded-t-sm" style="height: 95%;"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Mar</span>
+</div>
+</div>
+<!-- Graphic Background Texture -->
+<div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-primary/5 blur-3xl"></div>
+</div>
+</div>
+<!-- Filing Calendar Sidebar -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl ambient-shadow flex-1">
+<h3 class="text-lg font-bold text-on-surface mb-6 flex items-center justify-between">
+              Filing Calendar
+              <span class="text-xs bg-primary-fixed text-on-primary-fixed px-2 py-1 rounded-full">April 2025</span>
+</h3>
+<div class="space-y-4">
+<div class="flex gap-4 p-4 rounded-xl bg-error-container/20 group hover:bg-error-container/30 transition-colors">
+<div class="flex flex-col items-center justify-center bg-white rounded-lg px-3 py-2 h-fit shadow-sm">
+<span class="text-[10px] font-bold text-error uppercase">Apr</span>
+<span class="text-xl font-extrabold text-on-surface leading-none">11</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">GSTR-1 Filing</p>
+<p class="text-xs text-on-surface-variant">Sales Summary submission</p>
+<span class="inline-block mt-2 text-[10px] font-bold uppercase tracking-widest text-error px-2 py-0.5 border border-error/20 rounded-full">3 Days Left</span>
+</div>
+</div>
+<div class="flex gap-4 p-4 rounded-xl bg-surface-container-low group hover:bg-surface-container transition-colors">
+<div class="flex flex-col items-center justify-center bg-white rounded-lg px-3 py-2 h-fit shadow-sm">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Apr</span>
+<span class="text-xl font-extrabold text-on-surface leading-none">13</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">IFF Filing</p>
+<p class="text-xs text-on-surface-variant">QRMP Invoice submission</p>
+</div>
+</div>
+<div class="flex gap-4 p-4 rounded-xl bg-surface-container-low group hover:bg-surface-container transition-colors">
+<div class="flex flex-col items-center justify-center bg-white rounded-lg px-3 py-2 h-fit shadow-sm">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Apr</span>
+<span class="text-xl font-extrabold text-on-surface leading-none">20</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">GSTR-3B Payment</p>
+<p class="text-xs text-on-surface-variant">Final tax payment &amp; filing</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-3 border-2 border-dashed border-outline-variant/30 rounded-xl text-on-surface-variant text-sm font-semibold hover:border-primary/30 hover:text-primary transition-all">
+              Sync with Google Calendar
+            </button>
+</div>
+<!-- Readiness Gauge -->
+<div class="bg-primary p-6 rounded-xl ambient-shadow text-white relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="text-sm font-semibold text-primary-fixed mb-4">Reconciliation Readiness</h4>
+<div class="flex items-center gap-4">
+<div class="text-4xl font-extrabold">98<span class="text-lg font-medium opacity-80">%</span></div>
+<div class="text-xs opacity-80 leading-relaxed font-medium">Data matched with<br/>e-way bills and GSTR-2B</div>
+</div>
+<div class="mt-6 w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-white h-full w-[98%] rounded-full"></div>
+</div>
+</div>
+<!-- Decorative circle -->
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full"></div>
+</div>
+</div>
+<!-- Detailed Reconciliation Posture -->
+<div class="col-span-12 bg-surface-container-lowest rounded-xl ambient-shadow overflow-hidden">
+<div class="p-6 flex justify-between items-center border-b border-outline-variant/15">
+<h3 class="text-lg font-bold text-on-surface">GSTR-2B Reconciliation Status</h3>
+<div class="flex gap-2">
+<button class="bg-surface-container-low px-3 py-1.5 rounded-lg text-xs font-bold text-on-surface-variant uppercase tracking-wider">All Entities</button>
+<button class="bg-primary text-white px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider">Pending Only</button>
+</div>
+</div>
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Supplier Name</th>
+<th class="px-6 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Purchase Value</th>
+<th class="px-6 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">ITC in Ledger</th>
+<th class="px-6 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">GSTR-2B Status</th>
+<th class="px-6 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Variance</th>
+<th class="px-6 py-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">business</span>
+</div>
+<span class="text-sm font-bold text-on-surface">Tata Communications Ltd.</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface font-medium">₹12,45,000</td>
+<td class="px-6 py-4 text-sm text-on-surface font-medium">₹2,24,100</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 bg-on-primary-container/10 text-on-primary-fixed-variant px-2.5 py-1 rounded-full text-xs font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary-fixed-variant"></span>
+                    MATCHED
+                  </span>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant font-bold">₹0.00</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:bg-primary/5 p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">business</span>
+</div>
+<span class="text-sm font-bold text-on-surface">Amazon Web Services</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface font-medium">₹4,12,000</td>
+<td class="px-6 py-4 text-sm text-on-surface font-medium">₹74,160</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 bg-error-container/30 text-error px-2.5 py-1 rounded-full text-xs font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                    MISMATCH
+                  </span>
+</td>
+<td class="px-6 py-4 text-sm text-error font-bold">-₹1,200</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:bg-primary/5 p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined">mail</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">business</span>
+</div>
+<span class="text-sm font-bold text-on-surface">Global Realty Pvt Ltd.</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface font-medium">₹8,50,000</td>
+<td class="px-6 py-4 text-sm text-on-surface font-medium">₹1,53,000</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 bg-secondary-container/50 text-secondary px-2.5 py-1 rounded-full text-xs font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    PENDING
+                  </span>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant font-bold">N/A</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:bg-primary/5 p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined">notification_important</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-6 bg-surface-container-low/20 flex justify-between items-center">
+<span class="text-sm text-on-surface-variant font-medium">Showing 3 of 42 suppliers</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-lg border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center text-sm font-bold">1</button>
+<button class="w-8 h-8 rounded-lg border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB - Task Focused Contextual Action -->
+<button class="fixed right-8 bottom-8 signature-gradient w-14 h-14 rounded-2xl flex items-center justify-center text-white ambient-shadow hover:scale-105 transition-transform group">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">add</span>
+<span class="absolute right-full mr-4 bg-inverse-surface text-inverse-on-surface px-3 py-1.5 rounded-lg text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">New Filing Record</span>
+</button>
+</body></html>

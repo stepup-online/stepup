@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Leave Dashboard | StepUp Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        /* Custom scrollbar for high-end feel */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f8f9fa; }
+        ::-webkit-scrollbar-thumb { background: #d9dadb; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#bcc3ff",
+                      "on-background": "#191c1d",
+                      "secondary-fixed": "#dfe0ff",
+                      "surface-dim": "#d9dadb",
+                      "primary": "#001c9d",
+                      "inverse-surface": "#2e3132",
+                      "on-tertiary-container": "#ff9f83",
+                      "on-surface": "#191c1d",
+                      "outline-variant": "#c5c5d7",
+                      "surface-variant": "#e1e3e4",
+                      "on-secondary-container": "#fffbff",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "primary-fixed": "#dfe0ff",
+                      "surface-container": "#edeeef",
+                      "primary-container": "#2036bd",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#621700",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-high": "#e7e8e9",
+                      "secondary-fixed-dim": "#bbc3ff",
+                      "secondary-container": "#5467ea",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed": "#3a0a00",
+                      "on-secondary-fixed": "#000d60",
+                      "primary-fixed-dim": "#bcc3ff",
+                      "on-surface-variant": "#454654",
+                      "on-tertiary-fixed-variant": "#862300",
+                      "outline": "#757686",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#3b4fd3",
+                      "inverse-on-surface": "#f0f1f2",
+                      "tertiary-container": "#892400",
+                      "secondary": "#384dd0",
+                      "on-secondary-fixed-variant": "#1d34ba",
+                      "on-primary-fixed-variant": "#1d33bb",
+                      "tertiary-fixed-dim": "#ffb59f",
+                      "on-primary-container": "#a9b3ff",
+                      "error": "#ba1a1a",
+                      "surface-container-highest": "#e1e3e4",
+                      "on-primary-fixed": "#000d60",
+                      "tertiary-fixed": "#ffdbd1",
+                      "background": "#f8f9fa",
+                      "surface": "#f8f9fa",
+                      "surface-container-low": "#f3f4f5",
+                      "surface-bright": "#f8f9fa"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              }
+            },
+          }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-64 left-0 sticky bg-[#f3f4f5] flex flex-col py-6">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">architecture</span>
+</div>
+<h1 class="text-lg font-black text-[#191c1d]">Architectural Ledger</h1>
+</div>
+<p class="font-['Public_Sans'] text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant opacity-60">Enterprise Suite</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center text-[#454654] px-4 py-3 hover:bg-[#edeeef] transition-all cursor-pointer font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">
+<span class="material-symbols-outlined mr-3">mail</span> Mail
+            </div>
+<div class="flex items-center text-[#454654] px-4 py-3 hover:bg-[#edeeef] transition-all cursor-pointer font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">
+<span class="material-symbols-outlined mr-3">forum</span> Chat
+            </div>
+<div class="flex items-center text-[#454654] px-4 py-3 hover:bg-[#edeeef] transition-all cursor-pointer font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">
+<span class="material-symbols-outlined mr-3">calendar_today</span> Calendar
+            </div>
+<div class="flex items-center text-[#454654] px-4 py-3 hover:bg-[#edeeef] transition-all cursor-pointer font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">
+<span class="material-symbols-outlined mr-3">payments</span> Finance
+            </div>
+<div class="flex items-center bg-[#ffffff] text-[#2036BD] rounded-l-lg ml-2 shadow-sm px-4 py-3 cursor-pointer font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">
+<span class="material-symbols-outlined mr-3">settings_applications</span> Operations
+            </div>
+<div class="flex items-center text-[#454654] px-4 py-3 hover:bg-[#edeeef] transition-all cursor-pointer font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">
+<span class="material-symbols-outlined mr-3">groups</span> HR
+            </div>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full signature-gradient text-white py-3 rounded-xl font-bold text-sm mb-6 shadow-lg shadow-primary/20">
+                New Entry
+            </button>
+<div class="space-y-1">
+<div class="flex items-center text-[#454654] px-4 py-3 hover:bg-[#edeeef] transition-all cursor-pointer font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">
+<span class="material-symbols-outlined mr-3">settings</span> Settings
+                </div>
+<div class="flex items-center text-[#454654] px-4 py-3 hover:bg-[#edeeef] transition-all cursor-pointer font-['Public_Sans'] text-xs font-semibold uppercase tracking-widest">
+<span class="material-symbols-outlined mr-3">help</span> Support
+                </div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar Anchor -->
+<header class="w-full top-0 sticky z-50 bg-[#f8f9fa] flex justify-between items-center px-6 py-3">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#191c1d]">StepUp Enterprise</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-['Public_Sans'] text-sm tracking-tight text-[#454654] hover:text-[#191c1d]" href="#">Modules</a>
+<a class="font-['Public_Sans'] text-sm tracking-tight text-[#2036BD] border-b-2 border-[#2036BD] pb-1" href="#">Reports</a>
+<a class="font-['Public_Sans'] text-sm tracking-tight text-[#454654] hover:text-[#191c1d]" href="#">Directory</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 rounded-full hover:bg-surface-container">mail</span>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 rounded-full hover:bg-surface-container">chat</span>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 rounded-full hover:bg-surface-container">notifications</span>
+</div>
+<img alt="User profile" class="w-8 h-8 rounded-full ml-2 border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoF1OuHzUgP5pwwRymsvWjlbc2lcUfvltiXfqr4eZR_WOaxDheY9tzwgbtG61Wev0nECjQcM1bUuvMz7-LlZTOO5z5giTkoMDBJajs12EbE-Y9ehfaORYHxcKgdeRAWtxShUQqz0_2vn_U65RcT7B0aSLEaIE-awZI216lSdP3K9YeXXSeJ6uLzqSMHBoHAMOFQ0ApS_XNWRYkUT_AtzRkDyoNbJ1TYcDK0D1m0U9b8TnO9Tc7sy1Tsl2aIMHVdCjLcTjxBSwiT6Y"/>
+</div>
+</header>
+<!-- Main Content: Editorial Dashboard -->
+<div class="p-8 space-y-12">
+<!-- Hero Section: Intentional Asymmetry -->
+<section class="flex flex-col md:flex-row justify-between items-end gap-8">
+<div class="max-w-2xl">
+<span class="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-4 block">Human Resources Ledger — Q4</span>
+<h2 class="text-6xl font-extrabold tracking-tighter text-on-surface leading-none mb-6">Leave &amp; Workforce Management.</h2>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-lg">
+                        A centralized overview of team availability, holiday accruals, and seasonal request trends across global operations.
+                    </p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<div class="flex -space-x-3 overflow-hidden mb-2">
+<img alt="team member" class="inline-block h-10 w-10 rounded-full ring-4 ring-surface" data-alt="professional portrait of a diverse female executive in a soft-lit office setting, clean and modern" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMtUp2OPeIRfRXr5CKwNZLwArqaa4H99nFHle9e7s_mZLsytKRyzhcEdlAc649XkYBcyRyZegffXnM9ktnKEzu17boY7PFyJ-8GMfjv7ph3h-_D-XmtgSb5teQ-3Om3yqt4FwT0ITRyiTKyrmJIDED5FjCNTFL1zr7gQQe_Du2CO4p73IKjP9jPIdiZtum3yIzj_ydAXfVmFdA7XUgMgdyTZzl_dkL2VBivEV1BINV1G8Kz4zh1uAkrN_kbeR9wLW-WgUZcD-yDhc"/>
+<img alt="team member" class="inline-block h-10 w-10 rounded-full ring-4 ring-surface" data-alt="close-up portrait of a smiling businessman in a professional environment with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlf9WXXU_gAPeUQJvPkwNyWcWY9WOGuOgKhzSZVIiXj-s6frEQ3n_OE2dfdUhPQkD84gkgzPqYw4GCGEt9QLFF9zTtxjZvJDUeyFP-cpBb8gKPILmION4q_nrXcX5WY7QYJdws1XB_7ZhFhd5_ywX-Qq8-HP4pQD3DboA3TDerqLdqGxfDqlxXCMeCJTIYQlzpVPhDSe4t97ScsEzP-NMxCn8sG4YALqRdKi-YEF2_jIrJn0vpgnK0-15kxS78Qq8R1OH_AdBYtFo"/>
+<img alt="team member" class="inline-block h-10 w-10 rounded-full ring-4 ring-surface" data-alt="modern professional woman smiling in a bright airy studio, minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoM-ffiJ-jwfisxdH48k9GfNp_pPf3w2YuHhk83B0UZXNe648DT6iMKsL1v2LAiYil7j2hMWd8bcxjNU1mvVlwPlDo762-r6Zpzz3kvo5_JVGdGhRK_vlAdgsA2KIB_iMWBvolwKyid5Ua1TKotQmsKhXniWfPTgvvqmzynP0P66MGoq6LWpBElBdedFdxo022JKu2XGt5QYWUkTixj6tQyhnLCIAAHcTkR0nExgsuctCvQJqEM5RhnU0NHxHrSgNo_AV7ZDq4_Jo"/>
+<div class="flex items-center justify-center h-10 w-10 rounded-full ring-4 ring-surface bg-primary-container text-[10px] font-bold text-white">+12</div>
+</div>
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Active Teams Today</span>
+</div>
+</section>
+<!-- Metrics Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Large Accrual Card -->
+<div class="md:col-span-8 bg-surface-container-lowest p-8 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start mb-12">
+<div>
+<h3 class="text-sm font-bold tracking-widest text-on-surface-variant uppercase mb-1">Total Accrued Balance</h3>
+<p class="text-5xl font-black tracking-tighter text-primary">1,248.5 <span class="text-xl font-medium tracking-normal text-on-surface-variant">DAYS</span></p>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold text-error bg-error-container/30 px-2 py-1 rounded">+12% vs last month</span>
+</div>
+</div>
+<!-- Visualization Placeholder -->
+<div class="h-32 w-full flex items-end gap-2 px-2">
+<div class="flex-1 bg-surface-container rounded-t-lg" style="height: 40%"></div>
+<div class="flex-1 bg-surface-container rounded-t-lg" style="height: 55%"></div>
+<div class="flex-1 bg-surface-container rounded-t-lg" style="height: 45%"></div>
+<div class="flex-1 bg-surface-container rounded-t-lg" style="height: 70%"></div>
+<div class="flex-1 bg-surface-container rounded-t-lg" style="height: 60%"></div>
+<div class="flex-1 bg-primary-container rounded-t-lg" style="height: 85%"></div>
+<div class="flex-1 bg-surface-container rounded-t-lg" style="height: 50%"></div>
+<div class="flex-1 bg-surface-container rounded-t-lg" style="height: 65%"></div>
+<div class="flex-1 bg-surface-container rounded-t-lg" style="height: 40%"></div>
+<div class="flex-1 bg-surface-container rounded-t-lg" style="height: 75%"></div>
+<div class="flex-1 bg-surface-container rounded-t-lg" style="height: 90%"></div>
+<div class="flex-1 bg-surface-container rounded-t-lg" style="height: 55%"></div>
+</div>
+</div>
+<!-- Secondary Trend Card -->
+<div class="md:col-span-4 bg-primary-container p-8 rounded-xl text-white flex flex-col justify-between relative overflow-hidden">
+<div class="z-10">
+<h3 class="text-xs font-bold tracking-widest text-on-primary-container uppercase mb-6">Upcoming Capacity</h3>
+<p class="text-4xl font-black tracking-tighter mb-2">82%</p>
+<p class="text-sm text-on-primary-container leading-snug">Average team bandwidth remaining for December holiday season.</p>
+</div>
+<div class="mt-8 z-10">
+<button class="text-xs font-bold uppercase tracking-widest flex items-center gap-2 hover:translate-x-1 transition-transform">
+                            View Schedule <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+</div>
+</section>
+<!-- Table Section: Editorial ERP Style -->
+<section class="space-y-6">
+<div class="flex justify-between items-center px-2">
+<h3 class="text-xl font-bold tracking-tight">Upcoming Team Holidays</h3>
+<div class="flex gap-4">
+<button class="text-xs font-bold uppercase tracking-widest py-2 px-4 bg-surface-container rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">Filter</button>
+<button class="text-xs font-bold uppercase tracking-widest py-2 px-4 bg-surface-container rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">Export Ledger</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-high/50">
+<tr>
+<th class="px-8 py-5 text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase">Employee</th>
+<th class="px-8 py-5 text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase">Type</th>
+<th class="px-8 py-5 text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase">Duration</th>
+<th class="px-8 py-5 text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase">Status</th>
+<th class="px-8 py-5 text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase">Period</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high overflow-hidden">
+<img alt="Marcus" data-alt="black and white portrait of a man in a modern workspace, high contrast, professional photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_m4cwJzbs5rdU2yEVNCPlhJx_QixSBN3mZ9un6Yalpk9waS2_lDCyRx8aIPOk0b63bEoyzmd_mQDxpQ7T00HVCBWO1LqxXwx8MIRTFaSlPPU4KhxBUrP0RO2dfQbK8K2ebLJQLsTtz55qFBpybvyp3qaizH906edUdRTGjGtgbrh9iB5QNHlVxurma-HSXXeqvEdXywCawCb-NJhPQxgaA5O8mNW0G5NbYuelpbNNlhjhKisIzwGMfBI_9nofw8PEeWEuQmUNeOU"/>
+</div>
+<div>
+<p class="font-bold text-sm">Marcus Aurelius</p>
+<p class="text-xs text-on-surface-variant">Lead Architect</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-wide">Annual Leave</span>
+</td>
+<td class="px-8 py-6">
+<span class="text-sm font-medium">12 Days</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-green-500"></div>
+<span class="text-sm font-medium">Approved</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-xs text-on-surface-variant font-medium">Dec 14 — Dec 26, 2023</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high overflow-hidden">
+<img alt="Elena" data-alt="candid portrait of a creative professional woman in a natural light office, soft focus background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoKvhuH_z2LRTFW16gTfe_ypAkMjXAjrB_NOh3Hh5gSCoRDIwfOIABi1GEGEqXiXL1Gb4-rnSuPWVFfUqnjNs3cKpfF2u9rouRDU7pnJv4MwK3x8ng8KImtxJB1qomI4oAmCWNF2uTaVfNCuKYg-Od1mv-6yCHy3AMd5JazbCQyRqHwz7dYfsvYEYK2XiR3YpJZp_CGXfFDnQCZNsbo3VHq2GAUOJN1qlsKG71-A35ibaRrEu_2Jvuhob0sL4iYPaieo6oSbYvtfc"/>
+</div>
+<div>
+<p class="font-bold text-sm">Elena Vance</p>
+<p class="text-xs text-on-surface-variant">Operations Lead</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[10px] font-bold uppercase tracking-wide">Sabbatical</span>
+</td>
+<td class="px-8 py-6">
+<span class="text-sm font-medium">30 Days</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-orange-500"></div>
+<span class="text-sm font-medium">Pending Review</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-xs text-on-surface-variant font-medium">Jan 01 — Jan 31, 2024</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high overflow-hidden">
+<img alt="Julian" data-alt="sharp professional headshot of a young man against a muted grey background, editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6beHZ94jQk3PlXWraN68Ay4PhNKphDBbhTjS2NkZPDstC9vtuySu6mYP_Ma5wfKnddbRTljBrPMNxWLO_yw0rtioschV2RRakEDoIBK0GSwBz2PbIfygGZXCUIV29xFb1iw6sBrhz_erRVS6pjXHWwruX4Ty-H9RB6BzwuEz2t3f0GIP41AU-uXq5GmCA2ZyLTbQb1zBBr5oUHmmPZDVi3S6gD9frAOiwAhVQTQHa_QaJYHTqwno3ZFuJcNaPGbwR9fG_gLmKkVk"/>
+</div>
+<div>
+<p class="font-bold text-sm">Julian Casablancas</p>
+<p class="text-xs text-on-surface-variant">Senior Consultant</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-wide">Annual Leave</span>
+</td>
+<td class="px-8 py-6">
+<span class="text-sm font-medium">5 Days</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-green-500"></div>
+<span class="text-sm font-medium">Approved</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-xs text-on-surface-variant font-medium">Nov 20 — Nov 25, 2023</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Bottom Section: Trends & Insights -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Request Trends Chart Area -->
+<div class="lg:col-span-2 bg-surface-container-low p-8 rounded-xl">
+<div class="flex justify-between items-center mb-10">
+<h4 class="text-sm font-bold tracking-widest text-on-surface-variant uppercase">Request Trends (Year-to-Date)</h4>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-[10px] font-bold uppercase tracking-widest opacity-60">Personal</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+<span class="text-[10px] font-bold uppercase tracking-widest opacity-60">Sick</span>
+</div>
+</div>
+</div>
+<!-- Abstract Line Chart Visualization -->
+<div class="h-48 relative flex items-end">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 400 100">
+<path d="M0,80 Q50,70 100,85 T200,40 T300,60 T400,20" fill="none" stroke="#2036bd" stroke-width="3"></path>
+<path d="M0,90 Q50,95 100,80 T200,85 T300,70 T400,60" fill="none" stroke="#5467ea" stroke-dasharray="4" stroke-width="3"></path>
+</svg>
+</div>
+<div class="flex justify-between mt-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">
+<span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span>
+</div>
+</div>
+<!-- Insights Sidebar Card -->
+<div class="bg-surface-container-highest/40 p-8 rounded-xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary-container text-4xl mb-6">insights</span>
+<h4 class="text-lg font-bold mb-4">Workforce Insight</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                            Team burnout risk is currently <span class="text-on-surface font-bold">LOW</span>. However, 14% of the department has not taken leave in over 120 days.
+                        </p>
+</div>
+<div class="pt-8 border-t border-outline-variant/20">
+<p class="text-[10px] font-bold uppercase tracking-widest text-primary mb-2">Recommendation</p>
+<p class="text-xs font-medium leading-snug">Encourage proactive booking for the upcoming winter hiatus to maintain optimal throughput.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Glassmorphism Header (Sticky) -->
+<footer class="mt-auto border-t border-outline-variant/10 px-8 py-6 flex justify-between items-center text-on-surface-variant">
+<p class="text-[10px] font-bold tracking-widest uppercase opacity-40">© 2023 Architectural Ledger Systems</p>
+<div class="flex gap-8">
+<a class="text-[10px] font-bold tracking-widest uppercase hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="text-[10px] font-bold tracking-widest uppercase hover:text-primary transition-colors" href="#">Audit Log</a>
+<a class="text-[10px] font-bold tracking-widest uppercase hover:text-primary transition-colors" href="#">Compliance</a>
+</div>
+</footer>
+</main>
+</body></html>

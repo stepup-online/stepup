@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp | Engineering &amp; Product Blog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#515f74",
+                    "inverse-surface": "#283044",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-container-highest": "#dae2fd",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "on-surface": "#131b2e",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#bbc3ff",
+                    "surface": "#faf8ff",
+                    "on-secondary-container": "#57657a",
+                    "surface-dim": "#d2d9f4",
+                    "primary-container": "#3e52d5",
+                    "primary": "#2036bd",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "outline-variant": "#c5c5d7",
+                    "secondary-container": "#d5e3fc",
+                    "surface-container-low": "#f2f3ff",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "tertiary-container": "#a44200",
+                    "tertiary-fixed": "#ffdbcc",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "on-surface-variant": "#454654",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#3b4fd2",
+                    "surface-bright": "#faf8ff",
+                    "on-background": "#131b2e",
+                    "on-tertiary-container": "#ffd3bf",
+                    "surface-container-high": "#e2e7ff",
+                    "tertiary": "#7e3100",
+                    "on-primary-fixed": "#000d60",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#dfe0ff",
+                    "error-container": "#ffdad6",
+                    "background": "#faf8ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#eaedff",
+                    "secondary-fixed": "#d5e3fc",
+                    "surface-variant": "#dae2fd",
+                    "on-error": "#ffffff",
+                    "outline": "#757686",
+                    "on-primary-container": "#d7daff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans"],
+                    "body": ["DM Sans"],
+                    "label": ["DM Sans"]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-6 py-3 max-w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">StepUp</span>
+<div class="hidden md:flex items-center space-x-6">
+<a class="font-['DM_Sans'] text-sm font-medium tracking-tight text-slate-600 dark:text-slate-400 hover:text-slate-900 transition-colors" href="#">Docs</a>
+<a class="font-['DM_Sans'] text-sm font-medium tracking-tight text-indigo-600 dark:text-indigo-400 border-b-2 border-indigo-600" href="#">Blog</a>
+<a class="font-['DM_Sans'] text-sm font-medium tracking-tight text-slate-600 dark:text-slate-400 hover:text-slate-900 transition-colors" href="#">Careers</a>
+<a class="font-['DM_Sans'] text-sm font-medium tracking-tight text-slate-600 dark:text-slate-400 hover:text-slate-900 transition-colors" href="#">Inbox</a>
+<a class="font-['DM_Sans'] text-sm font-medium tracking-tight text-slate-600 dark:text-slate-400 hover:text-slate-900 transition-colors" href="#">Chat</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+<button class="px-4 py-1.5 bg-primary text-white rounded-lg text-sm font-medium active:scale-95 transition-all">Sign In</button>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-20 px-6 max-w-7xl mx-auto">
+<!-- Hero Section: Featured Story -->
+<section class="mb-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-0 overflow-hidden rounded-xl bg-surface-container-low">
+<div class="lg:col-span-7 relative h-[400px] lg:h-[600px]">
+<img alt="Architectural Graphic" class="w-full h-full object-cover" data-alt="Abstract architectural visualization with glowing blue neural network lines stretching across a dark technological landscape, high-trust precision engineering aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-YiS4cL477MYptKmsQq-QzbpHUtvERJwBXtRxzmwktpEFMGVKeffOi6JWe_5iu9lEK3tQB1VxJBZnG7Dn-CGfrziB-gprTRUkfmf3fotnYKXej9VGVwRgbqjUHWzphSSUyZ_V1dCBOku4nCL5Ub2vm7vJCs1Ey5SCRNFTcxOIh4ibh2Xj9NWUSdZQ3TvTSTRzNG4zeElL72V7f0mQntvLiTQvcc5n-a-vnsm6QvqlIn75uUn90ZIG5KDCJz3Yhhd3ba6UGgPaIUVC"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-transparent"></div>
+</div>
+<div class="lg:col-span-5 p-8 lg:p-16 flex flex-col justify-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-[10px] font-bold uppercase tracking-widest mb-6 w-fit">Featured Insight</span>
+<h1 class="text-4xl lg:text-6xl font-bold tracking-tight text-on-surface mb-6 leading-[1.1]">The Architecture of Scalable Trust.</h1>
+<p class="text-lg text-on-surface-variant mb-8 leading-relaxed">How StepUp is redefining enterprise data integrity through a new multi-layered ledger protocol designed for high-concurrency environments.</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="Author" data-alt="Professional portrait of a male engineer in a clean modern office setting, soft natural lighting, high-end editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIFxM8IwLH5afkUe0uaKr8SC8pO9IXPUfnH_rdN40Aimya8mI-cTV5ljEFuo4rqASppEciVIeHiKLtkNAZRnoGDOqT8PQ4fanPKl16S-n5LAprXg5Ap29HhNsUAPO-p-InYiLwV5VSnK2Z_ERrlcvRi-5AvRCWPoWJd60TP0iKCNO8tXglcOI9CNk50ObK3bG7jGcO7c0-TxSVN8xl989NwfkkFC_4x1qfUlgRsC_50ivYq6g5JB4WTrfXLKSgYZgoH-UW462cYbJ_"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Marcus Thorne</p>
+<p class="text-xs text-on-surface-variant">Chief Systems Architect</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Category Filter -->
+<div class="flex flex-wrap gap-4 mb-12 border-b border-outline-variant/15 pb-6">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary text-sm font-medium">All Updates</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface text-sm font-medium hover:bg-surface-container-highest transition-colors">Engineering</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface text-sm font-medium hover:bg-surface-container-highest transition-colors">Product</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface text-sm font-medium hover:bg-surface-container-highest transition-colors">Security</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface text-sm font-medium hover:bg-surface-container-highest transition-colors">Company</button>
+</div>
+<!-- Article Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+<!-- Card 1 -->
+<article class="group cursor-pointer">
+<div class="aspect-[16/10] mb-6 overflow-hidden rounded-lg bg-surface-container-low">
+<img alt="Server Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist server room with cool blue lighting, clean lines, and a focus on high-performance enterprise hardware infrastructure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyQLpdi_q_W1i--IMYLPFwQ-Og-Otp1xkID_uHPdjdVQru2N16euBHfsDwWHn02-lfQXz7ucLGYHyC24RfzYZiloL67ld7QIXFfnttAdJ9dPoOuUi41i_ynj0pmJN1SxfuN0_W5C42PgRXuvUGsqFr58vle09eMuH4Kfwu9gchwKOYEAZM7jX76OYHYWlsMtGEqYsyonj3rFJky8QVC-7bBZlRSncEhT2x8MC1yGai6dwTpgXCZKrcHSJmdneQGPNytdIaG-R8D6ea"/>
+</div>
+<div class="flex gap-2 mb-4">
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold uppercase tracking-wider">Security</span>
+</div>
+<h3 class="text-xl font-semibold mb-3 leading-snug group-hover:text-primary transition-colors">Zero-Knowledge Proofs in Enterprise Search</h3>
+<p class="text-on-surface-variant text-sm mb-4 line-clamp-2">Implementing privacy-preserving search protocols without compromising on query latency or index depth.</p>
+<p class="text-[10px] font-bold uppercase tracking-widest text-outline">Oct 12, 2023 • 8 min read</p>
+</article>
+<!-- Card 2 -->
+<article class="group cursor-pointer">
+<div class="aspect-[16/10] mb-6 overflow-hidden rounded-lg bg-surface-container-low">
+<img alt="Data Visualization" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Sophisticated data dashboard with clean white UI elements and soft blue glowing accents, architectural data visualization style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc49OyHI9HNNnRRB8qZw4n6vqFXaJUdFxir2FEh0MYtVotYBh3mQYlskUxel-6b7BzxjohVFNcOfS5ZEqu3tskqQKVwhrRbna8haNzOCDjc9Hexp-tRG-RMj3VcbTVLErl_gdYS7ct0Wj5kuDAA9CMA-sCjhmpQ3SQxoFdePtJKfpWmFya4A_IRslMtBJ3LWH4PGhrL_ylTZiSXBDd8q9Q5GkeBxDJ_cb4Znh58Tt7d5D6O4suiBwswDZBo90DSwlGeCpRtWINsWW8"/>
+</div>
+<div class="flex gap-2 mb-4">
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wider">Product</span>
+</div>
+<h3 class="text-xl font-semibold mb-3 leading-snug group-hover:text-primary transition-colors">Designing for Dense Information</h3>
+<p class="text-on-surface-variant text-sm mb-4 line-clamp-2">The philosophy behind StepUp's new 'Ledger' UI components and how they improve operator focus.</p>
+<p class="text-[10px] font-bold uppercase tracking-widest text-outline">Oct 08, 2023 • 5 min read</p>
+</article>
+<!-- Card 3 -->
+<article class="group cursor-pointer">
+<div class="aspect-[16/10] mb-6 overflow-hidden rounded-lg bg-surface-container-low">
+<img alt="Team Collaboration" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern collaborative workspace with glass walls and professional atmosphere, warm soft lighting, high-end corporate lifestyle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-zGct5w1820gQc4f7W7TM_9B5G2DpHhHxKBkgkdk-OKBkMX5Yx8mPmwo-OhlmCq2DDvFbTlPjx_ScmpBf2PcUqAlOr501hLkKI7K6AP_KuU-ZHj8tk3ZeiCNfVFL2eUUinebZvUd1-BJrZc3hSHA68I98lp73OJLRQho1tvcEh7AwFYKXdkeYr5V-UREjVaL3YU6OCphBxKxdsAOQx9L_h6R_NMZyQvlHaMBfxODLdlRjcx-xAoy4PJppsAAw4OS0ZwQ8LHFI33oV"/>
+</div>
+<div class="flex gap-2 mb-4">
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant text-[10px] font-bold uppercase tracking-wider">Engineering</span>
+</div>
+<h3 class="text-xl font-semibold mb-3 leading-snug group-hover:text-primary transition-colors">Rust vs. Go: Two Years of Production</h3>
+<p class="text-on-surface-variant text-sm mb-4 line-clamp-2">A retrospective on our core microservices and why we chose memory safety over raw development speed.</p>
+<p class="text-[10px] font-bold uppercase tracking-widest text-outline">Sep 24, 2023 • 12 min read</p>
+</article>
+</div>
+<!-- Subscribe CTA: Glassmorphism -->
+<section class="mt-32 relative rounded-2xl overflow-hidden">
+<div class="absolute inset-0 bg-primary-container">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-tertiary-container opacity-30"></div>
+</div>
+<div class="relative z-10 p-12 lg:p-24 flex flex-col items-center text-center max-w-3xl mx-auto">
+<h2 class="text-3xl lg:text-5xl font-bold text-white mb-6 tracking-tight">Stay ahead of the curve.</h2>
+<p class="text-on-primary-container text-lg mb-10 leading-relaxed">Join 20,000+ engineers and product leaders who receive our bi-weekly deep dives into enterprise systems and design.</p>
+<form class="flex flex-col sm:flex-row w-full gap-3">
+<input class="flex-grow bg-white/10 border-0 text-white placeholder:text-white/60 rounded-lg px-6 py-4 focus:ring-2 focus:ring-white/50 backdrop-blur-md" placeholder="Enter your work email" type="email"/>
+<button class="bg-white text-primary font-bold px-8 py-4 rounded-lg hover:bg-surface-bright transition-all active:scale-95" type="submit">Subscribe</button>
+</form>
+<p class="text-white/40 text-[10px] mt-6 uppercase tracking-widest">No spam. Only precision engineering insights.</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 px-12 py-16 w-full mt-auto max-w-7xl mx-auto">
+<div class="space-y-6">
+<div class="text-sm font-black text-slate-900 dark:text-white">StepUp</div>
+<p class="text-slate-400 dark:text-slate-600 text-sm max-w-sm leading-relaxed">
+                    © 2024 StepUp Platform. Precision Engineering for Enterprise. Built for the architects of the future.
+                </p>
+</div>
+<div class="flex flex-col md:items-end space-y-8">
+<div class="flex flex-wrap gap-8">
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors" href="#">Privacy</a>
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors" href="#">Terms</a>
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors" href="#">Security</a>
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors" href="#">Status</a>
+<a class="font-['DM_Sans'] text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors" href="#">API</a>
+</div>
+<div class="flex gap-4">
+<button class="p-2 rounded-full border border-outline-variant/20 text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">public</span>
+</button>
+<button class="p-2 rounded-full border border-outline-variant/20 text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">hub</span>
+</button>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

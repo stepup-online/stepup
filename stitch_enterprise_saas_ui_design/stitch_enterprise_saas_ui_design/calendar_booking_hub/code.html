@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Calendar - Architectural Workspace</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-container": "#ff9f83",
+                        "surface-container": "#edeeef",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#454654",
+                        "on-background": "#191c1d",
+                        "tertiary-container": "#892400",
+                        "on-primary-fixed": "#000d60",
+                        "surface-dim": "#d9dadb",
+                        "background": "#f8f9fa",
+                        "primary-fixed": "#dfe0ff",
+                        "primary": "#001c9d",
+                        "on-primary-container": "#a9b3ff",
+                        "surface-tint": "#3b4fd3",
+                        "inverse-on-surface": "#f0f1f2",
+                        "outline-variant": "#c5c5d7",
+                        "surface": "#f8f9fa",
+                        "primary-container": "#2036bd",
+                        "secondary-container": "#5467ea",
+                        "on-secondary-fixed": "#000d60",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary": "#384dd0",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdbd1",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "outline": "#757686",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#621700",
+                        "secondary-fixed": "#dfe0ff",
+                        "on-surface": "#191c1d",
+                        "inverse-primary": "#bcc3ff",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-high": "#e7e8e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar (The Anchor) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 dark:bg-slate-950 flex flex-col py-6 px-4 gap-2 z-40">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black text-slate-900 dark:text-slate-50 uppercase tracking-tighter">The Ledger</h1>
+<p class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest text-slate-500">Architectural Workspace</p>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Ledger</span>
+</a>
+<a class="flex items-center gap-3 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-400 rounded-lg shadow-sm px-4 py-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Calendar</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Mail</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Chat</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Finance</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Team</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-2 pt-6">
+<button class="signature-gradient text-white rounded-lg px-4 py-3 flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-widest scale-95 active:scale-100 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                New Entry
+            </button>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-2 hover:bg-slate-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Support</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-2 hover:bg-slate-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Public_Sans'] text-xs font-bold uppercase tracking-widest">Account</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 bg-surface min-h-screen">
+<!-- TopAppBar (Floating Glass) -->
+<header class="bg-slate-50/70 backdrop-blur-xl sticky top-0 z-30 w-full px-12 py-6 flex justify-between items-center">
+<div class="flex items-center gap-8">
+<h2 class="text-3xl font-extrabold tracking-tighter text-slate-900">Calendar Hub</h2>
+<div class="hidden md:flex gap-6">
+<a class="text-indigo-700 font-semibold border-b-2 border-indigo-700 font-['Public_Sans'] text-sm tracking-tight" href="#">Availability</a>
+<a class="text-slate-500 hover:text-slate-900 font-['Public_Sans'] text-sm tracking-tight" href="#">Booking Links</a>
+<a class="text-slate-500 hover:text-slate-900 font-['Public_Sans'] text-sm tracking-tight" href="#">Operations</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="User profile" class="w-10 h-10 rounded-full object-cover" data-alt="close-up portrait of a professional woman in a bright modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU8yRPF0Xzhfz37kg8woXFNqJ5J8l48CPzVzgfpbJWABBVbmpy2C8z0T9TjylO3R7fI4xcgpukNzsfsAZlIgbmuAVpduwyHMAPJXE2VkmeS7_JQez7y4AjL52KnexswQ7T59i1dr4PfUcimK69TZufv0b9eGhdiMb_6igSmz18CmygqRpoS7iHCkAr1mjgTIJ3myGlV8jHa1l6eD7YJP7f1FMdyx7VI9FPpU2a2FdAQyjj4RV5YeeUHOwhcZN7fw-uWC0ajKX2sQw"/>
+</div>
+</header>
+<div class="px-12 py-10 max-w-7xl mx-auto space-y-12">
+<!-- Section 1: Hero Metrics & Header -->
+<section class="flex flex-col md:flex-row justify-between items-end gap-8">
+<div class="space-y-2">
+<p class="text-on-surface-variant font-label text-sm font-bold uppercase tracking-[0.2em]">Weekly Distribution</p>
+<h3 class="text-6xl font-black tracking-tight text-slate-900">32.5<span class="text-indigo-700">h</span></h3>
+<p class="text-slate-500 max-w-md">Your defined availability for this cycle. The system is synchronized across 3 external architectural ledgers.</p>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-3 bg-surface-container-highest text-primary font-bold rounded-md hover:opacity-90 transition-opacity">Reset Grid</button>
+<button class="px-6 py-3 signature-gradient text-white font-bold rounded-md shadow-lg shadow-indigo-200">Save Availability</button>
+</div>
+</section>
+<!-- Section 2: The Painting Grid (Asymmetric Layout) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Main Grid -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-1 shadow-sm overflow-hidden">
+<div class="grid grid-cols-8 bg-surface-container-low border-b border-outline-variant/10">
+<div class="p-4"></div>
+<div class="p-4 text-center font-bold text-xs uppercase tracking-widest text-on-surface-variant">Mon</div>
+<div class="p-4 text-center font-bold text-xs uppercase tracking-widest text-on-surface-variant">Tue</div>
+<div class="p-4 text-center font-bold text-xs uppercase tracking-widest text-on-surface-variant">Wed</div>
+<div class="p-4 text-center font-bold text-xs uppercase tracking-widest text-on-surface-variant">Thu</div>
+<div class="p-4 text-center font-bold text-xs uppercase tracking-widest text-on-surface-variant">Fri</div>
+<div class="p-4 text-center font-bold text-xs uppercase tracking-widest text-on-surface-variant text-indigo-300">Sat</div>
+<div class="p-4 text-center font-bold text-xs uppercase tracking-widest text-on-surface-variant text-indigo-300">Sun</div>
+</div>
+<!-- Time Rows -->
+<div class="divide-y divide-outline-variant/10">
+<!-- Repeatable Row Pattern -->
+<div class="grid grid-cols-8 h-12">
+<div class="flex items-center justify-center text-[10px] font-bold text-slate-400">09:00</div>
+<div class="bg-primary/5 hover:bg-primary/10 cursor-pointer border-l border-outline-variant/5"></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary/5 hover:bg-primary/10 cursor-pointer border-l border-outline-variant/5"></div>
+<div class="bg-surface-container-low border-l border-outline-variant/5"></div>
+<div class="bg-surface-container-low border-l border-outline-variant/5"></div>
+</div>
+<div class="grid grid-cols-8 h-12">
+<div class="flex items-center justify-center text-[10px] font-bold text-slate-400">10:00</div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-surface-container-low border-l border-outline-variant/5"></div>
+<div class="bg-surface-container-low border-l border-outline-variant/5"></div>
+</div>
+<div class="grid grid-cols-8 h-12">
+<div class="flex items-center justify-center text-[10px] font-bold text-slate-400">11:00</div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary/5 hover:bg-primary/10 cursor-pointer border-l border-outline-variant/5"></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-surface-container-low border-l border-outline-variant/5"></div>
+<div class="bg-surface-container-low border-l border-outline-variant/5"></div>
+</div>
+<div class="grid grid-cols-8 h-12">
+<div class="flex items-center justify-center text-[10px] font-bold text-slate-400">12:00</div>
+<div class="bg-surface-container border-l border-outline-variant/5"></div>
+<div class="bg-surface-container border-l border-outline-variant/5"></div>
+<div class="bg-surface-container border-l border-outline-variant/5"></div>
+<div class="bg-surface-container border-l border-outline-variant/5"></div>
+<div class="bg-surface-container border-l border-outline-variant/5"></div>
+<div class="bg-surface-container-low border-l border-outline-variant/5"></div>
+<div class="bg-surface-container-low border-l border-outline-variant/5"></div>
+</div>
+<div class="grid grid-cols-8 h-12">
+<div class="flex items-center justify-center text-[10px] font-bold text-slate-400">13:00</div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-surface-container-low border-l border-outline-variant/5"></div>
+<div class="bg-surface-container-low border-l border-outline-variant/5"></div>
+</div>
+<div class="grid grid-cols-8 h-12">
+<div class="flex items-center justify-center text-[10px] font-bold text-slate-400">14:00</div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary-container text-white flex items-center justify-center border-l border-outline-variant/5"><span class="material-symbols-outlined text-xs" data-icon="check">check</span></div>
+<div class="bg-primary/5 hover:bg-primary/10 cursor-pointer border-l border-outline-variant/5"></div>
+<div class="bg-surface-container-low border-l border-outline-variant/5"></div>
+<div class="bg-surface-container-low border-l border-outline-variant/5"></div>
+</div>
+</div>
+</div>
+<!-- Contextual Sidebar -->
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-surface-container-low rounded-xl p-6 border-l-4 border-primary">
+<h4 class="text-xs font-bold uppercase tracking-widest text-primary mb-2">Instructions</h4>
+<p class="text-sm text-slate-600 leading-relaxed">Click or drag across the grid to 'paint' your active working blocks. Blue areas represent slots where public booking links will be visible.</p>
+</div>
+<div class="bg-white rounded-xl p-6 shadow-sm space-y-4">
+<h4 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Active Buffers</h4>
+<div class="flex justify-between items-center py-2 border-b border-slate-100">
+<span class="text-sm font-medium">Pre-meeting</span>
+<span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-1 rounded">15 MIN</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-slate-100">
+<span class="text-sm font-medium">Post-meeting</span>
+<span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-1 rounded">10 MIN</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-sm font-medium">Minimum Notice</span>
+<span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-1 rounded">4 HOURS</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Booking Links (Bento Grid) -->
+<section class="space-y-6">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-on-surface-variant font-label text-sm font-bold uppercase tracking-widest">Public Access</p>
+<h3 class="text-3xl font-extrabold text-slate-900">Booking Links</h3>
+</div>
+<button class="text-primary font-bold text-sm flex items-center gap-2 hover:underline">
+<span class="material-symbols-outlined text-base" data-icon="add_link">add_link</span> Create New Link
+                    </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Link Card 1 -->
+<div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow group relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer" data-icon="more_vert">more_vert</span>
+</div>
+<div class="w-12 h-12 rounded-lg bg-indigo-50 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-indigo-600" data-icon="bolt">bolt</span>
+</div>
+<h5 class="text-lg font-bold text-slate-900">15m Discovery</h5>
+<p class="text-sm text-slate-500 mb-6">Quick intro call for potential architectural collaborations.</p>
+<div class="flex gap-2">
+<button class="flex-1 py-2 bg-surface-container text-xs font-bold uppercase tracking-widest rounded hover:bg-surface-container-high transition-colors">Copy Link</button>
+<button class="px-3 py-2 bg-indigo-700 text-white rounded hover:opacity-90">
+<span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Link Card 2 -->
+<div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow group relative overflow-hidden border-2 border-indigo-100">
+<div class="absolute top-0 right-0 p-4">
+<span class="bg-indigo-700 text-white text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-tighter">Most Used</span>
+</div>
+<div class="w-12 h-12 rounded-lg bg-indigo-600 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-white" data-icon="architecture">architecture</span>
+</div>
+<h5 class="text-lg font-bold text-slate-900">1h Deep Dive</h5>
+<p class="text-sm text-slate-500 mb-6">Technical review and structural analysis of active projects.</p>
+<div class="flex gap-2">
+<button class="flex-1 py-2 bg-surface-container text-xs font-bold uppercase tracking-widest rounded hover:bg-surface-container-high transition-colors">Copy Link</button>
+<button class="px-3 py-2 bg-indigo-700 text-white rounded hover:opacity-90">
+<span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Link Card 3 -->
+<div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow group relative overflow-hidden">
+<div class="w-12 h-12 rounded-lg bg-indigo-50 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-indigo-600" data-icon="group">group</span>
+</div>
+<h5 class="text-lg font-bold text-slate-900">Team Sync</h5>
+<p class="text-sm text-slate-500 mb-6">Internal coordination for multi-stakeholder asset management.</p>
+<div class="flex gap-2">
+<button class="flex-1 py-2 bg-surface-container text-xs font-bold uppercase tracking-widest rounded hover:bg-surface-container-high transition-colors">Copy Link</button>
+<button class="px-3 py-2 bg-indigo-700 text-white rounded hover:opacity-90">
+<span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Operations Queue (List) -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-6">
+<div class="flex items-center gap-4">
+<h3 class="text-2xl font-bold text-slate-900">Reminder Ops Queue</h3>
+<span class="bg-slate-200 text-slate-600 text-[10px] font-black px-2 py-1 rounded">4 PENDING</span>
+</div>
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<!-- Queue Item 1 -->
+<div class="flex items-center gap-6 p-6 bg-white border-b border-slate-100 hover:bg-indigo-50/30 transition-colors">
+<div class="flex-shrink-0 text-center">
+<span class="block text-xs font-bold text-slate-400 uppercase">Oct</span>
+<span class="block text-xl font-black text-slate-900">24</span>
+</div>
+<div class="flex-1">
+<h6 class="font-bold text-slate-900">Send brief to Horizon Corp</h6>
+<p class="text-xs text-slate-500 uppercase tracking-widest font-bold">Triggered by: 1h Deep Dive Meeting</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-300" data-icon="auto_awesome">auto_awesome</span>
+<button class="px-4 py-2 bg-surface-container text-xs font-bold uppercase tracking-widest rounded hover:bg-primary-container hover:text-white transition-all">Execute</button>
+</div>
+</div>
+<!-- Queue Item 2 -->
+<div class="flex items-center gap-6 p-6 bg-white border-b border-slate-100 hover:bg-indigo-50/30 transition-colors">
+<div class="flex-shrink-0 text-center">
+<span class="block text-xs font-bold text-slate-400 uppercase">Oct</span>
+<span class="block text-xl font-black text-slate-900">25</span>
+</div>
+<div class="flex-1">
+<h6 class="font-bold text-slate-900">Follow-up: Asset Valuation</h6>
+<p class="text-xs text-slate-500 uppercase tracking-widest font-bold">Manual Reminder</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-surface-container text-xs font-bold uppercase tracking-widest rounded hover:bg-primary-container hover:text-white transition-all">Execute</button>
+</div>
+</div>
+<!-- Queue Item 3 -->
+<div class="flex items-center gap-6 p-6 bg-white border-b border-slate-100 opacity-60">
+<div class="flex-shrink-0 text-center">
+<span class="block text-xs font-bold text-slate-400 uppercase">Oct</span>
+<span class="block text-xl font-black text-slate-900">26</span>
+</div>
+<div class="flex-1">
+<h6 class="font-bold text-slate-900">Invoice Generation - Project Delta</h6>
+<p class="text-xs text-slate-500 uppercase tracking-widest font-bold">Automated Schedule</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-indigo-500" data-icon="schedule" style="font-variation-settings: 'FILL' 1;">schedule</span>
+<span class="text-[10px] font-bold text-indigo-600 uppercase">Queued</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Automation Insights -->
+<div class="bg-indigo-900 text-white rounded-xl p-8 flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-4xl mb-4" data-icon="insights">insights</span>
+<h4 class="text-xl font-bold mb-2">Automation Health</h4>
+<p class="text-indigo-200 text-sm leading-relaxed mb-6">Your automated follow-ups have saved you 4.2 hours of manual ledger entry this week.</p>
+<div class="space-y-4">
+<div class="w-full bg-indigo-800 rounded-full h-1.5">
+<div class="bg-white h-1.5 rounded-full w-[85%]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-bold uppercase tracking-widest">
+<span>Efficiency Score</span>
+<span>85%</span>
+</div>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-indigo-500/20 rounded-full blur-3xl"></div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

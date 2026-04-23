@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp Ledger | Warehouse Operations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#000d60",
+                        "secondary-container": "#5467ea",
+                        "tertiary": "#621700",
+                        "surface-dim": "#d9dadb",
+                        "outline-variant": "#c5c5d7",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "on-error-container": "#93000a",
+                        "background": "#f8f9fa",
+                        "tertiary-container": "#892400",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e1e3e4",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#2036bd",
+                        "on-surface-variant": "#454654",
+                        "primary": "#001c9d",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "surface-container": "#edeeef",
+                        "surface-bright": "#f8f9fa",
+                        "inverse-primary": "#bcc3ff",
+                        "surface": "#f8f9fa",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "secondary-fixed": "#dfe0ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "on-background": "#191c1d",
+                        "inverse-surface": "#2e3132",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary-fixed": "#000d60",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-error": "#ffffff",
+                        "outline": "#757686",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "secondary": "#384dd0",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed": "#dfe0ff",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary-container": "#a9b3ff",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "surface-tint": "#3b4fd3",
+                        "on-tertiary-container": "#ff9f83"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    fontFamily: {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-900 flex flex-col py-6 border-r border-outline-variant/10 z-50">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" data-icon="inventory_2">inventory_2</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">StepUp</h1>
+<p class="text-[10px] font-medium text-on-surface-variant tracking-wider uppercase">Finance &amp; Operations</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<!-- Active Tab: Inventory (based on Warehouse intent) -->
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors rounded-lg font-public-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors rounded-lg font-public-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                Spend Management
+            </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors rounded-lg font-public-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+                Payroll
+            </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors rounded-lg font-public-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+                Bank Reconciliation
+            </a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-4 py-2 text-blue-700 dark:text-blue-400 font-bold border-r-4 border-blue-700 dark:border-blue-400 bg-slate-200 dark:bg-slate-800 rounded-l-lg font-public-sans text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors rounded-lg font-public-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="px-4 mt-auto pt-6 border-t border-outline-variant/10">
+<button class="w-full py-3 bg-gradient-to-br from-primary-container to-secondary-container text-white rounded-xl font-bold text-sm shadow-lg mb-6 active:opacity-80 transition-all">
+                New Transaction
+            </button>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                    Support
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+                    Account
+                </a>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 flex justify-between items-center h-16 px-8 ml-64 bg-white/70 backdrop-blur-xl shadow-sm">
+<div class="flex items-center flex-1">
+<div class="relative w-96 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 text-xs font-medium focus:ring-1 focus:ring-primary transition-all" placeholder="Search directives or assets..." type="text"/>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-8 mx-8">
+<a class="font-public-sans text-[10px] tracking-widest uppercase font-bold text-blue-700 border-b-2 border-blue-700 py-5" href="#">Directives</a>
+<a class="font-public-sans text-[10px] tracking-widest uppercase font-medium text-slate-500 hover:text-blue-600" href="#">Audit Log</a>
+<a class="font-public-sans text-[10px] tracking-widest uppercase font-medium text-slate-500 hover:text-blue-600" href="#">Policies</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="professional headshot of a warehouse operations manager in a neutral office setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBChl8goRIjEI9uW3MfBLksOJgMKg_DKbYcleH2pHbvGPvlWNLvT0zG8-ygmtyzKCGzq7UvE_5kE43qOABqpkPAzHeYE9YeDUGqMzpPic9Zl9Id61oA7HSgrhc3PM_QyzueEZ63SvVs7kpvyWpQ-GtiM3RhkBJCI-7BmORZc1RWid5M3WgJ9hxdZMEUSHIknwMj--pS1NIKXM4yNFGgWb7Adh9DoJ_WfyUQ-jw7B11kUo51_yuT5Qsw2yi_cBG-DUu3GdLOI2G4n5I"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-20 p-8 min-h-screen">
+<!-- Hero Header -->
+<header class="mb-10">
+<div class="flex items-baseline gap-4 mb-1">
+<h2 class="text-4xl font-extrabold tracking-tighter text-on-surface">Warehouse Operations</h2>
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold rounded-full tracking-widest uppercase">Live Status: Optimizing</span>
+</div>
+<p class="text-on-surface-variant font-medium">Logistics Center Terminal 4 • Global Ledger Sync Active</p>
+</header>
+<!-- Metrics Bento Grid -->
+<div class="grid grid-cols-12 gap-6 mb-8">
+<!-- Metric 1 -->
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="accuracy" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+<span class="text-xs font-bold text-emerald-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span> +0.4%
+                    </span>
+</div>
+<h3 class="text-[10px] font-black tracking-[0.15em] text-on-surface-variant uppercase mb-2">Inventory Accuracy</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-black tracking-tighter">99.8%</span>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="timer" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="text-xs font-bold text-emerald-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="trending_down">trending_down</span> -12m
+                    </span>
+</div>
+<h3 class="text-[10px] font-black tracking-[0.15em] text-on-surface-variant uppercase mb-2">Order Cycle Time</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-black tracking-tighter text-on-surface">2.4<span class="text-lg font-bold ml-1">hrs</span></span>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="sync" style="font-variation-settings: 'FILL' 1;">sync_alt</span>
+<span class="text-xs font-bold text-on-surface-variant flex items-center gap-1">
+                        Target: 14.5x
+                    </span>
+</div>
+<h3 class="text-[10px] font-black tracking-[0.15em] text-on-surface-variant uppercase mb-2">Turnover Rate</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-black tracking-tighter">13.2<span class="text-lg font-bold ml-1">x</span></span>
+</div>
+</div>
+</div>
+<!-- Layout and Lists -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Map/Layout View -->
+<section class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container rounded-xl p-1 overflow-hidden h-[500px] flex flex-col">
+<div class="p-6 flex justify-between items-center bg-surface-container-lowest rounded-t-xl">
+<div>
+<h3 class="text-lg font-extrabold tracking-tight">Storage Zone Health</h3>
+<p class="text-xs text-on-surface-variant">Spatial heat mapping of active bays</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container rounded-lg text-xs font-bold hover:bg-surface-container-highest transition-colors">Floor 01</button>
+<button class="px-4 py-2 bg-white rounded-lg text-xs font-bold shadow-sm ring-1 ring-black/5">Floor 02 (Active)</button>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-low relative p-8">
+<!-- Abstract Warehouse Map Visualization -->
+<div class="grid grid-cols-6 grid-rows-4 gap-4 h-full">
+<!-- Rack Blocks -->
+<div class="col-span-2 row-span-1 bg-emerald-100/50 border-2 border-emerald-500/20 rounded-lg flex items-center justify-center group cursor-pointer hover:bg-emerald-200/50 transition-all">
+<span class="text-[10px] font-bold text-emerald-800 tracking-widest">ZONE A-1 (98%)</span>
+</div>
+<div class="col-span-2 row-span-1 bg-emerald-100/50 border-2 border-emerald-500/20 rounded-lg flex items-center justify-center group cursor-pointer hover:bg-emerald-200/50 transition-all">
+<span class="text-[10px] font-bold text-emerald-800 tracking-widest">ZONE A-2 (94%)</span>
+</div>
+<div class="col-span-2 row-span-2 bg-orange-100/50 border-2 border-orange-500/20 rounded-lg flex flex-col items-center justify-center group cursor-pointer hover:bg-orange-200/50 transition-all">
+<span class="text-[10px] font-bold text-orange-800 tracking-widest">STAGING (72%)</span>
+<span class="text-[8px] text-orange-600 font-medium">BOTTLE-NECK RISK</span>
+</div>
+<div class="col-span-1 row-span-2 bg-emerald-100/50 border-2 border-emerald-500/20 rounded-lg flex items-center justify-center group cursor-pointer hover:bg-emerald-200/50 transition-all">
+<span class="text-[10px] font-bold text-emerald-800 tracking-widest rotate-90">ZONE B-1</span>
+</div>
+<div class="col-span-3 row-span-2 bg-surface-container-lowest border border-outline-variant/20 rounded-lg flex items-center justify-center relative overflow-hidden">
+<img alt="Warehouse Overview" class="absolute inset-0 w-full h-full object-cover opacity-20" data-alt="wide angle photograph of a modern high-ceiling warehouse with organized pallet racks and blue industrial lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNPlnGTedAqqFI5E-CombYAcIccyUdzSiWXZJ8Iki5bxmn_pc3oCt8tdo4XKfAOBWUIXSmvsnKNjA_jbTCB2HsSlnMkljMXYIZpYK-ffRVXM0iZnCfIzvy8sTbxyQeYynL7O91cFP_yCTVl2b-VYa_SF-28BjgHvxcY5WzJpimOF_BQa_U-S12K9lT5a1hC8qXjc0dHuuYudrJv2cZKJir05m8m4dHMva9fDYAvEcDibTNU9d5NZRdx6nJCueCS9njtWgwM7Nr7gs"/>
+<div class="z-10 text-center">
+<span class="material-symbols-outlined text-4xl text-on-surface/20" data-icon="forklift">forklift</span>
+<p class="text-[10px] font-black text-on-surface-variant/40 tracking-[0.2em] mt-2">FORKLIFT CORRIDOR 04</p>
+</div>
+</div>
+<div class="col-span-4 row-span-1 bg-emerald-100/50 border-2 border-emerald-500/20 rounded-lg flex items-center justify-center group cursor-pointer hover:bg-emerald-200/50 transition-all">
+<span class="text-[10px] font-bold text-emerald-800 tracking-widest uppercase">Cold Storage Optimized</span>
+</div>
+<div class="col-span-2 row-span-1 bg-primary/5 border-2 border-primary/20 rounded-lg flex items-center justify-center">
+<span class="text-[10px] font-bold text-primary tracking-widest uppercase">Admin/Hub</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Activity Lists -->
+<section class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Inventory Adjustments -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden">
+<div class="px-6 py-4 border-b border-surface-container-low flex justify-between items-center">
+<h3 class="text-[11px] font-black tracking-widest text-on-surface uppercase">Inventory Adjustments</h3>
+<span class="material-symbols-outlined text-lg text-on-surface-variant" data-icon="tune">tune</span>
+</div>
+<div class="divide-y divide-surface-container-low">
+<div class="px-6 py-4 hover:bg-surface-container-low transition-colors group">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold mb-1">SKU-992-ALPHA</p>
+<p class="text-[10px] text-on-surface-variant">Cyclic Count Correction</p>
+</div>
+<span class="text-xs font-bold text-error">-12</span>
+</div>
+<p class="text-[9px] text-on-surface-variant/60 mt-2 uppercase tracking-tighter">Adjusted by: Mark S. • 14:20</p>
+</div>
+<div class="px-6 py-4 hover:bg-surface-container-low transition-colors group">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold mb-1">SKU-104-OMEGA</p>
+<p class="text-[10px] text-on-surface-variant">Damaged Goods Write-off</p>
+</div>
+<span class="text-xs font-bold text-error">-2</span>
+</div>
+<p class="text-[9px] text-on-surface-variant/60 mt-2 uppercase tracking-tighter">Adjusted by: System • 12:45</p>
+</div>
+<div class="px-6 py-4 hover:bg-surface-container-low transition-colors group">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold mb-1">SKU-441-BETA</p>
+<p class="text-[10px] text-on-surface-variant">Inbound Discrepancy Update</p>
+</div>
+<span class="text-xs font-bold text-emerald-600">+45</span>
+</div>
+<p class="text-[9px] text-on-surface-variant/60 mt-2 uppercase tracking-tighter">Adjusted by: Sarah L. • 09:12</p>
+</div>
+</div>
+<button class="w-full py-3 text-[10px] font-bold text-primary hover:bg-primary/5 transition-colors uppercase tracking-[0.1em]">View All Adjustments</button>
+</div>
+<!-- Warehouse Transfers -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden">
+<div class="px-6 py-4 border-b border-surface-container-low flex justify-between items-center">
+<h3 class="text-[11px] font-black tracking-widest text-on-surface uppercase">Warehouse Transfers</h3>
+<span class="material-symbols-outlined text-lg text-on-surface-variant" data-icon="local_shipping">local_shipping</span>
+</div>
+<div class="divide-y divide-surface-container-low">
+<div class="px-6 py-4 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+<div>
+<p class="text-xs font-bold">TRF-88102-X</p>
+<p class="text-[10px] text-on-surface-variant">Terminal 4 → Central Hub</p>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<span class="px-2 py-0.5 bg-secondary-fixed text-[8px] font-bold rounded-full uppercase">In Transit</span>
+<span class="text-[10px] font-medium">ETA: 2h 15m</span>
+</div>
+</div>
+<div class="px-6 py-4 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded bg-emerald-100 text-emerald-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+</div>
+<div>
+<p class="text-xs font-bold">TRF-88095-L</p>
+<p class="text-[10px] text-on-surface-variant">West Dock → Storage A-2</p>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<span class="px-2 py-0.5 bg-surface-container-highest text-[8px] font-bold rounded-full uppercase">Completed</span>
+<span class="text-[10px] font-medium">Synced: 08:30</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Surface (ERP style sticky summary) -->
+<div class="fixed bottom-6 right-8 left-72">
+<div class="glass-header rounded-2xl p-4 flex items-center justify-between shadow-lg border border-white/20">
+<div class="flex gap-12 ml-4">
+<div>
+<p class="text-[9px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Total SKU Volume</p>
+<p class="text-xl font-black">1.24M <span class="text-[10px] text-emerald-600">+2.3%</span></p>
+</div>
+<div>
+<p class="text-[9px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Storage Utilization</p>
+<p class="text-xl font-black text-orange-600">84.2%</p>
+</div>
+<div>
+<p class="text-[9px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Active Transfers</p>
+<p class="text-xl font-black">18</p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2 bg-surface-container-highest text-primary font-bold text-xs rounded-lg hover:opacity-80 transition-all">Download Manifest</button>
+<button class="px-8 py-2 bg-gradient-to-r from-primary-container to-secondary-container text-white font-bold text-xs rounded-lg shadow-md hover:shadow-lg transition-all">Optimize Routes</button>
+</div>
+</div>
+</div>
+</body></html>

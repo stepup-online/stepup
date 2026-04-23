@@ -1,0 +1,19 @@
+[Unit]
+Description=StepUp API Server
+After=network.target
+
+[Service]
+Type=simple
+User=stepup
+WorkingDirectory=/opt/stepup
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/stepup/deploy/stepup.prod.env
+ExecStart=/usr/bin/node apps/api/dist/server.js
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=stepup-api
+
+[Install]
+WantedBy=multi-user.target

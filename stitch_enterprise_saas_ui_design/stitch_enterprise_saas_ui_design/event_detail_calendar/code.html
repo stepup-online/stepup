@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#384dd0",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary-fixed-variant": "#1d33bb",
+                        "on-primary-fixed": "#000d60",
+                        "outline-variant": "#c5c5d7",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-container": "#a9b3ff",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#dfe0ff",
+                        "on-surface": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "tertiary-container": "#892400",
+                        "primary": "#001c9d",
+                        "on-secondary-fixed": "#000d60",
+                        "surface-container-low": "#f3f4f5",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "surface": "#f8f9fa",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#5467ea",
+                        "primary-container": "#2036bd",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "background": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "surface-bright": "#f8f9fa",
+                        "outline": "#757686",
+                        "tertiary": "#621700",
+                        "surface-dim": "#d9dadb",
+                        "inverse-primary": "#bcc3ff",
+                        "on-secondary-fixed-variant": "#1d34ba",
+                        "on-background": "#191c1d",
+                        "secondary-fixed-dim": "#bbc3ff",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#ff9f83",
+                        "primary-fixed-dim": "#bcc3ff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#3b4fd3",
+                        "primary-fixed": "#dfe0ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#454654"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #5467ea 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-slate-100 dark:bg-slate-900 flex flex-col h-full py-6 px-4 border-r border-slate-200/20 dark:border-slate-800/20">
+<div class="mb-12 px-2">
+<h1 class="text-lg font-black text-slate-900 dark:text-white uppercase tracking-tighter">StepUp Enterprise</h1>
+<p class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold text-slate-500">Architectural Ledger</p>
+</div>
+<nav class="flex-grow space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold">Books</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 shadow-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold">GST</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold">Invoicing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold">Budgets</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-200/10 pt-6 space-y-2">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-bold">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full z-40 bg-slate-50/70 dark:bg-slate-950/70 backdrop-blur-xl flex justify-between items-center px-8 h-16 w-full ml-64 border-none shadow-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer" data-icon="chevron_left">chevron_left</span>
+<h2 class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50">Event Intelligence</h2>
+</div>
+<div class="flex items-center gap-6 pr-[270px]">
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="User profile" class="h-full w-full object-cover" data-alt="professional headshot of a middle-aged architect in a minimalist studio setting with soft natural window light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz4M64kDbos17KaQJKN98Sr88AhvUBt2Ap6XKhf8xrngf0AJbfrBoBg-U1GBmh1sCwkImQyXIo3LxlMfIGqeo-4EmLuuhKfCC8DTNkzLYf3E5L7IO_4A-ReNpjHJLqyqvK7iiDspT-5SU73K_aE6O0yQdlCo1s5-0oPlzA42I70ghk6lQ7UOOGHyszss6FuwhqFm-rk30h8boHDsDKN7kIMYSbeOhI1HoNVzisM-8M8nxAedB_djhwOMFG_XhfEXYucgHWRqoF77c"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-8 min-h-screen bg-surface">
+<!-- Hero Section: Intentional Asymmetry -->
+<section class="grid grid-cols-12 gap-8 mb-12">
+<div class="col-span-8">
+<div class="mb-2">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-1 rounded-full font-sans uppercase tracking-[0.1em] text-[10px] font-bold">Quarterly Strategic Review</span>
+</div>
+<h3 class="text-6xl font-extrabold tracking-tighter text-on-surface leading-tight mb-4">
+                    Architectural <br/>
+                    Ledger Alignment
+                </h3>
+<div class="flex items-center gap-8 mt-6">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">TIMELINE</span>
+<span class="text-lg font-medium text-primary">OCT 24, 2024 • 14:00 - 16:30</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">ENVIRONMENT</span>
+<span class="text-lg font-medium">DESIGN STUDIO A / ZOOM HYBRID</span>
+</div>
+</div>
+</div>
+<div class="col-span-4 flex flex-col justify-end">
+<button class="signature-gradient text-on-primary py-4 px-8 rounded-lg font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" data-icon="video_call">video_call</span>
+                    JOIN MEETING
+                </button>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Attendees (Stack Section) -->
+<div class="col-span-4 bg-surface-container-low p-6 rounded-xl flex flex-col space-y-6">
+<div class="flex justify-between items-center">
+<h4 class="text-sm font-black uppercase tracking-widest text-on-surface">STAKEHOLDERS</h4>
+<span class="text-xs text-on-surface-variant font-medium">12 TOTAL</span>
+</div>
+<div class="space-y-4">
+<!-- Attendee Row -->
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-lg">
+<div class="flex items-center gap-3">
+<img alt="Julian V." class="h-10 w-10 rounded-full object-cover" data-alt="close up headshot of a focused designer with glasses and creative aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA74YI3opJ3lcYSynxwPmUTe7P34kKxXkUMQ6a-Ys3Bm1tQB_hmDh2D7h_MpFdxegNQvHAQh-uxdA67R-pCec5Xl0xauTnLa3_JXSntz-Vp-0NJwq4El6QfIiVNQX3O4Rvtwmry74ECp4McxcA5_T9DiGJB22Pn0hEHi_PRPVVmu0CBTJVsk1l_-4kvhH9yarVVOgOiljtQ4kAcl7b3oN-8QtPqttIttCP-m1gIiZgFsivspNMurwrdv5YBmY0d0vTZB5lCZdzznbo"/>
+<div>
+<p class="text-sm font-bold">Julian Vancore</p>
+<p class="text-[10px] text-on-surface-variant font-medium">LEAD ARCHITECT</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-green-600 text-sm" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-lg">
+<div class="flex items-center gap-3">
+<img alt="Elena R." class="h-10 w-10 rounded-full object-cover" data-alt="professional headshot of a female executive in a modern business attire with clean lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK_8Bhngn7tdqSTuGatPPWsUSOhdtNy_8K4dd7OxUfH0InUYumryit0hjVs3O4MNPVEXSQQwLxtzw5sq6QZl-B7OIig7kILC94ovpAftI7aHEO3agACsQfxMkQFauyGmQ5lZM3tXbML1IHdTNhlUYgIMbpYuqZbir8_D2R28RIXpVpgvN9zxOozBPLKir2D-i0eoYMv2AsL-LJk0De89_zFKYnbITvIJzY1V7-O9naAku9FKCXNTDuwIgpB02bYuMCaRSel2l-j_c"/>
+<div>
+<p class="text-sm font-bold">Elena Rodriguez</p>
+<p class="text-[10px] text-on-surface-variant font-medium">CHIEF FINANCIAL OFFICER</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-green-600 text-sm" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-lg">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-xs">MK</div>
+<div>
+<p class="text-sm font-bold">Marcus Kane</p>
+<p class="text-[10px] text-on-surface-variant font-medium">STRUCTURAL ENGINEER</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-orange-400 text-sm" data-icon="schedule">schedule</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-lg opacity-60">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-xs">SL</div>
+<div>
+<p class="text-sm font-bold">Sarah Lee</p>
+<p class="text-[10px] text-on-surface-variant font-medium">INTERIOR DIRECTOR</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-red-500 text-sm" data-icon="cancel">cancel</span>
+</div>
+</div>
+<button class="w-full py-3 text-[10px] font-black uppercase tracking-[0.2em] text-on-surface-variant hover:bg-surface-container-high transition-colors">
+                    EXPAND GUEST LIST
+                </button>
+</div>
+<!-- Main Content Area: Details and Files -->
+<div class="col-span-8 grid grid-cols-1 gap-6">
+<!-- Description Card -->
+<div class="bg-surface-container p-8 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8">
+<span class="material-symbols-outlined text-outline-variant/30 text-8xl" data-icon="architecture">architecture</span>
+</div>
+<div class="relative z-10">
+<h4 class="text-sm font-black uppercase tracking-widest text-on-surface mb-6">AGENDA &amp; SCOPE</h4>
+<p class="text-lg text-on-surface-variant leading-relaxed max-w-2xl">
+                            Final review of the ledger alignment for the Q4 Enterprise projects. We will be focusing on the structural cost-basis for the metropolitan renovation series and the subsequent budget reallocation for the architectural monograph publication.
+                        </p>
+<div class="mt-8 flex gap-4">
+<span class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="tag">tag</span> FINANCIALS
+                            </span>
+<span class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="tag">tag</span> STRATEGY
+                            </span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<!-- Attachments -->
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h4 class="text-sm font-black uppercase tracking-widest text-on-surface mb-4">RESOURCES</h4>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded border-none hover:bg-surface-bright transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-red-600" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="text-xs font-bold text-on-surface">Q4_Budget_v2.pdf</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" data-icon="download">download</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded border-none hover:bg-surface-bright transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-600" data-icon="description">description</span>
+<span class="text-xs font-bold text-on-surface">Site_Survey_Final.docx</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" data-icon="download">download</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded border-none hover:bg-surface-bright transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-600" data-icon="table_chart">table_chart</span>
+<span class="text-xs font-bold text-on-surface">Alignment_Sheet.xlsx</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" data-icon="download">download</span>
+</div>
+</div>
+</div>
+<!-- Activity Log/Timeline -->
+<div class="bg-surface-container-high p-6 rounded-xl">
+<h4 class="text-sm font-black uppercase tracking-widest text-on-surface mb-4">ACTIVITY LEDGER</h4>
+<div class="space-y-6 relative before:content-[''] before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-[1px] before:bg-outline-variant/30">
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-5 h-5 bg-primary-container rounded-full border-4 border-surface-container-high z-10"></div>
+<p class="text-[10px] font-bold text-primary uppercase">TODAY, 09:12</p>
+<p class="text-xs font-medium text-on-surface">Location updated to "Hybrid"</p>
+<p class="text-[10px] text-on-surface-variant italic">by Julian Vancore</p>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-5 h-5 bg-outline-variant rounded-full border-4 border-surface-container-high z-10"></div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase">YESTERDAY, 16:45</p>
+<p class="text-xs font-medium text-on-surface">New attachment: Q4_Budget_v2.pdf</p>
+<p class="text-[10px] text-on-surface-variant italic">by Elena Rodriguez</p>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-5 h-5 bg-outline-variant rounded-full border-4 border-surface-container-high z-10"></div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase">OCT 20, 11:20</p>
+<p class="text-xs font-medium text-on-surface">Event created and stakeholders notified</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Virtual Location Visual (Map Placeholder/Asymmetric Element) -->
+<div class="col-span-12 mt-8">
+<div class="bg-surface-container-lowest rounded-xl p-8 flex items-center gap-12">
+<div class="w-1/3 space-y-4">
+<h4 class="text-sm font-black uppercase tracking-widest text-on-surface">GEOSPATIAL ANCHOR</h4>
+<p class="text-xs text-on-surface-variant leading-loose">Design Studio A is located in the North Wing. Access via elevators 4 and 5. The Zoom integration is live and will record automatically.</p>
+<div class="flex items-center gap-4 pt-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="wifi">wifi</span>
+<span class="text-[10px] font-bold">SECURE_ARCH_GUEST</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="lock">lock</span>
+<span class="text-[10px] font-bold">Pass: LEDGER24</span>
+</div>
+</div>
+</div>
+<div class="w-2/3 h-48 bg-surface-container overflow-hidden rounded-lg relative">
+<img class="w-full h-full object-cover grayscale opacity-40 mix-blend-multiply" data-alt="abstract architectural floor plan blueprint with subtle blue and grey lines on a clean white background" data-location="Chicago" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRcKXrcT3Aj0Zk8LCAl6OoAEF6JytzVuVap5tp4XyB0MKZvziA0bCSkCYhvtb8ZbphkbLRoPA9YXsdatBYflAGF3iICCvXaK6hz0QdlBlX0tT_4mIb4i2A67uSWN8AZk_F3q6OY-WyEZCYYn-_3M9wT4OkTF7c5vIEy0hOV-DqZLc_l3p3D3ggZ-dGPKEnxnuSw7243XW6m1x20EgOqvToi3olyYCWhA4a8BWP04sdRQVxYBS6l8QOqt18JoEyuUnS7ivXluQV5yc"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="signature-gradient w-12 h-12 rounded-full flex items-center justify-center text-white shadow-xl">
+<span class="material-symbols-outlined" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

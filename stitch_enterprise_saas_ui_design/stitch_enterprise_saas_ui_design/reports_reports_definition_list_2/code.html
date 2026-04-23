@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reports Definition List | Architectural Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#3b4fd3",
+                    "surface-bright": "#f8f9fa",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-fixed-variant": "#1d34ba",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-secondary-container": "#fffbff",
+                    "primary-fixed": "#dfe0ff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#bbc3ff",
+                    "inverse-surface": "#2e3132",
+                    "surface-dim": "#d9dadb",
+                    "secondary": "#384dd0",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#bcc3ff",
+                    "on-primary-fixed": "#000d60",
+                    "on-background": "#191c1d",
+                    "secondary-fixed": "#dfe0ff",
+                    "surface-variant": "#e1e3e4",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "primary": "#001c9d",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1d",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdbd1",
+                    "surface": "#f8f9fa",
+                    "on-tertiary-container": "#ff9f83",
+                    "primary-container": "#2036bd",
+                    "tertiary": "#621700",
+                    "on-secondary-fixed": "#000d60",
+                    "outline-variant": "#c5c5d7",
+                    "tertiary-container": "#892400",
+                    "surface-container": "#edeeef",
+                    "secondary-container": "#5467ea",
+                    "on-surface-variant": "#454654",
+                    "on-primary-fixed-variant": "#1d33bb",
+                    "outline": "#757686",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#862300",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#a9b3ff",
+                    "background": "#f8f9fa",
+                    "surface-container-low": "#f3f4f5",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#bcc3ff",
+                    "inverse-on-surface": "#f0f1f2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+      }
+      body { font-family: 'Public Sans', sans-serif; }
+      .tonal-shift-bg-surface-container-low { background-color: #f3f4f5; }
+      .tonal-contrast-against-surface { background-color: #f8f9fa; }
+    </style>
+</head>
+<body class="bg-surface text-on-background min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl shadow-sm flex justify-between items-center h-16 px-6 border-b border-slate-100">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-900">Architectural Ledger</span>
+<div class="hidden md:flex items-center gap-6">
+<span class="font-['Public_Sans'] text-sm tracking-tight text-slate-500 hover:bg-slate-100/50 transition-colors px-2 py-1 rounded cursor-pointer">Dashboard</span>
+<span class="font-['Public_Sans'] text-sm tracking-tight text-blue-700 font-semibold px-2 py-1 rounded cursor-pointer">Reports</span>
+<span class="font-['Public_Sans'] text-sm tracking-tight text-slate-500 hover:bg-slate-100/50 transition-colors px-2 py-1 rounded cursor-pointer">Ledger</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-lowest rounded-md text-sm border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="Search templates..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 transition-colors rounded-full"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 transition-colors rounded-full"><span class="material-symbols-outlined">help</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-100/50 transition-colors rounded-full"><span class="material-symbols-outlined">settings</span></button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden ml-2">
+<img alt="User profile" data-alt="Close-up portrait of a professional male architect in a clean, brightly lit office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX7_IaKN-VE6GYMd3zcQBnTVzCZCTm8Hn5F6P9XXCkZFelYYEH3VQqJT9WH4NeyagI2As9DUVRN-w235CzvLertqFVGYg8mKLoDmWrW3G27_rEJqPEjU8i3Z51vNdrn4GPS1JoXS7C7O8qepRtDUKqySZbpgelkWNYMw17wIrp4reGGNYb9bGUxDNbdRd1v8fuGh2vkcgkxgD5-uQu9657zal9F8lMFKv4zKNB0Xp2e-N8pXZDbWnCq8lPkLA0dtqNMh3-zSQhvR0"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-slate-50 flex flex-col py-8 gap-y-1 border-r border-slate-200/50">
+<div class="px-6 mb-8 mt-12">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<p class="text-lg font-black text-blue-900 leading-none">Enterprise Suite</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-widest mt-1">Global Operations</p>
+</div>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-200/30 transition-all font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">payments</span> Finance
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-200/30 transition-all font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">inventory_2</span> Inventory
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-200/30 transition-all font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">badge</span> HR
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-200/30 transition-all font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">account_balance_wallet</span> Payroll
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-blue-700 border-r-4 border-blue-700 bg-blue-50/50 font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">analytics</span> Reports
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-200/30 transition-all font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">monitoring</span> Budget
+            </a>
+</div>
+<div class="px-6 pt-4 mt-auto border-t border-slate-200/50">
+<a class="flex items-center gap-3 py-3 text-slate-500 hover:text-slate-900 transition-colors font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">contact_support</span> Support
+            </a>
+<a class="flex items-center gap-3 py-3 text-slate-500 hover:text-slate-900 transition-colors font-['Public_Sans'] text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined text-lg">logout</span> Sign Out
+            </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="max-w-7xl mx-auto px-8 py-12">
+<!-- Header Section with Asymmetric Layout -->
+<header class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div class="max-w-2xl">
+<span class="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-4 block">Central Repository</span>
+<h1 class="text-6xl font-black text-on-surface leading-tight tracking-tighter">Reports Definition List</h1>
+<p class="mt-6 text-on-surface-variant text-lg leading-relaxed max-w-lg">
+                        Access and manage the architectural blueprints of your organizational data. Curate templates, track run frequencies, and deploy new reporting schemas.
+                    </p>
+</div>
+<div>
+<button class="bg-gradient-to-br from-primary-container to-secondary-container text-white px-8 py-4 rounded-md font-bold text-sm tracking-widest flex items-center gap-3 shadow-xl hover:scale-105 transition-transform duration-200 uppercase">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                        Create New Template
+                    </button>
+</div>
+</header>
+<!-- Filters & Tabs Grid (Bento Style) -->
+<div class="grid grid-cols-12 gap-6 mb-12">
+<!-- Search & Status Tab -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-low p-6 rounded-xl flex flex-col md:flex-row gap-6 items-center justify-between">
+<div class="flex gap-1 bg-surface p-1 rounded-lg">
+<button class="px-6 py-2 text-sm font-bold rounded-md bg-white shadow-sm text-primary transition-all">My Reports</button>
+<button class="px-6 py-2 text-sm font-medium text-on-surface-variant hover:bg-white/50 transition-all rounded-md">Shared with me</button>
+</div>
+<div class="flex-1 max-w-md w-full relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface border-none rounded-lg pl-12 pr-4 py-3 text-sm focus:ring-2 focus:ring-primary-container" placeholder="Filter by report title or keyword..." type="text"/>
+</div>
+</div>
+<!-- Category Pills -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container p-6 rounded-xl overflow-hidden">
+<span class="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase mb-4 block">Quick Categories</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-1.5 rounded-full bg-primary text-white text-xs font-bold cursor-pointer">All</span>
+<span class="px-4 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-xs font-bold hover:bg-secondary-fixed-dim transition-colors cursor-pointer">Finance</span>
+<span class="px-4 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-xs font-bold hover:bg-secondary-fixed-dim transition-colors cursor-pointer">Sales</span>
+<span class="px-4 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-xs font-bold hover:bg-secondary-fixed-dim transition-colors cursor-pointer">HR</span>
+<span class="px-4 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-xs font-bold hover:bg-secondary-fixed-dim transition-colors cursor-pointer">Analytics</span>
+</div>
+</div>
+</div>
+<!-- List View (Editorial Style - No Borders) -->
+<div class="space-y-4">
+<!-- Table Header -->
+<div class="grid grid-cols-12 px-8 py-3 bg-surface-container-high rounded-t-lg">
+<div class="col-span-5 text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">Report Title &amp; Category</div>
+<div class="col-span-2 text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">Author</div>
+<div class="col-span-2 text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">Frequency</div>
+<div class="col-span-2 text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">Last Run</div>
+<div class="col-span-1"></div>
+</div>
+<!-- Report Row 1 -->
+<div class="group grid grid-cols-12 px-8 py-6 items-center bg-surface-container-lowest hover:bg-white hover:shadow-2xl hover:z-10 transition-all rounded-lg relative overflow-hidden">
+<div class="col-span-5 flex items-center gap-6">
+<div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">account_balance</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface">Quarterly Financial Reconciliation</h3>
+<div class="flex gap-2 mt-1">
+<span class="text-[10px] font-bold bg-secondary-fixed px-2 py-0.5 rounded text-on-secondary-fixed-variant uppercase">Finance</span>
+<span class="text-[10px] font-bold bg-surface-container px-2 py-0.5 rounded text-on-surface-variant uppercase">Internal</span>
+</div>
+</div>
+</div>
+<div class="col-span-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Author" data-alt="Portrait of a senior male executive in a professional studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmpRl-RFIEmC7A4BdpvjkrgOyHlrgjbRJJC-xkDuGQVDqEkflLpSeoC10ilJaS0ttt_FsAAF0sc7Qu-vTXWF-HRrVwJAeZDEg41dHydQg5GQmlJFpeWe1XcQZ22661b9qZQsgB3BfMbiboteyGYwgIe5IgL5Q3Z5tgzxngykNtP2oY91OmFR85h782_nNVH7nWTOz80_7UoLseL-34qEPatJyQkzGW6XmbBaZRJ8h2VzNVlmilZdMak4Dv94g0gfwGOmACkCyzQTo"/>
+</div>
+<span class="text-sm font-medium text-on-surface">Alex Mercer</span>
+</div>
+</div>
+<div class="col-span-2">
+<span class="text-sm text-on-surface-variant">Quarterly</span>
+</div>
+<div class="col-span-2">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Oct 12, 2023</span>
+<span class="text-[10px] text-slate-400 uppercase tracking-tighter">14:30 GMT</span>
+</div>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-2 hover:bg-slate-100 rounded-full text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Report Row 2 -->
+<div class="group grid grid-cols-12 px-8 py-6 items-center bg-surface-container-low hover:bg-white hover:shadow-2xl hover:z-10 transition-all rounded-lg relative overflow-hidden">
+<div class="col-span-5 flex items-center gap-6">
+<div class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-2xl">trending_up</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface">Global Sales Velocity Matrix</h3>
+<div class="flex gap-2 mt-1">
+<span class="text-[10px] font-bold bg-tertiary-fixed px-2 py-0.5 rounded text-on-tertiary-fixed-variant uppercase">Sales</span>
+<span class="text-[10px] font-bold bg-surface-container px-2 py-0.5 rounded text-on-surface-variant uppercase">External</span>
+</div>
+</div>
+</div>
+<div class="col-span-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Author" data-alt="Portrait of a young female data analyst in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMpJWOKpR_hSdsON94iV-cWMLdH_kUmV10FFY9MVtRo7zvFUKJ1Fz_VFz-unqfXRPvlc6SK_IA8eZLikmUnRNaBC3oVYGMGzDy9ibmH83TJhiYNRH79zU00h3mCS9pJemeKjevq0NI7jryu8GpkUS8UwIr61SMlRhZzBGJC9nNyiCKtFsU504v-SsTZcBxO_y_-MGR7W7vc-elAgv5DlwNf1QztTS_3eRT37TMEfJKBNQMFE1ZB70QBhLKeP-EI4wJNOkI_-kAPAw"/>
+</div>
+<span class="text-sm font-medium text-on-surface">Elena Rossi</span>
+</div>
+</div>
+<div class="col-span-2">
+<span class="text-sm text-on-surface-variant">Daily</span>
+</div>
+<div class="col-span-2">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Today</span>
+<span class="text-[10px] text-slate-400 uppercase tracking-tighter">09:00 GMT</span>
+</div>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-2 hover:bg-slate-100 rounded-full text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Report Row 3 -->
+<div class="group grid grid-cols-12 px-8 py-6 items-center bg-surface-container-lowest hover:bg-white hover:shadow-2xl hover:z-10 transition-all rounded-lg relative overflow-hidden">
+<div class="col-span-5 flex items-center gap-6">
+<div class="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center text-green-700">
+<span class="material-symbols-outlined text-2xl">groups</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface">Employee Retention Ledger</h3>
+<div class="flex gap-2 mt-1">
+<span class="text-[10px] font-bold bg-green-100 px-2 py-0.5 rounded text-green-800 uppercase">HR</span>
+<span class="text-[10px] font-bold bg-surface-container px-2 py-0.5 rounded text-on-surface-variant uppercase">Confidential</span>
+</div>
+</div>
+</div>
+<div class="col-span-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Author" data-alt="Portrait of a diverse male HR manager in a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN7hmWIV5l56gzXZycVIcMVvMZLT3kzL2rk1o1Q5TOAlgO3lb7z6CXfxBXfKvlEeKS-Gd1pFbhHSooRyoH7fyJBHs0g2LVor58U5r7gIMrnJubs7l91CpdHHIo_KLaWvuXfnuib27cM2md__cVo3EjkPPiKLw1af3Sec1hlL3m-08f98LXe6Mq2C1BAHESt5u0DpnSsrny_8oelIf-adM7JeZoHfK0lBip2EQ5K0FIhKqckRaspa9HEl3MrQZg7ppP_BN3-yS8YcI"/>
+</div>
+<span class="text-sm font-medium text-on-surface">David Chen</span>
+</div>
+</div>
+<div class="col-span-2">
+<span class="text-sm text-on-surface-variant">Monthly</span>
+</div>
+<div class="col-span-2">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Nov 01, 2023</span>
+<span class="text-[10px] text-slate-400 uppercase tracking-tighter">00:01 GMT</span>
+</div>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-2 hover:bg-slate-100 rounded-full text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Report Row 4 -->
+<div class="group grid grid-cols-12 px-8 py-6 items-center bg-surface-container-low hover:bg-white hover:shadow-2xl hover:z-10 transition-all rounded-lg relative overflow-hidden">
+<div class="col-span-5 flex items-center gap-6">
+<div class="w-12 h-12 bg-purple-50 rounded-lg flex items-center justify-center text-purple-700">
+<span class="material-symbols-outlined text-2xl">monitoring</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface">Marketing ROI &amp; Attribution</h3>
+<div class="flex gap-2 mt-1">
+<span class="text-[10px] font-bold bg-purple-100 px-2 py-0.5 rounded text-purple-800 uppercase">Analytics</span>
+<span class="text-[10px] font-bold bg-surface-container px-2 py-0.5 rounded text-on-surface-variant uppercase">Internal</span>
+</div>
+</div>
+</div>
+<div class="col-span-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Author" data-alt="Portrait of a young woman professional in a creative agency setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnL9U-x0TCLolwfrQjOUn_A1SaX4a2EIQ4aBoRO7DkVw0grL4bShGDAiKPaaqXlEVK41sMtI3cznUXTxJNUU3sbEFLhX39-6uefZX3D5YuNA6QqaLJjx6k8dozJOCLjApEmUHpviSxK6aF6VWuj_KPTQKfYyella1sXtJI-HBIn6_Vd4FAQS0KBqx9UdDL870wA0cVSgjCEB7SrKH2grnHXXTFg8TlfKZ8b6bU3PDy0PaEDD53DQ7QHvMmtLxdFxBrjm_avJRxgSE"/>
+</div>
+<span class="text-sm font-medium text-on-surface">Sarah Jenkins</span>
+</div>
+</div>
+<div class="col-span-2">
+<span class="text-sm text-on-surface-variant">Weekly</span>
+</div>
+<div class="col-span-2">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Yesterday</span>
+<span class="text-[10px] text-slate-400 uppercase tracking-tighter">17:45 GMT</span>
+</div>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-2 hover:bg-slate-100 rounded-full text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Pagination (Asymmetric) -->
+<footer class="mt-16 flex justify-between items-center bg-surface-container-low p-6 rounded-xl">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Displaying 4 of 28 Active Definitions</p>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-white transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold text-sm">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-white transition-colors text-on-surface-variant font-bold text-sm">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-white transition-colors text-on-surface-variant font-bold text-sm">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-white transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</footer>
+</div>
+</main>
+</body></html>

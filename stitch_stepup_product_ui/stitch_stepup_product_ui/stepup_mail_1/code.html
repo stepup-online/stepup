@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StepUp | Integrated Enterprise Inbox</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#515f74",
+                    "inverse-surface": "#283044",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-container-highest": "#dae2fd",
+                    "on-tertiary-fixed-variant": "#7a2f00",
+                    "on-surface": "#131b2e",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#bbc3ff",
+                    "surface": "#faf8ff",
+                    "on-secondary-container": "#57657a",
+                    "surface-dim": "#d2d9f4",
+                    "primary-container": "#3e52d5",
+                    "primary": "#2036bd",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "outline-variant": "#c5c5d7",
+                    "secondary-container": "#d5e3fc",
+                    "surface-container-low": "#f2f3ff",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "tertiary-container": "#a44200",
+                    "tertiary-fixed": "#ffdbcc",
+                    "primary-fixed-dim": "#bbc3ff",
+                    "on-surface-variant": "#454654",
+                    "on-primary-fixed-variant": "#1d34ba",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#3b4fd2",
+                    "surface-bright": "#faf8ff",
+                    "on-background": "#131b2e",
+                    "on-tertiary-container": "#ffd3bf",
+                    "surface-container-high": "#e2e7ff",
+                    "tertiary": "#7e3100",
+                    "on-primary-fixed": "#000d60",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#dfe0ff",
+                    "error-container": "#ffdad6",
+                    "background": "#faf8ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#eaedff",
+                    "secondary-fixed": "#d5e3fc",
+                    "surface-variant": "#dae2fd",
+                    "on-error": "#ffffff",
+                    "outline": "#757686",
+                    "on-primary-container": "#d7daff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["DM Sans"],
+                    "body": ["DM Sans"],
+                    "label": ["DM Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #2036bd 0%, #3e52d5 100%);
+        }
+        .glass-header {
+            background: rgba(250, 248, 255, 0.8);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+<!-- TopNavBar Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 glass-header shadow-sm flex items-center justify-between px-6 py-3 max-w-full font-['DM_Sans'] text-sm font-medium tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">StepUp</span>
+<div class="hidden md:flex items-center space-y-0 space-x-6">
+<a class="text-indigo-600 dark:text-indigo-400 border-b-2 border-indigo-600 px-1 py-1" href="#">Docs</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 transition-colors" href="#">Blog</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 transition-colors" href="#">Careers</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 transition-colors" href="#">Inbox</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 transition-colors" href="#">Chat</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-600 hover:bg-slate-50 p-2 rounded-full transition-colors active:scale-95 duration-200">notifications</button>
+<button class="material-symbols-outlined text-slate-600 hover:bg-slate-50 p-2 rounded-full transition-colors active:scale-95 duration-200">settings</button>
+<button class="signature-gradient text-white px-5 py-2 rounded-lg font-semibold active:scale-95 duration-200 shadow-sm">Sign In</button>
+</div>
+</nav>
+<main class="pt-24 pb-12">
+<!-- Hero Section: Editorial Impact -->
+<section class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-32">
+<div class="lg:col-span-5">
+<span class="text-primary font-bold tracking-widest text-[0.6875rem] uppercase mb-4 block">Precision Engineering</span>
+<h1 class="text-5xl lg:text-7xl font-bold tracking-tighter text-on-surface mb-6 leading-[1.1]">The Ledger of Your Velocity.</h1>
+<p class="text-on-surface-variant text-lg mb-8 leading-relaxed max-w-md">
+                    Eliminate context switching. StepUp integrates your entire workspace communication into a single, high-fidelity architectural flow.
+                </p>
+<div class="flex flex-wrap gap-4">
+<button class="signature-gradient text-on-primary px-8 py-4 rounded-lg font-bold text-base hover:shadow-lg transition-all active:scale-95">Connect Account</button>
+<button class="bg-surface-container-high text-on-surface px-8 py-4 rounded-lg font-bold text-base hover:bg-surface-container-highest transition-all active:scale-95">View Demo</button>
+</div>
+</div>
+<div class="lg:col-span-7 relative">
+<!-- Mockup Glass UI -->
+<div class="bg-surface-container-lowest rounded-xl shadow-2xl overflow-hidden aspect-video relative group">
+<img class="w-full h-full object-cover" data-alt="high-fidelity modern mail client interface mockup with clean typography, glassmorphism sidebar, and organized communication threads in soft indigo palette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_39TwSRU9Gx_YKb82f7oMKwmZayOeIx8snsjVUfiGuoL427Qq-xDDud2WjUjkpnh1AbMReixTS_1KXPlR3cjWoxnUrgql5gHZ0mA7Bgms-W7kXJF1lMjN3-XUIytuMVTpbxBI5DqTa3-FixCEgDFrVeETRUvVXoTiJGKG4dCMDjbTmM8sBijndbqU37R44XRg2tjgVkxs6an90tdImtDALAb0AkaeYWlHFV-z7bfjrLSoqemGq0l2yWwxFA-xBlLBXtLeJWmdLyKp"/>
+<!-- Floating Overlay Detail -->
+<div class="absolute bottom-6 -left-6 bg-surface-bright/90 backdrop-blur-xl p-4 rounded-xl shadow-xl border border-outline-variant/15 max-w-xs">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-full signature-gradient flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xs" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<span class="text-sm font-bold">AI Priority Draft</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">StepUp prioritized 12 urgent replies while you were in your meeting. Connect now to activate focus mode.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Value Blocks -->
+<section class="max-w-7xl mx-auto px-6 mb-32">
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+<!-- Large Feature -->
+<div class="md:col-span-2 lg:col-span-2 bg-surface-container-low rounded-xl p-8 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary mb-6 text-4xl">verified_user</span>
+<h3 class="text-2xl font-bold mb-4 tracking-tight">Enterprise-Grade Security</h3>
+<p class="text-on-surface-variant leading-relaxed">Zero-trust architecture ensures your data stays encrypted in transit and at rest. Structural speed meets ironclad protection.</p>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant/15 flex items-center gap-4">
+<div class="bg-surface-container-lowest px-3 py-1 rounded-full text-[0.6875rem] font-bold tracking-widest uppercase">AES-256</div>
+<div class="bg-surface-container-lowest px-3 py-1 rounded-full text-[0.6875rem] font-bold tracking-widest uppercase">SOC2 Type II</div>
+</div>
+</div>
+<!-- AI Feature -->
+<div class="bg-primary-container text-on-primary-container rounded-xl p-8 flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-xl font-bold mb-4 tracking-tight">AI Assist</h3>
+<p class="text-sm opacity-90 leading-relaxed">Automated summarization and smart replies that match your professional tone perfectly.</p>
+</div>
+<span class="material-symbols-outlined text-8xl absolute -bottom-4 -right-4 opacity-10">bolt</span>
+<button class="mt-6 text-sm font-bold flex items-center gap-2 group">
+                        Learn More <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<!-- Performance -->
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col justify-between border border-outline-variant/15">
+<div>
+<span class="material-symbols-outlined text-tertiary mb-6 text-4xl">speed</span>
+<h3 class="text-xl font-bold mb-4 tracking-tight">Sub-100ms Sync</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Experience zero latency. Our global edge network pushes updates to your device instantly.</p>
+</div>
+</div>
+<!-- Unified Hub -->
+<div class="md:col-span-3 lg:col-span-4 bg-surface-container-high rounded-xl p-8 flex flex-col md:flex-row gap-12 items-center">
+<div class="flex-1">
+<h3 class="text-3xl font-bold mb-6 tracking-tighter">Everything under one ledger.</h3>
+<p class="text-on-surface-variant text-lg mb-8 leading-relaxed">
+                            Gmail, Outlook, Slack, and Discord. We don't just aggregate; we harmonize. Every communication becomes a structured item in your productivity stack.
+                        </p>
+<div class="flex gap-4">
+<span class="bg-surface-container-lowest p-3 rounded-xl flex items-center justify-center">
+<img class="w-6 h-6 grayscale opacity-60" data-alt="minimal vector logo of Gmail inbox icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeftYZhx8QZ3NE1eg7zdzZfrKJ5vxO5Pav5VJXvBKqa9UrD0kj_KDkpjhh5lfe1tb8FtKCyhtoz3EOFWsGl5o7uVc8nD8WrecObzPQQibxNgag66bn3sSbR-JteuY3e4G643btlcAxDraYukbSmRUsw5orgdD4BJjGcc7XbG6VGc7cY1HiOzpXFO7N8zROT72wTO3P3jOBeOhWw9OwSUGzmdOUQk8fPh3fS2oeMr-9CXJhJ54XJ88V98gqZF4Teccnra7ptKVpVnaz"/>
+</span>
+<span class="bg-surface-container-lowest p-3 rounded-xl flex items-center justify-center">
+<img class="w-6 h-6 grayscale opacity-60" data-alt="minimal vector logo of Slack communication icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNAhaSJRx-c7RlqGKBUCQ8kgvkS7BFJIOmh5MkCIvLczgx4Thh8p__ylQO_1P1bGY4C92W_qMEbdSCWSe1GSQlggiPp2YPv7-bWF7HIdoJLHVIDa_Itu_tkUXcLew46H2nBy8aLo9M5yzOqTND_OUcm0wgl72cnbHdZjneNiBI-MiN9fFrF5VjkUWx-NjubbbHH_GphHrgoU3agpWNmmmNeaOpThpaiIW-MFCEYrGsYXgObQngnCv8gxute4DEyly_c7PEqZiR8Tir"/>
+</span>
+<span class="bg-surface-container-lowest p-3 rounded-xl flex items-center justify-center">
+<img class="w-6 h-6 grayscale opacity-60" data-alt="minimal vector logo of Microsoft Outlook mail icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVAp63br9P6HHWhwPQtMGFY_5deahY5Gk-8dWHqlZLFIx3O-d_j3TGAaKvk5UjcRxbNjZwSHLhBGpG5UmcY-9CAcWAJpNlWg8unqRDnVRAOHk7AUS6pImg1N5QO1RdXwpOINgn-Cd6UNw18C7KaT9Rxmg4xWUstRSaYBY5beHuGSYodUpwemTFphh5eOTbKWXICruxz-tpyNUIesJ85hdTk0P3tCZSOvKY_OJeqfUxBmkcJh987UWBjiUyLvpRLlQIE9lZvxZSfJ6D"/>
+</span>
+</div>
+</div>
+<div class="flex-1 w-full h-48 md:h-full bg-surface-container-lowest rounded-lg border border-outline-variant/15 flex items-center justify-center">
+<div class="flex flex-col gap-2 w-3/4">
+<div class="h-2 bg-surface-container-high rounded-full w-full"></div>
+<div class="h-2 bg-surface-container-high rounded-full w-5/6"></div>
+<div class="h-2 bg-primary/20 rounded-full w-4/6"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Detail Mockup: High Precision -->
+<section class="max-w-7xl mx-auto px-6 mb-32">
+<div class="bg-surface-container-low rounded-3xl p-1 md:p-12">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="order-2 lg:order-1">
+<img class="w-full h-auto drop-shadow-2xl" data-alt="three high-fidelity smartphone mockups showing a sleek modern email app with dark and light mode toggle and card-based message layout" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcOACbImxnOuhW7ga6-f_jePPyn8AaXV64QzvumQGQ1pdwN6uWzkml-WdNVCX8c1_Jdi5yA_QQBSUzLR_JnOw6s3xNCs5zYbDXf2Z7Vs1YgS7IqLnmjKfeHp-ABvVrsar0jj1wKH2XkPXrAcjkMq0C6aWFJBhfZPGpxQYC2T1y0uoodqIF06m7aHyNqvgOkW8dhaqKD_N-UsLNWp8Le7a25LEMDtktHeYgQMVvTNab0S35U6gRNphkYYpeTPynqh13Ut9YywfhqrB0"/>
+</div>
+<div class="order-1 lg:order-2 space-y-6">
+<h2 class="text-4xl font-bold tracking-tight">Precision in your pocket.</h2>
+<p class="text-on-surface-variant text-lg">The StepUp mobile experience isn't a scaled-down web app. It's a native, performance-tuned engine built for communication on the move.</p>
+<ul class="space-y-4 pt-4">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-medium">Offline-first architecture</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-medium">Biometric secure vault</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-medium">Custom gesture engine</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="max-w-4xl mx-auto px-6 text-center mb-32">
+<h2 class="text-4xl font-bold tracking-tighter mb-6">Ready for the architectural upgrade?</h2>
+<p class="text-on-surface-variant text-lg mb-10">Join 40,000+ enterprise users who have moved their communications to StepUp.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<button class="signature-gradient text-on-primary px-10 py-5 rounded-lg font-bold text-lg w-full sm:w-auto shadow-lg shadow-primary/20">Connect Account Now</button>
+<p class="text-sm text-on-surface-variant">No credit card required for the 14-day trial.</p>
+</div>
+</section>
+</main>
+<!-- Footer Navigation Shell -->
+<footer class="w-full border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950 grid grid-cols-1 md:grid-cols-2 gap-8 px-12 py-16 mt-auto">
+<div>
+<span class="text-sm font-black text-slate-900 dark:text-white block mb-4">StepUp</span>
+<p class="font-['DM_Sans'] text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-600">
+                © 2024 StepUp Platform. Precision Engineering for Enterprise.
+            </p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4 md:justify-end items-center font-['DM_Sans'] text-xs uppercase tracking-widest font-bold">
+<a class="text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors" href="#">Privacy</a>
+<a class="text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors" href="#">Terms</a>
+<a class="text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors" href="#">Security</a>
+<a class="text-slate-400 dark:text-slate-600 hover:text-indigo-500 transition-colors" href="#">Status</a>
+<a class="text-indigo-600 underline" href="#">API</a>
+</div>
+</footer>
+</body></html>
