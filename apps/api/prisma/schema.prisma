@@ -8,6 +8,8 @@ datasource db {
 }
 
 model Tenant {
+  storeProducts         StoreProduct[]
+  storeOrders           StoreOrder[]
   id            String           @id @default(cuid())
   name          String
   slug          String           @unique
@@ -4171,4 +4173,56 @@ model AdPayment {
   @@index([advertiserId, createdAt])
   @@index([adId, createdAt])
   @@index([status, createdAt])
+}
+
+// --- StepUp Store Models ---
+
+model StoreProduct {
+  id             String            @id @default(uuid())
+  tenantId       String
+  name           String
+  description    String
+  price          Int
+  currency       String
+  inventoryCount Int
+  status         String
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  createdBy      String
+
+  tenant         Tenant            @relation(fields: [tenantId], references: [id])
+  orderItems     StoreOrderItem[]
+
+  @@index([tenantId])
+}
+
+model StoreOrder {
+  id             String            @id @default(uuid())
+  tenantId       String
+  customerName   String
+  customerEmail  String
+  totalAmount    Int
+  currency       String
+  status         String
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  tenant         Tenant            @relation(fields: [tenantId], references: [id])
+  items          StoreOrderItem[]
+
+  @@index([tenantId])
+}
+
+model StoreOrderItem {
+  id             String            @id @default(uuid())
+  orderId        String
+  productId      String
+  quantity       Int
+  unitPrice      Int
+
+  order          StoreOrder        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product        StoreProduct      @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
 }

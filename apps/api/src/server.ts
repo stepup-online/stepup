@@ -8,6 +8,7 @@ import { assistRouter } from "./modules/assist/assist.router";
 import { appraisalsRouter } from "./modules/appraisals/appraisals.router";
 import { attendanceRouter } from "./modules/attendance/attendance.router";
 import { authRouter } from "./modules/auth/auth.router";
+import { storeRouter } from "./modules/store/store.router";
 import { automateRouter } from "./modules/automate/automate.router";
 import { bankReconRouter } from "./modules/bank-recon/bank-recon.router";
 import { billingRouter } from "./modules/billing/billing.router";
@@ -175,6 +176,7 @@ async function startServer() {
   await server.register(platformWorkflowRouter);
   await server.register(atmaRouter);
   await server.register(authRouter);
+  await server.register(storeRouter);
   await server.register(automateRouter);
   await server.register(bankReconRouter);
   await server.register(billingRouter);
