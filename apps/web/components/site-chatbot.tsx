@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
 const cannedReplies: Array<{ keywords: string[]; reply: string }> = [
@@ -24,6 +24,13 @@ const cannedReplies: Array<{ keywords: string[]; reply: string }> = [
 export function SiteChatbot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (open && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [open]);
 
   const reply = useMemo(() => {
     const normalized = input.trim().toLowerCase();
@@ -46,12 +53,14 @@ export function SiteChatbot() {
       <button
         className="site-chatbot-toggle"
         type="button"
+        aria-expanded={open}
+        aria-controls="site-chatbot-panel"
         onClick={() => setOpen((current) => !current)}
       >
-        ATMA Chat
+        {open ? "Close Chat" : "ATMA Chat"}
       </button>
       {open ? (
-        <div className="site-chatbot-panel">
+        <div id="site-chatbot-panel" className="site-chatbot-panel" role="region" aria-label="Chat assistant">
           <div className="site-chatbot-head">
             <strong>ATMA Concierge</strong>
             <span>Website assistant</span>
@@ -59,13 +68,14 @@ export function SiteChatbot() {
           <label className="field">
             <span>Ask ATMA</span>
             <textarea
+              ref={inputRef}
               rows={3}
               value={input}
               onChange={(event) => setInput(event.target.value)}
               placeholder="How does StepUp pricing work?"
             />
           </label>
-          <div className="site-chatbot-response">
+          <div className="site-chatbot-response" aria-live="polite">
             <p>{reply}</p>
           </div>
           <div className="site-chatbot-links">
