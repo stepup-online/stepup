@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { prisma } from "../../lib/prisma";
 import { deleteLivekitRoom, ensureLivekitRoom, generateLivekitToken, getLivekitRoomName } from "../../lib/livekit";
 import { atmaIngestService } from "../atma/atma-ingest.service";
@@ -689,7 +690,7 @@ export const meetService = {
         tenantId: session.tenant.id,
         hostUserId: session.user.id,
         name: `${room.name} copy`,
-        slug: `${room.slug}-${Math.random().toString(36).slice(2, 8)}`,
+        slug: `${room.slug}-${crypto.randomBytes(3).toString("hex")}`,
         description: room.description,
         accessMode: room.accessMode,
         roomPassword: room.roomPassword,

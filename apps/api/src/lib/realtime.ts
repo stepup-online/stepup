@@ -1,3 +1,5 @@
+import crypto from "node:crypto";
+
 type RealtimeEvent = {
   id: string;
   tenantId: string;
@@ -16,7 +18,7 @@ type RealtimeSubscriber = {
 const tenantSubscribers = new Map<string, Map<string, RealtimeSubscriber>>();
 
 function createEventId() {
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  return `${Date.now()}-${crypto.randomBytes(4).toString("hex")}`;
 }
 
 export function subscribeToTenantEvents(

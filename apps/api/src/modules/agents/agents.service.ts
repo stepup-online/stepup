@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { prisma } from "../../lib/prisma";
 import { chatWithOllama, generateEmbedding, cosineSimilarity } from "../../lib/ollama";
 import { enqueueJob } from "../../lib/queue";
@@ -43,7 +44,7 @@ let swarmRuns: Array<{
 }> = [];
 
 function generateId(prefix: string) {
-  return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+  return `${prefix}_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
 }
 
 export const agentsService = {
