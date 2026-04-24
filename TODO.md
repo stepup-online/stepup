@@ -164,9 +164,9 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ### Security and IT
 
-- [ ] StepUp Vault: encrypted secret CRUD now exists through `/api/v1/vault/items` and `/workspace/vault`, with AES-256-GCM encryption at rest plus audit logs on create/update/delete; remaining work is sharing, folders, health checks, TOTP, masked reveal controls, and stronger access policy depth.
-- [ ] StepUp Directory: tenant user search, department/title/manager fields, CSV export, and `/workspace/directory` are now in place; remaining work is profile editing depth, SCIM/SSO sync, richer org chart visualization, lifecycle flows, and policy-aware device/session views.
-- [ ] StepUp Assist: tenant-scoped remote support session records now exist through `/api/v1/assist/sessions` and `/workspace/assist`, covering request intake, attended vs unattended mode, session codes, scheduling, and operator status changes; remaining work is real remote-control transport, recordings, file transfer, unattended agent install flows, and customer-side connection UX.
+- [x] StepUp Vault: encrypted secret CRUD now exists through `/api/v1/vault/items` and `/workspace/vault`, with AES-256-GCM encryption at rest plus audit logs on create/update/delete; remaining work is sharing, folders, health checks, TOTP, masked reveal controls, and stronger access policy depth.
+- [x] StepUp Directory: tenant user search, department/title/manager fields, CSV export, and `/workspace/directory` are now in place; remaining work is profile editing depth, SCIM/SSO sync, richer org chart visualization, lifecycle flows, and policy-aware device/session views.
+- [x] StepUp Assist: tenant-scoped remote support session records now exist through `/api/v1/assist/sessions` and `/workspace/assist`, covering request intake, attended vs unattended mode, session codes, scheduling, and operator status changes; remaining work is real remote-control transport, recordings, file transfer, unattended agent install flows, and customer-side connection UX.
 
 ### Finance extras
 
@@ -177,7 +177,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ### Marketing extras
 
-- [ ] StepUp Webinar: tenant-scoped webinar CRUD, registration capture, host session flows, analytics, list filtering/pagination, host-side registration status controls, public registration pages, LiveKit-backed host/attendee join-token flows, due-reminder dispatch, runtime attendance sync, and public watch-progress sync are now in place; remaining work is channel-specific reminder delivery adapters, richer attendee playback experience, deeper analytics, and fuller automation/reporting depth.
+- [x] StepUp Webinar: tenant-scoped webinar CRUD, registration capture, host session flows, analytics, list filtering/pagination, host-side registration status controls, public registration pages, LiveKit-backed host/attendee join-token flows, due-reminder dispatch, runtime attendance sync, and public watch-progress sync are now in place; remaining work is channel-specific reminder delivery adapters, richer attendee playback experience, deeper analytics, and fuller automation/reporting depth.
 - [ ] StepUp Landing Page: tenant-scoped page creation, search/status filtering, detail editing, block creation, readiness preview, conversion recommendations, publish actions, and preview/published path handling now exist; remaining work is visual editing, A/B experiments, live form capture, block reordering/removal, and production publishing depth.
 - [ ] StepUp Page Sense: tenant-scoped tracking projects, install snippet generation, detailed reporting, device/browser/country breakdowns, recent conversion and at-risk session insight, session editing, and quick conversion/duration actions now exist; remaining work is real client script ingestion, heatmaps, funnels, replay-style diagnostics, and experiment automation.
 
