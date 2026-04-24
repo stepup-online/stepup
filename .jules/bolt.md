@@ -1,0 +1,3 @@
+## 2024-03-24 - [Identify N+1 query in checkout.service.ts]
+**Learning:** `buildPageMetrics` is called in `Promise.all(pages.map(...))` in `checkout.service.ts` to get collected amounts for a list of checkout pages. Each call to `buildPageMetrics` calls `getCollectedAmount`, which runs a `db.checkoutReceipt.findMany` query. This causes an N+1 query problem when loading a list of checkout pages.
+**Action:** Refactor `buildPageMetrics` to optionally accept a pre-fetched `collectedAmount` map, or create a bulk hydration function for pages that pre-fetches all receipts for the given page IDs in a single query.
