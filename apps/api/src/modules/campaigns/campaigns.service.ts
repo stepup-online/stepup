@@ -528,8 +528,12 @@ export const campaignsService = {
       });
     }
 
-    for (const user of users) {
-      await db.campaignAudienceMember.upsert({
+    // ⚡ Bolt Performance Optimization:
+    // Replaced sequential upserts within a loop (N+1 query pattern) with a batched array of
+    // Prisma promise operations passed to db.$transaction.
+    // Expected impact: Significant reduction in DB roundtrips and execution time during large audience syncs.
+    const audienceUpserts = users.map((user) =>
+      db.campaignAudienceMember.upsert({
         where: {
           campaignId_email: {
             campaignId: campaign.id,
@@ -552,8 +556,9 @@ export const campaignsService = {
           source: input.mode === "USERS" ? "USERS" : "AUTO",
           status: "READY"
         }
-      });
-    }
+      })
+    );
+    await db.$transaction(audienceUpserts);
 
     await prisma.auditLog.create({
       data: {
@@ -595,42 +600,51 @@ export const campaignsService = {
 
     const now = new Date();
 
+    // ⚡ Bolt Performance Optimization:
+    // Replaced sequential await db.campaignDelivery.upsert() calls inside a nested loop with
+    // a batched transaction array.
+    // Expected impact: Converts O(N*M) sequential DB roundtrips into a single pipelined transaction execution,
+    // drastically improving campaign launch performance.
+    const deliveryUpserts = [];
     for (const audienceMember of campaign.audienceMembers) {
       for (const message of campaign.messages) {
-        await db.campaignDelivery.upsert({
-          where: {
-            campaignMessageId_audienceMemberId: {
+        deliveryUpserts.push(
+          db.campaignDelivery.upsert({
+            where: {
+              campaignMessageId_audienceMemberId: {
+                campaignMessageId: message.id,
+                audienceMemberId: audienceMember.id
+              }
+            },
+            update: {
+              status: input.markSent ? "DELIVERED" : "QUEUED",
+              deliveredAt: input.markSent ? now : null,
+              error: null,
+              metadataJson: {
+                previewSubject: message.subject.replace(/\{\{\s*first_name\s*\}\}/gi, audienceMember.fullName.split(" ")[0] || audienceMember.fullName),
+                recipient: audienceMember.email
+              }
+            },
+            create: {
+              tenantId: session.tenant.id,
+              campaignId: campaign.id,
               campaignMessageId: message.id,
-              audienceMemberId: audienceMember.id
+              audienceMemberId: audienceMember.id,
+              channel: message.channel,
+              status: input.markSent ? "DELIVERED" : "QUEUED",
+              trackingToken: randomUUID(),
+              clickToken: randomUUID(),
+              deliveredAt: input.markSent ? now : null,
+              metadataJson: {
+                previewSubject: message.subject.replace(/\{\{\s*first_name\s*\}\}/gi, audienceMember.fullName.split(" ")[0] || audienceMember.fullName),
+                recipient: audienceMember.email
+              }
             }
-          },
-          update: {
-            status: input.markSent ? "DELIVERED" : "QUEUED",
-            deliveredAt: input.markSent ? now : null,
-            error: null,
-            metadataJson: {
-              previewSubject: message.subject.replace(/\{\{\s*first_name\s*\}\}/gi, audienceMember.fullName.split(" ")[0] || audienceMember.fullName),
-              recipient: audienceMember.email
-            }
-          },
-          create: {
-            tenantId: session.tenant.id,
-            campaignId: campaign.id,
-            campaignMessageId: message.id,
-            audienceMemberId: audienceMember.id,
-            channel: message.channel,
-            status: input.markSent ? "DELIVERED" : "QUEUED",
-            trackingToken: randomUUID(),
-            clickToken: randomUUID(),
-            deliveredAt: input.markSent ? now : null,
-            metadataJson: {
-              previewSubject: message.subject.replace(/\{\{\s*first_name\s*\}\}/gi, audienceMember.fullName.split(" ")[0] || audienceMember.fullName),
-              recipient: audienceMember.email
-            }
-          }
-        });
+          })
+        );
       }
     }
+    await db.$transaction(deliveryUpserts);
 
     await db.campaign.update({
       where: { id: campaign.id },
