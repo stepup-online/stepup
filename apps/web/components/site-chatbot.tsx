@@ -47,11 +47,13 @@ export function SiteChatbot() {
         className="site-chatbot-toggle"
         type="button"
         onClick={() => setOpen((current) => !current)}
+        aria-expanded={open}
+        aria-controls="chatbot-panel"
       >
         ATMA Chat
       </button>
       {open ? (
-        <div className="site-chatbot-panel">
+        <div id="chatbot-panel" className="site-chatbot-panel">
           <div className="site-chatbot-head">
             <strong>ATMA Concierge</strong>
             <span>Website assistant</span>
@@ -62,7 +64,13 @@ export function SiteChatbot() {
               rows={3}
               value={input}
               onChange={(event) => setInput(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  setOpen(false);
+                }
+              }}
               placeholder="How does StepUp pricing work?"
+              autoFocus
             />
           </label>
           <div className="site-chatbot-response">
