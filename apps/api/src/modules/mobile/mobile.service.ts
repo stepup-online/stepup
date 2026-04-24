@@ -521,31 +521,35 @@ export const mobileService = {
   },
 
   async batchOperations(session: RequestSession, input: MobileBatchInput) {
-    const results: Array<{ id: string; ok: boolean }> = [];
-
-    for (const op of input.operations) {
-      try {
-        if (op.op === "mark_read") {
-          await prisma.notificationRecipient.updateMany({
-            where: { id: op.id, tenantId: session.tenant.id, userId: session.user.id },
-            data: { status: "READ", readAt: new Date() }
-          });
-        } else if (op.op === "archive") {
-          await prisma.notificationRecipient.updateMany({
-            where: { id: op.id, tenantId: session.tenant.id, userId: session.user.id },
-            data: { status: "ARCHIVED", archivedAt: new Date() }
-          });
-        } else if (op.op === "delete_device") {
-          const device = await prisma.mobileDevice.findFirst({
-            where: { id: op.id, tenantId: session.tenant.id, userId: session.user.id }
-          });
-          if (device) await prisma.mobileDevice.delete({ where: { id: device.id } });
+    // ⚡ Bolt Optimization: Replaced sequential for...of loop with Promise.all
+    // 💡 What: Executes independent database operations concurrently instead of sequentially
+    // 🎯 Why: Reduces overall latency from O(n) to O(1) in terms of database round trips
+    // 📊 Impact: Significantly faster execution time for bulk operations, especially with higher network latency
+    const results = await Promise.all(
+      input.operations.map(async (op) => {
+        try {
+          if (op.op === "mark_read") {
+            await prisma.notificationRecipient.updateMany({
+              where: { id: op.id, tenantId: session.tenant.id, userId: session.user.id },
+              data: { status: "READ", readAt: new Date() }
+            });
+          } else if (op.op === "archive") {
+            await prisma.notificationRecipient.updateMany({
+              where: { id: op.id, tenantId: session.tenant.id, userId: session.user.id },
+              data: { status: "ARCHIVED", archivedAt: new Date() }
+            });
+          } else if (op.op === "delete_device") {
+            const device = await prisma.mobileDevice.findFirst({
+              where: { id: op.id, tenantId: session.tenant.id, userId: session.user.id }
+            });
+            if (device) await prisma.mobileDevice.delete({ where: { id: device.id } });
+          }
+          return { id: op.id, ok: true };
+        } catch {
+          return { id: op.id, ok: false };
         }
-        results.push({ id: op.id, ok: true });
-      } catch {
-        results.push({ id: op.id, ok: false });
-      }
-    }
+      })
+    );
 
     return { processed: results.length, results };
   },
