@@ -1,0 +1,3 @@
+## 2024-04-25 - Chatbot Focus & Dismissal
+**Learning:** Conditionally rendered interactive widgets (like a floating chatbot) must handle their own keyboard accessibility when toggled. Without `autoFocus` on the primary input, keyboard users have to manually tab through the DOM to find the new element. Without an Escape key listener, they have no intuitive way to close the widget without hunting for the toggle button.
+**Action:** When creating or modifying popovers, modals, or chatbot widgets, always ensure the initial interactive element manages focus (e.g., using `autoFocus` on a textarea) and attach a keydown event listener to allow dismissal via the Escape key.
