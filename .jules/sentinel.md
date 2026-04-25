@@ -1,0 +1,4 @@
+## 2023-10-27 - [Fix XSS Vulnerabilities in React SSR]
+**Vulnerability:** Found `dangerouslySetInnerHTML` in multiple components (`rich-text-editor.tsx`, `writer/[shareToken]/page.tsx`, `workspace/show/page.tsx`) being passed unsanitized user inputs, which creates a high-priority Cross-Site Scripting (XSS) vulnerability.
+**Learning:** In Next.js (or any React SSR environment), standard `dompurify` can crash on the server because it expects a browser `window` object. To safely sanitize HTML on both server and client without Hydration errors or crashes, `isomorphic-dompurify` should be used instead.
+**Prevention:** Always wrap dynamically sourced or user-generated HTML content passed to `dangerouslySetInnerHTML` in `DOMPurify.sanitize()` (using `isomorphic-dompurify` for SSR compatibility). Never trust raw HTML strings from databases or user input.
