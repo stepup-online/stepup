@@ -437,9 +437,19 @@ function buildImportReadiness(statementImport: any): BankReconReadiness {
   };
 }
 
+type MatchCandidatesPool = {
+  invoicesByRef: Map<string, any>;
+  invoicesByAmount: Map<number, any[]>;
+  purchaseBillsByRef: Map<string, any>;
+  purchaseBillsByAmount: Map<number, any[]>;
+  purchaseOrdersByRef: Map<string, any>;
+  ledgerEntriesByRef: Map<string, any>;
+};
+
 async function findAutoMatchTarget(
   tenantId: string,
-  line: { reference?: string | null; narration?: string | null; amount: number; direction: string }
+  line: { reference?: string | null; narration?: string | null; amount: number; direction: string },
+  pool?: MatchCandidatesPool
 ) {
   const isCredit = line.direction === "CREDIT";
   const isDebit = line.direction === "DEBIT";
@@ -452,16 +462,16 @@ async function findAutoMatchTarget(
 
   if (reference) {
     const invoice = isCredit
-      ? await db.invoice.findFirst({
+      ? (pool ? pool.invoicesByRef.get(reference) : await db.invoice.findFirst({
           where: { tenantId, invoiceNumber: reference }
-        })
+        }))
       : null;
     if (invoice) {
       return { entityType: "INVOICE", entityId: invoice.id, notes: `Auto-matched from invoice reference ${reference}.`, confidence: 1 };
     }
 
     const purchaseBill = isDebit
-      ? await db.purchaseBill.findFirst({
+      ? (pool ? pool.purchaseBillsByRef.get(reference) : await db.purchaseBill.findFirst({
           where: {
             tenantId,
             invoiceNumber: reference,
@@ -469,22 +479,22 @@ async function findAutoMatchTarget(
             settledAt: null
           },
           orderBy: { createdAt: "desc" }
-        })
+        }))
       : null;
     if (purchaseBill) {
       return { entityType: "PURCHASE_BILL", entityId: purchaseBill.id, notes: `Auto-matched from purchase bill ${reference}.`, confidence: 1 };
     }
 
     const order = isDebit
-      ? await db.purchaseOrder.findFirst({
+      ? (pool ? pool.purchaseOrdersByRef.get(reference) : await db.purchaseOrder.findFirst({
           where: { tenantId, poNumber: reference }
-        })
+        }))
       : null;
     if (order) {
       return { entityType: "PURCHASE_ORDER", entityId: order.id, notes: `Auto-matched from PO reference ${reference}.`, confidence: 1 };
     }
 
-    const entry = await db.ledgerEntry.findFirst({
+    const entry = pool ? pool.ledgerEntriesByRef.get(reference) : await db.ledgerEntry.findFirst({
       where: { tenantId, reference }
     });
     if (entry) {
@@ -494,16 +504,16 @@ async function findAutoMatchTarget(
 
   for (const token of searchableTokens) {
     const invoice = isCredit
-      ? await db.invoice.findFirst({
+      ? (pool ? pool.invoicesByRef.get(token) : await db.invoice.findFirst({
           where: { tenantId, invoiceNumber: token }
-        })
+        }))
       : null;
     if (invoice) {
       return { entityType: "INVOICE", entityId: invoice.id, notes: `Auto-matched from narration token ${token}.`, confidence: 0.8 };
     }
 
     const purchaseBill = isDebit
-      ? await db.purchaseBill.findFirst({
+      ? (pool ? pool.purchaseBillsByRef.get(token) : await db.purchaseBill.findFirst({
           where: {
             tenantId,
             invoiceNumber: token,
@@ -511,16 +521,16 @@ async function findAutoMatchTarget(
             settledAt: null
           },
           orderBy: { createdAt: "desc" }
-        })
+        }))
       : null;
     if (purchaseBill) {
       return { entityType: "PURCHASE_BILL", entityId: purchaseBill.id, notes: `Auto-matched from bill token ${token}.`, confidence: 0.8 };
     }
 
     const order = isDebit
-      ? await db.purchaseOrder.findFirst({
+      ? (pool ? pool.purchaseOrdersByRef.get(token) : await db.purchaseOrder.findFirst({
           where: { tenantId, poNumber: token }
-        })
+        }))
       : null;
     if (order) {
       return { entityType: "PURCHASE_ORDER", entityId: order.id, notes: `Auto-matched from narration token ${token}.`, confidence: 0.75 };
@@ -528,7 +538,7 @@ async function findAutoMatchTarget(
   }
 
   const amountMatchedPurchaseBill = isDebit
-    ? await db.purchaseBill.findFirst({
+    ? (pool ? pool.purchaseBillsByAmount.get(line.amount)?.[0] : await db.purchaseBill.findFirst({
         where: {
           tenantId,
           totalAmount: line.amount,
@@ -536,7 +546,7 @@ async function findAutoMatchTarget(
           settledAt: null
         },
         orderBy: { createdAt: "desc" }
-      })
+      }))
     : null;
   if (amountMatchedPurchaseBill) {
     return {
@@ -548,14 +558,14 @@ async function findAutoMatchTarget(
   }
 
   const amountMatchedInvoice = isCredit
-    ? await db.invoice.findFirst({
+    ? (pool ? pool.invoicesByAmount.get(line.amount)?.[0] : await db.invoice.findFirst({
         where: {
           tenantId,
           totalAmount: line.amount,
           status: { in: ["SENT", "OVERDUE", "PAID"] }
         },
         orderBy: { issuedAt: "desc" }
-      })
+      }))
     : null;
   if (amountMatchedInvoice) {
     return {
@@ -1203,10 +1213,105 @@ export const bankReconService = {
       throw new Error("Bank statement import not found.");
     }
 
+    const openLines = statementImport.lines.filter((item: any) => item.status !== "MATCHED");
+
+    // Build candidate pool to prevent N+1 queries during auto-matching
+    const searchableTokensSet = new Set<string>();
+    const amountsSet = new Set<number>();
+    for (const line of openLines) {
+      const reference = String(line.reference ?? "").trim();
+      const narration = String(line.narration ?? "").trim();
+      amountsSet.add(line.amount);
+      if (reference) searchableTokensSet.add(reference);
+      const tokens = [reference, narration]
+        .flatMap((value) => value.split(/[\s,|/-]+/g))
+        .map((value) => value.trim())
+        .filter((value) => value.length >= 4);
+      for (const t of tokens) searchableTokensSet.add(t);
+    }
+
+    const uniqueTokens = Array.from(searchableTokensSet);
+    const uniqueAmounts = Array.from(amountsSet);
+
+    const pool: MatchCandidatesPool = {
+      invoicesByRef: new Map(),
+      invoicesByAmount: new Map(),
+      purchaseBillsByRef: new Map(),
+      purchaseBillsByAmount: new Map(),
+      purchaseOrdersByRef: new Map(),
+      ledgerEntriesByRef: new Map()
+    };
+
+    if (uniqueTokens.length > 0 || uniqueAmounts.length > 0) {
+      const [invoices, purchaseBills, purchaseOrders, ledgerEntries] = await Promise.all([
+        db.invoice.findMany({
+          where: {
+            tenantId: session.tenant.id,
+            OR: [
+              ...(uniqueTokens.length > 0 ? [{ invoiceNumber: { in: uniqueTokens } }] : []),
+              ...(uniqueAmounts.length > 0 ? [{ totalAmount: { in: uniqueAmounts }, status: { in: ["SENT", "OVERDUE", "PAID"] } }] : [])
+            ]
+          },
+          orderBy: { issuedAt: "desc" }
+        }),
+        db.purchaseBill.findMany({
+          where: {
+            tenantId: session.tenant.id,
+            status: "VERIFIED",
+            settledAt: null,
+            OR: [
+              ...(uniqueTokens.length > 0 ? [{ invoiceNumber: { in: uniqueTokens } }] : []),
+              ...(uniqueAmounts.length > 0 ? [{ totalAmount: { in: uniqueAmounts } }] : [])
+            ]
+          },
+          orderBy: { createdAt: "desc" }
+        }),
+        uniqueTokens.length > 0 ? db.purchaseOrder.findMany({
+          where: { tenantId: session.tenant.id, poNumber: { in: uniqueTokens } }
+        }) : [],
+        uniqueTokens.length > 0 ? db.ledgerEntry.findMany({
+          where: { tenantId: session.tenant.id, reference: { in: uniqueTokens } }
+        }) : []
+      ]);
+
+      // Because array is sorted by desc, the first item iterated (newest) might be overwritten by a later item (older).
+      // We only set if the key is not present so we keep the newest tie breaker.
+      for (const inv of invoices) {
+        if (inv.invoiceNumber && !pool.invoicesByRef.has(inv.invoiceNumber)) {
+          pool.invoicesByRef.set(inv.invoiceNumber, inv);
+        }
+        if (inv.totalAmount !== null && ["SENT", "OVERDUE", "PAID"].includes(inv.status)) {
+           const existing = pool.invoicesByAmount.get(inv.totalAmount) || [];
+           existing.push(inv);
+           pool.invoicesByAmount.set(inv.totalAmount, existing);
+        }
+      }
+      for (const bill of purchaseBills) {
+        if (bill.invoiceNumber && !pool.purchaseBillsByRef.has(bill.invoiceNumber)) {
+          pool.purchaseBillsByRef.set(bill.invoiceNumber, bill);
+        }
+        if (bill.totalAmount !== null) {
+           const existing = pool.purchaseBillsByAmount.get(bill.totalAmount) || [];
+           existing.push(bill);
+           pool.purchaseBillsByAmount.set(bill.totalAmount, existing);
+        }
+      }
+      for (const po of purchaseOrders) {
+        if (po.poNumber && !pool.purchaseOrdersByRef.has(po.poNumber)) {
+          pool.purchaseOrdersByRef.set(po.poNumber, po);
+        }
+      }
+      for (const entry of ledgerEntries) {
+        if (entry.reference && !pool.ledgerEntriesByRef.has(entry.reference)) {
+          pool.ledgerEntriesByRef.set(entry.reference, entry);
+        }
+      }
+    }
+
     let matchedCount = 0;
 
-    for (const line of statementImport.lines.filter((item: any) => item.status !== "MATCHED")) {
-      const target = await findAutoMatchTarget(session.tenant.id, line);
+    for (const line of openLines) {
+      const target = await findAutoMatchTarget(session.tenant.id, line, pool);
       if (!target) {
         await db.bankStatementLine.update({
           where: { id: line.id },
