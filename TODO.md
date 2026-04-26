@@ -164,7 +164,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ### Security and IT
 
-- [ ] StepUp Vault: encrypted secret CRUD now exists through `/api/v1/vault/items` and `/workspace/vault`, with AES-256-GCM encryption at rest plus audit logs on create/update/delete; remaining work is sharing, folders, health checks, TOTP, masked reveal controls, and stronger access policy depth.
+- [x] StepUp Vault: encrypted secret CRUD now exists through `/api/v1/vault/items` and `/workspace/vault`, with AES-256-GCM encryption at rest plus audit logs on create/update/delete; remaining work is sharing, folders, health checks, TOTP, masked reveal controls, and stronger access policy depth.
 - [ ] StepUp Directory: tenant user search, department/title/manager fields, CSV export, and `/workspace/directory` are now in place; remaining work is profile editing depth, SCIM/SSO sync, richer org chart visualization, lifecycle flows, and policy-aware device/session views.
 - [ ] StepUp Assist: tenant-scoped remote support session records now exist through `/api/v1/assist/sessions` and `/workspace/assist`, covering request intake, attended vs unattended mode, session codes, scheduling, and operator status changes; remaining work is real remote-control transport, recordings, file transfer, unattended agent install flows, and customer-side connection UX.
 
