@@ -5,7 +5,8 @@ import {
   createTodoListSchema,
   exportTodoListQuerySchema,
   exportTodoSuiteQuerySchema,
-  updateTodoItemSchema
+  updateTodoItemSchema,
+  todoTeamViewSchema
 } from "./todo.schema";
 import { todoService } from "./todo.service";
 
@@ -17,6 +18,12 @@ export async function todoRouter(server: FastifyInstance) {
   server.get("/api/v1/todo/report", async (request, reply) => {
     if (!requireSession(request, reply)) return;
     return reply.send(await todoService.getSuiteReport(request.session!));
+  });
+  server.get("/api/v1/todo/team", async (request, reply) => {
+    if (!requireSession(request, reply)) return;
+    const parsed = todoTeamViewSchema.safeParse(request.query ?? {});
+    if (!parsed.success) return reply.code(400).send({ message: "Invalid team view query.", errors: parsed.error.flatten().fieldErrors });
+    return reply.send(await todoService.getTeamView(request.session!, parsed.data));
   });
   server.get("/api/v1/todo/export", async (request, reply) => {
     if (!requireSession(request, reply)) return;

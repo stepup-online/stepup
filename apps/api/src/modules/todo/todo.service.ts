@@ -65,6 +65,7 @@ function mapTodoItem(item: {
   priority: string;
   dueDate: Date | null;
   labels: unknown;
+  assignedTo?: string | null;
 }) {
   const meta = decodeLabels(item.labels);
 
@@ -77,7 +78,8 @@ function mapTodoItem(item: {
     dueDate: item.dueDate ? item.dueDate.toISOString() : null,
     labels: meta.labels,
     recurring: meta.recurring,
-    reminderAt: meta.reminderAt
+    reminderAt: meta.reminderAt,
+    assignedTo: item.assignedTo ?? null
   };
 }
 
@@ -138,7 +140,8 @@ export const todoService = {
         description: input.description,
         priority: input.priority,
         dueDate: input.dueDate ? new Date(input.dueDate) : undefined,
-        labels: encodeLabels(input.labels, input.recurring, input.reminderAt)
+        labels: encodeLabels(input.labels, input.recurring, input.reminderAt),
+        assignedTo: input.assignedTo
       }
     });
 
@@ -174,7 +177,8 @@ export const todoService = {
         status: input.status,
         priority: input.priority,
         dueDate: input.dueDate === null ? null : input.dueDate ? new Date(input.dueDate) : undefined,
-        labels: encodeLabels(nextLabels, nextRecurring, nextReminderAt)
+        labels: encodeLabels(nextLabels, nextRecurring, nextReminderAt),
+        assignedTo: input.assignedTo === null ? null : input.assignedTo ? input.assignedTo : undefined
       }
     });
 
@@ -201,7 +205,8 @@ export const todoService = {
           description: updated.description,
           priority: updated.priority,
           dueDate: nextDueDate,
-          labels: encodeLabels(nextLabels, nextRecurring, reminderDate)
+          labels: encodeLabels(nextLabels, nextRecurring, reminderDate),
+          assignedTo: updated.assignedTo
         }
       });
 
@@ -428,5 +433,35 @@ export const todoService = {
         payload: JSON.stringify({ listId: existing.listId })
       }
     });
+  },
+
+  async getTeamView(session: RequestSession, input: TodoTeamViewInput) {
+    const where: any = {
+      tenantId: session.tenant.id,
+      assignedTo: input.assigneeId ? input.assigneeId : { not: null }
+    };
+
+    if (input.status !== "ALL") {
+      where.status = input.status;
+    }
+
+    const items = await db.todoItem.findMany({
+      where,
+      include: {
+        list: {
+          select: { name: true }
+        }
+      },
+      orderBy: [
+        { status: "asc" },
+        { dueDate: "asc" },
+        { updatedAt: "desc" }
+      ]
+    });
+
+    return items.map((item) => ({
+      ...mapTodoItem(item),
+      listName: item.list.name
+    }));
   }
 };
