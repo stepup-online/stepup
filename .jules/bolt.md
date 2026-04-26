@@ -1,0 +1,3 @@
+## 2025-02-23 - Bulk Pre-fetch to resolve N+1 Queries in Checkouts
+**Learning:** `buildPageMetrics` was performing an N+1 database query via `getCollectedAmount` (`checkoutReceipt.findMany`) when called in an array `map` loop, particularly inside Fastify route handlers returning list of checkout pages. This degraded list endpoint performance heavily.
+**Action:** Instead of querying per page, batch page IDs using `map(p => p.id)`, execute a single `in` query (`db.checkoutReceipt.findMany({ where: { checkoutPageId: { in: pageIds } } })`), and pre-calculate amounts into a Map. Then pass the optional pre-calculated value directly into the `buildPageMetrics` helper function inside the loop to avoid duplicate lookups.
