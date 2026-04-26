@@ -1,0 +1,3 @@
+## 2025-04-26 - Optimized Report Runs Scheduling (N+1 Refactor)
+**Learning:** Found N+1 query patterns in scheduled sweeps `queueDueReportsForTenant` and `sweepAllDueReports` inside `apps/api/src/modules/reports/reports.service.ts` where `findFirst` was called for each due report to check if an active run already existed.
+**Action:** Replaced `findFirst` loop calls with a bulk pre-fetch using `findMany` over the map of `dueReports` IDs, and initialized a `Set` to provide O(1) checks during the actual queuing loop. Always remember to filter elements with `Set.has(id)` over `findFirst` when checking states for batched/looped arrays.
