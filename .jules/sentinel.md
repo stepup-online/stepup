@@ -1,0 +1,4 @@
+## 2025-02-28 - Mitigated XSS vulnerabilities in RichTextEditor and dangerouslySetInnerHTML usages
+**Vulnerability:** XSS (Cross-Site Scripting) vulnerabilities existed in `apps/web/app/writer/[shareToken]/page.tsx`, `apps/web/app/workspace/show/page.tsx`, and `apps/web/components/rich-text-editor.tsx` because `dangerouslySetInnerHTML` was being used directly with user-provided or un-sanitized string inputs.
+**Learning:** `dangerouslySetInnerHTML` directly renders a string as HTML without sanitizing it. If this string is manipulated by an attacker, they can inject malicious scripts into the DOM. For Next.js/SSR environments, using standard `dompurify` directly on the server causes errors.
+**Prevention:** Always sanitize inputs meant for `dangerouslySetInnerHTML` using `isomorphic-dompurify`. We added the `isomorphic-dompurify` package and updated the code to wrap any untrusted strings in `DOMPurify.sanitize(...)`.
