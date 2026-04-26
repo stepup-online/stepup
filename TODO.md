@@ -70,7 +70,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 - [ ] StepUp Show: starter templates and HTML/TXT/JSON exports now exist alongside slide editing and presenter preview; remaining work is collaboration and AI deck flows.
 - [ ] StepUp Sign: signer flows, recipient reminders, audit-style timeline, signature capture, request reporting, duplicate flow, and JSON/TXT export now exist; remaining work is template management and provider adapters.
 - [ ] StepUp Notebook: reminders, public share links, search depth, note reporting, export/download, and delete flow now exist; remaining work is richer note types, stronger editing/reordering, and cross-app capture workflows.
-- [ ] StepUp Todo: recurring tasks, reminders, list reporting, export/download, and delete flows now exist through the real API and workspace, including automatic next-occurrence generation on completion; remaining work is natural language parsing, calendar sync, and broader team views.
+- [ ] StepUp Todo: recurring tasks, reminders, list reporting, export/download, delete flows, and team task assignment with team views now exist through the real API and workspace, including automatic next-occurrence generation on completion; remaining work is natural language parsing and calendar sync.
 
 
 ### Social and support

@@ -16,7 +16,8 @@ export const createTodoItemSchema = z.object({
   dueDate: z.string().datetime().optional(),
   labels: z.array(z.string().trim().min(1).max(40)).max(20).default([]),
   recurring: recurringSchema.optional(),
-  reminderAt: z.string().datetime().optional()
+  reminderAt: z.string().datetime().optional(),
+  assignedTo: z.string().trim().min(1).optional()
 });
 
 export const updateTodoItemSchema = z.object({
@@ -27,7 +28,8 @@ export const updateTodoItemSchema = z.object({
   dueDate: z.string().datetime().nullable().optional(),
   labels: z.array(z.string().trim().min(1).max(40)).max(20).optional(),
   recurring: recurringSchema.nullable().optional(),
-  reminderAt: z.string().datetime().nullable().optional()
+  reminderAt: z.string().datetime().nullable().optional(),
+  assignedTo: z.string().trim().min(1).nullable().optional()
 });
 
 export const exportTodoListQuerySchema = z.object({
