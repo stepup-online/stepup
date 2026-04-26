@@ -110,4 +110,72 @@ export async function smsWhatsAppRouter(server: FastifyInstance) {
       return reply.code(message === "SMS/WhatsApp campaign not found." ? 404 : 409).send({ message });
     }
   });
+
+  server.get("/api/v1/sms-whatsapp/templates", async (request, reply) => {
+    if (!requireSession(request, reply)) {
+      return;
+    }
+
+    return reply.send(await smsWhatsAppService.listTemplates(request.session!));
+  });
+
+  server.post("/api/v1/sms-whatsapp/templates", async (request, reply) => {
+    if (!requireSession(request, reply)) {
+      return;
+    }
+
+    const parsed = createSmsWhatsAppTemplateSchema.safeParse(request.body);
+
+    if (!parsed.success) {
+      return reply.code(400).send({
+        message: "Invalid SMS/WhatsApp template payload.",
+        errors: parsed.error.flatten().fieldErrors
+      });
+    }
+
+    return reply.code(201).send(await smsWhatsAppService.createTemplate(request.session!, parsed.data));
+  });
+
+  server.patch("/api/v1/sms-whatsapp/templates/:id", async (request, reply) => {
+    if (!requireSession(request, reply)) {
+      return;
+    }
+
+    const parsed = updateSmsWhatsAppTemplateSchema.safeParse(request.body);
+
+    if (!parsed.success) {
+      return reply.code(400).send({
+        message: "Invalid SMS/WhatsApp template update.",
+        errors: parsed.error.flatten().fieldErrors
+      });
+    }
+
+    try {
+      return reply.send(
+        await smsWhatsAppService.updateTemplate(
+          request.session!,
+          String((request.params as { id: string }).id),
+          parsed.data
+        )
+      );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unable to update SMS/WhatsApp template.";
+      return reply.code(message === "SMS/WhatsApp template not found." ? 404 : 409).send({ message });
+    }
+  });
+
+  server.delete("/api/v1/sms-whatsapp/templates/:id", async (request, reply) => {
+    if (!requireSession(request, reply)) {
+      return;
+    }
+
+    try {
+      return reply.send(
+        await smsWhatsAppService.deleteTemplate(request.session!, String((request.params as { id: string }).id))
+      );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unable to delete SMS/WhatsApp template.";
+      return reply.code(message === "SMS/WhatsApp template not found." ? 404 : 409).send({ message });
+    }
+  });
 }
