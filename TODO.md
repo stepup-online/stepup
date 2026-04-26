@@ -238,7 +238,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 ## Newly strengthened Developer 2 slices
 
 - [ ] StepUp Campaigns: tenant-scoped campaign drafts, message steps, and workspace editing are now in place; remaining work is audience sync, delivery jobs, tracking pixels, richer personalization, and deliverability reporting.
-- [ ] StepUp SMS & WhatsApp Marketing: search/status/channel filtering is now in place in the API and workspace; remaining work is true delivery execution, templates, compliance adapters, and audience sync.
+- [ ] StepUp SMS & WhatsApp Marketing: search/status/channel filtering and templates are now in place in the API and workspace; remaining work is true delivery execution, compliance adapters, and audience sync.
 - [ ] StepUp Social Media Manager: enum-backed publish-state controls and quick schedule/publish/archive actions are now in place; remaining work is real publishing adapters, calendar views, approvals, and analytics depth.
 - [ ] StepUp Events: tenant-scoped events, registrations, and attendee records are now in place; remaining work is ticketing, reminders, check-in flows, calendar sync, and event analytics depth.
 - [ ] StepUp Landing Page: tenant-scoped landing pages now include summary metrics, publish actions, SEO metadata, block shells, and search/status filtering in the API and workspace; remaining work is visual editing, A/B testing, form capture, and production publishing flows.
