@@ -1,0 +1,4 @@
+## 2025-03-20 - Timing Attack Vulnerability in Secret Comparison
+**Vulnerability:** Comparing sensitive data (like the admin password in `advertiser.router.ts`) using standard JavaScript string comparison operators (`===` or `!==`). This fails fast and leaks the length or the prefix of the secret, opening the endpoint to timing attacks.
+**Learning:** Node.js V8 engines short-circuit string comparisons. If a user tries many guesses, they can measure the microscopic time differences in the response when characters match or fail, eventually brute-forcing the secret byte by byte.
+**Prevention:** Always use constant-time comparison for secrets. Use `crypto.timingSafeEqual` to compare buffers in constant time. To safely handle strings of differing lengths without leaking the length itself, first compute a cryptographic hash (e.g., `sha256`) of both the expected and provided strings, and then perform `timingSafeEqual` on the resulting fixed-length digests.
