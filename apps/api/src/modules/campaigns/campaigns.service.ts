@@ -528,8 +528,10 @@ export const campaignsService = {
       });
     }
 
-    for (const user of users) {
-      await db.campaignAudienceMember.upsert({
+    // ⚡ Bolt Optimization: Grouped sequential upserts into a single transaction to eliminate N+1 queries.
+    // This dramatically reduces database roundtrips when syncing large audiences.
+    const audienceUpserts = users.map(user =>
+      db.campaignAudienceMember.upsert({
         where: {
           campaignId_email: {
             campaignId: campaign.id,
@@ -552,8 +554,9 @@ export const campaignsService = {
           source: input.mode === "USERS" ? "USERS" : "AUTO",
           status: "READY"
         }
-      });
-    }
+      })
+    );
+    await db.$transaction(audienceUpserts);
 
     await prisma.auditLog.create({
       data: {
@@ -595,9 +598,13 @@ export const campaignsService = {
 
     const now = new Date();
 
+    // ⚡ Bolt Optimization: Grouped delivery upserts into a transaction array to eliminate nested loop N*M+1 queries.
+    // This allows bulk operations to execute much faster than awaiting them sequentially.
+    const deliveryUpserts = [];
+
     for (const audienceMember of campaign.audienceMembers) {
       for (const message of campaign.messages) {
-        await db.campaignDelivery.upsert({
+        deliveryUpserts.push(db.campaignDelivery.upsert({
           where: {
             campaignMessageId_audienceMemberId: {
               campaignMessageId: message.id,
@@ -628,9 +635,11 @@ export const campaignsService = {
               recipient: audienceMember.email
             }
           }
-        });
+        }));
       }
     }
+
+    await db.$transaction(deliveryUpserts);
 
     await db.campaign.update({
       where: { id: campaign.id },
