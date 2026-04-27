@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 const cannedReplies: Array<{ keywords: string[]; reply: string }> = [
@@ -25,6 +25,19 @@ export function SiteChatbot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
 
+  useEffect(() => {
+    if (!open) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
+
   const reply = useMemo(() => {
     const normalized = input.trim().toLowerCase();
     if (!normalized) {
@@ -46,12 +59,14 @@ export function SiteChatbot() {
       <button
         className="site-chatbot-toggle"
         type="button"
+        aria-expanded={open}
+        aria-controls="site-chatbot-panel"
         onClick={() => setOpen((current) => !current)}
       >
         ATMA Chat
       </button>
       {open ? (
-        <div className="site-chatbot-panel">
+        <div id="site-chatbot-panel" className="site-chatbot-panel">
           <div className="site-chatbot-head">
             <strong>ATMA Concierge</strong>
             <span>Website assistant</span>
@@ -59,6 +74,7 @@ export function SiteChatbot() {
           <label className="field">
             <span>Ask ATMA</span>
             <textarea
+              autoFocus
               rows={3}
               value={input}
               onChange={(event) => setInput(event.target.value)}
