@@ -11,6 +11,7 @@ import {
   updateAdSchema,
   verifyAdPaymentSchema
 } from "./advertiser.schema";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { advertiserService } from "./advertiser.service";
 import { env } from "../../config/env";
 
@@ -30,7 +31,13 @@ async function requireAdvertiser(request: FastifyRequest, reply: FastifyReply) {
 }
 
 function requireAdminPassword(request: FastifyRequest, reply: FastifyReply) {
-  if (request.headers["x-admin-password"] !== env.AD_ADMIN_PASSWORD) {
+  const providedPassword = String(request.headers["x-admin-password"] ?? "");
+  const expectedPassword = String(env.AD_ADMIN_PASSWORD);
+
+  const providedHash = createHash("sha256").update(providedPassword).digest();
+  const expectedHash = createHash("sha256").update(expectedPassword).digest();
+
+  if (!timingSafeEqual(providedHash, expectedHash)) {
     reply.code(401).send({ message: "Invalid admin password." });
     return false;
   }
