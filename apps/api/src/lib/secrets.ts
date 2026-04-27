@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { env } from "../config/env";
 
 const IV_LENGTH = 12;
@@ -34,4 +34,10 @@ export function decryptSecret(value: string) {
   const decipher = createDecipheriv("aes-256-gcm", getKey(), iv);
   decipher.setAuthTag(authTag);
   return Buffer.concat([decipher.update(encrypted), decipher.final()]).toString("utf8");
+}
+
+export function secureCompare(a: string, b: string): boolean {
+  const aHash = createHash("sha256").update(String(a)).digest();
+  const bHash = createHash("sha256").update(String(b)).digest();
+  return timingSafeEqual(aHash, bHash);
 }
