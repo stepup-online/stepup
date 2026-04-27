@@ -1,4 +1,5 @@
 import { createHmac, randomBytes } from "node:crypto";
+import { secureCompare } from "../../lib/secrets";
 import Razorpay from "razorpay";
 import { env } from "../../config/env";
 import { prisma } from "../../lib/prisma";
@@ -535,7 +536,7 @@ async function verifyInvoicePaymentCore(
     const paymentLinkReferenceId =
       input.razorpayPaymentLinkReferenceId?.trim() || invoice.publicPaymentToken || invoice.invoiceNumber;
     const normalizedStatus = (input.razorpayPaymentLinkStatus?.trim() || "paid").toLowerCase();
-    const signature = input.razorpaySignature?.trim();
+    const signature = input.razorpaySignature?.trim() ?? "";
 
     if (!options.skipSignatureCheck && (!signature || !input.razorpayPaymentId?.trim())) {
       throw new Error("Razorpay payment verification requires payment id and signature.");
@@ -553,7 +554,7 @@ async function verifyInvoicePaymentCore(
         .update(payload)
         .digest("hex");
 
-      if (signature !== expectedSignature) {
+      if (!secureCompare(signature, expectedSignature)) {
         throw new Error("Invalid Razorpay payment signature.");
       }
     }
