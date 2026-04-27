@@ -1,0 +1,4 @@
+## 2024-04-27 - Prevent Timing Attacks in Password and Signature Comparisons
+**Vulnerability:** Comparing sensitive strings (like admin passwords or HMAC signatures) using standard equality operators (`===` or `!==`) exposes the application to timing attacks, as these operators return early on the first mismatched character.
+**Learning:** Node.js V8 engine optimizations cause standard string comparisons to take a variable amount of time depending on how many characters match. Attackers can exploit this small time difference to guess passwords or signatures character by character.
+**Prevention:** Always use `crypto.timingSafeEqual()` to compare sensitive data. Because `timingSafeEqual` requires buffers of the exact same length, best practice for comparing strings of potentially different lengths is to hash both strings first using a cryptographic hash (like SHA-256) and then compare the fixed-length resulting buffers.
