@@ -85,7 +85,7 @@ async function resolvePublicTenantId(tenantSlug?: string) {
 
   const tenant = await prisma.tenant.findUnique({
     where: { slug: normalizedSlug },
-    select: { id: true, slug: true }
+    select: { id: true, slug: true, name: true, configJson: true }
   });
 
   if (!tenant) {
@@ -582,10 +582,6 @@ export const knowledgeBaseService = {
 
   async listPublicArticles(tenantSlug: string | undefined, query?: string, limit = 50, category?: string) {
     const tenant = await resolvePublicTenantId(tenantSlug);
-    const tenantRecord = await db.tenant.findUnique({
-      where: { id: tenant.id },
-      select: { configJson: true, name: true, slug: true }
-    });
     const items = await db.knowledgeBaseArticle.findMany({
       where: {
         tenantId: tenant.id,
@@ -624,17 +620,13 @@ export const knowledgeBaseService = {
       meta: {
         total: rankedItems.length
       },
-      theme: normalizeHelpCenterTheme(tenantRecord?.configJson),
-      tenantName: tenantRecord?.name ?? tenant.slug
+      theme: normalizeHelpCenterTheme(tenant.configJson),
+      tenantName: tenant.name ?? tenant.slug
     };
   },
 
   async getPublicArticleBySlug(tenantSlug: string | undefined, slug: string) {
     const tenant = await resolvePublicTenantId(tenantSlug);
-    const tenantRecord = await db.tenant.findUnique({
-      where: { id: tenant.id },
-      select: { configJson: true, name: true, slug: true }
-    });
     const article = await db.knowledgeBaseArticle.findFirst({
       where: {
         tenantId: tenant.id,
@@ -679,8 +671,8 @@ export const knowledgeBaseService = {
         ...item,
         tenantSlug: tenant.slug
       })),
-      theme: normalizeHelpCenterTheme(tenantRecord?.configJson),
-      tenantName: tenantRecord?.name ?? tenant.slug
+      theme: normalizeHelpCenterTheme(tenant.configJson),
+      tenantName: tenant.name ?? tenant.slug
     };
   },
 
@@ -736,15 +728,6 @@ export const knowledgeBaseService = {
       throw new Error("Article not found.");
     }
 
-    const tenantRecord = await prisma.tenant.findUnique({
-      where: { id: article.tenantId },
-      select: { id: true, name: true, slug: true }
-    });
-
-    if (!tenantRecord) {
-      throw new Error("Tenant not found.");
-    }
-
     const routingRecommendation = buildDeskRoutingRecommendationFromSupportText({
       text: [
         article.title,
@@ -760,8 +743,8 @@ export const knowledgeBaseService = {
     });
 
     const created = await deskService.createSystemTicket({
-      tenantId: tenantRecord.id,
-      tenantName: tenantRecord.name,
+      tenantId: tenant.id,
+      tenantName: tenant.name,
       title: `Help article follow-up: ${article.title}`,
       description: [
         `Article: ${article.title}`,
@@ -813,7 +796,7 @@ export const knowledgeBaseService = {
       inbox: created.inbox,
       status: created.status,
       publicToken: created.publicToken,
-      statusUrl: tenantRecord.slug ? `/support/ticket/${created.publicToken}` : null
+      statusUrl: tenant.slug ? `/support/ticket/${created.publicToken}` : null
     };
   },
 
