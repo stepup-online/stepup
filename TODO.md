@@ -13,7 +13,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 - [ ] Finish tenant-aware request context across every module and remove ad hoc assumptions.
 - [x] Add a real roles and permissions API beyond the current basic user-role handling.
-- [ ] Add tenant-scoped notifications and notification center.
+- [x] Add tenant-scoped notifications and notification center.
 - [ ] Add file storage integration with MinIO.
 - [ ] Add queue and worker integration with BullMQ.
 - [ ] Add search integration for keyword plus semantic retrieval.
@@ -159,7 +159,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 - [x] StepUp Timesheets: entry logging, billable/internal filtering, submit/approve/reject actions, search, weekly summary buckets, export, manager/team views, period locking, reminder controls, and payroll/project-billing sync posture are now in place. Timesheets is now closed against its explicit module gap list in this repo.
 - [x] StepUp Studio: tenant-scoped app creation, status controls, detail editing, screen management, and data-source management, screen reordering, analytics, and detailed readiness validation now exist. Studio is now closed against its explicit module gap list.
 - [ ] StepUp Admin Console: tenant overview, role/session/audit visibility, app rollout breakdown, session revocation, and user activation controls now exist; remaining work is policy controls, rollout actions, tenant diagnostics, alerts, and deeper operational automation.
-- [ ] StepUp Settings: company profile, API keys, storage visibility, webhook creation, webhook pause/activate/test/delete controls, audit visibility, report/export output, and copy/open quality-of-life actions now exist; remaining work is deeper policy surfaces, environment profiles, secrets management, notification preferences, and stronger integration diagnostics.
+- [ ] StepUp Settings: company profile, API keys, storage visibility, webhook creation, webhook pause/activate/test/delete controls, audit visibility, report/export output, and copy/open quality-of-life actions now exist; remaining work is deeper policy surfaces, environment profiles, secrets management, and stronger integration diagnostics.
 - [ ] StepUp Mobile App: device registration, device status controls, notification visibility, notification read/unread/archive actions, device delete actions, report/export output, and action-link opening now exist; remaining work is push delivery adapters, install/update telemetry, release channels, crash/session diagnostics, and richer mobile settings sync.
 
 ### Security and IT
