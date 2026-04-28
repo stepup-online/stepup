@@ -1,0 +1,4 @@
+## 2024-05-18 - Timing Attack Vulnerability in Signature and Token Verification
+**Vulnerability:** Timing attacks on string comparisons. The codebase used the standard strict equality operator (`===`) to compare cryptographic signatures and tokens (e.g., Razorpay webhook signatures, Vault TOTP codes).
+**Learning:** `===` stops comparing characters as soon as it finds a mismatch, meaning the time it takes to return `false` depends on how many characters match. Attackers can measure this time difference to guess the secret character by character (timing attack).
+**Prevention:** Always use a constant-time comparison algorithm for secrets and signatures. Implemented a `secureCompare` utility function using `crypto.timingSafeEqual()`. To handle strings of different lengths securely, both strings are first hashed with SHA-256, and their resulting fixed-length buffers are compared using `timingSafeEqual`.
