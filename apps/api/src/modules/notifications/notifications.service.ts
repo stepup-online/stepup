@@ -19,63 +19,88 @@ export type NotificationPreference = {
   digestFrequency: "IMMEDIATE" | "DAILY" | "WEEKLY";
 };
 
-// In-memory fallback until a NotificationPreference Prisma model is added.
-const preferencesCache = new Map<string, Map<string, NotificationPreference>>();
-
-export function getPreferenceCacheKey(tenantId: string, userId: string, category: string) {
-  return `${tenantId}:${userId}:${category}`;
-}
-
-export function resolveEffectivePreference(
+export async function resolveEffectivePreferences(
   tenantId: string,
-  userId: string,
+  userIds: string[],
   category: string
-): NotificationPreference {
-  const tenantUserMap = preferencesCache.get(tenantId);
-  if (!tenantUserMap) {
-    return {
-      category,
-      emailEnabled: true,
-      pushEnabled: true,
-      inAppEnabled: true,
-      digestFrequency: "IMMEDIATE"
-    };
+): Promise<Map<string, NotificationPreference>> {
+  const map = new Map<string, NotificationPreference>();
+
+  if (!userIds.length) {
+    return map;
   }
-  const pref = tenantUserMap.get(`${userId}:${category}`);
-  return (
-    pref ?? {
-      category,
-      emailEnabled: true,
-      pushEnabled: true,
-      inAppEnabled: true,
-      digestFrequency: "IMMEDIATE"
+
+  const preferences = await db.notificationPreference.findMany({
+    where: {
+      tenantId,
+      userId: {
+        in: userIds
+      },
+      category
     }
-  );
+  });
+
+  for (const pref of preferences) {
+    map.set(pref.userId, pref as NotificationPreference);
+  }
+
+  for (const userId of userIds) {
+    if (!map.has(userId)) {
+      map.set(userId, {
+        category,
+        emailEnabled: true,
+        pushEnabled: true,
+        inAppEnabled: true,
+        digestFrequency: "IMMEDIATE"
+      });
+    }
+  }
+
+  return map;
 }
 
-export function setUserPreference(
+export async function setUserPreference(
   tenantId: string,
   userId: string,
   preference: NotificationPreference
 ) {
-  let tenantUserMap = preferencesCache.get(tenantId);
-  if (!tenantUserMap) {
-    tenantUserMap = new Map<string, NotificationPreference>();
-    preferencesCache.set(tenantId, tenantUserMap);
-  }
-  tenantUserMap.set(`${userId}:${preference.category}`, preference);
+  return db.notificationPreference.upsert({
+    where: {
+      tenantId_userId_category: {
+        tenantId,
+        userId,
+        category: preference.category
+      }
+    },
+    update: {
+      emailEnabled: preference.emailEnabled,
+      pushEnabled: preference.pushEnabled,
+      inAppEnabled: preference.inAppEnabled,
+      digestFrequency: preference.digestFrequency
+    },
+    create: {
+      tenantId,
+      userId,
+      category: preference.category,
+      emailEnabled: preference.emailEnabled,
+      pushEnabled: preference.pushEnabled,
+      inAppEnabled: preference.inAppEnabled,
+      digestFrequency: preference.digestFrequency
+    }
+  });
 }
 
-export function buildPreferenceMap(tenantId: string, userId: string): Map<string, NotificationPreference> {
-  const tenantUserMap = preferencesCache.get(tenantId);
-  const map = new Map<string, NotificationPreference>();
-  if (!tenantUserMap) {
-    return map;
-  }
-  for (const [key, value] of tenantUserMap.entries()) {
-    if (key.startsWith(`${userId}:`)) {
-      map.set(value.category, value);
+export async function buildPreferenceMap(tenantId: string, userId: string): Promise<Map<string, NotificationPreference>> {
+  const preferences = await db.notificationPreference.findMany({
+    where: {
+      tenantId,
+      userId
     }
+  });
+
+  const map = new Map<string, NotificationPreference>();
+  for (const pref of preferences) {
+    map.set(pref.category, pref as NotificationPreference);
   }
   return map;
 }
@@ -103,9 +128,11 @@ async function createNotificationRecipients(input: DeliverNotificationInput) {
   }
 
   const category = input.category ?? "GENERAL";
+  const preferencesMap = await resolveEffectivePreferences(input.tenantId, userIds, category);
+
   const allowedUserIds = userIds.filter((userId) => {
-    const pref = resolveEffectivePreference(input.tenantId, userId, category);
-    return pref.inAppEnabled;
+    const pref = preferencesMap.get(userId);
+    return pref?.inAppEnabled ?? true;
   });
 
   if (!allowedUserIds.length) {

@@ -8,88 +8,90 @@ datasource db {
 }
 
 model Tenant {
-  id            String           @id @default(cuid())
-  name          String
-  slug          String           @unique
-  configJson    Json?
-  createdAt     DateTime         @default(now())
-  updatedAt     DateTime         @updatedAt
-  users         User[]
-  sessions      Session[]
-  auditLogs     AuditLog[]
-  tenantRoles   TenantRole[]
-  integrations  TenantIntegration[]
+  id                      String                   @id @default(cuid())
+  name                    String
+  slug                    String                   @unique
+  configJson              Json?
+  createdAt               DateTime                 @default(now())
+  updatedAt               DateTime                 @updatedAt
+  users                   User[]
+  sessions                Session[]
+  auditLogs               AuditLog[]
+  tenantRoles             TenantRole[]
+  integrations            TenantIntegration[]
+  notificationPreferences NotificationPreference[]
 }
 
 model User {
-  id               String           @id @default(cuid())
-  tenantId         String
-  email            String
-  passwordHash     String
-  fullName         String
-  department       String?
-  title            String?
-  phone            String?
-  managerId        String?
-  role             UserRole         @default(USER)
-  isActive         Boolean          @default(true)
-  lastLoginAt      DateTime?
-  createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
-  tenant           Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  manager          User?            @relation("UserManager", fields: [managerId], references: [id], onDelete: SetNull)
-  reports          User[]           @relation("UserManager")
-  sessions         Session[]
-  auditLogs        AuditLog[]       @relation("AuditActor")
-  tenantRoleLinks  UserTenantRole[]
-  passwordResets   PasswordResetToken[]
+  id                      String                   @id @default(cuid())
+  tenantId                String
+  email                   String
+  passwordHash            String
+  fullName                String
+  department              String?
+  title                   String?
+  phone                   String?
+  managerId               String?
+  role                    UserRole                 @default(USER)
+  isActive                Boolean                  @default(true)
+  lastLoginAt             DateTime?
+  createdAt               DateTime                 @default(now())
+  updatedAt               DateTime                 @updatedAt
+  tenant                  Tenant                   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  manager                 User?                    @relation("UserManager", fields: [managerId], references: [id], onDelete: SetNull)
+  reports                 User[]                   @relation("UserManager")
+  sessions                Session[]
+  auditLogs               AuditLog[]               @relation("AuditActor")
+  tenantRoleLinks         UserTenantRole[]
+  passwordResets          PasswordResetToken[]
+  notificationPreferences NotificationPreference[]
 
   @@unique([tenantId, email])
   @@index([tenantId, role])
 }
 
 model PasswordResetToken {
-  id         String   @id @default(cuid())
-  tenantId   String
-  userId     String
-  tokenHash  String   @unique
-  expiresAt  DateTime
-  usedAt     DateTime?
-  createdAt  DateTime @default(now())
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String    @id @default(cuid())
+  tenantId  String
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, userId, createdAt])
   @@index([expiresAt])
 }
 
 model Session {
-  id          String    @id @default(cuid())
-  tenantId    String
-  userId      String
-  tokenId     String    @unique
-  userAgent   String?
-  ipAddress   String?
-  expiresAt   DateTime
-  createdAt   DateTime  @default(now())
-  revokedAt   DateTime?
-  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String    @id @default(cuid())
+  tenantId  String
+  userId    String
+  tokenId   String    @unique
+  userAgent String?
+  ipAddress String?
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+  revokedAt DateTime?
+  tenant    Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, userId])
   @@index([expiresAt])
 }
 
 model AuditLog {
-  id          String      @id @default(cuid())
-  tenantId    String
-  actorId     String?
-  action      String
-  entityType  String
-  entityId    String
-  payload     String?
-  createdAt   DateTime    @default(now())
-  tenant      Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  actor       User?       @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  id         String   @id @default(cuid())
+  tenantId   String
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String
+  payload    String?
+  createdAt  DateTime @default(now())
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
 
   @@index([tenantId, entityType, entityId])
   @@index([tenantId, action])
@@ -113,42 +115,42 @@ model PermissionDefinition {
 }
 
 model TenantRole {
-  id            String                 @id @default(cuid())
-  tenantId      String
-  key           String
-  name          String
-  description   String?
-  isSystem      Boolean                @default(false)
-  createdBy     String
-  createdAt     DateTime               @default(now())
-  updatedAt     DateTime               @updatedAt
-  tenant        Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  permissions   TenantRolePermission[]
-  assignments   UserTenantRole[]
+  id          String                 @id @default(cuid())
+  tenantId    String
+  key         String
+  name        String
+  description String?
+  isSystem    Boolean                @default(false)
+  createdBy   String
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+  tenant      Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  permissions TenantRolePermission[]
+  assignments UserTenantRole[]
 
   @@unique([tenantId, key])
   @@index([tenantId, createdAt])
 }
 
 model TenantRolePermission {
-  id            String               @id @default(cuid())
-  tenantRoleId  String
-  permissionId  String
-  createdAt     DateTime             @default(now())
-  tenantRole    TenantRole           @relation(fields: [tenantRoleId], references: [id], onDelete: Cascade)
-  permission    PermissionDefinition @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  id           String               @id @default(cuid())
+  tenantRoleId String
+  permissionId String
+  createdAt    DateTime             @default(now())
+  tenantRole   TenantRole           @relation(fields: [tenantRoleId], references: [id], onDelete: Cascade)
+  permission   PermissionDefinition @relation(fields: [permissionId], references: [id], onDelete: Cascade)
 
   @@unique([tenantRoleId, permissionId])
 }
 
 model UserTenantRole {
-  id            String      @id @default(cuid())
-  tenantId      String
-  userId        String
-  tenantRoleId  String
-  createdAt     DateTime    @default(now())
-  tenantRole    TenantRole  @relation(fields: [tenantRoleId], references: [id], onDelete: Cascade)
-  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id           String     @id @default(cuid())
+  tenantId     String
+  userId       String
+  tenantRoleId String
+  createdAt    DateTime   @default(now())
+  tenantRole   TenantRole @relation(fields: [tenantRoleId], references: [id], onDelete: Cascade)
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, tenantRoleId])
   @@index([tenantId, userId, createdAt])
@@ -190,76 +192,94 @@ model NotificationRecipient {
   @@index([tenantId, userId, status, createdAt])
 }
 
-model TenantIntegration {
+model NotificationPreference {
   id              String   @id @default(cuid())
+  tenantId        String
+  userId          String
+  category        String
+  emailEnabled    Boolean  @default(true)
+  pushEnabled     Boolean  @default(true)
+  inAppEnabled    Boolean  @default(true)
+  digestFrequency String   @default("IMMEDIATE")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  tenant          Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, userId, category])
+  @@index([tenantId, userId])
+}
+
+model TenantIntegration {
+  id              String    @id @default(cuid())
   tenantId        String
   provider        String
   integrationType String
   name            String
-  status          String   @default("ACTIVE")
+  status          String    @default("ACTIVE")
   credentialsJson Json?
   settingsJson    Json?
   lastVerifiedAt  DateTime?
   createdBy       String?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-  tenant          Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  tenant          Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  @@index([tenantId, provider, integrationType])
   @@unique([tenantId, provider, integrationType, name])
+  @@index([tenantId, provider, integrationType])
 }
 
 model TenantApiKey {
-  id            String   @id @default(cuid())
-  tenantId      String
-  name          String
-  keyPreview    String
-  scopesJson    Json?
-  lastUsedAt    DateTime?
-  expiresAt     DateTime?
-  revokedAt     DateTime?
-  createdBy     String
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id         String    @id @default(cuid())
+  tenantId   String
+  name       String
+  keyPreview String
+  scopesJson Json?
+  lastUsedAt DateTime?
+  expiresAt  DateTime?
+  revokedAt  DateTime?
+  createdBy  String
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
 
   @@index([tenantId, createdAt])
   @@index([tenantId, revokedAt, expiresAt])
 }
 
 model TenantWebhook {
-  id            String   @id @default(cuid())
-  tenantId      String
-  name          String
-  url           String
-  eventKey      String
-  status        String   @default("ACTIVE")
-  secretPreview String?
+  id              String    @id @default(cuid())
+  tenantId        String
+  name            String
+  url             String
+  eventKey        String
+  status          String    @default("ACTIVE")
+  secretPreview   String?
   lastTriggeredAt DateTime?
-  createdBy     String
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  createdBy       String
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 
   @@index([tenantId, eventKey, createdAt])
   @@index([tenantId, status, updatedAt])
 }
 
 model FileAsset {
-  id            String   @id @default(cuid())
-  tenantId      String
-  name          String
-  storageKey    String
-  bucket        String
-  provider      String   @default("LOCAL")
-  contentType   String
-  sizeBytes     Int      @default(0)
-  status        String   @default("READY")
-  entityType    String?
-  entityId      String?
-  publicUrl     String?
-  metadataJson  Json?
-  createdBy     String
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id           String   @id @default(cuid())
+  tenantId     String
+  name         String
+  storageKey   String
+  bucket       String
+  provider     String   @default("LOCAL")
+  contentType  String
+  sizeBytes    Int      @default(0)
+  status       String   @default("READY")
+  entityType   String?
+  entityId     String?
+  publicUrl    String?
+  metadataJson Json?
+  createdBy    String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   @@unique([tenantId, storageKey])
   @@index([tenantId, createdAt])
@@ -267,58 +287,58 @@ model FileAsset {
 }
 
 model MobileDevice {
-  id            String   @id @default(cuid())
-  tenantId      String
-  userId        String
-  label         String
-  platform      String
-  appVersion    String?
-  pushToken     String?
-  lastSeenAt    DateTime?
-  status        String   @default("ACTIVE")
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id         String    @id @default(cuid())
+  tenantId   String
+  userId     String
+  label      String
+  platform   String
+  appVersion String?
+  pushToken  String?
+  lastSeenAt DateTime?
+  status     String    @default("ACTIVE")
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
 
   @@index([tenantId, userId, updatedAt])
   @@index([tenantId, status, updatedAt])
 }
 
 model VoiceProject {
-  id                String        @id @default(cuid())
-  tenantId          String
-  createdBy         String
-  title             String
-  language          String        @default("en-IN")
-  mode              String        @default("clean")
-  status            String        @default("DRAFT")
-  rawTranscript     String        @default("")
-  polishedTranscript String       @default("")
-  shortcutConfig    String?
-  voicePreset       String?
-  prompt            String?
-  outputUrl         String?
-  durationSeconds   Int?
-  createdAt         DateTime      @default(now())
-  updatedAt         DateTime      @updatedAt
-  renders           VoiceRender[]
+  id                 String        @id @default(cuid())
+  tenantId           String
+  createdBy          String
+  title              String
+  language           String        @default("en-IN")
+  mode               String        @default("clean")
+  status             String        @default("DRAFT")
+  rawTranscript      String        @default("")
+  polishedTranscript String        @default("")
+  shortcutConfig     String?
+  voicePreset        String?
+  prompt             String?
+  outputUrl          String?
+  durationSeconds    Int?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  renders            VoiceRender[]
 
   @@index([tenantId, status, updatedAt])
   @@index([tenantId, createdAt])
 }
 
 model VoiceRender {
-  id              String      @id @default(cuid())
+  id              String       @id @default(cuid())
   tenantId        String
   projectId       String
   title           String
-  status          String      @default("QUEUED")
+  status          String       @default("QUEUED")
   voicePreset     String?
   prompt          String?
   outputUrl       String?
   durationSeconds Int?
   metadataJson    Json?
-  createdAt       DateTime    @default(now())
-  updatedAt       DateTime    @updatedAt
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
   project         VoiceProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, status, updatedAt])
@@ -326,22 +346,22 @@ model VoiceRender {
 }
 
 model MusicProject {
-  id            String        @id @default(cuid())
-  tenantId      String
-  createdBy     String
-  title         String
-  prompt        String
-  lyricsIdea    String?
-  genre         String        @default("cinematic-pop")
-  mood          String        @default("uplifting")
-  tempo         Int           @default(118)
-  energy        Int           @default(72)
-  status        String        @default("DRAFT")
-  outputUrl     String?
+  id              String        @id @default(cuid())
+  tenantId        String
+  createdBy       String
+  title           String
+  prompt          String
+  lyricsIdea      String?
+  genre           String        @default("cinematic-pop")
+  mood            String        @default("uplifting")
+  tempo           Int           @default(118)
+  energy          Int           @default(72)
+  status          String        @default("DRAFT")
+  outputUrl       String?
   durationSeconds Int?
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
-  renders       MusicRender[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  renders         MusicRender[]
 
   @@index([tenantId, status, updatedAt])
   @@index([tenantId, createdAt])
@@ -367,23 +387,23 @@ model MusicRender {
 }
 
 model CommunitySpace {
-  id               String       @id @default(cuid())
-  tenantId         String
-  name             String
-  slug             String
-  description      String?
-  icon             String?
-  coverImage       String?
-  mode             SpaceMode     @default(INTERNAL)
-  isPublic         Boolean       @default(false)
-  requireApproval  Boolean       @default(false)
-  memberCount      Int           @default(0)
-  postCount        Int           @default(0)
-  createdAt        DateTime      @default(now())
-  updatedAt        DateTime      @updatedAt
-  posts            SocialPost[]
-  bans             SpaceBan[]
-  members          SpaceMember[]
+  id              String        @id @default(cuid())
+  tenantId        String
+  name            String
+  slug            String
+  description     String?
+  icon            String?
+  coverImage      String?
+  mode            SpaceMode     @default(INTERNAL)
+  isPublic        Boolean       @default(false)
+  requireApproval Boolean       @default(false)
+  memberCount     Int           @default(0)
+  postCount       Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  posts           SocialPost[]
+  bans            SpaceBan[]
+  members         SpaceMember[]
 
   @@unique([tenantId, slug])
   @@index([tenantId, mode])
@@ -414,7 +434,7 @@ model SpaceMember {
 }
 
 model SocialPost {
-  id               String         @id @default(cuid())
+  id               String             @id @default(cuid())
   tenantId         String
   spaceId          String
   authorId         String
@@ -423,17 +443,17 @@ model SocialPost {
   mediaUrls        Json?
   linkMeta         Json?
   pollOptions      Json?
-  visibility       String         @default("ALL")
-  isPinned         Boolean        @default(false)
-  isAnnouncement   Boolean        @default(false)
-  requiresAck      Boolean        @default(false)
+  visibility       String             @default("ALL")
+  isPinned         Boolean            @default(false)
+  isAnnouncement   Boolean            @default(false)
+  requiresAck      Boolean            @default(false)
   tags             Json?
   reactions        Json?
   acknowledgements Json?
-  viewCount        Int            @default(0)
-  createdAt        DateTime       @default(now())
-  updatedAt        DateTime       @updatedAt
-  space            CommunitySpace @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  viewCount        Int                @default(0)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  space            CommunitySpace     @relation(fields: [spaceId], references: [id], onDelete: Cascade)
   comments         SocialComment[]
   reports          SocialPostReport[]
 
@@ -442,65 +462,65 @@ model SocialPost {
 }
 
 model SocialComment {
-  id         String          @id @default(cuid())
-  postId     String
-  authorId   String
-  parentId   String?
-  content    String
-  reactions  Json?
-  createdAt  DateTime        @default(now())
-  updatedAt  DateTime        @updatedAt
-  post       SocialPost      @relation(fields: [postId], references: [id], onDelete: Cascade)
-  parent     SocialComment?  @relation("SocialCommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
-  replies    SocialComment[] @relation("SocialCommentReplies")
+  id        String          @id @default(cuid())
+  postId    String
+  authorId  String
+  parentId  String?
+  content   String
+  reactions Json?
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  post      SocialPost      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  parent    SocialComment?  @relation("SocialCommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   SocialComment[] @relation("SocialCommentReplies")
 
   @@index([postId, createdAt])
   @@index([authorId, createdAt])
 }
 
 model Kudos {
-  id         String    @id @default(cuid())
+  id         String   @id @default(cuid())
   tenantId   String
   fromUserId String
   toUserId   String
   message    String
   badge      String?
-  isPublic   Boolean   @default(true)
-  createdAt  DateTime  @default(now())
+  isPublic   Boolean  @default(true)
+  createdAt  DateTime @default(now())
 
   @@index([tenantId, toUserId, createdAt])
   @@index([tenantId, fromUserId, createdAt])
 }
 
 model SocialPostReport {
-  id            String   @id @default(cuid())
-  tenantId      String
-  postId        String
-  reporterId    String
-  reason        String
-  details       String?
-  status        String   @default("OPEN")
-  resolution    String?
-  reviewedBy    String?
-  reviewedAt    DateTime?
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  post          SocialPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  id         String     @id @default(cuid())
+  tenantId   String
+  postId     String
+  reporterId String
+  reason     String
+  details    String?
+  status     String     @default("OPEN")
+  resolution String?
+  reviewedBy String?
+  reviewedAt DateTime?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  post       SocialPost @relation(fields: [postId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, status, createdAt])
   @@index([tenantId, postId, createdAt])
 }
 
 model SpaceBan {
-  id          String   @id @default(cuid())
-  tenantId    String
-  spaceId     String
-  userId      String
-  reason      String?
-  bannedBy    String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  space       CommunitySpace @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  id        String         @id @default(cuid())
+  tenantId  String
+  spaceId   String
+  userId    String
+  reason    String?
+  bannedBy  String
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  space     CommunitySpace @relation(fields: [spaceId], references: [id], onDelete: Cascade)
 
   @@unique([spaceId, userId])
   @@index([tenantId, createdAt])
@@ -542,27 +562,27 @@ model PulseSurvey {
 }
 
 model PulseQuestion {
-  id          String            @id @default(cuid())
-  surveyId    String
-  prompt      String
-  type        PulseQuestionType
-  options     Json?
-  orderIndex  Int               @default(0)
-  createdAt   DateTime          @default(now())
-  survey      PulseSurvey       @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  id         String            @id @default(cuid())
+  surveyId   String
+  prompt     String
+  type       PulseQuestionType
+  options    Json?
+  orderIndex Int               @default(0)
+  createdAt  DateTime          @default(now())
+  survey     PulseSurvey       @relation(fields: [surveyId], references: [id], onDelete: Cascade)
 
   @@index([surveyId, orderIndex])
 }
 
 model PulseResponse {
-  id          String       @id @default(cuid())
-  tenantId    String
-  surveyId    String
-  userId      String?
-  answers     Json
-  score       Float?
-  createdAt   DateTime     @default(now())
-  survey      PulseSurvey  @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  id        String      @id @default(cuid())
+  tenantId  String
+  surveyId  String
+  userId    String?
+  answers   Json
+  score     Float?
+  createdAt DateTime    @default(now())
+  survey    PulseSurvey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, surveyId, createdAt])
   @@index([tenantId, userId, createdAt])
@@ -586,35 +606,35 @@ enum PulseQuestionType {
 }
 
 model DeskTicket {
-  id             String           @id @default(cuid())
-  tenantId       String
-  publicToken    String?          @unique
-  title          String
-  description    String
-  channel        DeskChannel      @default(WEB)
-  status         DeskTicketStatus @default(OPEN)
-  priority       DeskPriority     @default(MEDIUM)
-  requesterEmail String
-  requesterName  String?
-  assignedTo     String?
-  inbox          String           @default("Support")
-  sourceLabel    String?
-  slaPolicy      String?
-  slaDueAt       DateTime?
-  firstResponseAt DateTime?
-  csatScore      Int?
-  csatFeedback   String?
-  kbSuggestions  Json?
-  automationState Json?
-  tags           Json?
-  aiSummary      String?
+  id                   String              @id @default(cuid())
+  tenantId             String
+  publicToken          String?             @unique
+  title                String
+  description          String
+  channel              DeskChannel         @default(WEB)
+  status               DeskTicketStatus    @default(OPEN)
+  priority             DeskPriority        @default(MEDIUM)
+  requesterEmail       String
+  requesterName        String?
+  assignedTo           String?
+  inbox                String              @default("Support")
+  sourceLabel          String?
+  slaPolicy            String?
+  slaDueAt             DateTime?
+  firstResponseAt      DateTime?
+  csatScore            Int?
+  csatFeedback         String?
+  kbSuggestions        Json?
+  automationState      Json?
+  tags                 Json?
+  aiSummary            String?
   linkedConversationId String?
-  linkedWorkOrderId String?
-  createdBy      String?
-  createdAt      DateTime         @default(now())
-  updatedAt      DateTime         @updatedAt
-  resolvedAt     DateTime?
-  comments       DeskTicketComment[]
+  linkedWorkOrderId    String?
+  createdBy            String?
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+  resolvedAt           DateTime?
+  comments             DeskTicketComment[]
 
   @@index([tenantId, status, createdAt])
   @@index([tenantId, inbox, createdAt])
@@ -705,21 +725,21 @@ model BuildArtifact {
 }
 
 model Site {
-  id             String       @id @default(cuid())
+  id             String        @id @default(cuid())
   tenantId       String
   buildProjectId String?
   verticalPackId String?
   name           String
   slug           String
-  status         String       @default("DRAFT")
-  visibility     String       @default("PRIVATE")
+  status         String        @default("DRAFT")
+  visibility     String        @default("PRIVATE")
   themeConfig    Json?
   brandingJson   Json?
   publishedAt    DateTime?
   createdBy      String
   updatedBy      String?
-  createdAt      DateTime     @default(now())
-  updatedAt      DateTime     @updatedAt
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
   buildProject   BuildProject? @relation(fields: [buildProjectId], references: [id], onDelete: SetNull)
   verticalPack   VerticalPack? @relation(fields: [verticalPackId], references: [id], onDelete: SetNull)
   pages          SitePage[]
@@ -753,18 +773,18 @@ model SitePage {
 }
 
 model SiteSection {
-  id          String   @id @default(cuid())
-  tenantId    String
-  pageId      String
-  sectionKey  String
-  title       String?
-  sortOrder   Int      @default(0)
-  configJson  Json?
-  createdBy   String
-  updatedBy   String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  page        SitePage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  id         String   @id @default(cuid())
+  tenantId   String
+  pageId     String
+  sectionKey String
+  title      String?
+  sortOrder  Int      @default(0)
+  configJson Json?
+  createdBy  String
+  updatedBy  String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  page       SitePage @relation(fields: [pageId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, pageId, sortOrder])
 }
@@ -862,35 +882,35 @@ model Table {
 }
 
 model TableField {
-  id          String    @id @default(cuid())
+  id          String   @id @default(cuid())
   tenantId    String
   tableId     String
   name        String
   key         String
   type        String
   description String?
-  isRequired  Boolean   @default(false)
+  isRequired  Boolean  @default(false)
   options     Json?
-  sortOrder   Int       @default(0)
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  table       Table     @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  table       Table    @relation(fields: [tableId], references: [id], onDelete: Cascade)
 
   @@unique([tableId, key])
   @@index([tenantId, tableId, sortOrder])
 }
 
 model TableRow {
-  id         String   @id @default(cuid())
-  tenantId   String
-  tableId    String
-  data       Json
-  dataText   String   @default("")
-  createdBy  String
-  updatedBy  String?
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-  table      Table    @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  id        String   @id @default(cuid())
+  tenantId  String
+  tableId   String
+  data      Json
+  dataText  String   @default("")
+  createdBy String
+  updatedBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  table     Table    @relation(fields: [tableId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, tableId, updatedAt])
   @@index([tenantId, dataText, updatedAt])
@@ -964,48 +984,48 @@ enum TaskPriority {
 }
 
 model MailAccount {
-  id          String   @id @default(cuid())
-  tenantId    String
-  userId      String
-  email       String
-  name        String
-  provider    String
-  imapHost    String?
-  imapPort    Int?
-  smtpHost    String?
-  smtpPort    Int?
-  username    String?
-  passwordEnc String?
+  id            String        @id @default(cuid())
+  tenantId      String
+  userId        String
+  email         String
+  name          String
+  provider      String
+  imapHost      String?
+  imapPort      Int?
+  smtpHost      String?
+  smtpPort      Int?
+  username      String?
+  passwordEnc   String?
   signatureText String?
-  isActive    Boolean  @default(true)
-  lastSyncAt  DateTime?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  messages    MailMessage[]
-  rules       MailRule[]
+  isActive      Boolean       @default(true)
+  lastSyncAt    DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  messages      MailMessage[]
+  rules         MailRule[]
 
   @@unique([tenantId, email])
   @@index([tenantId, userId, createdAt])
 }
 
 model MailTemplate {
-  id          String   @id @default(cuid())
-  tenantId    String
-  createdBy   String
-  name        String
-  category    String   @default("GENERAL")
-  subject     String
-  bodyText    String
-  isSystem    Boolean  @default(false)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id        String   @id @default(cuid())
+  tenantId  String
+  createdBy String
+  name      String
+  category  String   @default("GENERAL")
+  subject   String
+  bodyText  String
+  isSystem  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([tenantId, category, updatedAt])
   @@index([tenantId, createdAt])
 }
 
 model MailRule {
-  id                String   @id @default(cuid())
+  id                String       @id @default(cuid())
   tenantId          String
   createdBy         String
   accountId         String?
@@ -1016,15 +1036,15 @@ model MailRule {
   hasAttachments    Boolean?
   aiCategory        String?
   actionFolder      String?
-  actionMarkRead    Boolean  @default(false)
-  actionStar        Boolean  @default(false)
+  actionMarkRead    Boolean      @default(false)
+  actionStar        Boolean      @default(false)
   actionAiCategory  String?
   actionSnoozeHours Int?
-  orderIndex        Int      @default(0)
-  isActive          Boolean  @default(true)
+  orderIndex        Int          @default(0)
+  isActive          Boolean      @default(true)
   lastRunAt         DateTime?
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
   account           MailAccount? @relation(fields: [accountId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, isActive, orderIndex])
@@ -1032,144 +1052,144 @@ model MailRule {
 }
 
 model MailMessage {
-  id           String   @id @default(cuid())
-  tenantId     String
-  accountId    String
-  threadId     String?
-  subject      String
-  fromEmail    String
-  fromName     String?
-  toAddresses  Json
-  ccAddresses  Json?
-  bodyHtml     String?
-  bodyText     String?
-  attachments  Json?
-  folder       String   @default("INBOX")
-  sendStatus   String   @default("DRAFT")
-  queuedAt     DateTime?
-  sentAt       DateTime?
-  failedAt     DateTime?
+  id            String      @id @default(cuid())
+  tenantId      String
+  accountId     String
+  threadId      String?
+  subject       String
+  fromEmail     String
+  fromName      String?
+  toAddresses   Json
+  ccAddresses   Json?
+  bodyHtml      String?
+  bodyText      String?
+  attachments   Json?
+  folder        String      @default("INBOX")
+  sendStatus    String      @default("DRAFT")
+  queuedAt      DateTime?
+  sentAt        DateTime?
+  failedAt      DateTime?
   deliveryError String?
-  scheduledFor DateTime?
-  snoozedUntil DateTime?
-  isRead       Boolean  @default(false)
-  isStarred    Boolean  @default(false)
-  aiCategory   String?
-  aiSummary    String?
-  receivedAt   DateTime @default(now())
-  createdAt    DateTime @default(now())
-  account      MailAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  scheduledFor  DateTime?
+  snoozedUntil  DateTime?
+  isRead        Boolean     @default(false)
+  isStarred     Boolean     @default(false)
+  aiCategory    String?
+  aiSummary     String?
+  receivedAt    DateTime    @default(now())
+  createdAt     DateTime    @default(now())
+  account       MailAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, accountId, folder, receivedAt])
   @@index([tenantId, accountId, sendStatus, createdAt])
 }
 
 model ChatRoomEntity {
-  id          String   @id @default(cuid())
-  tenantId    String
-  name        String?
-  type        String   @default("GROUP")
-  chatMode    String   @default("TEAM")
-  description String?
-  backupEnabled Boolean @default(false)
-  backupProvider String?
-  backupTarget String?
-  encryptionMode String @default("E2E_READY")
+  id               String              @id @default(cuid())
+  tenantId         String
+  name             String?
+  type             String              @default("GROUP")
+  chatMode         String              @default("TEAM")
+  description      String?
+  backupEnabled    Boolean             @default(false)
+  backupProvider   String?
+  backupTarget     String?
+  encryptionMode   String              @default("E2E_READY")
   communitySpaceId String?
-  lastMessageAt DateTime?
-  createdBy   String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  members     Json
-  messages    ChatMessageEntity[]
+  lastMessageAt    DateTime?
+  createdBy        String
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  members          Json
+  messages         ChatMessageEntity[]
 
   @@index([tenantId, type, createdAt])
   @@index([tenantId, chatMode, updatedAt])
 }
 
 model ChatMessageEntity {
-  id          String   @id @default(cuid())
+  id          String         @id @default(cuid())
   tenantId    String
   roomId      String
   senderId    String
-  type        String   @default("TEXT")
+  type        String         @default("TEXT")
   content     String
   reactions   Json?
   deliveredTo Json?
   readBy      Json?
-  createdAt   DateTime @default(now())
+  createdAt   DateTime       @default(now())
   room        ChatRoomEntity @relation(fields: [roomId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, roomId, createdAt])
 }
 
 model BookAccount {
-  id          String   @id @default(cuid())
-  tenantId    String
-  code        String
-  name        String
-  type        String
-  category    String
-  balance     Float    @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  entries     LedgerEntry[]
+  id        String        @id @default(cuid())
+  tenantId  String
+  code      String
+  name      String
+  type      String
+  category  String
+  balance   Float         @default(0)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  entries   LedgerEntry[]
 
   @@unique([tenantId, code])
   @@index([tenantId, type, createdAt])
 }
 
 model BookClosePeriod {
-  id          String   @id @default(cuid())
-  tenantId    String
-  label       String
-  startDate   DateTime
-  endDate     DateTime
-  status      String   @default("OPEN")
-  notes       String?
-  closedAt    DateTime?
-  closedBy    String?
-  createdBy   String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id        String    @id @default(cuid())
+  tenantId  String
+  label     String
+  startDate DateTime
+  endDate   DateTime
+  status    String    @default("OPEN")
+  notes     String?
+  closedAt  DateTime?
+  closedBy  String?
+  createdBy String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 
-  @@index([tenantId, status, endDate])
   @@unique([tenantId, label])
+  @@index([tenantId, status, endDate])
 }
 
 model LedgerEntry {
-  id          String   @id @default(cuid())
+  id          String      @id @default(cuid())
   tenantId    String
   accountId   String
-  entryDate   DateTime @default(now())
+  entryDate   DateTime    @default(now())
   description String
-  debit       Float    @default(0)
-  credit      Float    @default(0)
+  debit       Float       @default(0)
+  credit      Float       @default(0)
   reference   String?
-  createdAt   DateTime @default(now())
+  createdAt   DateTime    @default(now())
   account     BookAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, accountId, entryDate])
 }
 
 model BankAccount {
-  id                  String                 @id @default(cuid())
+  id                  String                @id @default(cuid())
   tenantId            String
   name                String
   bankName            String
   accountNumberMasked String
-  currency            String                 @default("INR")
-  openingBalance      Float                  @default(0)
-  currentBalance      Float                  @default(0)
-  status              String                 @default("ACTIVE")
+  currency            String                @default("INR")
+  openingBalance      Float                 @default(0)
+  currentBalance      Float                 @default(0)
+  status              String                @default("ACTIVE")
   createdBy           String
-  createdAt           DateTime               @default(now())
-  updatedAt           DateTime               @updatedAt
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
   statementImports    BankStatementImport[]
   statementLines      BankStatementLine[]
 
-  @@index([tenantId, status, updatedAt])
   @@unique([tenantId, accountNumberMasked])
+  @@index([tenantId, status, updatedAt])
 }
 
 model BankStatementImport {
@@ -1191,84 +1211,84 @@ model BankStatementImport {
 }
 
 model BankStatementLine {
-  id                 String              @id @default(cuid())
-  tenantId           String
-  bankAccountId      String
-  statementImportId  String
-  txnDate            DateTime
-  narration          String
-  amount             Float
-  direction          String
-  reference          String?
-  status             String              @default("UNMATCHED")
-  exceptionCategory  String?
-  varianceAmount     Float               @default(0)
-  autoMatchConfidence Float              @default(0)
-  reviewDueAt        DateTime?
-  matchedEntityType  String?
-  matchedEntityId    String?
-  matchedNotes       String?
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
-  bankAccount        BankAccount         @relation(fields: [bankAccountId], references: [id], onDelete: Cascade)
-  statementImport    BankStatementImport @relation(fields: [statementImportId], references: [id], onDelete: Cascade)
+  id                  String              @id @default(cuid())
+  tenantId            String
+  bankAccountId       String
+  statementImportId   String
+  txnDate             DateTime
+  narration           String
+  amount              Float
+  direction           String
+  reference           String?
+  status              String              @default("UNMATCHED")
+  exceptionCategory   String?
+  varianceAmount      Float               @default(0)
+  autoMatchConfidence Float               @default(0)
+  reviewDueAt         DateTime?
+  matchedEntityType   String?
+  matchedEntityId     String?
+  matchedNotes        String?
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+  bankAccount         BankAccount         @relation(fields: [bankAccountId], references: [id], onDelete: Cascade)
+  statementImport     BankStatementImport @relation(fields: [statementImportId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, bankAccountId, txnDate])
   @@index([tenantId, status, txnDate])
 }
 
 model SpendRequest {
-  id             String   @id @default(cuid())
-  tenantId       String
-  employee       String
-  merchant       String
-  category       String
-  amount         Float    @default(0)
-  spendMode      String   @default("REIMBURSEMENT")
-  cardLabel      String?
-  cardLast4      String?
-  status         String   @default("PENDING")
-  policyStatus   String   @default("CLEAR")
-  policyNote     String?
-  policyReasons  Json?
-  receiptAssetId String?
+  id                String    @id @default(cuid())
+  tenantId          String
+  employee          String
+  merchant          String
+  category          String
+  amount            Float     @default(0)
+  spendMode         String    @default("REIMBURSEMENT")
+  cardLabel         String?
+  cardLast4         String?
+  status            String    @default("PENDING")
+  policyStatus      String    @default("CLEAR")
+  policyNote        String?
+  policyReasons     Json?
+  receiptAssetId    String?
   receiptExtraction Json?
-  automationState String   @default("PENDING_REVIEW")
+  automationState   String    @default("PENDING_REVIEW")
   policyEvaluatedAt DateTime?
-  financeReference String?
-  createdBy      String
-  submittedAt    DateTime @default(now())
-  approvedAt     DateTime?
-  reimbursedAt   DateTime?
-  flaggedAt      DateTime?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  financeReference  String?
+  createdBy         String
+  submittedAt       DateTime  @default(now())
+  approvedAt        DateTime?
+  reimbursedAt      DateTime?
+  flaggedAt         DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
 
   @@index([tenantId, status, createdAt])
 }
 
 model BudgetAllocation {
-  id          String   @id @default(cuid())
-  tenantId    String
-  team        String
-  owner       String
-  period      String   @default("MONTH")
-  allocated   Float    @default(0)
-  committed   Float    @default(0)
-  actual      Float    @default(0)
-  forecastCommitted Float @default(0)
-  forecastActual Float @default(0)
-  status      String   @default("ACTIVE")
-  riskLevel   String   @default("LOW")
-  reviewNote  String?
-  versionNumber Int    @default(1)
-  createdBy   String
-  approvedAt  DateTime?
-  lastReviewedAt DateTime?
-  lockedAt    DateTime?
-  archivedAt  DateTime?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id                String    @id @default(cuid())
+  tenantId          String
+  team              String
+  owner             String
+  period            String    @default("MONTH")
+  allocated         Float     @default(0)
+  committed         Float     @default(0)
+  actual            Float     @default(0)
+  forecastCommitted Float     @default(0)
+  forecastActual    Float     @default(0)
+  status            String    @default("ACTIVE")
+  riskLevel         String    @default("LOW")
+  reviewNote        String?
+  versionNumber     Int       @default(1)
+  createdBy         String
+  approvedAt        DateTime?
+  lastReviewedAt    DateTime?
+  lockedAt          DateTime?
+  archivedAt        DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
 
   @@index([tenantId, status, createdAt])
 }
@@ -1287,15 +1307,15 @@ model BudgetAllocationVersion {
 }
 
 model BudgetAllocationSpendLink {
-  id                 String   @id @default(cuid())
+  id                 String    @id @default(cuid())
   tenantId           String
   spendRequestId     String
   budgetAllocationId String
   appliedMode        String
-  amount             Float    @default(0)
+  amount             Float     @default(0)
   releasedAt         DateTime?
   createdBy          String
-  createdAt          DateTime @default(now())
+  createdAt          DateTime  @default(now())
 
   @@unique([spendRequestId, budgetAllocationId, appliedMode])
   @@index([tenantId, spendRequestId, createdAt])
@@ -1303,24 +1323,24 @@ model BudgetAllocationSpendLink {
 }
 
 model GstReturn {
-  id            String   @id @default(cuid())
-  tenantId      String
-  returnType    String
-  period        String
-  status        String   @default("DRAFT")
-  outwardTax    Float    @default(0)
-  inwardTax     Float    @default(0)
-  netLiability  Float    @default(0)
-  filedAt       DateTime?
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id           String    @id @default(cuid())
+  tenantId     String
+  returnType   String
+  period       String
+  status       String    @default("DRAFT")
+  outwardTax   Float     @default(0)
+  inwardTax    Float     @default(0)
+  netLiability Float     @default(0)
+  filedAt      DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 
   @@unique([tenantId, returnType, period])
   @@index([tenantId, status, period])
 }
 
 model GstInvoice {
-  id            String   @id @default(cuid())
+  id            String    @id @default(cuid())
   sessionId     String
   userId        String?
   invoiceNumber String
@@ -1332,15 +1352,15 @@ model GstInvoice {
   buyerName     String
   buyerAddress  String
   buyerState    String
-  invoiceDate   DateTime @default(now())
+  invoiceDate   DateTime  @default(now())
   dueDate       DateTime?
   lineItems     Json
   subtotal      Float
   totalTax      Float
   grandTotal    Float
-  roundOffValue Float    @default(0)
+  roundOffValue Float     @default(0)
   pdfUrl        String?
-  createdAt     DateTime @default(now())
+  createdAt     DateTime  @default(now())
 
   @@unique([sessionId, invoiceNumber])
   @@index([sessionId, createdAt])
@@ -1348,45 +1368,45 @@ model GstInvoice {
 }
 
 model AdImpression {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
   adId      String
   sessionId String
   page      String
   clickedAt DateTime?
-  shownAt   DateTime @default(now())
+  shownAt   DateTime  @default(now())
 
   @@index([sessionId, shownAt])
   @@index([adId, shownAt])
 }
 
 model AutomateWorkflow {
-  id          String   @id @default(cuid())
+  id          String        @id @default(cuid())
   tenantId    String
   name        String
-  status      String   @default("ACTIVE")
+  status      String        @default("ACTIVE")
   triggerType String
   definition  Json
   lastRunAt   DateTime?
   createdBy   String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
   runs        AutomateRun[]
 
   @@index([tenantId, status, createdAt])
 }
 
 model AutomateRun {
-  id          String   @id @default(cuid())
+  id          String           @id @default(cuid())
   workflowId  String
   tenantId    String
-  status      String   @default("QUEUED")
+  status      String           @default("QUEUED")
   input       Json?
   output      Json?
   error       String?
   jobId       String?
   startedAt   DateTime?
   completedAt DateTime?
-  createdAt   DateTime @default(now())
+  createdAt   DateTime         @default(now())
   workflow    AutomateWorkflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, status, createdAt])
@@ -1394,19 +1414,19 @@ model AutomateRun {
 }
 
 model FlowConnection {
-  id          String   @id @default(cuid())
-  tenantId    String
-  name        String
-  source      String
-  target      String
-  trigger     String
-  action      String
-  config      Json?
-  status      String   @default("ACTIVE")
-  createdBy   String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  executions  FlowExecution[]
+  id         String          @id @default(cuid())
+  tenantId   String
+  name       String
+  source     String
+  target     String
+  trigger    String
+  action     String
+  config     Json?
+  status     String          @default("ACTIVE")
+  createdBy  String
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  executions FlowExecution[]
 
   @@index([tenantId, status, createdAt])
 }
@@ -1432,103 +1452,103 @@ model FlowExecution {
 }
 
 model AtmaProfile {
-  id                 String   @id @default(cuid())
-  tenantId           String
-  userId             String
-  preferredName      String?
-  roleFocus          String?
-  workStyle          String?
-  responseStyle      String?
-  companyMission     String?
-  companyContext     String?
-  priorityThemes     Json?
-  personalContext    String?
-  rememberedSummary  String?
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
+  id                String   @id @default(cuid())
+  tenantId          String
+  userId            String
+  preferredName     String?
+  roleFocus         String?
+  workStyle         String?
+  responseStyle     String?
+  companyMission    String?
+  companyContext    String?
+  priorityThemes    Json?
+  personalContext   String?
+  rememberedSummary String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 
   @@unique([tenantId, userId])
   @@index([tenantId, updatedAt])
 }
 
 model AtmaMemory {
-  id            String   @id @default(cuid())
-  tenantId      String
-  userId        String?
-  scope         String   @default("PERSONAL")
-  source        String   @default("MANUAL")
-  title         String
-  content       String
-  tags          Json?
-  lastUsedAt    DateTime?
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id         String    @id @default(cuid())
+  tenantId   String
+  userId     String?
+  scope      String    @default("PERSONAL")
+  source     String    @default("MANUAL")
+  title      String
+  content    String
+  tags       Json?
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
 
   @@index([tenantId, userId, updatedAt])
   @@index([tenantId, scope, updatedAt])
 }
 
 model AtmaKnowledgeItem {
-  id            String   @id @default(cuid())
-  tenantId      String
-  title         String
-  content       String
-  sourceModule  String
-  sourceRef     String?
-  tags          Json?
-  isPinned      Boolean  @default(false)
-  createdBy     String
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id           String   @id @default(cuid())
+  tenantId     String
+  title        String
+  content      String
+  sourceModule String
+  sourceRef    String?
+  tags         Json?
+  isPinned     Boolean  @default(false)
+  createdBy    String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   @@index([tenantId, sourceModule, updatedAt])
   @@index([tenantId, isPinned, updatedAt])
 }
 
 model AtmaConversation {
-  id            String   @id @default(cuid())
+  id            String                    @id @default(cuid())
   tenantId      String
   userId        String
   title         String
-  lastMessageAt DateTime @default(now())
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  lastMessageAt DateTime                  @default(now())
+  createdAt     DateTime                  @default(now())
+  updatedAt     DateTime                  @updatedAt
   messages      AtmaConversationMessage[]
 
   @@index([tenantId, userId, lastMessageAt])
 }
 
 model AtmaConversationMessage {
-  id              String   @id @default(cuid())
-  conversationId  String
-  tenantId        String
-  userId          String
-  role            String
-  content         String
-  citations       Json?
-  createdAt       DateTime @default(now())
-  conversation    AtmaConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  id             String           @id @default(cuid())
+  conversationId String
+  tenantId       String
+  userId         String
+  role           String
+  content        String
+  citations      Json?
+  createdAt      DateTime         @default(now())
+  conversation   AtmaConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, userId, createdAt])
   @@index([conversationId, createdAt])
 }
 
 model MeetRoom {
-  id               String   @id @default(cuid())
+  id               String            @id @default(cuid())
   tenantId         String
   name             String
   slug             String
   description      String?
   hostUserId       String
-  accessMode       String   @default("PRIVATE")
+  accessMode       String            @default("PRIVATE")
   roomPassword     String?
   scheduledStartAt DateTime?
   scheduledEndAt   DateTime?
-  status           String   @default("SCHEDULED")
-  recordingEnabled Boolean  @default(false)
+  status           String            @default("SCHEDULED")
+  recordingEnabled Boolean           @default(false)
   aiSummary        String?
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
   participants     MeetParticipant[]
   sessions         MeetSession[]
 
@@ -1537,23 +1557,23 @@ model MeetRoom {
 }
 
 model MeetSession {
-  id               String           @id @default(cuid())
+  id               String            @id @default(cuid())
   tenantId         String
   roomId           String
   hostUserId       String
   title            String
   agenda           String?
   summary          String?
-  status           String           @default("LIVE")
-  recordingEnabled Boolean          @default(false)
+  status           String            @default("LIVE")
+  recordingEnabled Boolean           @default(false)
   recordingUrl     String?
-  startedAt        DateTime         @default(now())
+  startedAt        DateTime          @default(now())
   endedAt          DateTime?
-  participantCount Int              @default(0)
+  participantCount Int               @default(0)
   actionItems      Json?
-  createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
-  room             MeetRoom         @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  room             MeetRoom          @relation(fields: [roomId], references: [id], onDelete: Cascade)
   participants     MeetParticipant[]
 
   @@index([tenantId, roomId, startedAt])
@@ -1561,17 +1581,17 @@ model MeetSession {
 }
 
 model MeetParticipant {
-  id         String   @id @default(cuid())
-  tenantId   String
-  roomId     String
-  sessionId  String?
-  userId     String
-  role       String   @default("ATTENDEE")
-  joinedAt   DateTime @default(now())
-  leftAt     DateTime?
-  isMuted    Boolean  @default(false)
-  room       MeetRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
-  session    MeetSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  id        String       @id @default(cuid())
+  tenantId  String
+  roomId    String
+  sessionId String?
+  userId    String
+  role      String       @default("ATTENDEE")
+  joinedAt  DateTime     @default(now())
+  leftAt    DateTime?
+  isMuted   Boolean      @default(false)
+  room      MeetRoom     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  session   MeetSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
 
   @@index([tenantId, roomId, joinedAt])
   @@index([tenantId, sessionId, joinedAt])
@@ -1579,51 +1599,51 @@ model MeetParticipant {
 }
 
 model CalendarEvent {
-  id              String   @id @default(cuid())
-  tenantId        String
-  createdBy       String
-  calendarName    String   @default("Work")
-  title           String
-  description     String?
-  startAt         DateTime
-  endAt           DateTime
-  location        String?
-  color           String?  @default("#b44e28")
-  isAllDay        Boolean  @default(false)
-  recurrenceRule  String?
-  reminderMinutes Json?
-  attendees       Json?
-  attendeeStatuses Json?
-  resourceRefs    Json?
-  status          String   @default("CONFIRMED")
-  meetRoomId      String?
-  reminderAutomationState String @default("PENDING")
-  lastReminderSweepAt DateTime?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id                      String    @id @default(cuid())
+  tenantId                String
+  createdBy               String
+  calendarName            String    @default("Work")
+  title                   String
+  description             String?
+  startAt                 DateTime
+  endAt                   DateTime
+  location                String?
+  color                   String?   @default("#b44e28")
+  isAllDay                Boolean   @default(false)
+  recurrenceRule          String?
+  reminderMinutes         Json?
+  attendees               Json?
+  attendeeStatuses        Json?
+  resourceRefs            Json?
+  status                  String    @default("CONFIRMED")
+  meetRoomId              String?
+  reminderAutomationState String    @default("PENDING")
+  lastReminderSweepAt     DateTime?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
 
   @@index([tenantId, startAt, endAt])
   @@index([tenantId, calendarName, startAt])
 }
 
 model Webinar {
-  id               String           @id @default(cuid())
+  id               String                @id @default(cuid())
   tenantId         String
   title            String
   slug             String
   description      String?
   hostUserId       String
-  status           String           @default("DRAFT")
-  registrationMode String           @default("OPEN")
+  status           String                @default("DRAFT")
+  registrationMode String                @default("OPEN")
   scheduledStartAt DateTime?
   scheduledEndAt   DateTime?
-  timezone         String           @default("Asia/Calcutta")
-  capacity         Int              @default(500)
-  isPublic         Boolean          @default(true)
-  recordingEnabled Boolean          @default(true)
+  timezone         String                @default("Asia/Calcutta")
+  capacity         Int                   @default(500)
+  isPublic         Boolean               @default(true)
+  recordingEnabled Boolean               @default(true)
   aiSummary        String?
-  createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
   registrations    WebinarRegistration[]
   reminders        WebinarReminder[]
   sessions         WebinarSession[]
@@ -1633,66 +1653,66 @@ model Webinar {
 }
 
 model WebinarReminder {
-  id              String   @id @default(cuid())
+  id              String    @id @default(cuid())
   tenantId        String
   webinarId       String
   title           String
-  channel         String   @default("EMAIL")
-  audienceSegment String   @default("ALL_REGISTERED")
+  channel         String    @default("EMAIL")
+  audienceSegment String    @default("ALL_REGISTERED")
   scheduledFor    DateTime
-  status          String   @default("SCHEDULED")
+  status          String    @default("SCHEDULED")
   subject         String?
   message         String
-  audienceCount   Int      @default(0)
+  audienceCount   Int       @default(0)
   sentAt          DateTime?
   createdBy       String
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-  webinar         Webinar  @relation(fields: [webinarId], references: [id], onDelete: Cascade)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  webinar         Webinar   @relation(fields: [webinarId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, webinarId, scheduledFor])
   @@index([tenantId, status, scheduledFor])
 }
 
 model WebinarSession {
-  id               String           @id @default(cuid())
-  tenantId         String
-  webinarId        String
-  hostUserId       String
-  title            String
-  status           String           @default("LIVE")
-  livekitRoomName  String?
-  summary          String?
-  recordingUrl     String?
-  startedAt        DateTime         @default(now())
-  endedAt          DateTime?
-  peakAttendees    Int              @default(0)
-  totalWatchMinutes Int             @default(0)
-  createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
-  webinar          Webinar          @relation(fields: [webinarId], references: [id], onDelete: Cascade)
+  id                String    @id @default(cuid())
+  tenantId          String
+  webinarId         String
+  hostUserId        String
+  title             String
+  status            String    @default("LIVE")
+  livekitRoomName   String?
+  summary           String?
+  recordingUrl      String?
+  startedAt         DateTime  @default(now())
+  endedAt           DateTime?
+  peakAttendees     Int       @default(0)
+  totalWatchMinutes Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  webinar           Webinar   @relation(fields: [webinarId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, webinarId, startedAt])
   @@index([tenantId, status, startedAt])
 }
 
 model WebinarRegistration {
-  id               String           @id @default(cuid())
-  tenantId         String
-  webinarId        String
-  registrantName   String
-  registrantEmail  String
-  company          String?
-  source           String           @default("WORKSPACE")
-  status           String           @default("REGISTERED")
-  utmCampaign      String?
-  metadata         Json?
-  checkedInAt      DateTime?
-  attendedAt       DateTime?
-  watchMinutes     Int              @default(0)
-  createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
-  webinar          Webinar          @relation(fields: [webinarId], references: [id], onDelete: Cascade)
+  id              String    @id @default(cuid())
+  tenantId        String
+  webinarId       String
+  registrantName  String
+  registrantEmail String
+  company         String?
+  source          String    @default("WORKSPACE")
+  status          String    @default("REGISTERED")
+  utmCampaign     String?
+  metadata        Json?
+  checkedInAt     DateTime?
+  attendedAt      DateTime?
+  watchMinutes    Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  webinar         Webinar   @relation(fields: [webinarId], references: [id], onDelete: Cascade)
 
   @@unique([tenantId, webinarId, registrantEmail])
   @@index([tenantId, webinarId, createdAt])
@@ -1700,18 +1720,18 @@ model WebinarRegistration {
 }
 
 model AnalyticsDashboard {
-  id          String   @id @default(cuid())
+  id          String            @id @default(cuid())
   tenantId    String
   name        String
   description String?
   layout      Json?
   filters     Json?
-  isPublic    Boolean  @default(false)
+  isPublic    Boolean           @default(false)
   shareToken  String?
-  refreshRate Int      @default(300)
+  refreshRate Int               @default(300)
   createdBy   String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
   widgets     AnalyticsWidget[]
 
   @@unique([tenantId, name])
@@ -1719,173 +1739,173 @@ model AnalyticsDashboard {
 }
 
 model AnalyticsWidget {
-  id           String   @id @default(cuid())
-  dashboardId  String
-  tenantId     String
-  type         String
-  title        String
-  description  String?
-  metricKey    String?
-  unit         String?
-  orderIndex   Int      @default(0)
-  isHidden     Boolean  @default(false)
-  queryConfig  Json?
-  chartConfig  Json?
-  position     Json?
-  refreshRate  Int?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-  dashboard    AnalyticsDashboard @relation(fields: [dashboardId], references: [id], onDelete: Cascade)
+  id          String             @id @default(cuid())
+  dashboardId String
+  tenantId    String
+  type        String
+  title       String
+  description String?
+  metricKey   String?
+  unit        String?
+  orderIndex  Int                @default(0)
+  isHidden    Boolean            @default(false)
+  queryConfig Json?
+  chartConfig Json?
+  position    Json?
+  refreshRate Int?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  dashboard   AnalyticsDashboard @relation(fields: [dashboardId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, dashboardId, createdAt])
 }
 
 model ReportDefinition {
-    id             String   @id @default(cuid())
-    tenantId       String
-    name           String
-    category       String   @default("OPERATIONS")
-    format         String   @default("PDF")
-    schedule       String?
-    scheduleEnabled Boolean @default(false)
-    scheduleCadence String?
-    scheduleDayOfWeek Int?
-    scheduleDayOfMonth Int?
-    scheduleHour   Int?
-    scheduleMinute Int?
-    scheduleTimezone String?
-    scheduleAutoDeliver Boolean @default(false)
-    scheduleStartDate DateTime?
-    scheduleEndDate DateTime?
-    allowedRecipientDomains Json?
-    approvalEscalationEmails Json?
-    recipients     Json?
-    approvalRequiredForDelivery Boolean @default(false)
-    approvalRequiredForPublicShare Boolean @default(false)
-    publicShareRequireRecipientMatch Boolean @default(false)
-    publicShareAllowedViewerEmails Json?
-    definition     Json
-    lastGeneratedAt DateTime?
-    createdBy      String
-    createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-  runs           ReportRun[]
+  id                               String      @id @default(cuid())
+  tenantId                         String
+  name                             String
+  category                         String      @default("OPERATIONS")
+  format                           String      @default("PDF")
+  schedule                         String?
+  scheduleEnabled                  Boolean     @default(false)
+  scheduleCadence                  String?
+  scheduleDayOfWeek                Int?
+  scheduleDayOfMonth               Int?
+  scheduleHour                     Int?
+  scheduleMinute                   Int?
+  scheduleTimezone                 String?
+  scheduleAutoDeliver              Boolean     @default(false)
+  scheduleStartDate                DateTime?
+  scheduleEndDate                  DateTime?
+  allowedRecipientDomains          Json?
+  approvalEscalationEmails         Json?
+  recipients                       Json?
+  approvalRequiredForDelivery      Boolean     @default(false)
+  approvalRequiredForPublicShare   Boolean     @default(false)
+  publicShareRequireRecipientMatch Boolean     @default(false)
+  publicShareAllowedViewerEmails   Json?
+  definition                       Json
+  lastGeneratedAt                  DateTime?
+  createdBy                        String
+  createdAt                        DateTime    @default(now())
+  updatedAt                        DateTime    @updatedAt
+  runs                             ReportRun[]
 
   @@index([tenantId, category, createdAt])
   @@index([tenantId, name])
 }
 
 model ReportRun {
-    id              String   @id @default(cuid())
-    tenantId        String
-    reportId        String
-    status          String   @default("QUEUED")
-    outputFormat    String
-    storageUrl      String?
-    storageKey      String?
-    contentType     String?
-    publicShareToken String?
-    publicShareEnabled Boolean @default(false)
-    sharedAt        DateTime?
-    publicShareExpiresAt DateTime?
-    generatedSummary String?
-    fileAssetId     String?
-    jobId           String?
-    deliveryApprovalStatus String   @default("NOT_REQUIRED")
-    deliveryApprovalRequestedAt DateTime?
-    deliveryApprovedAt DateTime?
-    deliveryApprovedBy String?
-    deliveryApprovalEscalatedAt DateTime?
-    shareApprovalStatus String   @default("NOT_REQUIRED")
-    shareApprovalRequestedAt DateTime?
-    shareApprovedAt DateTime?
-    shareApprovedBy String?
-    shareApprovalEscalatedAt DateTime?
-    error           String?
-    completedAt     DateTime?
-    createdAt       DateTime @default(now())
-    deliveries      ReportRunDelivery[]
-    shareAccesses   ReportRunShareAccess[]
-    report          ReportDefinition @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  id                          String                 @id @default(cuid())
+  tenantId                    String
+  reportId                    String
+  status                      String                 @default("QUEUED")
+  outputFormat                String
+  storageUrl                  String?
+  storageKey                  String?
+  contentType                 String?
+  publicShareToken            String?
+  publicShareEnabled          Boolean                @default(false)
+  sharedAt                    DateTime?
+  publicShareExpiresAt        DateTime?
+  generatedSummary            String?
+  fileAssetId                 String?
+  jobId                       String?
+  deliveryApprovalStatus      String                 @default("NOT_REQUIRED")
+  deliveryApprovalRequestedAt DateTime?
+  deliveryApprovedAt          DateTime?
+  deliveryApprovedBy          String?
+  deliveryApprovalEscalatedAt DateTime?
+  shareApprovalStatus         String                 @default("NOT_REQUIRED")
+  shareApprovalRequestedAt    DateTime?
+  shareApprovedAt             DateTime?
+  shareApprovedBy             String?
+  shareApprovalEscalatedAt    DateTime?
+  error                       String?
+  completedAt                 DateTime?
+  createdAt                   DateTime               @default(now())
+  deliveries                  ReportRunDelivery[]
+  shareAccesses               ReportRunShareAccess[]
+  report                      ReportDefinition       @relation(fields: [reportId], references: [id], onDelete: Cascade)
 
-    @@index([tenantId, reportId, createdAt])
-    @@index([tenantId, status, createdAt])
-    @@unique([publicShareToken])
+  @@unique([publicShareToken])
+  @@index([tenantId, reportId, createdAt])
+  @@index([tenantId, status, createdAt])
 }
 
 model ReportRunDelivery {
-    id              String   @id @default(cuid())
-    tenantId        String
-    reportRunId     String
-    recipientEmail  String
-    subject         String
-    status          String   @default("PENDING")
-    deliveryMode    String   @default("DIRECT")
-    shareToken      String?  @unique
-    shareAccessCodeHash String?
-    shareVerificationAttempts Int @default(0)
-    shareVerificationLockedAt DateTime?
-    shareUrl        String?
-    shareExpiresAt  DateTime?
-    shareRevokedAt  DateTime?
-    error           String?
-    sentAt          DateTime?
-    createdAt       DateTime @default(now())
-    updatedAt       DateTime @updatedAt
-    reportRun       ReportRun @relation(fields: [reportRunId], references: [id], onDelete: Cascade)
-    shareAccesses   ReportRunShareAccess[]
+  id                        String                 @id @default(cuid())
+  tenantId                  String
+  reportRunId               String
+  recipientEmail            String
+  subject                   String
+  status                    String                 @default("PENDING")
+  deliveryMode              String                 @default("DIRECT")
+  shareToken                String?                @unique
+  shareAccessCodeHash       String?
+  shareVerificationAttempts Int                    @default(0)
+  shareVerificationLockedAt DateTime?
+  shareUrl                  String?
+  shareExpiresAt            DateTime?
+  shareRevokedAt            DateTime?
+  error                     String?
+  sentAt                    DateTime?
+  createdAt                 DateTime               @default(now())
+  updatedAt                 DateTime               @updatedAt
+  reportRun                 ReportRun              @relation(fields: [reportRunId], references: [id], onDelete: Cascade)
+  shareAccesses             ReportRunShareAccess[]
 
-    @@index([tenantId, reportRunId, createdAt])
-    @@index([tenantId, recipientEmail, createdAt])
+  @@index([tenantId, reportRunId, createdAt])
+  @@index([tenantId, recipientEmail, createdAt])
 }
 
 model ReportRunShareAccess {
-    id              String   @id @default(cuid())
-    tenantId        String
-    reportRunId     String
-    reportRunDeliveryId String?
-    recipientEmail  String?
-    ipAddress       String?
-    userAgent       String?
-    accessedAt      DateTime @default(now())
-    reportRun       ReportRun @relation(fields: [reportRunId], references: [id], onDelete: Cascade)
-    delivery        ReportRunDelivery? @relation(fields: [reportRunDeliveryId], references: [id], onDelete: SetNull)
+  id                  String             @id @default(cuid())
+  tenantId            String
+  reportRunId         String
+  reportRunDeliveryId String?
+  recipientEmail      String?
+  ipAddress           String?
+  userAgent           String?
+  accessedAt          DateTime           @default(now())
+  reportRun           ReportRun          @relation(fields: [reportRunId], references: [id], onDelete: Cascade)
+  delivery            ReportRunDelivery? @relation(fields: [reportRunDeliveryId], references: [id], onDelete: SetNull)
 
-    @@index([tenantId, reportRunId, accessedAt])
-    @@index([tenantId, reportRunDeliveryId, accessedAt])
+  @@index([tenantId, reportRunId, accessedAt])
+  @@index([tenantId, reportRunDeliveryId, accessedAt])
 }
 
 model Invoice {
-  id            String   @id @default(cuid())
-  tenantId      String
-  invoiceNumber String
-  publicPaymentToken String?
-  customerName  String
-  customerEmail String?
-  status        String   @default("DRAFT")
-  currency      String   @default("INR")
-  subtotal      Float    @default(0)
-  taxAmount     Float    @default(0)
-  totalAmount   Float    @default(0)
-  pdfUrl        String?
-  paymentProvider   String?
-  paymentReference  String?
-  paymentLinkUrl    String?
-  paymentLinkStatus String?
+  id                   String              @id @default(cuid())
+  tenantId             String
+  invoiceNumber        String
+  publicPaymentToken   String?
+  customerName         String
+  customerEmail        String?
+  status               String              @default("DRAFT")
+  currency             String              @default("INR")
+  subtotal             Float               @default(0)
+  taxAmount            Float               @default(0)
+  totalAmount          Float               @default(0)
+  pdfUrl               String?
+  paymentProvider      String?
+  paymentReference     String?
+  paymentLinkUrl       String?
+  paymentLinkStatus    String?
   paymentLinkExpiresAt DateTime?
   paymentTransactionId String?
-  paymentCapturedAt DateTime?
-  lastReminderAt DateTime?
-  nextReminderAt DateTime?
-  collectionStage String?
-  dueDate       DateTime?
-  issuedAt      DateTime @default(now())
-  notes         String?
-  createdBy     String
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  items         InvoiceLine[]
-  creditNotes   InvoiceCreditNote[]
+  paymentCapturedAt    DateTime?
+  lastReminderAt       DateTime?
+  nextReminderAt       DateTime?
+  collectionStage      String?
+  dueDate              DateTime?
+  issuedAt             DateTime            @default(now())
+  notes                String?
+  createdBy            String
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+  items                InvoiceLine[]
+  creditNotes          InvoiceCreditNote[]
 
   @@unique([tenantId, invoiceNumber])
   @@unique([publicPaymentToken])
@@ -1909,69 +1929,69 @@ model InvoiceLine {
 }
 
 model InvoiceCreditNote {
-  id          String   @id @default(cuid())
-  tenantId    String
-  invoiceId   String
+  id               String   @id @default(cuid())
+  tenantId         String
+  invoiceId        String
   creditNoteNumber String
-  reason      String
-  amount      Float    @default(0)
-  taxAmount   Float    @default(0)
-  totalAmount Float    @default(0)
-  notes       String?
-  createdBy   String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  invoice     Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  reason           String
+  amount           Float    @default(0)
+  taxAmount        Float    @default(0)
+  totalAmount      Float    @default(0)
+  notes            String?
+  createdBy        String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  invoice          Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
 
   @@unique([tenantId, creditNoteNumber])
   @@index([tenantId, invoiceId, createdAt])
 }
 
 model CheckoutPage {
-  id             String   @id @default(cuid())
-  tenantId       String
-  billingSubscriptionId String?
-  name           String
-  purpose        String
-  amount         Float    @default(0)
-  currency       String   @default("INR")
-  status         String   @default("DRAFT")
-  receiptMode    String   @default("GST invoice")
-  paymentProvider String?
-  paymentReference String?
-  paymentLinkUrl String?
-  paymentLinkStatus String?
-  paymentLinkExpiresAt DateTime?
-  providerLastSyncedAt DateTime?
-  providerAmountPaid Float    @default(0)
-  reconciliationStatus String?
-  collectionFollowUpStage String?
+  id                       String            @id @default(cuid())
+  tenantId                 String
+  billingSubscriptionId    String?
+  name                     String
+  purpose                  String
+  amount                   Float             @default(0)
+  currency                 String            @default("INR")
+  status                   String            @default("DRAFT")
+  receiptMode              String            @default("GST invoice")
+  paymentProvider          String?
+  paymentReference         String?
+  paymentLinkUrl           String?
+  paymentLinkStatus        String?
+  paymentLinkExpiresAt     DateTime?
+  providerLastSyncedAt     DateTime?
+  providerAmountPaid       Float             @default(0)
+  reconciliationStatus     String?
+  collectionFollowUpStage  String?
   lastCollectionFollowUpAt DateTime?
   nextCollectionFollowUpAt DateTime?
-  createdBy      String
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-  receipts       CheckoutReceipt[]
+  createdBy                String
+  createdAt                DateTime          @default(now())
+  updatedAt                DateTime          @updatedAt
+  receipts                 CheckoutReceipt[]
 
-  @@index([tenantId, status, createdAt])
   @@unique([tenantId, name])
+  @@index([tenantId, status, createdAt])
   @@index([tenantId, billingSubscriptionId, updatedAt])
 }
 
 model CheckoutReceipt {
-  id             String   @id @default(cuid())
+  id             String       @id @default(cuid())
   tenantId       String
   checkoutPageId String
   payerName      String
   payerEmail     String?
-  amount         Float    @default(0)
-  currency       String   @default("INR")
-  status         String   @default("PAID")
+  amount         Float        @default(0)
+  currency       String       @default("INR")
+  status         String       @default("PAID")
   reference      String?
   notes          String?
   createdBy      String
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
   checkoutPage   CheckoutPage @relation(fields: [checkoutPageId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, checkoutPageId, createdAt])
@@ -1979,66 +1999,66 @@ model CheckoutReceipt {
 }
 
 model PaymentWebhookEvent {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   tenantId       String
   provider       String
   eventKey       String?
   idempotencyKey String
   payload        Json
-  status         String   @default("PROCESSED")
+  status         String    @default("PROCESSED")
   processedAt    DateTime?
   error          String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
   @@unique([tenantId, provider, idempotencyKey])
   @@index([tenantId, provider, status, createdAt])
 }
 
 model BillingPlan {
-  id           String   @id @default(cuid())
-  tenantId     String
-  name         String
-  interval     String
-  price        Float    @default(0)
-  subscribers  Int      @default(0)
-  mrr          Float    @default(0)
-  status       String   @default("DRAFT")
-  dunningReminderDays Json?
-  dunningGraceDays Int      @default(0)
+  id                     String                @id @default(cuid())
+  tenantId               String
+  name                   String
+  interval               String
+  price                  Float                 @default(0)
+  subscribers            Int                   @default(0)
+  mrr                    Float                 @default(0)
+  status                 String                @default("DRAFT")
+  dunningReminderDays    Json?
+  dunningGraceDays       Int                   @default(0)
   dunningCancelAfterDays Int?
-  createdBy    String
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-  subscriptions BillingSubscription[]
+  createdBy              String
+  createdAt              DateTime              @default(now())
+  updatedAt              DateTime              @updatedAt
+  subscriptions          BillingSubscription[]
 
-  @@index([tenantId, status, createdAt])
   @@unique([tenantId, name])
+  @@index([tenantId, status, createdAt])
 }
 
 model BillingSubscription {
-  id            String   @id @default(cuid())
-  tenantId      String
-  billingPlanId String
-  customerName  String
-  customerEmail String
-  seats         Int      @default(1)
-  status        String   @default("TRIAL")
-  latestCheckoutPageId String?
-  latestCheckoutPageUrl String?
-  lastCollectedAt DateTime?
-  lastCollectedAmount Float?
+  id                      String      @id @default(cuid())
+  tenantId                String
+  billingPlanId           String
+  customerName            String
+  customerEmail           String
+  seats                   Int         @default(1)
+  status                  String      @default("TRIAL")
+  latestCheckoutPageId    String?
+  latestCheckoutPageUrl   String?
+  lastCollectedAt         DateTime?
+  lastCollectedAmount     Float?
   lastCollectionReference String?
-  latestDunningAt DateTime?
-  nextDunningAt DateTime?
-  dunningStage String?
-  startedAt     DateTime @default(now())
-  renewsAt      DateTime?
-  cancelledAt   DateTime?
-  createdBy     String
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  billingPlan   BillingPlan @relation(fields: [billingPlanId], references: [id], onDelete: Cascade)
+  latestDunningAt         DateTime?
+  nextDunningAt           DateTime?
+  dunningStage            String?
+  startedAt               DateTime    @default(now())
+  renewsAt                DateTime?
+  cancelledAt             DateTime?
+  createdBy               String
+  createdAt               DateTime    @default(now())
+  updatedAt               DateTime    @updatedAt
+  billingPlan             BillingPlan @relation(fields: [billingPlanId], references: [id], onDelete: Cascade)
 
   @@unique([tenantId, billingPlanId, customerEmail])
   @@index([tenantId, billingPlanId, status, updatedAt])
@@ -2046,52 +2066,52 @@ model BillingSubscription {
 }
 
 model PayrollRun {
-  id             String   @id @default(cuid())
-  tenantId       String
-  period         String
-  status         String   @default("DRAFT")
-  disbursementStatus String @default("PENDING")
-  disbursementMethod String?
+  id                    String        @id @default(cuid())
+  tenantId              String
+  period                String
+  status                String        @default("DRAFT")
+  disbursementStatus    String        @default("PENDING")
+  disbursementMethod    String?
   disbursementReference String?
-  disbursementNotes String?
-  employeeCount  Int      @default(0)
-  grossTotal     Float    @default(0)
-  deductionTotal Float    @default(0)
-  netTotal       Float    @default(0)
-  statutorySummary Json?
-  createdBy      String
-  processedAt    DateTime?
-  paidAt         DateTime?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-  items          PayrollItem[]
+  disbursementNotes     String?
+  employeeCount         Int           @default(0)
+  grossTotal            Float         @default(0)
+  deductionTotal        Float         @default(0)
+  netTotal              Float         @default(0)
+  statutorySummary      Json?
+  createdBy             String
+  processedAt           DateTime?
+  paidAt                DateTime?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  items                 PayrollItem[]
 
   @@unique([tenantId, period])
   @@index([tenantId, status, period])
 }
 
 model PayrollItem {
-  id             String     @id @default(cuid())
-  tenantId       String
-  payrollRunId   String
-  employeeName   String
-  employeeEmail  String?
-  basicPay       Float      @default(0)
-  hra            Float      @default(0)
-  specialPay     Float      @default(0)
-  grossPay       Float      @default(0)
-  deductions     Float      @default(0)
-  pfEmployee     Float      @default(0)
-  pfEmployer     Float      @default(0)
-  esiEmployee    Float      @default(0)
-  esiEmployer    Float      @default(0)
-  professionalTax Float     @default(0)
-  tds            Float      @default(0)
-  netPay         Float      @default(0)
-  payslipData    Json?
-  status         String     @default("READY")
-  createdAt      DateTime   @default(now())
-  payrollRun     PayrollRun @relation(fields: [payrollRunId], references: [id], onDelete: Cascade)
+  id              String     @id @default(cuid())
+  tenantId        String
+  payrollRunId    String
+  employeeName    String
+  employeeEmail   String?
+  basicPay        Float      @default(0)
+  hra             Float      @default(0)
+  specialPay      Float      @default(0)
+  grossPay        Float      @default(0)
+  deductions      Float      @default(0)
+  pfEmployee      Float      @default(0)
+  pfEmployer      Float      @default(0)
+  esiEmployee     Float      @default(0)
+  esiEmployer     Float      @default(0)
+  professionalTax Float      @default(0)
+  tds             Float      @default(0)
+  netPay          Float      @default(0)
+  payslipData     Json?
+  status          String     @default("READY")
+  createdAt       DateTime   @default(now())
+  payrollRun      PayrollRun @relation(fields: [payrollRunId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, payrollRunId, createdAt])
 }
@@ -2145,17 +2165,17 @@ model ShowDeck {
 }
 
 model ShowSlide {
-  id         String   @id @default(cuid())
-  tenantId   String
-  deckId     String
-  title      String
-  body       String   @default("")
-  layout     String   @default("TITLE_BODY")
-  sortOrder  Int      @default(0)
-  notes      String?
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-  deck       ShowDeck @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  id        String   @id @default(cuid())
+  tenantId  String
+  deckId    String
+  title     String
+  body      String   @default("")
+  layout    String   @default("TITLE_BODY")
+  sortOrder Int      @default(0)
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deck      ShowDeck @relation(fields: [deckId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, deckId, sortOrder])
 }
@@ -2178,34 +2198,34 @@ model SignRequest {
 }
 
 model SignRecipient {
-  id          String      @id @default(cuid())
-  tenantId    String
-  requestId   String
-  name        String
-  email       String
-  status      String      @default("PENDING")
-  signedAt    DateTime?
+  id            String      @id @default(cuid())
+  tenantId      String
+  requestId     String
+  name          String
+  email         String
+  status        String      @default("PENDING")
+  signedAt      DateTime?
   signatureData String?
-  signerIp    String?
-  createdAt   DateTime    @default(now())
-  request     SignRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  signerIp      String?
+  createdAt     DateTime    @default(now())
+  request       SignRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, requestId, createdAt])
 }
 
 model NotebookNote {
-  id          String   @id @default(cuid())
-  tenantId    String
-  title       String
-  content     String
-  noteType    String   @default("TEXT")
-  color       String?  @default("#f5e8d8")
-  tags        Json?
-  reminderAt  DateTime?
-  isPublic    Boolean  @default(false)
-  createdBy   String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id         String    @id @default(cuid())
+  tenantId   String
+  title      String
+  content    String
+  noteType   String    @default("TEXT")
+  color      String?   @default("#f5e8d8")
+  tags       Json?
+  reminderAt DateTime?
+  isPublic   Boolean   @default(false)
+  createdBy  String
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
 
   @@index([tenantId, updatedAt])
   @@index([tenantId, noteType, updatedAt])
@@ -2226,52 +2246,52 @@ model TodoList {
 }
 
 model TodoItem {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   tenantId    String
   listId      String
   title       String
   description String?
-  status      String   @default("TODO")
-  priority    String   @default("MEDIUM")
+  status      String    @default("TODO")
+  priority    String    @default("MEDIUM")
   dueDate     DateTime?
   labels      Json?
   assignedTo  String?
   createdBy   String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  list        TodoList @relation(fields: [listId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  list        TodoList  @relation(fields: [listId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, listId, updatedAt])
   @@index([tenantId, status, dueDate])
 }
 
 model InventoryItem {
-  id             String          @id @default(cuid())
-  tenantId       String
-  sku            String
-  barcode        String?
-  name           String
-  description    String?
-  category       String          @default("GENERAL")
-  unit           String          @default("PCS")
-  warehouse      String          @default("Main Warehouse")
-  location       String?         @default("A-01")
-  currentStock   Float           @default(0)
-  reorderLevel   Float           @default(0)
-  safetyStock    Float           @default(0)
-  leadTimeDays   Int             @default(7)
-  unitCost       Float           @default(0)
-  salePrice      Float           @default(0)
-  forecastDailyDemand Float      @default(0)
-  executionStage String?
-  lastCycleCountAt DateTime?
-  nextCycleCountAt DateTime?
-  status         String          @default("ACTIVE")
-  createdBy      String
-  createdAt      DateTime        @default(now())
-  updatedAt      DateTime        @updatedAt
-  movements      StockMovement[]
-  purchaseLines  PurchaseOrderLine[]
+  id                  String              @id @default(cuid())
+  tenantId            String
+  sku                 String
+  barcode             String?
+  name                String
+  description         String?
+  category            String              @default("GENERAL")
+  unit                String              @default("PCS")
+  warehouse           String              @default("Main Warehouse")
+  location            String?             @default("A-01")
+  currentStock        Float               @default(0)
+  reorderLevel        Float               @default(0)
+  safetyStock         Float               @default(0)
+  leadTimeDays        Int                 @default(7)
+  unitCost            Float               @default(0)
+  salePrice           Float               @default(0)
+  forecastDailyDemand Float               @default(0)
+  executionStage      String?
+  lastCycleCountAt    DateTime?
+  nextCycleCountAt    DateTime?
+  status              String              @default("ACTIVE")
+  createdBy           String
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+  movements           StockMovement[]
+  purchaseLines       PurchaseOrderLine[]
 
   @@unique([tenantId, sku])
   @@unique([tenantId, barcode])
@@ -2280,55 +2300,55 @@ model InventoryItem {
 }
 
 model StockMovement {
-  id               String        @id @default(cuid())
-  tenantId         String
-  inventoryItemId  String
-  movementType     String
-  quantity         Float
-  reference        String?
-  notes            String?
-  happenedAt       DateTime      @default(now())
-  createdBy        String
-  createdAt        DateTime      @default(now())
-  item             InventoryItem @relation(fields: [inventoryItemId], references: [id], onDelete: Cascade)
+  id              String        @id @default(cuid())
+  tenantId        String
+  inventoryItemId String
+  movementType    String
+  quantity        Float
+  reference       String?
+  notes           String?
+  happenedAt      DateTime      @default(now())
+  createdBy       String
+  createdAt       DateTime      @default(now())
+  item            InventoryItem @relation(fields: [inventoryItemId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, inventoryItemId, happenedAt])
   @@index([tenantId, movementType, happenedAt])
 }
 
 model Vendor {
-  id            String          @id @default(cuid())
-  tenantId      String
-  name          String
-  email         String?
-  phone         String?
-  gstin         String?
-  city          String?
-  status        String          @default("ACTIVE")
-  createdBy     String
-  createdAt     DateTime        @default(now())
-  updatedAt     DateTime        @updatedAt
+  id             String          @id @default(cuid())
+  tenantId       String
+  name           String
+  email          String?
+  phone          String?
+  gstin          String?
+  city           String?
+  status         String          @default("ACTIVE")
+  createdBy      String
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
   purchaseOrders PurchaseOrder[]
-  rfqs          PurchaseRfq[]
+  rfqs           PurchaseRfq[]
 
   @@unique([tenantId, name])
   @@index([tenantId, status, updatedAt])
 }
 
 model PurchaseRfq {
-  id            String   @id @default(cuid())
-  tenantId      String
-  rfqNumber     String
-  vendorId      String
-  title         String
-  status        String   @default("DRAFT")
-  quotedAmount  Float?
-  expectedDate  DateTime?
-  notes         String?
-  createdBy     String
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  vendor        Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  id           String    @id @default(cuid())
+  tenantId     String
+  rfqNumber    String
+  vendorId     String
+  title        String
+  status       String    @default("DRAFT")
+  quotedAmount Float?
+  expectedDate DateTime?
+  notes        String?
+  createdBy    String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  vendor       Vendor    @relation(fields: [vendorId], references: [id], onDelete: Cascade)
 
   @@unique([tenantId, rfqNumber])
   @@index([tenantId, status, updatedAt])
@@ -2336,30 +2356,30 @@ model PurchaseRfq {
 }
 
 model PurchaseOrder {
-  id             String              @id @default(cuid())
-  tenantId       String
-  poNumber       String
-  vendorId       String
-  status         String              @default("DRAFT")
-  approvalRequired Boolean          @default(false)
-  approvalStatus String             @default("NOT_REQUIRED")
-  approvedAt     DateTime?
-  approvedBy     String?
-  approvalNotes  String?
-  orderDate      DateTime            @default(now())
-  expectedDate   DateTime?
-  subtotal       Float               @default(0)
-  taxAmount      Float               @default(0)
-  totalAmount    Float               @default(0)
-  receivedAt     DateTime?
-  notes          String?
-  createdBy      String
-  createdAt      DateTime            @default(now())
-  updatedAt      DateTime            @updatedAt
-  vendor         Vendor              @relation(fields: [vendorId], references: [id], onDelete: Cascade)
-  lines          PurchaseOrderLine[]
-  receipts       PurchaseReceipt[]
-  bills          PurchaseBill[]
+  id               String              @id @default(cuid())
+  tenantId         String
+  poNumber         String
+  vendorId         String
+  status           String              @default("DRAFT")
+  approvalRequired Boolean             @default(false)
+  approvalStatus   String              @default("NOT_REQUIRED")
+  approvedAt       DateTime?
+  approvedBy       String?
+  approvalNotes    String?
+  orderDate        DateTime            @default(now())
+  expectedDate     DateTime?
+  subtotal         Float               @default(0)
+  taxAmount        Float               @default(0)
+  totalAmount      Float               @default(0)
+  receivedAt       DateTime?
+  notes            String?
+  createdBy        String
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  vendor           Vendor              @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  lines            PurchaseOrderLine[]
+  receipts         PurchaseReceipt[]
+  bills            PurchaseBill[]
 
   @@unique([tenantId, poNumber])
   @@index([tenantId, status, orderDate])
@@ -2383,36 +2403,36 @@ model PurchaseReceipt {
 }
 
 model PurchaseBill {
-  id              String        @id @default(cuid())
-  tenantId        String
-  purchaseOrderId String
-  invoiceNumber   String
-  invoiceDate     DateTime?
-  subtotal        Float         @default(0)
-  taxAmount       Float         @default(0)
-  totalAmount     Float         @default(0)
-  status          String        @default("DRAFT")
-  matchingStatus  String        @default("PENDING")
-  matchingIssues  Json?
-  notes           String?
-  reviewedAt      DateTime?
-  reviewedBy      String?
-  resolutionNote  String?
-  varianceAccepted Boolean      @default(false)
-  booksReference  String?
-  postedAt        DateTime?
-  voidedAt        DateTime?
-  settledAt       DateTime?
-  paymentStatus   String        @default("UNPAID")
-  paymentDueDate  DateTime?
-  paymentMethod   String?
+  id               String        @id @default(cuid())
+  tenantId         String
+  purchaseOrderId  String
+  invoiceNumber    String
+  invoiceDate      DateTime?
+  subtotal         Float         @default(0)
+  taxAmount        Float         @default(0)
+  totalAmount      Float         @default(0)
+  status           String        @default("DRAFT")
+  matchingStatus   String        @default("PENDING")
+  matchingIssues   Json?
+  notes            String?
+  reviewedAt       DateTime?
+  reviewedBy       String?
+  resolutionNote   String?
+  varianceAccepted Boolean       @default(false)
+  booksReference   String?
+  postedAt         DateTime?
+  voidedAt         DateTime?
+  settledAt        DateTime?
+  paymentStatus    String        @default("UNPAID")
+  paymentDueDate   DateTime?
+  paymentMethod    String?
   paymentReference String?
-  paymentNotes    String?
-  paidOutAt       DateTime?
-  createdBy       String
-  createdAt       DateTime      @default(now())
-  updatedAt       DateTime      @updatedAt
-  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  paymentNotes     String?
+  paidOutAt        DateTime?
+  createdBy        String
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  purchaseOrder    PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
 
   @@unique([tenantId, invoiceNumber])
   @@index([tenantId, purchaseOrderId, createdAt])
@@ -2440,22 +2460,22 @@ model PurchaseOrderLine {
 }
 
 model ManufacturingWorkOrder {
-  id                String              @id @default(cuid())
+  id                String               @id @default(cuid())
   tenantId          String
   workOrderNo       String
   batchCode         String
   productName       String
-  quantity          Float               @default(0)
-  completedQuantity  Float               @default(0)
-  priority          String              @default("MEDIUM")
-  status            String              @default("PLANNED")
+  quantity          Float                @default(0)
+  completedQuantity Float                @default(0)
+  priority          String               @default("MEDIUM")
+  status            String               @default("PLANNED")
   dueDate           DateTime?
   startedAt         DateTime?
   completedAt       DateTime?
   notes             String?
   createdBy         String
-  createdAt         DateTime            @default(now())
-  updatedAt         DateTime            @updatedAt
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
   stages            ManufacturingStage[]
   inspections       QualityInspection[]
 
@@ -2466,38 +2486,38 @@ model ManufacturingWorkOrder {
 }
 
 model ManufacturingStage {
-  id                       String                  @id @default(cuid())
+  id                       String                 @id @default(cuid())
   tenantId                 String
   manufacturingWorkOrderId String
   name                     String
-  status                   String                  @default("PENDING")
-  orderIndex               Int                     @default(0)
+  status                   String                 @default("PENDING")
+  orderIndex               Int                    @default(0)
   assignee                 String?
   notes                    String?
   startedAt                DateTime?
   completedAt              DateTime?
-  createdAt                DateTime                @default(now())
-  updatedAt                DateTime                @updatedAt
-  workOrder                ManufacturingWorkOrder  @relation(fields: [manufacturingWorkOrderId], references: [id], onDelete: Cascade)
+  createdAt                DateTime               @default(now())
+  updatedAt                DateTime               @updatedAt
+  workOrder                ManufacturingWorkOrder @relation(fields: [manufacturingWorkOrderId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, manufacturingWorkOrderId, orderIndex])
   @@index([tenantId, status, updatedAt])
 }
 
 model QualityInspection {
-  id                       String                   @id @default(cuid())
+  id                       String                  @id @default(cuid())
   tenantId                 String
   inspectionNo             String
   manufacturingWorkOrderId String?
   checkpoint               String
   inspectorName            String
-  status                   String                   @default("OPEN")
+  status                   String                  @default("OPEN")
   notes                    String?
   inspectedAt              DateTime?
   createdBy                String
-  createdAt                DateTime                 @default(now())
-  updatedAt                DateTime                 @updatedAt
-  workOrder                ManufacturingWorkOrder?  @relation(fields: [manufacturingWorkOrderId], references: [id], onDelete: SetNull)
+  createdAt                DateTime                @default(now())
+  updatedAt                DateTime                @updatedAt
+  workOrder                ManufacturingWorkOrder? @relation(fields: [manufacturingWorkOrderId], references: [id], onDelete: SetNull)
   nonConformances          QualityNonConformance[]
 
   @@unique([tenantId, inspectionNo])
@@ -2506,56 +2526,56 @@ model QualityInspection {
 }
 
 model QualityNonConformance {
-  id                 String             @id @default(cuid())
-  tenantId           String
+  id                  String            @id @default(cuid())
+  tenantId            String
   qualityInspectionId String
-  severity           String             @default("MEDIUM")
-  status             String             @default("OPEN")
-  description        String
-  correctiveAction   String?
-  assignedTo         String?
-  closedAt           DateTime?
-  createdBy          String
-  createdAt          DateTime           @default(now())
-  updatedAt          DateTime           @updatedAt
-  inspection         QualityInspection  @relation(fields: [qualityInspectionId], references: [id], onDelete: Cascade)
+  severity            String            @default("MEDIUM")
+  status              String            @default("OPEN")
+  description         String
+  correctiveAction    String?
+  assignedTo          String?
+  closedAt            DateTime?
+  createdBy           String
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  inspection          QualityInspection @relation(fields: [qualityInspectionId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, qualityInspectionId, updatedAt])
   @@index([tenantId, status, severity])
 }
 
 model GymPlan {
-  id            String      @id @default(cuid())
-  tenantId      String
-  name          String
-  durationDays  Int         @default(30)
-  price         Float       @default(0)
-  status        String      @default("ACTIVE")
-  createdBy     String
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
-  members       GymMember[]
+  id           String      @id @default(cuid())
+  tenantId     String
+  name         String
+  durationDays Int         @default(30)
+  price        Float       @default(0)
+  status       String      @default("ACTIVE")
+  createdBy    String
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  members      GymMember[]
 
   @@index([tenantId, status, updatedAt])
 }
 
 model GymMember {
-  id            String        @id @default(cuid())
-  tenantId      String
-  fullName      String
-  phone         String?
-  email         String?
-  membershipId  String
-  planId        String?
-  joinDate      DateTime      @default(now())
-  expiryDate    DateTime?
-  status        String        @default("ACTIVE")
-  notes         String?
-  createdBy     String
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
-  plan          GymPlan?      @relation(fields: [planId], references: [id], onDelete: SetNull)
-  checkIns      GymCheckIn[]
+  id           String       @id @default(cuid())
+  tenantId     String
+  fullName     String
+  phone        String?
+  email        String?
+  membershipId String
+  planId       String?
+  joinDate     DateTime     @default(now())
+  expiryDate   DateTime?
+  status       String       @default("ACTIVE")
+  notes        String?
+  createdBy    String
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  plan         GymPlan?     @relation(fields: [planId], references: [id], onDelete: SetNull)
+  checkIns     GymCheckIn[]
 
   @@unique([tenantId, membershipId])
   @@index([tenantId, status, updatedAt])
@@ -2574,92 +2594,92 @@ model GymCheckIn {
 }
 
 model VerticalPack {
-  id             String               @id @default(cuid())
-  tenantId       String?
-  slug           String               @unique
-  name           String
-  description    String
-  category       String               @default("VERTICAL_OS")
-  isSystem       Boolean              @default(true)
-  modules        VerticalPackModule[]
-  templates      VerticalPackTemplate[]
-  buildProjects  BuildProject[]
-  sites          Site[]
-  createdAt      DateTime             @default(now())
-  updatedAt      DateTime             @updatedAt
+  id            String                 @id @default(cuid())
+  tenantId      String?
+  slug          String                 @unique
+  name          String
+  description   String
+  category      String                 @default("VERTICAL_OS")
+  isSystem      Boolean                @default(true)
+  modules       VerticalPackModule[]
+  templates     VerticalPackTemplate[]
+  buildProjects BuildProject[]
+  sites         Site[]
+  createdAt     DateTime               @default(now())
+  updatedAt     DateTime               @updatedAt
 }
 
 model VerticalPackModule {
-  id             String       @id @default(cuid())
-  packId         String
-  moduleKey      String
-  moduleName     String
-  outputTargets  Json?
-  sortOrder      Int          @default(0)
-  pack           VerticalPack @relation(fields: [packId], references: [id], onDelete: Cascade)
+  id            String       @id @default(cuid())
+  packId        String
+  moduleKey     String
+  moduleName    String
+  outputTargets Json?
+  sortOrder     Int          @default(0)
+  pack          VerticalPack @relation(fields: [packId], references: [id], onDelete: Cascade)
 
   @@index([packId, sortOrder])
 }
 
 model VerticalPackTemplate {
-  id             String       @id @default(cuid())
-  packId         String
-  templateType   String
-  name           String
-  previewImage   String?
-  config         Json?
-  sortOrder      Int          @default(0)
-  pack           VerticalPack @relation(fields: [packId], references: [id], onDelete: Cascade)
+  id           String       @id @default(cuid())
+  packId       String
+  templateType String
+  name         String
+  previewImage String?
+  config       Json?
+  sortOrder    Int          @default(0)
+  pack         VerticalPack @relation(fields: [packId], references: [id], onDelete: Cascade)
 
   @@index([packId, sortOrder])
 }
 
 model SchoolClass {
-  id          String          @id @default(cuid())
-  tenantId    String
-  name        String
-  section     String?
-  academicYear String         @default("2026-2027")
+  id           String          @id @default(cuid())
+  tenantId     String
+  name         String
+  section      String?
+  academicYear String          @default("2026-2027")
   classTeacher String?
-  createdBy   String
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
-  students    SchoolStudent[]
+  createdBy    String
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  students     SchoolStudent[]
 
   @@index([tenantId, academicYear, updatedAt])
 }
 
 model SchoolStudent {
-  id           String         @id @default(cuid())
-  tenantId     String
-  fullName     String
-  admissionNo  String
-  parentName   String?
-  parentPhone  String?
-  status       String         @default("ACTIVE")
-  classId      String?
-  joinedOn     DateTime       @default(now())
-  feeBalance   Float          @default(0)
-  createdBy    String
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt
-  schoolClass  SchoolClass?   @relation(fields: [classId], references: [id], onDelete: SetNull)
-  attendance   SchoolAttendance[]
+  id          String             @id @default(cuid())
+  tenantId    String
+  fullName    String
+  admissionNo String
+  parentName  String?
+  parentPhone String?
+  status      String             @default("ACTIVE")
+  classId     String?
+  joinedOn    DateTime           @default(now())
+  feeBalance  Float              @default(0)
+  createdBy   String
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  schoolClass SchoolClass?       @relation(fields: [classId], references: [id], onDelete: SetNull)
+  attendance  SchoolAttendance[]
 
   @@unique([tenantId, admissionNo])
   @@index([tenantId, status, updatedAt])
 }
 
 model SchoolAttendance {
-  id          String        @id @default(cuid())
-  tenantId    String
-  studentId   String
+  id             String        @id @default(cuid())
+  tenantId       String
+  studentId      String
   attendanceDate DateTime
-  status      String        @default("PRESENT")
-  notes       String?
-  createdBy   String
-  createdAt   DateTime      @default(now())
-  student     SchoolStudent @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  status         String        @default("PRESENT")
+  notes          String?
+  createdBy      String
+  createdAt      DateTime      @default(now())
+  student        SchoolStudent @relation(fields: [studentId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, studentId, attendanceDate])
   @@index([tenantId, attendanceDate, status])
@@ -2683,41 +2703,41 @@ model ClinicDoctor {
 }
 
 model ClinicPatient {
-  id            String              @id @default(cuid())
-  tenantId      String
-  fullName      String
-  patientCode   String
-  phone         String?
-  email         String?
-  dateOfBirth   DateTime?
-  gender        String?
-  bloodGroup    String?
-  status        String              @default("ACTIVE")
-  notes         String?
-  createdBy     String
-  createdAt     DateTime            @default(now())
-  updatedAt     DateTime            @updatedAt
-  appointments  ClinicAppointment[]
+  id           String              @id @default(cuid())
+  tenantId     String
+  fullName     String
+  patientCode  String
+  phone        String?
+  email        String?
+  dateOfBirth  DateTime?
+  gender       String?
+  bloodGroup   String?
+  status       String              @default("ACTIVE")
+  notes        String?
+  createdBy    String
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  appointments ClinicAppointment[]
 
   @@unique([tenantId, patientCode])
   @@index([tenantId, status, updatedAt])
 }
 
 model ClinicAppointment {
-  id             String         @id @default(cuid())
-  tenantId       String
-  doctorId       String
-  patientId      String
-  appointmentNo  String
-  scheduledAt    DateTime
-  status         String         @default("SCHEDULED")
-  reason         String?
-  notes          String?
-  createdBy      String
-  createdAt      DateTime       @default(now())
-  updatedAt      DateTime       @updatedAt
-  doctor         ClinicDoctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
-  patient        ClinicPatient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  id            String        @id @default(cuid())
+  tenantId      String
+  doctorId      String
+  patientId     String
+  appointmentNo String
+  scheduledAt   DateTime
+  status        String        @default("SCHEDULED")
+  reason        String?
+  notes         String?
+  createdBy     String
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  doctor        ClinicDoctor  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  patient       ClinicPatient @relation(fields: [patientId], references: [id], onDelete: Cascade)
 
   @@unique([tenantId, appointmentNo])
   @@index([tenantId, status, scheduledAt])
@@ -2726,43 +2746,43 @@ model ClinicAppointment {
 }
 
 model HotelRoom {
-  id            String              @id @default(cuid())
-  tenantId      String
-  roomNumber    String
-  roomType      String
-  floor         String?
-  baseRate      Float               @default(0)
-  capacity      Int                 @default(2)
-  status        String              @default("AVAILABLE")
-  createdBy     String
-  createdAt     DateTime            @default(now())
-  updatedAt     DateTime            @updatedAt
-  reservations  HotelReservation[]
+  id           String             @id @default(cuid())
+  tenantId     String
+  roomNumber   String
+  roomType     String
+  floor        String?
+  baseRate     Float              @default(0)
+  capacity     Int                @default(2)
+  status       String             @default("AVAILABLE")
+  createdBy    String
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  reservations HotelReservation[]
 
   @@unique([tenantId, roomNumber])
   @@index([tenantId, status, updatedAt])
 }
 
 model HotelReservation {
-  id             String      @id @default(cuid())
-  tenantId       String
-  bookingRef     String
-  guestName      String
-  guestPhone     String?
-  guestEmail     String?
-  roomId         String
-  checkInDate    DateTime
-  checkOutDate   DateTime
-  adults         Int         @default(1)
-  children       Int         @default(0)
-  totalAmount    Float       @default(0)
-  source         String      @default("DIRECT")
-  status         String      @default("RESERVED")
-  notes          String?
-  createdBy      String
-  createdAt      DateTime    @default(now())
-  updatedAt      DateTime    @updatedAt
-  room           HotelRoom   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  id           String    @id @default(cuid())
+  tenantId     String
+  bookingRef   String
+  guestName    String
+  guestPhone   String?
+  guestEmail   String?
+  roomId       String
+  checkInDate  DateTime
+  checkOutDate DateTime
+  adults       Int       @default(1)
+  children     Int       @default(0)
+  totalAmount  Float     @default(0)
+  source       String    @default("DIRECT")
+  status       String    @default("RESERVED")
+  notes        String?
+  createdBy    String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  room         HotelRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
 
   @@unique([tenantId, bookingRef])
   @@index([tenantId, status, checkInDate])
@@ -2865,21 +2885,21 @@ model RealEstateListing {
 }
 
 model RealEstateLead {
-  id          String            @id @default(cuid())
-  tenantId    String
-  listingId   String?
-  fullName    String
-  phone       String?
-  email       String?
-  budget      Float             @default(0)
-  source      String            @default("DIRECT")
-  status      String            @default("NEW")
-  notes       String?
-  createdBy   String
-  createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt
-  listing     RealEstateListing? @relation(fields: [listingId], references: [id], onDelete: SetNull)
-  visits      RealEstateVisit[]
+  id        String             @id @default(cuid())
+  tenantId  String
+  listingId String?
+  fullName  String
+  phone     String?
+  email     String?
+  budget    Float              @default(0)
+  source    String             @default("DIRECT")
+  status    String             @default("NEW")
+  notes     String?
+  createdBy String
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  listing   RealEstateListing? @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  visits    RealEstateVisit[]
 
   @@index([tenantId, status, updatedAt])
   @@index([tenantId, listingId, updatedAt])
@@ -2907,18 +2927,18 @@ model RealEstateVisit {
 }
 
 model CAFirmClient {
-  id            String                 @id @default(cuid())
-  tenantId      String
-  clientCode    String
-  legalName     String
-  contactName   String?
-  phone         String?
-  email         String?
-  gstin         String?
-  status        String                 @default("ACTIVE")
-  createdBy     String
-  createdAt     DateTime               @default(now())
-  updatedAt     DateTime               @updatedAt
+  id              String                 @id @default(cuid())
+  tenantId        String
+  clientCode      String
+  legalName       String
+  contactName     String?
+  phone           String?
+  email           String?
+  gstin           String?
+  status          String                 @default("ACTIVE")
+  createdBy       String
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
   complianceTasks CAFirmComplianceTask[]
 
   @@unique([tenantId, clientCode])
@@ -2926,20 +2946,20 @@ model CAFirmClient {
 }
 
 model CAFirmComplianceTask {
-  id            String        @id @default(cuid())
-  tenantId      String
-  taskRef       String
-  clientId      String
-  taskType      String
-  periodLabel   String
-  dueDate       DateTime
-  assigneeName  String?
-  status        String        @default("OPEN")
-  notes         String?
-  createdBy     String
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
-  client        CAFirmClient  @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  id           String       @id @default(cuid())
+  tenantId     String
+  taskRef      String
+  clientId     String
+  taskType     String
+  periodLabel  String
+  dueDate      DateTime
+  assigneeName String?
+  status       String       @default("OPEN")
+  notes        String?
+  createdBy    String
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  client       CAFirmClient @relation(fields: [clientId], references: [id], onDelete: Cascade)
 
   @@unique([tenantId, taskRef])
   @@index([tenantId, status, dueDate])
@@ -2947,18 +2967,18 @@ model CAFirmComplianceTask {
 }
 
 model SalonService {
-  id             String             @id @default(cuid())
-  tenantId       String
-  serviceCode    String
-  name           String
-  category       String?
-  durationMins   Int                @default(60)
-  price          Float              @default(0)
-  status         String             @default("ACTIVE")
-  createdBy      String
-  createdAt      DateTime           @default(now())
-  updatedAt      DateTime           @updatedAt
-  appointments   SalonAppointment[]
+  id           String             @id @default(cuid())
+  tenantId     String
+  serviceCode  String
+  name         String
+  category     String?
+  durationMins Int                @default(60)
+  price        Float              @default(0)
+  status       String             @default("ACTIVE")
+  createdBy    String
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  appointments SalonAppointment[]
 
   @@unique([tenantId, serviceCode])
   @@index([tenantId, status, updatedAt])
@@ -2983,20 +3003,20 @@ model SalonClient {
 }
 
 model SalonAppointment {
-  id            String        @id @default(cuid())
-  tenantId      String
-  bookingRef    String
-  serviceId     String
-  clientId      String
-  stylistName   String?
-  scheduledAt   DateTime
-  status        String        @default("BOOKED")
-  notes         String?
-  createdBy     String
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
-  service       SalonService  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
-  client        SalonClient   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  id          String       @id @default(cuid())
+  tenantId    String
+  bookingRef  String
+  serviceId   String
+  clientId    String
+  stylistName String?
+  scheduledAt DateTime
+  status      String       @default("BOOKED")
+  notes       String?
+  createdBy   String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  service     SalonService @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  client      SalonClient  @relation(fields: [clientId], references: [id], onDelete: Cascade)
 
   @@unique([tenantId, bookingRef])
   @@index([tenantId, status, scheduledAt])
@@ -3005,17 +3025,17 @@ model SalonAppointment {
 }
 
 model ConstructionProject {
-  id            String                @id @default(cuid())
+  id            String                   @id @default(cuid())
   tenantId      String
   projectCode   String
   name          String
   siteLocation  String
   clientName    String?
-  contractValue Float                 @default(0)
-  status        String                @default("PLANNING")
+  contractValue Float                    @default(0)
+  status        String                   @default("PLANNING")
   createdBy     String
-  createdAt     DateTime              @default(now())
-  updatedAt     DateTime              @updatedAt
+  createdAt     DateTime                 @default(now())
+  updatedAt     DateTime                 @updatedAt
   boqLines      ConstructionBOQLine[]
   updates       ConstructionSiteUpdate[]
 
@@ -3024,19 +3044,19 @@ model ConstructionProject {
 }
 
 model ConstructionBOQLine {
-  id            String               @id @default(cuid())
-  tenantId      String
-  projectId     String
-  itemCode      String
-  description   String
-  quantity      Float                @default(0)
-  unit          String
-  budgetAmount  Float                @default(0)
-  status        String               @default("PLANNED")
-  createdBy     String
-  createdAt     DateTime             @default(now())
-  updatedAt     DateTime             @updatedAt
-  project       ConstructionProject  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  id           String              @id @default(cuid())
+  tenantId     String
+  projectId    String
+  itemCode     String
+  description  String
+  quantity     Float               @default(0)
+  unit         String
+  budgetAmount Float               @default(0)
+  status       String              @default("PLANNED")
+  createdBy    String
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  project      ConstructionProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
   @@unique([tenantId, projectId, itemCode])
   @@index([tenantId, status, updatedAt])
@@ -3044,19 +3064,19 @@ model ConstructionBOQLine {
 }
 
 model ConstructionSiteUpdate {
-  id            String               @id @default(cuid())
-  tenantId      String
-  updateRef     String
-  projectId     String
-  reportedBy    String?
-  progressPct   Float                @default(0)
-  status        String               @default("REPORTED")
-  notes         String?
-  reportedAt    DateTime
-  createdBy     String
-  createdAt     DateTime             @default(now())
-  updatedAt     DateTime             @updatedAt
-  project       ConstructionProject  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  id          String              @id @default(cuid())
+  tenantId    String
+  updateRef   String
+  projectId   String
+  reportedBy  String?
+  progressPct Float               @default(0)
+  status      String              @default("REPORTED")
+  notes       String?
+  reportedAt  DateTime
+  createdBy   String
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  project     ConstructionProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
   @@unique([tenantId, updateRef])
   @@index([tenantId, status, reportedAt])
@@ -3064,23 +3084,23 @@ model ConstructionSiteUpdate {
 }
 
 model KnowledgeBaseArticle {
-  id            String    @id @default(cuid())
-  tenantId      String
-  title         String
-  slug          String
-  summary       String?
-  body          String
-  category      String    @default("General")
-  tags          Json?
-  status        String    @default("DRAFT")
-  visibility    String    @default("INTERNAL")
-  helpfulCount  Int       @default(0)
-  notHelpfulCount Int     @default(0)
-  authoredBy    String
-  publishedAt   DateTime?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  versions      KnowledgeBaseArticleVersion[]
+  id              String                        @id @default(cuid())
+  tenantId        String
+  title           String
+  slug            String
+  summary         String?
+  body            String
+  category        String                        @default("General")
+  tags            Json?
+  status          String                        @default("DRAFT")
+  visibility      String                        @default("INTERNAL")
+  helpfulCount    Int                           @default(0)
+  notHelpfulCount Int                           @default(0)
+  authoredBy      String
+  publishedAt     DateTime?
+  createdAt       DateTime                      @default(now())
+  updatedAt       DateTime                      @updatedAt
+  versions        KnowledgeBaseArticleVersion[]
 
   @@unique([tenantId, slug])
   @@index([tenantId, status, updatedAt])
@@ -3088,64 +3108,64 @@ model KnowledgeBaseArticle {
 }
 
 model KnowledgeBaseArticleVersion {
-  id          String   @id @default(cuid())
-  articleId   String
-  tenantId    String
-  title       String
-  summary     String?
-  body        String
-  category    String
-  tags        Json?
-  status      String
-  visibility  String
-  versionNo   Int
-  createdBy   String?
-  createdAt   DateTime @default(now())
-  article     KnowledgeBaseArticle @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  id         String               @id @default(cuid())
+  articleId  String
+  tenantId   String
+  title      String
+  summary    String?
+  body       String
+  category   String
+  tags       Json?
+  status     String
+  visibility String
+  versionNo  Int
+  createdBy  String?
+  createdAt  DateTime             @default(now())
+  article    KnowledgeBaseArticle @relation(fields: [articleId], references: [id], onDelete: Cascade)
 
   @@unique([articleId, versionNo])
   @@index([tenantId, articleId, createdAt])
 }
 
 model LiveChatInbox {
-  id             String                 @id @default(cuid())
-  tenantId       String
-  name           String
-  channel        String                 @default("WEBSITE")
-  welcomeMessage String?
-  awayMessage    String?
-  widgetTitle    String?
-  widgetSubtitle String?
-  widgetPrimaryColor String?
-  widgetAccentColor  String?
-  widgetLauncherLabel String?
-  botTone        String                 @default("HELPFUL")
-  autoRecommendationMode String         @default("MANUAL")
-  isOnline       Boolean                @default(true)
-  createdBy      String
-  createdAt      DateTime               @default(now())
-  updatedAt      DateTime               @updatedAt
-  conversations  LiveChatConversation[]
+  id                     String                 @id @default(cuid())
+  tenantId               String
+  name                   String
+  channel                String                 @default("WEBSITE")
+  welcomeMessage         String?
+  awayMessage            String?
+  widgetTitle            String?
+  widgetSubtitle         String?
+  widgetPrimaryColor     String?
+  widgetAccentColor      String?
+  widgetLauncherLabel    String?
+  botTone                String                 @default("HELPFUL")
+  autoRecommendationMode String                 @default("MANUAL")
+  isOnline               Boolean                @default(true)
+  createdBy              String
+  createdAt              DateTime               @default(now())
+  updatedAt              DateTime               @updatedAt
+  conversations          LiveChatConversation[]
 
   @@index([tenantId, channel, updatedAt])
 }
 
 model LiveChatConversation {
-  id             String             @id @default(cuid())
+  id             String            @id @default(cuid())
   tenantId       String
   inboxId        String
-  publicToken    String?            @unique
+  publicToken    String?           @unique
   visitorName    String?
   visitorEmail   String?
   visitorPhone   String?
   sourceUrl      String?
-  status         String             @default("OPEN")
+  status         String            @default("OPEN")
   assignedTo     String?
   transcript     String?
   linkedTicketId String?
-  createdAt      DateTime           @default(now())
-  updatedAt      DateTime           @updatedAt
-  inbox          LiveChatInbox      @relation(fields: [inboxId], references: [id], onDelete: Cascade)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  inbox          LiveChatInbox     @relation(fields: [inboxId], references: [id], onDelete: Cascade)
   messages       LiveChatMessage[]
 
   @@index([tenantId, status, updatedAt])
@@ -3155,31 +3175,31 @@ model LiveChatConversation {
 }
 
 model LiveChatMessage {
-  id              String               @id @default(cuid())
-  conversationId  String
-  senderType      String
-  senderId        String?
-  body            String
-  createdAt       DateTime             @default(now())
-  conversation    LiveChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  id             String               @id @default(cuid())
+  conversationId String
+  senderType     String
+  senderId       String?
+  body           String
+  createdAt      DateTime             @default(now())
+  conversation   LiveChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
   @@index([conversationId, createdAt])
 }
 
 model Survey {
-  id             String           @id @default(cuid())
-  tenantId       String
-  publicToken    String?          @unique
-  title          String
-  description    String?
-  category       String           @default("CUSTOMER")
-  status         String           @default("DRAFT")
-  isAnonymous    Boolean          @default(false)
-  createdBy      String
-  createdAt      DateTime         @default(now())
-  updatedAt      DateTime         @updatedAt
-  questions      SurveyQuestion[]
-  responses      SurveyResponse[]
+  id          String           @id @default(cuid())
+  tenantId    String
+  publicToken String?          @unique
+  title       String
+  description String?
+  category    String           @default("CUSTOMER")
+  status      String           @default("DRAFT")
+  isAnonymous Boolean          @default(false)
+  createdBy   String
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  questions   SurveyQuestion[]
+  responses   SurveyResponse[]
 
   @@index([tenantId, category, updatedAt])
   @@index([tenantId, status, updatedAt])
@@ -3187,15 +3207,15 @@ model Survey {
 }
 
 model SurveyQuestion {
-  id          String   @id @default(cuid())
-  surveyId    String
-  prompt      String
-  type        String
-  options     Json?
-  orderNo     Int      @default(0)
-  required    Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  survey      Survey   @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  id        String   @id @default(cuid())
+  surveyId  String
+  prompt    String
+  type      String
+  options   Json?
+  orderNo   Int      @default(0)
+  required  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  survey    Survey   @relation(fields: [surveyId], references: [id], onDelete: Cascade)
 
   @@index([surveyId, orderNo])
 }
@@ -3215,24 +3235,24 @@ model SurveyResponse {
 }
 
 model Campaign {
-  id          String             @id @default(cuid())
-  tenantId    String
-  name        String
-  slug        String
-  objective   String?
-  audience    String?
-  channel     String             @default("EMAIL")
-  status      String             @default("DRAFT")
-  scheduledAt DateTime?
-  sentAt      DateTime?
-  openRate    Float?
-  clickRate   Float?
-  createdBy   String
-  createdAt   DateTime           @default(now())
-  updatedAt   DateTime           @updatedAt
-  messages    CampaignMessage[]
+  id              String                   @id @default(cuid())
+  tenantId        String
+  name            String
+  slug            String
+  objective       String?
+  audience        String?
+  channel         String                   @default("EMAIL")
+  status          String                   @default("DRAFT")
+  scheduledAt     DateTime?
+  sentAt          DateTime?
+  openRate        Float?
+  clickRate       Float?
+  createdBy       String
+  createdAt       DateTime                 @default(now())
+  updatedAt       DateTime                 @updatedAt
+  messages        CampaignMessage[]
   audienceMembers CampaignAudienceMember[]
-  deliveries  CampaignDelivery[]
+  deliveries      CampaignDelivery[]
 
   @@unique([tenantId, slug])
   @@index([tenantId, status, updatedAt])
@@ -3240,17 +3260,17 @@ model Campaign {
 }
 
 model CampaignMessage {
-  id         String    @id @default(cuid())
+  id         String             @id @default(cuid())
   tenantId   String
   campaignId String
   subject    String
   body       String
-  channel    String    @default("EMAIL")
-  sortOrder  Int       @default(0)
+  channel    String             @default("EMAIL")
+  sortOrder  Int                @default(0)
   createdBy  String
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
-  campaign   Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+  campaign   Campaign           @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   deliveries CampaignDelivery[]
 
   @@index([tenantId, campaignId, sortOrder])
@@ -3258,67 +3278,67 @@ model CampaignMessage {
 }
 
 model CampaignAudienceMember {
-  id           String    @id @default(cuid())
-  tenantId     String
-  campaignId   String
-  userId       String?
-  email        String
-  fullName     String
-  department   String?
-  source       String    @default("MANUAL")
-  status       String    @default("READY")
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  campaign     Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  deliveries   CampaignDelivery[]
+  id         String             @id @default(cuid())
+  tenantId   String
+  campaignId String
+  userId     String?
+  email      String
+  fullName   String
+  department String?
+  source     String             @default("MANUAL")
+  status     String             @default("READY")
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+  campaign   Campaign           @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  deliveries CampaignDelivery[]
 
   @@unique([campaignId, email])
   @@index([tenantId, campaignId, status, updatedAt])
 }
 
 model CampaignDelivery {
-  id              String    @id @default(cuid())
-  tenantId        String
-  campaignId      String
+  id                String                 @id @default(cuid())
+  tenantId          String
+  campaignId        String
   campaignMessageId String
-  audienceMemberId String
-  channel         String    @default("EMAIL")
-  status          String    @default("QUEUED")
-  trackingToken   String    @unique
-  clickToken      String    @unique
-  deliveredAt     DateTime?
-  openedAt        DateTime?
-  clickedAt       DateTime?
-  error           String?
-  metadataJson    Json?
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
-  campaign        Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  message         CampaignMessage @relation(fields: [campaignMessageId], references: [id], onDelete: Cascade)
-  audienceMember  CampaignAudienceMember @relation(fields: [audienceMemberId], references: [id], onDelete: Cascade)
+  audienceMemberId  String
+  channel           String                 @default("EMAIL")
+  status            String                 @default("QUEUED")
+  trackingToken     String                 @unique
+  clickToken        String                 @unique
+  deliveredAt       DateTime?
+  openedAt          DateTime?
+  clickedAt         DateTime?
+  error             String?
+  metadataJson      Json?
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+  campaign          Campaign               @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  message           CampaignMessage        @relation(fields: [campaignMessageId], references: [id], onDelete: Cascade)
+  audienceMember    CampaignAudienceMember @relation(fields: [audienceMemberId], references: [id], onDelete: Cascade)
 
   @@unique([campaignMessageId, audienceMemberId])
   @@index([tenantId, campaignId, status, updatedAt])
 }
 
 model Event {
-  id                String              @id @default(cuid())
-  tenantId          String
-  name              String
-  slug              String
-  description       String?
-  location          String
-  startAt           DateTime
-  endAt             DateTime
-  status            String              @default("DRAFT")
-  capacity          Int                 @default(100)
-  registrationMode  String              @default("OPEN")
-    createdBy         String
-    createdAt         DateTime            @default(now())
-    updatedAt         DateTime            @updatedAt
-    registrations     EventRegistration[]
-    ticketTypes       EventTicketType[]
-    reminders         EventReminder[]
+  id               String              @id @default(cuid())
+  tenantId         String
+  name             String
+  slug             String
+  description      String?
+  location         String
+  startAt          DateTime
+  endAt            DateTime
+  status           String              @default("DRAFT")
+  capacity         Int                 @default(100)
+  registrationMode String              @default("OPEN")
+  createdBy        String
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  registrations    EventRegistration[]
+  ticketTypes      EventTicketType[]
+  reminders        EventReminder[]
 
   @@unique([tenantId, slug])
   @@index([tenantId, status, startAt])
@@ -3326,80 +3346,80 @@ model Event {
 }
 
 model EventRegistration {
-  id             String   @id @default(cuid())
-  tenantId       String
-  eventId        String
-  attendeeName   String
-  attendeeEmail  String
-  attendeePhone  String?
-  ticketType     String   @default("GENERAL")
-  status         String   @default("REGISTERED")
-  checkedInAt    DateTime?
-    notes          String?
-    createdBy      String
-    createdAt      DateTime @default(now())
-    updatedAt      DateTime @updatedAt
-    event          Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
-    reminders      EventReminder[]
+  id            String          @id @default(cuid())
+  tenantId      String
+  eventId       String
+  attendeeName  String
+  attendeeEmail String
+  attendeePhone String?
+  ticketType    String          @default("GENERAL")
+  status        String          @default("REGISTERED")
+  checkedInAt   DateTime?
+  notes         String?
+  createdBy     String
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  event         Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  reminders     EventReminder[]
 
   @@unique([tenantId, eventId, attendeeEmail])
   @@index([tenantId, eventId, createdAt])
-    @@index([tenantId, status, createdAt])
-  }
+  @@index([tenantId, status, createdAt])
+}
 
 model EventTicketType {
-    id             String   @id @default(cuid())
-    tenantId       String
-    eventId        String
-    name           String
-    priceInr       Float    @default(0)
-    capacity       Int?
-    soldCount      Int      @default(0)
-    status         String   @default("ACTIVE")
-    createdAt      DateTime @default(now())
-    updatedAt      DateTime @updatedAt
-    event          Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  id        String   @id @default(cuid())
+  tenantId  String
+  eventId   String
+  name      String
+  priceInr  Float    @default(0)
+  capacity  Int?
+  soldCount Int      @default(0)
+  status    String   @default("ACTIVE")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
-    @@unique([eventId, name])
-    @@index([tenantId, eventId, status, updatedAt])
+  @@unique([eventId, name])
+  @@index([tenantId, eventId, status, updatedAt])
 }
 
 model EventReminder {
-    id             String   @id @default(cuid())
-    tenantId       String
-    eventId        String
-    registrationId String?
-    channel        String   @default("EMAIL")
-    message        String
-    sendAt         DateTime
-    status         String   @default("PENDING")
-    sentAt         DateTime?
-    createdBy      String?
-    createdAt      DateTime @default(now())
-    updatedAt      DateTime @updatedAt
-    event          Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
-    registration   EventRegistration? @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  id             String             @id @default(cuid())
+  tenantId       String
+  eventId        String
+  registrationId String?
+  channel        String             @default("EMAIL")
+  message        String
+  sendAt         DateTime
+  status         String             @default("PENDING")
+  sentAt         DateTime?
+  createdBy      String?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  event          Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  registration   EventRegistration? @relation(fields: [registrationId], references: [id], onDelete: Cascade)
 
-    @@index([tenantId, eventId, status, sendAt])
-    @@index([tenantId, registrationId, status])
+  @@index([tenantId, eventId, status, sendAt])
+  @@index([tenantId, registrationId, status])
 }
 
 model SmsWhatsAppCampaign {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   tenantId       String
   name           String
   slug           String
-  channel        String   @default("SMS")
-  status         String   @default("DRAFT")
+  channel        String    @default("SMS")
+  status         String    @default("DRAFT")
   audience       String?
   templateName   String?
   messageBody    String
   scheduledAt    DateTime?
-  deliveredCount Int      @default(0)
-  failedCount    Int      @default(0)
+  deliveredCount Int       @default(0)
+  failedCount    Int       @default(0)
   createdBy      String
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
   @@unique([tenantId, slug])
   @@index([tenantId, channel, updatedAt])
@@ -3407,35 +3427,35 @@ model SmsWhatsAppCampaign {
 }
 
 model SocialMediaAccount {
-  id             String   @id @default(cuid())
-  tenantId       String
-  platform       String
-  accountName    String
-  handle         String
-  status         String   @default("CONNECTED")
-  followerCount  Int      @default(0)
-  connectedBy    String
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-  posts          SocialMediaPost[]
+  id            String            @id @default(cuid())
+  tenantId      String
+  platform      String
+  accountName   String
+  handle        String
+  status        String            @default("CONNECTED")
+  followerCount Int               @default(0)
+  connectedBy   String
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  posts         SocialMediaPost[]
 
   @@index([tenantId, platform, updatedAt])
 }
 
 model SocialMediaPost {
-  id             String   @id @default(cuid())
+  id             String             @id @default(cuid())
   tenantId       String
   accountId      String
   title          String
   caption        String
-  status         String   @default("DRAFT")
+  status         String             @default("DRAFT")
   scheduledAt    DateTime?
   publishedAt    DateTime?
   mediaUrls      Json?
   engagementJson Json?
   createdBy      String
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
   account        SocialMediaAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, accountId, updatedAt])
@@ -3443,23 +3463,23 @@ model SocialMediaPost {
 }
 
 model LandingPage {
-  id           String              @id @default(cuid())
-  tenantId     String
-  name         String
-  slug         String
-  goal         String?
-  audience     String?
-  headline     String
-  subheadline  String?
-  ctaLabel     String?
-  ctaUrl       String?
-  status       String              @default("DRAFT")
-  seoMeta      Json?
-  publishedAt  DateTime?
-  createdBy    String
-  createdAt    DateTime            @default(now())
-  updatedAt    DateTime            @updatedAt
-  blocks       LandingPageBlock[]
+  id          String             @id @default(cuid())
+  tenantId    String
+  name        String
+  slug        String
+  goal        String?
+  audience    String?
+  headline    String
+  subheadline String?
+  ctaLabel    String?
+  ctaUrl      String?
+  status      String             @default("DRAFT")
+  seoMeta     Json?
+  publishedAt DateTime?
+  createdBy   String
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  blocks      LandingPageBlock[]
 
   @@unique([tenantId, slug])
   @@index([tenantId, status, updatedAt])
@@ -3467,35 +3487,35 @@ model LandingPage {
 }
 
 model LandingPageBlock {
-  id            String       @id @default(cuid())
+  id            String      @id @default(cuid())
   tenantId      String
   landingPageId String
   blockKey      String
   title         String?
-  sortOrder     Int          @default(0)
+  sortOrder     Int         @default(0)
   configJson    Json?
   createdBy     String
   updatedBy     String?
-  createdAt     DateTime     @default(now())
-  updatedAt     DateTime     @updatedAt
-  landingPage   LandingPage  @relation(fields: [landingPageId], references: [id], onDelete: Cascade)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  landingPage   LandingPage @relation(fields: [landingPageId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, landingPageId, sortOrder])
   @@index([tenantId, blockKey])
 }
 
 model PageSenseProject {
-  id                String              @id @default(cuid())
+  id                String             @id @default(cuid())
   tenantId          String
   name              String
   slug              String
   siteUrl           String
   trackingScriptKey String?
-  status            String              @default("DRAFT")
-  sampleRate        Float               @default(1)
+  status            String             @default("DRAFT")
+  sampleRate        Float              @default(1)
   createdBy         String
-  createdAt         DateTime            @default(now())
-  updatedAt         DateTime            @updatedAt
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
   sessions          PageSenseSession[]
 
   @@unique([tenantId, slug])
@@ -3504,20 +3524,20 @@ model PageSenseProject {
 }
 
 model PageSenseSession {
-  id            String            @id @default(cuid())
-  tenantId      String
-  projectId     String
-  visitorId     String
-  pagePath      String
-  referrer      String?
-  deviceType    String?
-  browser       String?
-  country       String?
+  id              String           @id @default(cuid())
+  tenantId        String
+  projectId       String
+  visitorId       String
+  pagePath        String
+  referrer        String?
+  deviceType      String?
+  browser         String?
+  country         String?
   durationSeconds Int              @default(0)
-  converted     Boolean           @default(false)
-  notes         String?
-  createdAt     DateTime          @default(now())
-  project       PageSenseProject  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  converted       Boolean          @default(false)
+  notes           String?
+  createdAt       DateTime         @default(now())
+  project         PageSenseProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, projectId, createdAt])
   @@index([tenantId, pagePath])
@@ -3525,25 +3545,25 @@ model PageSenseSession {
 }
 
 model FieldServiceWorkOrder {
-  id              String   @id @default(cuid())
-  tenantId        String
-  workOrderNo     String
-  publicToken     String?  @unique
-  customerName    String
-  customerEmail   String?
-  customerPhone   String?
-  siteAddress     String
-  issueSummary    String
-  priority        String   @default("MEDIUM")
-  status          String   @default("OPEN")
-  assignedTo      String?
-  scheduledFor    DateTime?
-  partsJson       Json?
-  notes           String?
-  linkedTicketId  String?
-  createdBy       String
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id             String    @id @default(cuid())
+  tenantId       String
+  workOrderNo    String
+  publicToken    String?   @unique
+  customerName   String
+  customerEmail  String?
+  customerPhone  String?
+  siteAddress    String
+  issueSummary   String
+  priority       String    @default("MEDIUM")
+  status         String    @default("OPEN")
+  assignedTo     String?
+  scheduledFor   DateTime?
+  partsJson      Json?
+  notes          String?
+  linkedTicketId String?
+  createdBy      String
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
   @@unique([tenantId, workOrderNo])
   @@index([tenantId, status, updatedAt])
@@ -3553,29 +3573,29 @@ model FieldServiceWorkOrder {
 }
 
 model HrEmployee {
-  id             String   @id @default(cuid())
-  tenantId       String
-  employeeCode   String
-  fullName       String
-  email          String
-  phone          String?
-  personalEmail  String?
-  department     String
-  title          String
-  managerName    String?
-  joinDate       DateTime
-  location       String?
+  id                    String    @id @default(cuid())
+  tenantId              String
+  employeeCode          String
+  fullName              String
+  email                 String
+  phone                 String?
+  personalEmail         String?
+  department            String
+  title                 String
+  managerName           String?
+  joinDate              DateTime
+  location              String?
   emergencyContactName  String?
   emergencyContactPhone String?
-  documents      Json?
-  employmentType String   @default("FULL_TIME")
-  status         String   @default("ACTIVE")
-  lifecycleNote  String?
+  documents             Json?
+  employmentType        String    @default("FULL_TIME")
+  status                String    @default("ACTIVE")
+  lifecycleNote         String?
   lastLifecycleActionAt DateTime?
   lastLifecycleActionBy String?
-  createdBy      String
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdBy             String
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
 
   @@unique([tenantId, employeeCode])
   @@unique([tenantId, email])
@@ -3584,150 +3604,150 @@ model HrEmployee {
 }
 
 model HrEmployeeLifecycleEvent {
-  id          String   @id @default(cuid())
-  tenantId    String
-  employeeId  String
-  action      String
-  note        String?
-  actorId     String
-  createdAt   DateTime @default(now())
+  id         String   @id @default(cuid())
+  tenantId   String
+  employeeId String
+  action     String
+  note       String?
+  actorId    String
+  createdAt  DateTime @default(now())
 
   @@index([tenantId, employeeId, createdAt])
 }
 
 model RecruitJob {
-  id             String             @id @default(cuid())
-  tenantId       String
-  title          String
-  department     String
-  location       String?
-  employmentType String            @default("FULL_TIME")
-  status         String            @default("OPEN")
-  description    String?
-  sourceChannels Json?
-  sourceSyncState String           @default("PENDING")
+  id               String             @id @default(cuid())
+  tenantId         String
+  title            String
+  department       String
+  location         String?
+  employmentType   String             @default("FULL_TIME")
+  status           String             @default("OPEN")
+  description      String?
+  sourceChannels   Json?
+  sourceSyncState  String             @default("PENDING")
   lastSourceSyncAt DateTime?
-  sourceSyncNote String?
-  createdBy      String
-  createdAt      DateTime          @default(now())
-  updatedAt      DateTime          @updatedAt
-  candidates     RecruitCandidate[]
+  sourceSyncNote   String?
+  createdBy        String
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  candidates       RecruitCandidate[]
 
   @@index([tenantId, status, updatedAt])
   @@index([tenantId, department, updatedAt])
 }
 
 model RecruitCandidate {
-  id          String     @id @default(cuid())
-  tenantId    String
-  jobId       String
-  fullName    String
-  email       String
-  phone       String?
-  stage       String     @default("APPLIED")
-  source      String     @default("DIRECT")
-  rating      Int?
-  notes       String?
-  resumeText  String?
-  resumeSummary String?
+  id                 String     @id @default(cuid())
+  tenantId           String
+  jobId              String
+  fullName           String
+  email              String
+  phone              String?
+  stage              String     @default("APPLIED")
+  source             String     @default("DIRECT")
+  rating             Int?
+  notes              String?
+  resumeText         String?
+  resumeSummary      String?
   parsedResumeSkills Json?
-  resumeParsedAt DateTime?
-  scorecard Json?
-  scorecardAverage Float?
-  offerStatus String?
-  offerCompensation String?
-  offerSentAt DateTime?
-  offerRespondedAt DateTime?
-  sourceSyncState String @default("PENDING")
-  lastSourceSyncAt DateTime?
-  interviewAt DateTime?
-  interviewMode String?
-  interviewerName String?
-  interviewerEmail String?
-  interviewNotes String?
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
-  job         RecruitJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  resumeParsedAt     DateTime?
+  scorecard          Json?
+  scorecardAverage   Float?
+  offerStatus        String?
+  offerCompensation  String?
+  offerSentAt        DateTime?
+  offerRespondedAt   DateTime?
+  sourceSyncState    String     @default("PENDING")
+  lastSourceSyncAt   DateTime?
+  interviewAt        DateTime?
+  interviewMode      String?
+  interviewerName    String?
+  interviewerEmail   String?
+  interviewNotes     String?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+  job                RecruitJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, stage, updatedAt])
   @@index([tenantId, jobId, updatedAt])
 }
 
 model AttendanceRecord {
-    id            String   @id @default(cuid())
-    tenantId      String
-    employeeId    String
-    employeeName  String
-  workDate      DateTime
-  checkInAt     DateTime?
-  checkOutAt    DateTime?
-  status        String   @default("PRESENT")
-    source        String   @default("WEB")
-    shiftId       String?
-    latitude      Float?
-    longitude     Float?
-    geofenceStatus String  @default("UNKNOWN")
-    geofenceDistanceMeters Float?
-    geofenceCheckedAt DateTime?
-    regularizationStatus String @default("NONE")
-    regularizationNote String?
-    payrollSyncStatus String @default("PENDING")
-    payrollSyncAt DateTime?
-  createdBy     String
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  shift         AttendanceShift? @relation(fields: [shiftId], references: [id], onDelete: SetNull)
-  regularizations AttendanceRegularization[]
+  id                     String                     @id @default(cuid())
+  tenantId               String
+  employeeId             String
+  employeeName           String
+  workDate               DateTime
+  checkInAt              DateTime?
+  checkOutAt             DateTime?
+  status                 String                     @default("PRESENT")
+  source                 String                     @default("WEB")
+  shiftId                String?
+  latitude               Float?
+  longitude              Float?
+  geofenceStatus         String                     @default("UNKNOWN")
+  geofenceDistanceMeters Float?
+  geofenceCheckedAt      DateTime?
+  regularizationStatus   String                     @default("NONE")
+  regularizationNote     String?
+  payrollSyncStatus      String                     @default("PENDING")
+  payrollSyncAt          DateTime?
+  createdBy              String
+  createdAt              DateTime                   @default(now())
+  updatedAt              DateTime                   @updatedAt
+  shift                  AttendanceShift?           @relation(fields: [shiftId], references: [id], onDelete: SetNull)
+  regularizations        AttendanceRegularization[]
 
-    @@index([tenantId, workDate, updatedAt])
-    @@index([tenantId, employeeId, workDate])
-    @@index([tenantId, geofenceStatus, updatedAt])
-    @@index([tenantId, payrollSyncStatus, updatedAt])
-    @@index([tenantId, regularizationStatus, updatedAt])
-  }
-  
+  @@index([tenantId, workDate, updatedAt])
+  @@index([tenantId, employeeId, workDate])
+  @@index([tenantId, geofenceStatus, updatedAt])
+  @@index([tenantId, payrollSyncStatus, updatedAt])
+  @@index([tenantId, regularizationStatus, updatedAt])
+}
+
 model AttendanceShift {
-  id           String   @id @default(cuid())
-  tenantId     String
-    name         String
-    startTime    String
-    endTime      String
-    graceMinutes  Int      @default(0)
-    geofenceLabel String?
-    geofenceLatitude Float?
-    geofenceLongitude Float?
-    geofenceRadiusMeters Int?
-    payrollSyncState String @default("PENDING")
-    createdBy    String
-    createdAt    DateTime @default(now())
-    updatedAt    DateTime @updatedAt
-  attendanceRecords AttendanceRecord[]
-  regularizations AttendanceRegularization[]
+  id                   String                     @id @default(cuid())
+  tenantId             String
+  name                 String
+  startTime            String
+  endTime              String
+  graceMinutes         Int                        @default(0)
+  geofenceLabel        String?
+  geofenceLatitude     Float?
+  geofenceLongitude    Float?
+  geofenceRadiusMeters Int?
+  payrollSyncState     String                     @default("PENDING")
+  createdBy            String
+  createdAt            DateTime                   @default(now())
+  updatedAt            DateTime                   @updatedAt
+  attendanceRecords    AttendanceRecord[]
+  regularizations      AttendanceRegularization[]
 
-    @@index([tenantId, payrollSyncState, updatedAt])
-    @@index([tenantId, geofenceLabel, updatedAt])
-  }
+  @@index([tenantId, payrollSyncState, updatedAt])
+  @@index([tenantId, geofenceLabel, updatedAt])
+}
 
 model AttendanceRegularization {
-  id            String   @id @default(cuid())
-  tenantId      String
-  recordId      String
-  shiftId       String?
-  employeeId    String
-  employeeName  String
-  requestedStatus String
-  requestedCheckInAt DateTime?
+  id                  String           @id @default(cuid())
+  tenantId            String
+  recordId            String
+  shiftId             String?
+  employeeId          String
+  employeeName        String
+  requestedStatus     String
+  requestedCheckInAt  DateTime?
   requestedCheckOutAt DateTime?
-  reason        String?
-  status        String   @default("PENDING")
-  decisionNote  String?
-  decidedBy     String?
-  decidedAt     DateTime?
-  createdBy     String
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  record        AttendanceRecord @relation(fields: [recordId], references: [id], onDelete: Cascade)
-  shift         AttendanceShift? @relation(fields: [shiftId], references: [id], onDelete: SetNull)
+  reason              String?
+  status              String           @default("PENDING")
+  decisionNote        String?
+  decidedBy           String?
+  decidedAt           DateTime?
+  createdBy           String
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+  record              AttendanceRecord @relation(fields: [recordId], references: [id], onDelete: Cascade)
+  shift               AttendanceShift? @relation(fields: [shiftId], references: [id], onDelete: SetNull)
 
   @@index([tenantId, status, updatedAt])
   @@index([tenantId, recordId, updatedAt])
@@ -3748,33 +3768,33 @@ model LeavePolicy {
 }
 
 model LeaveHoliday {
-  id         String   @id @default(cuid())
-  tenantId   String
-  name       String
+  id          String   @id @default(cuid())
+  tenantId    String
+  name        String
   holidayDate DateTime
-  location   String?
-  createdBy  String
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  location    String?
+  createdBy   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@index([tenantId, holidayDate, updatedAt])
 }
 
 model LeaveRequest {
-  id            String   @id @default(cuid())
-  tenantId      String
-  employeeId    String
-  employeeName  String
-  policyId      String?
-  fromDate      DateTime
-  toDate        DateTime
-  reason        String?
-  status        String   @default("PENDING")
-  approvedBy    String?
-  decisionNote  String?
-  decidedAt     DateTime?
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id           String    @id @default(cuid())
+  tenantId     String
+  employeeId   String
+  employeeName String
+  policyId     String?
+  fromDate     DateTime
+  toDate       DateTime
+  reason       String?
+  status       String    @default("PENDING")
+  approvedBy   String?
+  decisionNote String?
+  decidedAt    DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 
   @@index([tenantId, status, updatedAt])
   @@index([tenantId, employeeId, fromDate])
@@ -3795,31 +3815,31 @@ model AppraisalCycle {
 }
 
 model AppraisalReview {
-  id            String         @id @default(cuid())
-  tenantId      String
-  cycleId       String
-  employeeName  String
-  reviewerName  String
-  rating        Int            @default(3)
-  strengths     String?
-  improvements  String?
-  goals         Json?
-  goalOutcomes  Json?
-  goalCompletionPct Float?
-  rubric        Json?
-  rubricAverage Float?
-  compensationChangePct Float?
-  compensationAction String?
-  compensationNote String?
+  id                         String         @id @default(cuid())
+  tenantId                   String
+  cycleId                    String
+  employeeName               String
+  reviewerName               String
+  rating                     Int            @default(3)
+  strengths                  String?
+  improvements               String?
+  goals                      Json?
+  goalOutcomes               Json?
+  goalCompletionPct          Float?
+  rubric                     Json?
+  rubricAverage              Float?
+  compensationChangePct      Float?
+  compensationAction         String?
+  compensationNote           String?
   compensationEffectiveMonth String?
-  payrollSyncStatus String     @default("NOT_REQUIRED")
-  recommendedBand String?
-  calibrationNote String?
-  calibrationStatus String     @default("PENDING")
-  status        String         @default("PENDING")
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
-  cycle         AppraisalCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  payrollSyncStatus          String         @default("NOT_REQUIRED")
+  recommendedBand            String?
+  calibrationNote            String?
+  calibrationStatus          String         @default("PENDING")
+  status                     String         @default("PENDING")
+  createdAt                  DateTime       @default(now())
+  updatedAt                  DateTime       @updatedAt
+  cycle                      AppraisalCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, status, updatedAt])
   @@index([tenantId, cycleId, updatedAt])
@@ -3828,17 +3848,17 @@ model AppraisalReview {
 }
 
 model LearningCourse {
-  id           String               @id @default(cuid())
+  id           String                @id @default(cuid())
   tenantId     String
   title        String
   category     String
-  level        String               @default("BEGINNER")
+  level        String                @default("BEGINNER")
   description  String?
-  durationMins Int                  @default(60)
-  status       String               @default("ACTIVE")
+  durationMins Int                   @default(60)
+  status       String                @default("ACTIVE")
   createdBy    String
-  createdAt    DateTime             @default(now())
-  updatedAt    DateTime             @updatedAt
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
   enrollments  LearningEnrollment[]
   lessons      LearningLesson[]
   quizzes      LearningQuiz[]
@@ -3850,20 +3870,20 @@ model LearningCourse {
 }
 
 model LearningEnrollment {
-  id            String         @id @default(cuid())
-  tenantId      String
-  courseId      String
-  learnerName   String
-  learnerEmail  String?
-  progress      Int            @default(0)
-  status        String         @default("ENROLLED")
-  completedAt   DateTime?
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
-  course        LearningCourse @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  quizAttempts  LearningQuizAttempt[]
-  assignments   LearningAssignment[]
-  certificates  LearningCertificate[]
+  id           String                @id @default(cuid())
+  tenantId     String
+  courseId     String
+  learnerName  String
+  learnerEmail String?
+  progress     Int                   @default(0)
+  status       String                @default("ENROLLED")
+  completedAt  DateTime?
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+  course       LearningCourse        @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  quizAttempts LearningQuizAttempt[]
+  assignments  LearningAssignment[]
+  certificates LearningCertificate[]
 
   @@index([tenantId, status, updatedAt])
   @@index([tenantId, courseId, updatedAt])
@@ -3889,106 +3909,106 @@ model LearningLesson {
 }
 
 model LearningQuiz {
-  id           String               @id @default(cuid())
-  tenantId     String
-  courseId     String
-  title        String
-  description  String?
-  questions    Json
-  passScore    Int                  @default(70)
-  status       String               @default("DRAFT")
-  createdBy    String
-  createdAt    DateTime             @default(now())
-  updatedAt    DateTime             @updatedAt
-  course       LearningCourse       @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  attempts     LearningQuizAttempt[]
+  id          String                @id @default(cuid())
+  tenantId    String
+  courseId    String
+  title       String
+  description String?
+  questions   Json
+  passScore   Int                   @default(70)
+  status      String                @default("DRAFT")
+  createdBy   String
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  course      LearningCourse        @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  attempts    LearningQuizAttempt[]
 
   @@index([tenantId, status, updatedAt])
   @@index([tenantId, courseId, updatedAt])
 }
 
 model LearningQuizAttempt {
-  id          String         @id @default(cuid())
-  tenantId    String
-  quizId      String
+  id           String             @id @default(cuid())
+  tenantId     String
+  quizId       String
   enrollmentId String
-  learnerName String
+  learnerName  String
   learnerEmail String?
-  score       Int
-  passed      Boolean        @default(false)
-  notes       String?
-  attemptedAt DateTime       @default(now())
-  quiz        LearningQuiz   @relation(fields: [quizId], references: [id], onDelete: Cascade)
-  enrollment  LearningEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  score        Int
+  passed       Boolean            @default(false)
+  notes        String?
+  attemptedAt  DateTime           @default(now())
+  quiz         LearningQuiz       @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  enrollment   LearningEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, quizId, attemptedAt])
   @@index([tenantId, passed, attemptedAt])
 }
 
 model LearningAssignment {
-  id          String         @id @default(cuid())
-  tenantId    String
-  courseId    String
+  id           String             @id @default(cuid())
+  tenantId     String
+  courseId     String
   enrollmentId String
-  title       String
+  title        String
   instructions String?
-  dueAt       DateTime?
-  maxScore    Int            @default(100)
-  score       Int?
-  status      String         @default("ASSIGNED")
-  submittedAt DateTime?
-  gradedAt    DateTime?
-  createdBy   String
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
-  course      LearningCourse @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  enrollment  LearningEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  dueAt        DateTime?
+  maxScore     Int                @default(100)
+  score        Int?
+  status       String             @default("ASSIGNED")
+  submittedAt  DateTime?
+  gradedAt     DateTime?
+  createdBy    String
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  course       LearningCourse     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  enrollment   LearningEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, status, updatedAt])
   @@index([tenantId, courseId, dueAt])
 }
 
 model LearningCertificate {
-  id             String            @id @default(cuid())
-  tenantId       String
-  courseId       String
-  enrollmentId   String            @unique
-  learnerName    String
-  learnerEmail   String?
+  id                String             @id @default(cuid())
+  tenantId          String
+  courseId          String
+  enrollmentId      String             @unique
+  learnerName       String
+  learnerEmail      String?
   certificateNumber String
-  templateName   String            @default("STANDARD")
-  status         String            @default("ISSUED")
-  issuedAt       DateTime          @default(now())
-  revokedAt      DateTime?
-  createdBy      String
-  createdAt      DateTime          @default(now())
-  updatedAt      DateTime          @updatedAt
-  course         LearningCourse    @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  enrollment     LearningEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  templateName      String             @default("STANDARD")
+  status            String             @default("ISSUED")
+  issuedAt          DateTime           @default(now())
+  revokedAt         DateTime?
+  createdBy         String
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  course            LearningCourse     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  enrollment        LearningEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, status, issuedAt])
   @@index([tenantId, courseId, issuedAt])
 }
 
 model TimesheetEntry {
-  id            String   @id @default(cuid())
-  tenantId      String
-  userId        String
-  projectId     String?
-  periodId      String?
-  periodKey     String?
-  workDate      DateTime
-  hours         Float    @default(0)
-  description   String
-  billable      Boolean  @default(true)
-  status        String   @default("SUBMITTED")
-  approvedBy    String?
-  payrollSyncStatus String @default("PENDING")
-  projectBillingSyncStatus String @default("PENDING")
-  reminderState String @default("NONE")
-  reminderSentAt DateTime?
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id                       String    @id @default(cuid())
+  tenantId                 String
+  userId                   String
+  projectId                String?
+  periodId                 String?
+  periodKey                String?
+  workDate                 DateTime
+  hours                    Float     @default(0)
+  description              String
+  billable                 Boolean   @default(true)
+  status                   String    @default("SUBMITTED")
+  approvedBy               String?
+  payrollSyncStatus        String    @default("PENDING")
+  projectBillingSyncStatus String    @default("PENDING")
+  reminderState            String    @default("NONE")
+  reminderSentAt           DateTime?
+  createdAt                DateTime  @default(now())
+  updatedAt                DateTime  @updatedAt
 
   @@index([tenantId, userId, workDate])
   @@index([tenantId, status, updatedAt])
@@ -3996,23 +4016,23 @@ model TimesheetEntry {
 }
 
 model TimesheetPeriod {
-  id          String   @id @default(cuid())
-  tenantId    String
-  key         String
-  label       String
-  startDate   DateTime
-  endDate     DateTime
-  status      String   @default("OPEN")
-  lockedAt    DateTime?
-  lockedBy    String?
-  reminderState String @default("NONE")
-  reminderNote String?
-  payrollSyncState String @default("PENDING")
-  projectBillingSyncState String @default("PENDING")
-  syncedAt    DateTime?
-  createdBy   String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id                      String    @id @default(cuid())
+  tenantId                String
+  key                     String
+  label                   String
+  startDate               DateTime
+  endDate                 DateTime
+  status                  String    @default("OPEN")
+  lockedAt                DateTime?
+  lockedBy                String?
+  reminderState           String    @default("NONE")
+  reminderNote            String?
+  payrollSyncState        String    @default("PENDING")
+  projectBillingSyncState String    @default("PENDING")
+  syncedAt                DateTime?
+  createdBy               String
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
 
   @@unique([tenantId, key])
   @@index([tenantId, status, updatedAt])
@@ -4020,38 +4040,38 @@ model TimesheetPeriod {
 }
 
 model StudioApp {
-  id            String   @id @default(cuid())
-  tenantId      String
-  name          String
-  slug          String
-  description   String?
-  status        String   @default("DRAFT")
-  screens       Json?
-  dataSources   Json?
-  publishedAt   DateTime?
-  createdBy     String
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id          String    @id @default(cuid())
+  tenantId    String
+  name        String
+  slug        String
+  description String?
+  status      String    @default("DRAFT")
+  screens     Json?
+  dataSources Json?
+  publishedAt DateTime?
+  createdBy   String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 
   @@unique([tenantId, slug])
   @@index([tenantId, status, updatedAt])
 }
 
 model VoicePreset {
-  id            String   @id @default(cuid())
-  tenantId      String
-  name          String
-  accent        String
-  useCase       String
-  tone          String
-  status        String   @default("ACTIVE")
-  isSystem      Boolean  @default(false)
-  createdBy     String
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id        String   @id @default(cuid())
+  tenantId  String
+  name      String
+  accent    String
+  useCase   String
+  tone      String
+  status    String   @default("ACTIVE")
+  isSystem  Boolean  @default(false)
+  createdBy String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  @@index([tenantId, status, updatedAt])
   @@unique([tenantId, name])
+  @@index([tenantId, status, updatedAt])
 }
 
 model VoiceGeneration {
@@ -4095,22 +4115,22 @@ model VaultItem {
 }
 
 model AssistSession {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   tenantId       String
   requesterName  String
   requesterEmail String
   deviceLabel    String
-  sessionCode    String   @unique
-  accessMode     String   @default("ATTENDED")
-  status         String   @default("REQUESTED")
+  sessionCode    String    @unique
+  accessMode     String    @default("ATTENDED")
+  status         String    @default("REQUESTED")
   notes          String?
   scheduledFor   DateTime?
   startedAt      DateTime?
   endedAt        DateTime?
   createdBy      String
   updatedBy      String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
   @@index([tenantId, status, updatedAt])
   @@index([tenantId, requesterEmail, updatedAt])
@@ -4156,17 +4176,17 @@ model Ad {
 }
 
 model AdPayment {
-  id                String      @id @default(cuid())
+  id                String     @id @default(cuid())
   advertiserId      String
   adId              String
   amount            Float
   razorpayOrderId   String
   razorpayPaymentId String?
-  status            String      @default("CREATED")
-  createdAt         DateTime    @default(now())
-  updatedAt         DateTime    @updatedAt
-  advertiser        Advertiser  @relation(fields: [advertiserId], references: [id], onDelete: Cascade)
-  ad                Ad          @relation(fields: [adId], references: [id], onDelete: Cascade)
+  status            String     @default("CREATED")
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+  advertiser        Advertiser @relation(fields: [advertiserId], references: [id], onDelete: Cascade)
+  ad                Ad         @relation(fields: [adId], references: [id], onDelete: Cascade)
 
   @@index([advertiserId, createdAt])
   @@index([adId, createdAt])
