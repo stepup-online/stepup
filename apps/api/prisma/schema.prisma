@@ -19,6 +19,7 @@ model Tenant {
   auditLogs     AuditLog[]
   tenantRoles   TenantRole[]
   integrations  TenantIntegration[]
+  contracts     Contract[]
 }
 
 model User {
@@ -4171,4 +4172,21 @@ model AdPayment {
   @@index([advertiserId, createdAt])
   @@index([adId, createdAt])
   @@index([status, createdAt])
+}
+
+model Contract {
+  id             String    @id @default(cuid())
+  tenantId       String
+  tenant         Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  title          String
+  status         String    @default("DRAFT") // DRAFT, REVIEW, APPROVED, SENT, SIGNED, EXPIRED
+  partyName      String?
+  startDate      DateTime?
+  endDate        DateTime?
+  contractValue  Float     @default(0)
+  content        String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([tenantId])
 }
