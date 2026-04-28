@@ -187,7 +187,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ### Legal
 
-- [ ] StepUp Contracts
+- [ ] StepUp Contracts: tenant-scoped contract setup, status transitions, and workspace control surface now exist; remaining work is visual editing, signature flows, document generation, billing linkage, and external collaboration.
 
 ### Unique differentiators
 

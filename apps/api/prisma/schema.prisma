@@ -4172,3 +4172,23 @@ model AdPayment {
   @@index([adId, createdAt])
   @@index([status, createdAt])
 }
+
+model Contract {
+  id           String   @id @default(cuid())
+  tenantId     String
+  title        String
+  status       String   @default("DRAFT") // DRAFT, ACTIVE, EXPIRED, CANCELLED
+  body         String?
+  partyName    String?
+  partyEmail   String?
+  startDate    DateTime?
+  endDate      DateTime?
+  value        Float?
+  createdBy    String
+  updatedBy    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([tenantId, status, createdAt])
+  @@index([tenantId, partyName])
+}
