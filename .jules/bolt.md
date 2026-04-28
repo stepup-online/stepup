@@ -1,0 +1,3 @@
+## 2025-02-12 - N+1 Query in `exportData` inside `billing.service.ts`
+**Learning:** Calling a database-dependent method (`listSubscriptions` which triggers `db.billingPlan.findFirst` + `db.billingSubscription.findMany`) inside `Promise.all(plans.items.map(...))` creates an N+1 query problem. This executes multiple unnecessary individual database requests instead of fetching all relevant subscriptions in bulk.
+**Action:** Use a single bulk query (e.g., `db.billingSubscription.findMany({ where: { billingPlanId: { in: planIds } } })`) to fetch all related entities simultaneously, map them by the relationship ID in memory, and then avoid making repeated DB calls within the loop.
