@@ -78,6 +78,7 @@ import { webinarRouter } from "./modules/webinar/webinar.router";
 import { tablesRouter } from "./modules/tables/tables.router";
 import { timesheetsRouter } from "./modules/timesheets/timesheets.router";
 import { todoRouter } from "./modules/todo/todo.router";
+import { contractsRouter } from "./modules/contracts/contracts.router";
 import { surveyRouter } from "./modules/survey/survey.router";
 import { usersRouter } from "./modules/users/users.router";
 import { verticalPacksRouter } from "./modules/vertical-packs/vertical-packs.router";
@@ -244,6 +245,7 @@ async function startServer() {
   await server.register(tablesRouter);
   await server.register(timesheetsRouter);
   await server.register(todoRouter);
+  await server.register(contractsRouter);
   await server.register(usersRouter);
   await server.register(verticalPacksRouter);
   await server.register(vaultRouter);
