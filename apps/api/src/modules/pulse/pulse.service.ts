@@ -494,9 +494,11 @@ export const pulseService = {
         : null;
 
     const managerMap = new Map<string, { managerId: string; managerName: string; directReports: number; scores: number[] }>();
+    const userMap = new Map(users.map((u) => [u.id, u]));
+
     for (const user of users) {
       if (user.managerId) {
-        const manager = users.find((u) => u.id === user.managerId);
+        const manager = userMap.get(user.managerId);
         if (manager) {
           const key = manager.id;
           if (!managerMap.has(key)) {
@@ -515,7 +517,7 @@ export const pulseService = {
 
     for (const response of responses) {
       if (response.userId) {
-        const user = users.find((u) => u.id === response.userId);
+        const user = userMap.get(response.userId);
         if (user?.managerId && typeof response.score === "number") {
           const entry = managerMap.get(user.managerId);
           if (entry) {
