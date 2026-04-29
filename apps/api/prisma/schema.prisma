@@ -4172,3 +4172,41 @@ model AdPayment {
   @@index([adId, createdAt])
   @@index([status, createdAt])
 }
+
+model VaultItemShare {
+  id           String   @id @default(cuid())
+  tenantId     String
+  vaultItemId  String
+  userId       String
+  accessLevel  String   @default("READ")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  @@index([tenantId, vaultItemId])
+  @@index([tenantId, userId])
+}
+
+model VaultTotp {
+  id              String   @id @default(cuid())
+  tenantId        String
+  name            String
+  issuer          String
+  account         String
+  encryptedSecret String
+  createdBy       String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  @@index([tenantId, createdAt])
+}
+
+model VaultAccessPolicy {
+  id                String   @id @default(cuid())
+  tenantId          String
+  name              String
+  allowedCategories String   // comma-separated
+  allowedRoles      String   // comma-separated
+  requireApproval   Boolean  @default(false)
+  createdBy         String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  @@index([tenantId, name])
+}
