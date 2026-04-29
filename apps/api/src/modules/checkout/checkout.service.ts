@@ -215,15 +215,19 @@ async function postCheckoutCollection(
   });
 }
 
-async function getCollectedAmount(pageId: string) {
+async function getCollectedAmount(pageId: string, receiptPool?: any[]) {
+  if (receiptPool) {
+    const receipts = receiptPool.filter((r: any) => r.checkoutPageId === pageId);
+    return receipts.reduce((sum: number, receipt: any) => sum + receipt.amount, 0);
+  }
   const receipts = await db.checkoutReceipt.findMany({
     where: { checkoutPageId: pageId }
   });
   return receipts.reduce((sum: number, receipt: any) => sum + receipt.amount, 0);
 }
 
-async function buildPageMetrics(page: any) {
-  const collectedAmount = await getCollectedAmount(page.id);
+async function buildPageMetrics(page: any, receiptPool?: any[]) {
+  const collectedAmount = await getCollectedAmount(page.id, receiptPool);
   const outstandingAmount = Math.max(0, page.amount - collectedAmount);
 
   return {
@@ -816,7 +820,12 @@ export const checkoutService = {
       db.checkoutPage.count({ where })
     ]);
 
-    const items = await Promise.all(pages.map((page: any) => buildPageMetrics(page)));
+    const pageIds = pages.map((p: any) => p.id);
+    const receiptPool = pageIds.length > 0 ? await db.checkoutReceipt.findMany({
+      where: { checkoutPageId: { in: pageIds } }
+    }) : [];
+
+    const items = await Promise.all(pages.map((page: any) => buildPageMetrics(page, receiptPool)));
 
     return {
       items,
@@ -845,7 +854,7 @@ export const checkoutService = {
     ]);
 
     const openCollectionPages = await Promise.all(
-      pages.map((page: any) => buildPageMetrics(page))
+      pages.map((page: any) => buildPageMetrics(page, receipts))
     );
 
     return {
@@ -871,7 +880,12 @@ export const checkoutService = {
       orderBy: { updatedAt: "desc" }
     });
 
-    const withMetrics = await Promise.all(pages.map((page: any) => buildPageMetrics(page)));
+    const pageIds = pages.map((p: any) => p.id);
+    const receiptPool = pageIds.length > 0 ? await db.checkoutReceipt.findMany({
+      where: { checkoutPageId: { in: pageIds } }
+    }) : [];
+
+    const withMetrics = await Promise.all(pages.map((page: any) => buildPageMetrics(page, receiptPool)));
     return withMetrics.filter((page: any) => page.outstandingAmount > 0);
   },
 
@@ -885,7 +899,12 @@ export const checkoutService = {
       take: 100
     });
 
-    const items = (await Promise.all(pages.map((page: any) => buildPageMetrics(page))))
+    const pageIds = pages.map((p: any) => p.id);
+    const receiptPool = pageIds.length > 0 ? await db.checkoutReceipt.findMany({
+      where: { checkoutPageId: { in: pageIds } }
+    }) : [];
+
+    const items = (await Promise.all(pages.map((page: any) => buildPageMetrics(page, receiptPool))))
       .map((page: any) => {
         const readiness = buildCheckoutReadiness(page);
         const reasons = [...readiness.blockers, ...readiness.warnings];
@@ -927,9 +946,14 @@ export const checkoutService = {
       take: 100
     });
 
+    const pageIds = pages.map((p: any) => p.id);
+    const receiptPool = pageIds.length > 0 ? await db.checkoutReceipt.findMany({
+      where: { checkoutPageId: { in: pageIds } }
+    }) : [];
+
     const items = (await Promise.all(
       pages.map(async (page: any) => {
-        const metrics = await buildPageMetrics(page);
+        const metrics = await buildPageMetrics(page, receiptPool);
         const reconciliation = buildCheckoutReconciliationAssessment({
           status: metrics.status,
           paymentProvider: metrics.paymentProvider,
