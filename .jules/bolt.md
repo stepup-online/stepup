@@ -1,0 +1,3 @@
+## 2024-05-18 - Bulk Receipt Fetching for Checkout Service
+**Learning:** In heavily used endpoints that iterate over pages (like listPages, getSummary), an N+1 query pattern in metric building (such as fetching receipts individually inside a loop) can drastically bottleneck performance. In this case, `buildPageMetrics` queried `getCollectedAmount` which performed a `findMany` on the database for every checkout page.
+**Action:** When a helper function makes database calls and is executed within a loop over multiple rows, bulk-fetch the associated records beforehand (e.g. using `in: pageIds`), map them in memory (`Map<string, number>`), and pass this cache to the helper function to avoid repeated queries.

@@ -215,6 +215,20 @@ async function postCheckoutCollection(
   });
 }
 
+// ⚡ Bolt Performance Optimization: Bulk fetch receipts for multiple pages
+// This replaces N+1 individual queries with a single O(1) memory map lookup
+async function buildReceiptCache(pageIds: string[]) {
+  const receipts = await db.checkoutReceipt.findMany({
+    where: { checkoutPageId: { in: pageIds } }
+  });
+
+  const cache = new Map<string, number>();
+  for (const receipt of receipts as any[]) {
+    cache.set(receipt.checkoutPageId, (cache.get(receipt.checkoutPageId) ?? 0) + receipt.amount);
+  }
+  return cache;
+}
+
 async function getCollectedAmount(pageId: string) {
   const receipts = await db.checkoutReceipt.findMany({
     where: { checkoutPageId: pageId }
@@ -222,8 +236,8 @@ async function getCollectedAmount(pageId: string) {
   return receipts.reduce((sum: number, receipt: any) => sum + receipt.amount, 0);
 }
 
-async function buildPageMetrics(page: any) {
-  const collectedAmount = await getCollectedAmount(page.id);
+async function buildPageMetrics(page: any, receiptCache?: Map<string, number>) {
+  const collectedAmount = receiptCache ? (receiptCache.get(page.id) ?? 0) : await getCollectedAmount(page.id);
   const outstandingAmount = Math.max(0, page.amount - collectedAmount);
 
   return {
@@ -237,9 +251,10 @@ async function buildPageMetrics(page: any) {
 
 async function syncCheckoutControlState(
   page: any,
-  input: { providerLastSyncedAt?: Date | null; lastCollectionFollowUpAt?: Date | null } = {}
+  input: { providerLastSyncedAt?: Date | null; lastCollectionFollowUpAt?: Date | null } = {},
+  receiptCache?: Map<string, number>
 ) {
-  const metrics = await buildPageMetrics(page);
+  const metrics = await buildPageMetrics(page, receiptCache);
   const reconciliation = buildCheckoutReconciliationAssessment({
     status: metrics.status,
     paymentProvider: metrics.paymentProvider,
@@ -816,7 +831,8 @@ export const checkoutService = {
       db.checkoutPage.count({ where })
     ]);
 
-    const items = await Promise.all(pages.map((page: any) => buildPageMetrics(page)));
+    const receiptCache = await buildReceiptCache(pages.map((page: any) => page.id));
+    const items = await Promise.all(pages.map((page: any) => buildPageMetrics(page, receiptCache)));
 
     return {
       items,
@@ -844,8 +860,13 @@ export const checkoutService = {
       })
     ]);
 
+    const receiptCache = new Map<string, number>();
+    for (const receipt of receipts as any[]) {
+      receiptCache.set(receipt.checkoutPageId, (receiptCache.get(receipt.checkoutPageId) ?? 0) + receipt.amount);
+    }
+
     const openCollectionPages = await Promise.all(
-      pages.map((page: any) => buildPageMetrics(page))
+      pages.map((page: any) => buildPageMetrics(page, receiptCache))
     );
 
     return {
@@ -871,7 +892,8 @@ export const checkoutService = {
       orderBy: { updatedAt: "desc" }
     });
 
-    const withMetrics = await Promise.all(pages.map((page: any) => buildPageMetrics(page)));
+    const receiptCache = await buildReceiptCache(pages.map((page: any) => page.id));
+    const withMetrics = await Promise.all(pages.map((page: any) => buildPageMetrics(page, receiptCache)));
     return withMetrics.filter((page: any) => page.outstandingAmount > 0);
   },
 
@@ -885,7 +907,8 @@ export const checkoutService = {
       take: 100
     });
 
-    const items = (await Promise.all(pages.map((page: any) => buildPageMetrics(page))))
+    const receiptCache = await buildReceiptCache(pages.map((page: any) => page.id));
+    const items = (await Promise.all(pages.map((page: any) => buildPageMetrics(page, receiptCache))))
       .map((page: any) => {
         const readiness = buildCheckoutReadiness(page);
         const reasons = [...readiness.blockers, ...readiness.warnings];
@@ -927,9 +950,10 @@ export const checkoutService = {
       take: 100
     });
 
+    const receiptCache = await buildReceiptCache(pages.map((page: any) => page.id));
     const items = (await Promise.all(
       pages.map(async (page: any) => {
-        const metrics = await buildPageMetrics(page);
+        const metrics = await buildPageMetrics(page, receiptCache);
         const reconciliation = buildCheckoutReconciliationAssessment({
           status: metrics.status,
           paymentProvider: metrics.paymentProvider,
@@ -1000,8 +1024,10 @@ export const checkoutService = {
       items: []
     };
 
+    const receiptCache = await buildReceiptCache(pages.map((page: any) => page.id));
+
     for (const page of pages as any[]) {
-      const metrics = await buildPageMetrics(page);
+      const metrics = await buildPageMetrics(page, receiptCache);
       const followUp = buildCheckoutCollectionFollowUp({
         status: metrics.status,
         collectedAmount: metrics.collectedAmount,
@@ -1016,7 +1042,7 @@ export const checkoutService = {
       result.processed += 1;
 
       if (followUp.stage === "SETTLED") {
-        await syncCheckoutControlState(page);
+        await syncCheckoutControlState(page, {}, receiptCache);
         result.settled += 1;
         result.items.push({ pageId: page.id, action: "NONE", stage: followUp.stage });
         continue;
