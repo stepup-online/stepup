@@ -1,0 +1,4 @@
+## 2025-03-09 - XSS Vulnerability in dangerouslySetInnerHTML
+**Vulnerability:** XSS (Cross-Site Scripting) vulnerability found in multiple Next.js React components using `dangerouslySetInnerHTML` with unsanitized user input (`activeSlide.body`, `document.contentText`, `initialValue`).
+**Learning:** Raw user input passed to React's `dangerouslySetInnerHTML` allows execution of arbitrary JavaScript. Standard `dompurify` can cause crashes during Server-Side Rendering (SSR) in environments like Next.js because it expects a browser DOM environment.
+**Prevention:** Always sanitize untrusted input before rendering it via `dangerouslySetInnerHTML`. In SSR environments like Next.js App Router, use `isomorphic-dompurify` instead of standard `dompurify` to safely handle sanitization on both server and client without crashing.
