@@ -15,45 +15,6 @@ import type {
 
 const db = prisma as any;
 
-/* Missing Prisma models — add to schema.prisma before running migrations:
-model VaultItemShare {
-  id           String   @id @default(cuid())
-  tenantId     String
-  vaultItemId  String
-  userId       String
-  accessLevel  String   @default("READ")
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-  @@index([tenantId, vaultItemId])
-  @@index([tenantId, userId])
-}
-
-model VaultTotp {
-  id              String   @id @default(cuid())
-  tenantId        String
-  name            String
-  issuer          String
-  account         String
-  encryptedSecret String
-  createdBy       String
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-  @@index([tenantId, createdAt])
-}
-
-model VaultAccessPolicy {
-  id                String   @id @default(cuid())
-  tenantId          String
-  name              String
-  allowedCategories String   // comma-separated
-  allowedRoles      String   // comma-separated
-  requireApproval   Boolean  @default(false)
-  createdBy         String
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
-  @@index([tenantId, name])
-}
-*/
 
 function getKey() {
   return createHash("sha256").update(env.VAULT_ENCRYPTION_KEY).digest();
