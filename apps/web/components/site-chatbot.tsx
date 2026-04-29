@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 const cannedReplies: Array<{ keywords: string[]; reply: string }> = [
@@ -24,6 +24,21 @@ const cannedReplies: Array<{ keywords: string[]; reply: string }> = [
 export function SiteChatbot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+
+  useEffect(() => {
+    if (!open) return;
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
 
   const reply = useMemo(() => {
     const normalized = input.trim().toLowerCase();
@@ -59,6 +74,7 @@ export function SiteChatbot() {
           <label className="field">
             <span>Ask ATMA</span>
             <textarea
+              autoFocus
               rows={3}
               value={input}
               onChange={(event) => setInput(event.target.value)}

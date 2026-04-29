@@ -1,0 +1,3 @@
+## 2024-04-29 - Managing Keyboard Accessibility for Conditionally Rendered Widgets
+**Learning:** When dynamically rendering interactive widgets (like modals or chatbots), simply making them visible is not enough for keyboard and screen reader users. They need immediate focus and an intuitive way to dismiss the widget without relying on the mouse.
+**Action:** Always add `autoFocus` to the primary input element of the conditionally rendered widget and provide a global `Escape` keydown listener (using `useEffect`) to close the widget safely. Ensure the listener is properly cleaned up.
