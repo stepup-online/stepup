@@ -1,0 +1,3 @@
+## 2024-05-18 - Keyboard Accessibility for Site Chatbot
+**Learning:** The conditionally rendered site chatbot widget (ATMA Chat) lacked keyboard accessibility features. When opened, it did not manage focus, meaning screen reader users and keyboard navigators had to manually tab through the DOM to reach the input field. Additionally, it could not be dismissed via the Escape key, a standard interaction pattern for modals and popovers.
+**Action:** Always ensure that conditionally rendered interactive widgets (like chatbots or modals) explicitly manage focus (e.g., using `autoFocus` or a ref to call `.focus()`) on their primary input field upon opening, and bind an event listener to the document to allow dismissal via the `Escape` key, maintaining keyboard accessibility.
