@@ -1,0 +1,3 @@
+## 2023-10-27 - Refactor N+1 queries using composite keys for multi-tenant batch operations
+**Learning:** When eliminating N+1 queries across multiple grouped entities (like tenants or organizations), looking up `findMany` results by ID in a nested loop is not enough. Composite keys (e.g., `tenantId:reportId`) are essential to ensure precise targeting and avoid collisions when creating O(1) Sets or Maps.
+**Action:** When refactoring nested loops spanning hierarchical data, always create the Set/Map key using a combination of the parent ID and the child ID to preserve uniqueness and correctness in lookups.
