@@ -1,0 +1,3 @@
+## 2023-10-27 - Keyboard Accessibility for Conditionally Rendered Widgets
+**Learning:** Conditionally rendered interactive widgets (like chatbots or modals) that suddenly appear on the screen can disrupt keyboard users if focus is not explicitly managed and a clear dismissal path is not provided.
+**Action:** Always ensure the primary input field manages focus (e.g., using `autoFocus`) when the widget mounts, and that the widget can be dismissed via the `Escape` key to maintain keyboard accessibility without requiring a mouse click outside the widget or back on the toggle. Also remember to tie the toggle button to the expanding content via `aria-expanded` and `aria-controls`.
