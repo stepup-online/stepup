@@ -3,6 +3,7 @@ import Razorpay from "razorpay";
 import { env } from "../../config/env";
 import { prisma } from "../../lib/prisma";
 import { getSignedDownloadUrl, storeStorageObject } from "../../lib/storage";
+import { secureCompare } from "../../lib/secrets";
 import { enqueueRequiredJob, isQueueEnabled, queueNames } from "../../lib/queue";
 import { atmaIngestService } from "../atma/atma-ingest.service";
 import { sendTransactionalEmailNow } from "../mail/mail.transport";
@@ -553,7 +554,7 @@ async function verifyInvoicePaymentCore(
         .update(payload)
         .digest("hex");
 
-      if (signature !== expectedSignature) {
+      if (!secureCompare(signature!, expectedSignature)) {
         throw new Error("Invalid Razorpay payment signature.");
       }
     }
