@@ -1,0 +1,4 @@
+## 2025-03-04 - Timing Attack in Signature Verification
+**Vulnerability:** HMAC signature comparisons for critical payment hooks and webhooks (Razorpay, Checkout, Invoicing, Advertiser) used standard string equality operators (`===` or `!==`). This is susceptible to timing attacks, as basic string equality short-circuits on the first mismatched character. An attacker could measure response times to guess the signature character-by-character.
+**Learning:** Node.js `crypto` doesn't enforce constant-time comparisons automatically; they must be explicitly used via `crypto.timingSafeEqual`.
+**Prevention:** Always use a constant-time comparison helper like `secureCompare` (which hashes inputs first to avoid length-leaking, then compares with `timingSafeEqual`) instead of `===` or `!==` for any cryptographic signature, password, or token comparisons.
