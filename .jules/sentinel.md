@@ -1,0 +1,4 @@
+## 2025-03-05 - Fix XSS Vulnerability in React SSR using isomorphic-dompurify
+**Vulnerability:** XSS vulnerability through usage of `dangerouslySetInnerHTML` with raw HTML input across multiple components in `apps/web` (Next.js App Router).
+**Learning:** `dangerouslySetInnerHTML` is widely used to render content in `rich-text-editor.tsx`, workspace page, and shared documents. Direct inclusion of raw input without sanitization can lead to XSS. Using standard `dompurify` can cause crashes in SSR environments like Next.js, so `isomorphic-dompurify` must be used to safely delegate to jsdom on the server.
+**Prevention:** Always wrap variables passed into `dangerouslySetInnerHTML` with `DOMPurify.sanitize()` from `isomorphic-dompurify` in React/Next.js codebases to ensure safe rendering in both client and SSR environments.
