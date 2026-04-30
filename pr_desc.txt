@@ -1,0 +1,7 @@
+💡 What: Added a new `listSubscriptionsBulk` helper and replaced the loop in `exportData` that was individually fetching subscriptions per plan with a single, batched database query using `in: planIds`. Added logic to maintain the return contract by ensuring every plan initializes with an empty array in the local map.
+
+🎯 Why: The original `exportData` method exhibited an N+1 query vulnerability by mapping over `plans.items` and invoking `listSubscriptions` (triggering 2 database queries per plan). This was blocking connection pools and degrading performance significantly when exporting many plans.
+
+📊 Impact: Reduces database queries in the `exportData` function from O(N) (specifically 2N + 1 queries) to O(1) (just 2 queries), leading to much faster and scalable data exports for billing records.
+
+🔬 Measurement: Verify by running `pnpm --filter @stepup/api run typecheck` and the test suite via `vitest run apps/api`. Or, seed multiple billing plans and generate a data export, observing database query logs.

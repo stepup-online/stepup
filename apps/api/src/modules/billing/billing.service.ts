@@ -854,6 +854,27 @@ export const billingService = {
     });
   },
 
+  async listSubscriptionsBulk(session: RequestSession, planIds: string[]) {
+    if (!planIds.length) return [];
+
+    // Authorization check - ensure all requested plans belong to the tenant
+    const plansCount = await db.billingPlan.count({
+      where: { id: { in: planIds }, tenantId: session.tenant.id }
+    });
+
+    if (plansCount !== planIds.length) {
+      throw new Error("One or more billing plans not found.");
+    }
+
+    return db.billingSubscription.findMany({
+      where: {
+        tenantId: session.tenant.id,
+        billingPlanId: { in: planIds }
+      },
+      orderBy: { updatedAt: "desc" }
+    });
+  },
+
   async listDunningQueue(session: RequestSession) {
     const [subscriptions, plans] = await Promise.all([
       db.billingSubscription.findMany({
@@ -1160,12 +1181,20 @@ export const billingService = {
     ]);
 
     const subscriptionsByPlanId = new Map<string, any[]>();
-    await Promise.all(
-      plans.items.map(async (plan: any) => {
-        const subscriptions = await this.listSubscriptions(session, plan.id);
-        subscriptionsByPlanId.set(plan.id, subscriptions);
-      })
-    );
+
+    // Initialize empty array for all plans to preserve contract
+    for (const plan of plans.items) {
+      subscriptionsByPlanId.set(plan.id, []);
+    }
+
+    const planIds = plans.items.map((plan: any) => plan.id);
+    const allSubscriptions = await this.listSubscriptionsBulk(session, planIds);
+
+    for (const sub of allSubscriptions) {
+      const existing = subscriptionsByPlanId.get(sub.billingPlanId) || [];
+      existing.push(sub);
+      subscriptionsByPlanId.set(sub.billingPlanId, existing);
+    }
 
     if (query.format === "json") {
       return {

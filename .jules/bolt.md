@@ -1,0 +1,3 @@
+## 2024-04-30 - N+1 Query in Bulk Data Export
+**Learning:** Found an N+1 query issue in billing data export where subscriptions were queried individually per plan within `Promise.all`. While `Promise.all` executes concurrently, this still overwhelms the database with N queries and blocks connection pool when exporting large datasets.
+**Action:** When mapping over items to fetch related data, avoid triggering individual db queries inside the loop. Instead, extract all foreign keys, perform a single `findMany` using `{ in: keys }`, and group the results locally using a Map. Ensure any batched internal helper method preserves tenant authorization checks correctly.
