@@ -215,15 +215,34 @@ async function postCheckoutCollection(
   });
 }
 
-async function getCollectedAmount(pageId: string) {
+async function buildCollectedAmountCache(pageIds: string[]) {
+  if (pageIds.length === 0) return new Map<string, number>();
+
+  const receipts = await db.checkoutReceipt.groupBy({
+    by: ["checkoutPageId"],
+    where: { checkoutPageId: { in: pageIds } },
+    _sum: { amount: true }
+  });
+
+  const cache = new Map<string, number>();
+  for (const row of receipts) {
+    cache.set(row.checkoutPageId, row._sum.amount || 0);
+  }
+  return cache;
+}
+
+async function getCollectedAmount(pageId: string, cache?: Map<string, number>) {
+  if (cache) {
+    return cache.get(pageId) ?? 0;
+  }
   const receipts = await db.checkoutReceipt.findMany({
     where: { checkoutPageId: pageId }
   });
   return receipts.reduce((sum: number, receipt: any) => sum + receipt.amount, 0);
 }
 
-async function buildPageMetrics(page: any) {
-  const collectedAmount = await getCollectedAmount(page.id);
+async function buildPageMetrics(page: any, cache?: Map<string, number>) {
+  const collectedAmount = await getCollectedAmount(page.id, cache);
   const outstandingAmount = Math.max(0, page.amount - collectedAmount);
 
   return {
@@ -816,7 +835,8 @@ export const checkoutService = {
       db.checkoutPage.count({ where })
     ]);
 
-    const items = await Promise.all(pages.map((page: any) => buildPageMetrics(page)));
+    const cache = await buildCollectedAmountCache(pages.map((p: any) => p.id));
+    const items = await Promise.all(pages.map((page: any) => buildPageMetrics(page, cache)));
 
     return {
       items,
@@ -844,8 +864,9 @@ export const checkoutService = {
       })
     ]);
 
+    const cache = await buildCollectedAmountCache(pages.map((p: any) => p.id));
     const openCollectionPages = await Promise.all(
-      pages.map((page: any) => buildPageMetrics(page))
+      pages.map((page: any) => buildPageMetrics(page, cache))
     );
 
     return {
@@ -871,7 +892,8 @@ export const checkoutService = {
       orderBy: { updatedAt: "desc" }
     });
 
-    const withMetrics = await Promise.all(pages.map((page: any) => buildPageMetrics(page)));
+    const cache = await buildCollectedAmountCache(pages.map((p: any) => p.id));
+    const withMetrics = await Promise.all(pages.map((page: any) => buildPageMetrics(page, cache)));
     return withMetrics.filter((page: any) => page.outstandingAmount > 0);
   },
 
@@ -885,7 +907,8 @@ export const checkoutService = {
       take: 100
     });
 
-    const items = (await Promise.all(pages.map((page: any) => buildPageMetrics(page))))
+    const cache = await buildCollectedAmountCache(pages.map((p: any) => p.id));
+    const items = (await Promise.all(pages.map((page: any) => buildPageMetrics(page, cache))))
       .map((page: any) => {
         const readiness = buildCheckoutReadiness(page);
         const reasons = [...readiness.blockers, ...readiness.warnings];
@@ -927,9 +950,10 @@ export const checkoutService = {
       take: 100
     });
 
+    const cache = await buildCollectedAmountCache(pages.map((p: any) => p.id));
     const items = (await Promise.all(
       pages.map(async (page: any) => {
-        const metrics = await buildPageMetrics(page);
+        const metrics = await buildPageMetrics(page, cache);
         const reconciliation = buildCheckoutReconciliationAssessment({
           status: metrics.status,
           paymentProvider: metrics.paymentProvider,
@@ -1000,8 +1024,9 @@ export const checkoutService = {
       items: []
     };
 
+    const cache = await buildCollectedAmountCache(pages.map((p: any) => p.id));
     for (const page of pages as any[]) {
-      const metrics = await buildPageMetrics(page);
+      const metrics = await buildPageMetrics(page, cache);
       const followUp = buildCheckoutCollectionFollowUp({
         status: metrics.status,
         collectedAmount: metrics.collectedAmount,
@@ -1176,6 +1201,7 @@ export const checkoutService = {
     ]);
 
     const receiptsByPageId = new Map<string, any[]>();
+    const cache = await buildCollectedAmountCache(pages.items.map((p: any) => p.id));
     await Promise.all(
       pages.items.map(async (page: any) => {
         const receipts = await this.listReceipts(session, page.id);
