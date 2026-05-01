@@ -1,0 +1,7 @@
+💡 What: Eliminated severe N+1 database queries in `checkout.service.ts` operations (such as `listPages`, `getSummary`, `getOpsQueue`, etc.). Consolidated `getCollectedAmount` calls inside `Promise.all(pages.map(...))` loops by fetching all required `checkoutReceipt` rows in a single batch query (`buildReceiptSumMap`) and injecting the pre-calculated sums as an optional `cachePool` into `buildPageMetrics`.
+
+🎯 Why: Calling `getCollectedAmount` repeatedly inside loops triggered a separate database query for every single checkout page, exponentially degrading performance as the number of pages grew.
+
+📊 Impact: Reduces database queries from O(N+1) to O(1) for batched checkout page fetches, significantly lowering database load and latency for API operations handling multiple pages. Maintains backward compatibility for single-page fetches.
+
+🔬 Measurement: Verify the change by running the suite via `DATABASE_URL="file:./dev.db" JWT_SECRET="dummy_secret_dummy_secret_dummy_secret" ADVERTISER_JWT_SECRET="dummy_secret_dummy_secret_dummy_secret" VAULT_ENCRYPTION_KEY="dummy_secret_dummy_secret_dummy_secret" npx vitest run apps/api/src/modules/checkout`. Look for 0 regressions while observing faster bulk fetches.

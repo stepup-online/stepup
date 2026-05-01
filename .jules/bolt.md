@@ -1,0 +1,3 @@
+## 2024-05-01 - Checkout N+1 Query Elimination
+**Learning:** `Promise.all` inside list operations (like `listPages` or `getSummary` in `checkout.service.ts`) iterating over `pages.map` and calling an async function that executes a database query (`getCollectedAmount`) causes severe N+1 query problems.
+**Action:** Consolidate related data into a `receiptSumMap` pre-calculated with a single `findMany` using `in: pageIds`, and pass this map as a `cachePool` to the inner iteration function (`buildPageMetrics`), maintaining backward compatibility with single-item lookups while optimizing batched requests.
