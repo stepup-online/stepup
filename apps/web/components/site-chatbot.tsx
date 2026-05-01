@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef, useEffect } from "react";
 import Link from "next/link";
 
 const cannedReplies: Array<{ keywords: string[]; reply: string }> = [
@@ -24,6 +24,23 @@ const cannedReplies: Array<{ keywords: string[]; reply: string }> = [
 export function SiteChatbot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+  const toggleBtnRef = useRef<HTMLButtonElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (open) {
+      textareaRef.current?.focus();
+    }
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape" && open) {
+        setOpen(false);
+        toggleBtnRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   const reply = useMemo(() => {
     const normalized = input.trim().toLowerCase();
@@ -44,6 +61,7 @@ export function SiteChatbot() {
   return (
     <div className={`site-chatbot${open ? " is-open" : ""}`}>
       <button
+        ref={toggleBtnRef}
         className="site-chatbot-toggle"
         type="button"
         onClick={() => setOpen((current) => !current)}
@@ -59,6 +77,7 @@ export function SiteChatbot() {
           <label className="field">
             <span>Ask ATMA</span>
             <textarea
+              ref={textareaRef}
               rows={3}
               value={input}
               onChange={(event) => setInput(event.target.value)}
