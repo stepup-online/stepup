@@ -1,0 +1,4 @@
+## 2024-05-15 - Unsafe dangerouslySetInnerHTML allows Stored XSS
+**Vulnerability:** User-generated content (like document text and slide bodies) in `@stepup/web` was passed directly to React's `dangerouslySetInnerHTML` without sanitization, leading to stored Cross-Site Scripting (XSS).
+**Learning:** Next.js applications rendering dynamic user-provided HTML via `dangerouslySetInnerHTML` are vulnerable to XSS if not explicitly sanitized. Using the standard `dompurify` package can cause Server-Side Rendering (SSR) crashes because it relies on the DOM API, which is missing in Node.js environments.
+**Prevention:** Always use `isomorphic-dompurify` and wrap the value passed to `dangerouslySetInnerHTML` with `DOMPurify.sanitize()` to ensure consistent, secure behavior on both the server and client.
