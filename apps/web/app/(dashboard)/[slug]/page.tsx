@@ -37,7 +37,7 @@ export default async function AppPage({ params }: AppPageProps) {
       </div>
       <section className="panel feature-panel">
         <ul className="feature-list">
-          {app.initialFocus.map((focus) => (
+          {app.initialFocus.map((focus: string) => (
             <li key={focus}>{focus}</li>
           ))}
         </ul>

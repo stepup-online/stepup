@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SiteFrame } from "../../../components/site-frame";
 import { apiRequest } from "../../../lib/auth/api";
+import DOMPurify from "isomorphic-dompurify";
 
 type PublicWriterDocument = {
   id: string;
@@ -78,7 +79,7 @@ export default function PublicWriterDocumentPage() {
               </div>
               <div className="stack-item">
                 <strong>Content</strong>
-                <div dangerouslySetInnerHTML={{ __html: document.contentText }} />
+                <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(document.contentText) }} />
               </div>
             </div>
           ) : (
