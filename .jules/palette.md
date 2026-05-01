@@ -1,0 +1,3 @@
+## 2025-05-01 - Chatbot Keyboard Accessibility
+**Learning:** Interactive widgets that appear over the UI (like chatbots) often lack proper keyboard accessibility by default. React's `autoFocus` property may fail if the widget is toggled via CSS classes instead of unmounting, requiring a `useRef` and `useEffect` combo. Additionally, users expect standard dismiss actions, like pressing the Escape key, to close these overlay elements.
+**Action:** When implementing or fixing interactive popups/widgets, always verify keyboard focus management (using refs if conditionally rendered via CSS) and add standard keydown listeners (like Escape) for dismissal to ensure full keyboard navigation support.
