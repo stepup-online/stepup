@@ -1,0 +1,9 @@
+💡 What: Added focus management for the `SiteChatbot` floating widget. The primary `textarea` now receives focus when opened, and pressing the `Escape` key safely dismisses the widget while returning focus to the toggle button.
+
+🎯 Why: Floating panels or chatbot widgets often trap keyboard users or require them to tab through the entire document to find the newly opened input. This ensures a seamless, mouse-free user journey.
+
+📸 Before/After: The `textarea` is now immediately focused upon opening. The `Escape` key works seamlessly to close it without losing keyboard context.
+
+♿ Accessibility:
+- Restores keyboard focus sequence.
+- Implements `Escape` to close pattern.
