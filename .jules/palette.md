@@ -1,0 +1,3 @@
+## 2025-05-02 - Site Chatbot Keyboard Accessibility
+**Learning:** Floating/popup components in React that are shown/hidden conditionally (e.g. `open ? <div/> : null`) need programmatic focus management, because React's `autoFocus` prop on inner elements will only fire on initial mount, not subsequent reveals.
+**Action:** Always add a `useRef` and `useEffect` triggered by the open state to explicitly call `.focus()` on the primary interactive element (like a textarea) when building conditionally rendered widgets. Ensure `Escape` key dismissal is added alongside focus management.
