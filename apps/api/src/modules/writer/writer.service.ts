@@ -129,17 +129,22 @@ export const writerService = {
   },
 
   async getSummary(session: RequestSession) {
-    const documents = await db.writerDocument.findMany({
-      where: { tenantId: session.tenant.id }
-    });
+    const [totalDocuments, drafts, inReview, published, shared, templated] = await Promise.all([
+      db.writerDocument.count({ where: { tenantId: session.tenant.id } }),
+      db.writerDocument.count({ where: { tenantId: session.tenant.id, status: "DRAFT" } }),
+      db.writerDocument.count({ where: { tenantId: session.tenant.id, status: "REVIEW" } }),
+      db.writerDocument.count({ where: { tenantId: session.tenant.id, status: "PUBLISHED" } }),
+      db.writerDocument.count({ where: { tenantId: session.tenant.id, shareToken: { not: null } } }),
+      db.writerDocument.count({ where: { tenantId: session.tenant.id, templateName: { not: null } } })
+    ]);
 
     return {
-      totalDocuments: documents.length,
-      drafts: documents.filter((document: any) => document.status === "DRAFT").length,
-      inReview: documents.filter((document: any) => document.status === "REVIEW").length,
-      published: documents.filter((document: any) => document.status === "PUBLISHED").length,
-      shared: documents.filter((document: any) => Boolean(document.shareToken)).length,
-      templated: documents.filter((document: any) => Boolean(document.templateName)).length
+      totalDocuments,
+      drafts,
+      inReview,
+      published,
+      shared,
+      templated
     };
   },
 

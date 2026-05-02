@@ -35,18 +35,32 @@ export const smsWhatsAppService = {
   },
 
   async getSummary(session: RequestSession) {
-    const campaigns = await db.smsWhatsAppCampaign.findMany({
-      where: { tenantId: session.tenant.id }
+    const aggregate = await db.smsWhatsAppCampaign.aggregate({
+      where: { tenantId: session.tenant.id },
+      _count: { _all: true },
+      _sum: { deliveredCount: true, failedCount: true }
+    });
+
+    const channelCounts = await db.smsWhatsAppCampaign.groupBy({
+      by: ['channel'],
+      where: { tenantId: session.tenant.id },
+      _count: { _all: true }
+    });
+
+    const statusCounts = await db.smsWhatsAppCampaign.groupBy({
+      by: ['status'],
+      where: { tenantId: session.tenant.id },
+      _count: { _all: true }
     });
 
     return {
-      totalCampaigns: campaigns.length,
-      smsCampaigns: campaigns.filter((item: any) => item.channel === "SMS").length,
-      whatsappCampaigns: campaigns.filter((item: any) => item.channel === "WHATSAPP").length,
-      activeCampaigns: campaigns.filter((item: any) => item.status === "ACTIVE").length,
-      sentCampaigns: campaigns.filter((item: any) => item.status === "SENT").length,
-      deliveredCount: campaigns.reduce((sum: number, item: any) => sum + item.deliveredCount, 0),
-      failedCount: campaigns.reduce((sum: number, item: any) => sum + item.failedCount, 0)
+      totalCampaigns: aggregate._count._all,
+      smsCampaigns: channelCounts.find((c: any) => c.channel === "SMS")?._count._all ?? 0,
+      whatsappCampaigns: channelCounts.find((c: any) => c.channel === "WHATSAPP")?._count._all ?? 0,
+      activeCampaigns: statusCounts.find((s: any) => s.status === "ACTIVE")?._count._all ?? 0,
+      sentCampaigns: statusCounts.find((s: any) => s.status === "SENT")?._count._all ?? 0,
+      deliveredCount: aggregate._sum.deliveredCount ?? 0,
+      failedCount: aggregate._sum.failedCount ?? 0
     };
   },
 
