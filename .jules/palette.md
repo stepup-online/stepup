@@ -1,0 +1,3 @@
+## 2024-05-02 - Chatbot Escape Key & Accessibility Focus
+**Learning:** Custom toggleable panels (like chatbots) need proper keyboard event handling (`Escape` key to close) and should manage focus so screen reader and keyboard users aren't trapped or required to tab excessively backwards through the page. `aria-expanded` and `aria-controls` on the toggle button provide necessary context.
+**Action:** When building interactive overlay widgets, always add `Escape` key dismissal, focus the first interactive element (like a textarea) when opened, and ensure the toggle button accurately reflects the expanded state.
