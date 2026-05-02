@@ -1,0 +1,3 @@
+## 2024-05-02 - Optimize getSummary functions to prevent massive overfetching
+**Learning:** Found an anti-pattern across multiple service files where `getSummary()` operations were fetching all entities into memory using `db.model.findMany()` just to calculate lengths and filter counts (e.g. `services.length`, `clients.filter(...)`). This loads potentially thousands of records into memory for simple count aggregates, causing huge memory spikes and slow database queries.
+**Action:** Replace `findMany` followed by JS `.length` or `.filter(..).length` with Prisma's native `db.model.count({ where: ... })`.
