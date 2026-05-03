@@ -1,0 +1,5 @@
+## 2025-03-08 - Added Keyboard Accessibility and Focus Management for SiteChatbot
+
+**Learning:** When building interactive widgets like chatbots or floating panels that are conditionally rendered or visibility toggled, focus must be programmatically managed on the initial element (e.g., `textarea`) when the widget is revealed. Relying on default focus order is insufficient because the element might not exist in the DOM or have a predictable tab index initially. Additionally, adding an `Escape` key listener ensures the widget can be dismissed entirely without requiring the user to locate and interact with the close button. Adding `aria-expanded` attributes to toggle buttons ensures that state is properly broadcast to screen readers.
+
+**Action:** Ensure custom togglable panels use `useRef` and a `useEffect` triggered by the open state to properly direct `.focus()` on the primary interactive element. Ensure togglable components include keyboard listeners for `Escape` dismissal. Ensure all togglable buttons utilize `aria-expanded` tied to the panel state to announce their state changes contextually.
