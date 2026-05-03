@@ -651,33 +651,74 @@ export const bankReconService = {
   },
 
   async getSummary(session: RequestSession) {
-    const [accounts, imports, lines] = await Promise.all([
-      db.bankAccount.findMany({ where: { tenantId: session.tenant.id } }),
-      db.bankStatementImport.findMany({ where: { tenantId: session.tenant.id } }),
-      db.bankStatementLine.findMany({ where: { tenantId: session.tenant.id } })
+    const tenantId = session.tenant.id;
+
+    const [
+      totalAccounts,
+      totalImports,
+      latestImport,
+      statusGroups,
+      entityTypeGroups,
+      unmatchedDebit,
+      unmatchedCredit,
+      totalTransactions
+    ] = await Promise.all([
+      db.bankAccount.count({ where: { tenantId } }),
+      db.bankStatementImport.count({ where: { tenantId } }),
+      db.bankStatementImport.findFirst({
+        where: { tenantId },
+        orderBy: { importedAt: "desc" },
+        select: { importedAt: true }
+      }),
+      db.bankStatementLine.groupBy({
+        by: ["status"],
+        where: { tenantId },
+        _count: { _all: true }
+      }),
+      db.bankStatementLine.groupBy({
+        by: ["matchedEntityType"],
+        where: { tenantId, status: "MATCHED" },
+        _count: { _all: true }
+      }),
+      db.bankStatementLine.aggregate({
+        where: { tenantId, status: { not: "MATCHED" }, direction: "DEBIT" },
+        _sum: { amount: true }
+      }),
+      db.bankStatementLine.aggregate({
+        where: { tenantId, status: { not: "MATCHED" }, direction: "CREDIT" },
+        _sum: { amount: true }
+      }),
+      db.bankStatementLine.count({ where: { tenantId } })
     ]);
 
-    const matched = lines.filter((line: any) => line.status === "MATCHED");
-    const unmatched = lines.filter((line: any) => line.status !== "MATCHED");
+    const getStatusCount = (status: string) =>
+      statusGroups.find((g: any) => g.status === status)?._count._all ?? 0;
+
+    const getEntityCount = (type: string) =>
+      entityTypeGroups.find((g: any) => g.matchedEntityType === type)?._count._all ?? 0;
+
+    const matchedTransactions = getStatusCount("MATCHED");
+    const reviewTransactions = getStatusCount("REVIEW");
+    const ignoredTransactions = getStatusCount("IGNORED");
+    const unmatchedTransactions = totalTransactions - matchedTransactions;
+
+    const unmatchedAmount =
+      (unmatchedCredit._sum.amount ?? 0) - (unmatchedDebit._sum.amount ?? 0);
 
     return {
-      totalAccounts: accounts.length,
-      totalImports: imports.length,
-      totalTransactions: lines.length,
-      matchedTransactions: matched.length,
-      unmatchedTransactions: unmatched.length,
-      reviewTransactions: lines.filter((line: any) => line.status === "REVIEW").length,
-      ignoredTransactions: lines.filter((line: any) => line.status === "IGNORED").length,
-      booksLinkedTransactions: matched.filter((line: any) => line.matchedEntityType === "BOOK_ENTRY").length,
-      invoiceLinkedTransactions: matched.filter((line: any) => line.matchedEntityType === "INVOICE").length,
-      purchaseBillLinkedTransactions: matched.filter((line: any) => line.matchedEntityType === "PURCHASE_BILL").length,
-      purchaseLinkedTransactions: matched.filter((line: any) => line.matchedEntityType === "PURCHASE_ORDER").length,
-      unmatchedAmount: unmatched.reduce(
-        (sum: number, line: any) =>
-          sum + (line.direction === "DEBIT" ? -line.amount : line.amount),
-        0
-      ),
-      latestImportAt: imports[0]?.importedAt ?? null
+      totalAccounts,
+      totalImports,
+      totalTransactions,
+      matchedTransactions,
+      unmatchedTransactions,
+      reviewTransactions,
+      ignoredTransactions,
+      booksLinkedTransactions: getEntityCount("BOOK_ENTRY"),
+      invoiceLinkedTransactions: getEntityCount("INVOICE"),
+      purchaseBillLinkedTransactions: getEntityCount("PURCHASE_BILL"),
+      purchaseLinkedTransactions: getEntityCount("PURCHASE_ORDER"),
+      unmatchedAmount,
+      latestImportAt: latestImport?.importedAt ?? null
     };
   },
 

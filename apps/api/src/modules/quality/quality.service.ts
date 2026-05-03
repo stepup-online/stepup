@@ -296,31 +296,67 @@ export const qualityService = {
   },
 
   async getSummary(session: RequestSession) {
-    const [inspections, nonConformances, auditLogs] = await Promise.all([
-      db.qualityInspection.findMany({
-        where: { tenantId: session.tenant.id },
-        include: { workOrder: true, nonConformances: true }
+    const tenantId = session.tenant.id;
+
+    const [
+      totalInspections,
+      inspectionStatusGroups,
+      totalNonConformances,
+      nonConformanceStatusGroups,
+      criticalNonConformances,
+      linkedWorkOrdersRows,
+      auditLogs
+    ] = await Promise.all([
+      db.qualityInspection.count({ where: { tenantId } }),
+      db.qualityInspection.groupBy({
+        by: ["status"],
+        where: { tenantId },
+        _count: { _all: true }
       }),
-      db.qualityNonConformance.findMany({ where: { tenantId: session.tenant.id }, include: { inspection: true } }),
+      db.qualityNonConformance.count({ where: { tenantId } }),
+      db.qualityNonConformance.groupBy({
+        by: ["status"],
+        where: { tenantId },
+        _count: { _all: true }
+      }),
+      db.qualityNonConformance.count({
+        where: { tenantId, severity: "CRITICAL" }
+      }),
+      db.qualityInspection.findMany({
+        where: { tenantId, manufacturingWorkOrderId: { not: null } },
+        select: { manufacturingWorkOrderId: true },
+        distinct: ["manufacturingWorkOrderId"]
+      }),
       db.auditLog.findMany({
-        where: { tenantId: session.tenant.id, action: { startsWith: "quality." } },
+        where: { tenantId, action: { startsWith: "quality." } },
         orderBy: { createdAt: "desc" },
         take: 8
       })
     ]);
 
-    const inspectionStats = collectInspectionStats(inspections);
-    const linkedWorkOrders = new Set(inspections.map((inspection: any) => inspection.manufacturingWorkOrderId).filter(Boolean));
+    const getInspectionCount = (status: string) =>
+      inspectionStatusGroups.find((g: any) => g.status === status)?._count._all ?? 0;
+
+    const getNcCount = (status: string) =>
+      nonConformanceStatusGroups.find((g: any) => g.status === status)?._count._all ?? 0;
+
+    const passedInspections = getInspectionCount("PASSED");
+    const failedInspections = getInspectionCount("FAILED");
+    const closedInspections = getInspectionCount("CLOSED");
+    const openInspections = totalInspections - passedInspections - closedInspections;
+
+    const resolvedNonConformances = getNcCount("RESOLVED") + getNcCount("CLOSED");
+    const openNonConformances = totalNonConformances - resolvedNonConformances;
 
     return {
-      totalInspections: inspections.length,
-      openInspections: inspectionStats.openInspectionCount,
-      passedInspections: inspectionStats.passedInspectionCount,
-      failedInspections: inspectionStats.failedInspectionCount,
-      openNonConformances: nonConformances.filter((item: any) => !["RESOLVED", "CLOSED"].includes(item.status)).length,
-      criticalNonConformances: nonConformances.filter((item: any) => item.severity === "CRITICAL").length,
-      resolvedNonConformances: nonConformances.filter((item: any) => ["RESOLVED", "CLOSED"].includes(item.status)).length,
-      linkedWorkOrders: linkedWorkOrders.size,
+      totalInspections,
+      openInspections,
+      passedInspections,
+      failedInspections,
+      openNonConformances,
+      criticalNonConformances,
+      resolvedNonConformances,
+      linkedWorkOrders: linkedWorkOrdersRows.length,
       recentEvents: auditLogs.map((entry: any) => ({
         id: entry.id,
         action: entry.action,
