@@ -1,0 +1,3 @@
+## 2024-06-25 - Replace findMany for length logic in getSummary methods
+**Learning:** Found an anti-pattern in service methods (`getSummary`) where `prisma.model.findMany()` was fetching all records into memory across multiple models simply to calculate array lengths (`.length`) or filter for specific counts. This causes massive memory bloat and N+1 query latency as data scales.
+**Action:** Replace `findMany()` chained with `.length` and `.filter().length` with optimized `prisma.model.count()` database-level aggregations in `apps/api/src/modules/salon/salon.service.ts` and similar modules to significantly reduce overhead.
