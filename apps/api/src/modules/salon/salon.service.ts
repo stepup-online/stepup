@@ -104,18 +104,31 @@ export const salonService = {
   },
 
   async getSummary(session: RequestSession) {
-    const [services, clients, appointments] = await Promise.all([
-      prisma.salonService.findMany({ where: { tenantId: session.tenant.id } }),
-      prisma.salonClient.findMany({ where: { tenantId: session.tenant.id } }),
-      prisma.salonAppointment.findMany({ where: { tenantId: session.tenant.id } })
+    const [
+      totalServices,
+      activeServices,
+      totalClients,
+      activeClients,
+      bookedToday
+    ] = await Promise.all([
+      prisma.salonService.count({ where: { tenantId: session.tenant.id } }),
+      prisma.salonService.count({ where: { tenantId: session.tenant.id, status: "ACTIVE" } }),
+      prisma.salonClient.count({ where: { tenantId: session.tenant.id } }),
+      prisma.salonClient.count({ where: { tenantId: session.tenant.id, status: "ACTIVE" } }),
+      prisma.salonAppointment.count({
+        where: {
+          tenantId: session.tenant.id,
+          status: { in: ["BOOKED", "CONFIRMED", "IN_SERVICE"] }
+        }
+      })
     ]);
 
     return {
-      totalServices: services.length,
-      activeServices: services.filter((service) => service.status === "ACTIVE").length,
-      totalClients: clients.length,
-      activeClients: clients.filter((client) => client.status === "ACTIVE").length,
-      bookedToday: appointments.filter((appointment) => ["BOOKED", "CONFIRMED", "IN_SERVICE"].includes(appointment.status)).length
+      totalServices,
+      activeServices,
+      totalClients,
+      activeClients,
+      bookedToday
     };
   },
 
