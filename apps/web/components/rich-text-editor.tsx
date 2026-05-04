@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import DOMPurify from "isomorphic-dompurify";
 
 type RichTextEditorProps = {
   name: string;
@@ -60,7 +61,8 @@ export function RichTextEditor({
         ref={editorRef}
         className="rich-editor-surface"
         contentEditable
-        dangerouslySetInnerHTML={{ __html: initialValue }}
+        // Sanitize input to prevent XSS
+        dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(initialValue) }}
         data-placeholder={placeholder}
         onInput={(event) => setValue((event.target as HTMLDivElement).innerHTML)}
         style={{ minHeight }}
