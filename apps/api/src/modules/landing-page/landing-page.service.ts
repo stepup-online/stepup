@@ -246,17 +246,32 @@ export const landingPageService = {
   },
 
   async getSummary(session: RequestSession) {
-    const pages = await db.landingPage.findMany({
-      where: { tenantId: session.tenant.id },
-      include: { blocks: true }
-    });
+    const [pageStats, blockStats] = await Promise.all([
+      db.landingPage.groupBy({
+        by: ["status"],
+        where: { tenantId: session.tenant.id },
+        _count: true
+      }),
+      db.landingPageBlock.aggregate({
+        where: { tenantId: session.tenant.id },
+        _count: true
+      })
+    ]);
+
+    type PageStat = { _count: number; status: string };
+    const stats = pageStats as PageStat[];
+
+    const totalPages = stats.reduce((sum, s) => sum + s._count, 0);
+    const draftPages = stats.find(s => s.status === "DRAFT")?._count || 0;
+    const previewPages = stats.find(s => s.status === "PREVIEW")?._count || 0;
+    const publishedPages = stats.find(s => s.status === "PUBLISHED")?._count || 0;
 
     return {
-      totalPages: pages.length,
-      draftPages: pages.filter((page: any) => page.status === "DRAFT").length,
-      previewPages: pages.filter((page: any) => page.status === "PREVIEW").length,
-      publishedPages: pages.filter((page: any) => page.status === "PUBLISHED").length,
-      totalBlocks: pages.reduce((sum: number, page: any) => sum + page.blocks.length, 0)
+      totalPages,
+      draftPages,
+      previewPages,
+      publishedPages,
+      totalBlocks: blockStats._count
     };
   },
 
