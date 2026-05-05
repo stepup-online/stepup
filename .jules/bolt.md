@@ -1,0 +1,3 @@
+## 2025-05-05 - Massive Programmatic SEO Pagination
+**Learning:** Generating 200,000 Next.js App Router URLs requires paginated sitemaps to bypass the 50k limit. You must use `generateSitemaps` exporting an array of IDs and retrieve the dynamic ID inside `sitemap()`. Furthermore, you must explicitly omit `generateStaticParams` for massive dynamic catch-all pages to prevent Next.js from trying to pre-render 200k pages during build time. Instead, rely on strict server-side validation against content spoofing.
+**Action:** When asked to generate massive SEO pages, always combine `generateSitemaps` ID chunking with strictly validated dynamic routes without static params.
