@@ -1,0 +1,3 @@
+## 2025-05-05 - Optimize getSummary() memory bottlenecks
+**Learning:** Found an architectural pattern in this codebase where `getSummary()` methods in `apps/api` service modules use `prisma.model.findMany()` to fetch all records (including nested relations like `blocks`) into memory just to calculate lengths or filter counts. This causes O(N) memory scaling and huge database payload sizes for large tenants.
+**Action:** Replaced `findMany` with Prisma's native `groupBy()` and `aggregate()` queries to offload counting to the database, ensuring O(1) memory usage regardless of dataset size. Next time, always default to DB-level aggregations for dashboard summary endpoints.
