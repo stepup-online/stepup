@@ -7,7 +7,7 @@ import type {
   CreateRestaurantMenuItemInput,
   CreateRestaurantOrderInput,
   CreateRestaurantTableInput,
-  UpdateRestaurantOrderStatusInput
+  UpdateRestaurantOrderStatusInput,
 } from "./restaurant.schema";
 
 function getOrderReadiness(order: any) {
@@ -50,7 +50,7 @@ function getOrderReadiness(order: any) {
       status: order.status,
       paymentStatus: order.paymentStatus,
       tableNumber: order.table?.tableNumber ?? null,
-      guestName: order.guestName ?? null
+      guestName: order.guestName ?? null,
     },
     blockers,
     warnings,
@@ -66,16 +66,19 @@ function getOrderReadiness(order: any) {
       itemCount: items.length,
       subtotal: order.subtotal ?? 0,
       hasGuestName: Boolean(order.guestName?.trim()),
-      isPaid: order.paymentStatus === "PAID"
-    }
+      isPaid: order.paymentStatus === "PAID",
+    },
   };
 }
 
 async function recalculateOrderTotal(orderId: string) {
   const orderItems = await prisma.restaurantOrderItem.findMany({
-    where: { orderId }
+    where: { orderId },
   });
-  const subtotal = orderItems.reduce((sum: number, item: any) => sum + Number(item.lineTotal ?? 0), 0);
+  const subtotal = orderItems.reduce(
+    (sum: number, item: any) => sum + Number(item.lineTotal ?? 0),
+    0,
+  );
   return prisma.restaurantOrder.update({
     where: { id: orderId },
     data: { subtotal },
@@ -83,9 +86,9 @@ async function recalculateOrderTotal(orderId: string) {
       table: true,
       orderItems: {
         include: { menuItem: true },
-        orderBy: { createdAt: "asc" }
-      }
-    }
+        orderBy: { createdAt: "asc" },
+      },
+    },
   });
 }
 
@@ -96,17 +99,17 @@ export const restaurantService = {
       include: {
         orders: {
           orderBy: { updatedAt: "desc" },
-          take: 5
-        }
+          take: 5,
+        },
       },
-      orderBy: { tableNumber: "asc" }
+      orderBy: { tableNumber: "asc" },
     });
   },
 
   async listMenuItems(session: RequestSession) {
     return prisma.restaurantMenuItem.findMany({
       where: { tenantId: session.tenant.id },
-      orderBy: [{ isAvailable: "desc" }, { updatedAt: "desc" }]
+      orderBy: [{ isAvailable: "desc" }, { updatedAt: "desc" }],
     });
   },
 
@@ -117,26 +120,45 @@ export const restaurantService = {
         table: true,
         orderItems: {
           include: { menuItem: true },
-          orderBy: { createdAt: "asc" }
-        }
+          orderBy: { createdAt: "asc" },
+        },
       },
-      orderBy: [{ updatedAt: "desc" }]
+      orderBy: [{ updatedAt: "desc" }],
     });
   },
 
   async getSummary(session: RequestSession) {
-    const [tables, menuItems, orders] = await Promise.all([
-      prisma.restaurantTable.findMany({ where: { tenantId: session.tenant.id } }),
-      prisma.restaurantMenuItem.findMany({ where: { tenantId: session.tenant.id } }),
-      prisma.restaurantOrder.findMany({ where: { tenantId: session.tenant.id } })
+    const tenantId = session.tenant.id;
+    const [
+      totalTables,
+      occupiedTables,
+      availableMenuItems,
+      openOrders,
+      pendingSettlement,
+    ] = await Promise.all([
+      prisma.restaurantTable.count({ where: { tenantId } }),
+      prisma.restaurantTable.count({ where: { tenantId, status: "OCCUPIED" } }),
+      prisma.restaurantMenuItem.count({
+        where: { tenantId, isAvailable: true },
+      }),
+      prisma.restaurantOrder.count({
+        where: { tenantId, status: { in: ["OPEN", "KOT", "SERVED"] } },
+      }),
+      prisma.restaurantOrder.count({
+        where: {
+          tenantId,
+          status: { not: "CANCELLED" },
+          paymentStatus: { not: "PAID" },
+        },
+      }),
     ]);
 
     return {
-      totalTables: tables.length,
-      occupiedTables: tables.filter((table: any) => table.status === "OCCUPIED").length,
-      availableMenuItems: menuItems.filter((item: any) => item.isAvailable).length,
-      openOrders: orders.filter((order: any) => ["OPEN", "KOT", "SERVED"].includes(order.status)).length,
-      pendingSettlement: orders.filter((order: any) => order.status !== "CANCELLED" && order.paymentStatus !== "PAID").length
+      totalTables,
+      occupiedTables,
+      availableMenuItems,
+      openOrders,
+      pendingSettlement,
     };
   },
 
@@ -144,20 +166,20 @@ export const restaurantService = {
     const [tables, menuItems, orders] = await Promise.all([
       prisma.restaurantTable.findMany({
         where: { tenantId: session.tenant.id },
-        orderBy: { updatedAt: "desc" }
+        orderBy: { updatedAt: "desc" },
       }),
       prisma.restaurantMenuItem.findMany({
         where: { tenantId: session.tenant.id },
-        orderBy: { updatedAt: "desc" }
+        orderBy: { updatedAt: "desc" },
       }),
       prisma.restaurantOrder.findMany({
         where: { tenantId: session.tenant.id },
         include: {
           table: true,
-          orderItems: { include: { menuItem: true } }
+          orderItems: { include: { menuItem: true } },
         },
-        orderBy: { updatedAt: "desc" }
-      })
+        orderBy: { updatedAt: "desc" },
+      }),
     ]);
 
     const tableItems = tables
@@ -176,7 +198,7 @@ export const restaurantService = {
           priority: "medium",
           reasons,
           recommendedAction: "fix_table_setup",
-          updatedAt: table.updatedAt
+          updatedAt: table.updatedAt,
         };
       })
       .filter(Boolean);
@@ -199,8 +221,9 @@ export const restaurantService = {
           title: item.name,
           priority: item.price <= 0 ? "high" : "medium",
           reasons,
-          recommendedAction: item.price <= 0 ? "price_menu_item" : "review_availability",
-          updatedAt: item.updatedAt
+          recommendedAction:
+            item.price <= 0 ? "price_menu_item" : "review_availability",
+          updatedAt: item.updatedAt,
         };
       })
       .filter(Boolean);
@@ -224,23 +247,25 @@ export const restaurantService = {
                 : "medium",
           reasons,
           recommendedAction: readiness.recommendedAction,
-          updatedAt: order.updatedAt
+          updatedAt: order.updatedAt,
         };
       })
       .filter(Boolean);
 
     const items = [...tableItems, ...menuQueueItems, ...orderItems].sort(
-      (left: any, right: any) => +new Date(right.updatedAt) - +new Date(left.updatedAt)
+      (left: any, right: any) =>
+        +new Date(right.updatedAt) - +new Date(left.updatedAt),
     );
 
     return {
       summary: {
         total: items.length,
-        critical: items.filter((item: any) => item.priority === "critical").length,
+        critical: items.filter((item: any) => item.priority === "critical")
+          .length,
         high: items.filter((item: any) => item.priority === "high").length,
-        medium: items.filter((item: any) => item.priority === "medium").length
+        medium: items.filter((item: any) => item.priority === "medium").length,
       },
-      items
+      items,
     };
   },
 
@@ -249,18 +274,24 @@ export const restaurantService = {
       where: {
         tenantId: session.tenant.id,
         status: { in: ["SERVED", "CLOSED"] },
-        paymentStatus: { in: ["UNPAID", "PARTIAL"] }
+        paymentStatus: { in: ["UNPAID", "PARTIAL"] },
       },
       include: {
         table: true,
-        orderItems: { include: { menuItem: true }, orderBy: { createdAt: "asc" } }
+        orderItems: {
+          include: { menuItem: true },
+          orderBy: { createdAt: "asc" },
+        },
       },
-      orderBy: { updatedAt: "desc" }
+      orderBy: { updatedAt: "desc" },
     });
 
     const now = Date.now();
     const items = orders.map((order: any) => {
-      const ageHours = Math.max(0, Math.floor((now - new Date(order.updatedAt).getTime()) / 3600000));
+      const ageHours = Math.max(
+        0,
+        Math.floor((now - new Date(order.updatedAt).getTime()) / 3600000),
+      );
       return {
         id: order.id,
         orderNo: order.orderNo,
@@ -269,7 +300,9 @@ export const restaurantService = {
         status: order.status,
         paymentStatus: order.paymentStatus,
         subtotal: Number(order.subtotal ?? 0),
-        itemCount: Array.isArray(order.orderItems) ? order.orderItems.length : 0,
+        itemCount: Array.isArray(order.orderItems)
+          ? order.orderItems.length
+          : 0,
         ageHours,
         priority:
           order.status === "CLOSED" || ageHours >= 2
@@ -278,7 +311,9 @@ export const restaurantService = {
               ? "MEDIUM"
               : "MEDIUM",
         recommendedAction:
-          order.paymentStatus === "PARTIAL" ? "collect_remaining_balance" : "collect_payment"
+          order.paymentStatus === "PARTIAL"
+            ? "collect_remaining_balance"
+            : "collect_payment",
       };
     });
 
@@ -286,9 +321,9 @@ export const restaurantService = {
       summary: {
         total: items.length,
         high: items.filter((item) => item.priority === "HIGH").length,
-        medium: items.filter((item) => item.priority === "MEDIUM").length
+        medium: items.filter((item) => item.priority === "MEDIUM").length,
       },
-      items
+      items,
     };
   },
 
@@ -297,8 +332,11 @@ export const restaurantService = {
       where: { id: orderId, tenantId: session.tenant.id },
       include: {
         table: true,
-        orderItems: { include: { menuItem: true }, orderBy: { createdAt: "asc" } }
-      }
+        orderItems: {
+          include: { menuItem: true },
+          orderBy: { createdAt: "asc" },
+        },
+      },
     });
 
     if (!order) {
@@ -308,13 +346,16 @@ export const restaurantService = {
     return getOrderReadiness(order);
   },
 
-  async createTable(session: RequestSession, input: CreateRestaurantTableInput) {
+  async createTable(
+    session: RequestSession,
+    input: CreateRestaurantTableInput,
+  ) {
     const created = await prisma.restaurantTable.create({
       data: {
         tenantId: session.tenant.id,
         createdBy: session.user.id,
-        ...input
-      }
+        ...input,
+      },
     });
 
     await prisma.auditLog.create({
@@ -323,20 +364,23 @@ export const restaurantService = {
         actorId: session.user.id,
         action: "restaurant.table.create",
         entityType: "restaurant_table",
-        entityId: created.id
-      }
+        entityId: created.id,
+      },
     });
 
     return created;
   },
 
-  async createMenuItem(session: RequestSession, input: CreateRestaurantMenuItemInput) {
+  async createMenuItem(
+    session: RequestSession,
+    input: CreateRestaurantMenuItemInput,
+  ) {
     const created = await prisma.restaurantMenuItem.create({
       data: {
         tenantId: session.tenant.id,
         createdBy: session.user.id,
-        ...input
-      }
+        ...input,
+      },
     });
 
     await prisma.auditLog.create({
@@ -345,16 +389,19 @@ export const restaurantService = {
         actorId: session.user.id,
         action: "restaurant.menu-item.create",
         entityType: "restaurant_menu_item",
-        entityId: created.id
-      }
+        entityId: created.id,
+      },
     });
 
     return created;
   },
 
-  async createOrder(session: RequestSession, input: CreateRestaurantOrderInput) {
+  async createOrder(
+    session: RequestSession,
+    input: CreateRestaurantOrderInput,
+  ) {
     const table = await prisma.restaurantTable.findFirst({
-      where: { id: input.tableId, tenantId: session.tenant.id }
+      where: { id: input.tableId, tenantId: session.tenant.id },
     });
 
     if (!table) {
@@ -369,17 +416,17 @@ export const restaurantService = {
         tableId: table.id,
         guestName: input.guestName,
         covers: input.covers,
-        notes: input.notes
+        notes: input.notes,
       },
       include: {
         table: true,
-        orderItems: { include: { menuItem: true } }
-      }
+        orderItems: { include: { menuItem: true } },
+      },
     });
 
     await prisma.restaurantTable.update({
       where: { id: table.id },
-      data: { status: "OCCUPIED" }
+      data: { status: "OCCUPIED" },
     });
 
     await prisma.auditLog.create({
@@ -388,8 +435,8 @@ export const restaurantService = {
         actorId: session.user.id,
         action: "restaurant.order.create",
         entityType: "restaurant_order",
-        entityId: created.id
-      }
+        entityId: created.id,
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -397,21 +444,25 @@ export const restaurantService = {
       sourceRef: created.id,
       title: `Restaurant order opened: ${created.orderNo}`,
       content: `Order ${created.orderNo} was opened on table ${created.table.tableNumber} for ${created.covers} covers.`,
-      tags: ["restaurant", "order", "service"]
+      tags: ["restaurant", "order", "service"],
     });
 
     return created;
   },
 
-  async addOrderItem(session: RequestSession, orderId: string, input: AddRestaurantOrderItemInput) {
+  async addOrderItem(
+    session: RequestSession,
+    orderId: string,
+    input: AddRestaurantOrderItemInput,
+  ) {
     const [order, menuItem] = await Promise.all([
       prisma.restaurantOrder.findFirst({
         where: { id: orderId, tenantId: session.tenant.id },
-        include: { table: true }
+        include: { table: true },
       }),
       prisma.restaurantMenuItem.findFirst({
-        where: { id: input.menuItemId, tenantId: session.tenant.id }
-      })
+        where: { id: input.menuItemId, tenantId: session.tenant.id },
+      }),
     ]);
 
     if (!order) {
@@ -434,8 +485,8 @@ export const restaurantService = {
         quantity: input.quantity,
         unitPrice: menuItem.price,
         lineTotal: menuItem.price * input.quantity,
-        notes: input.notes
-      }
+        notes: input.notes,
+      },
     });
 
     const updated = await recalculateOrderTotal(order.id);
@@ -447,20 +498,31 @@ export const restaurantService = {
         action: "restaurant.order-item.create",
         entityType: "restaurant_order_item",
         entityId: created.id,
-        payload: JSON.stringify({ orderId: order.id, menuItemId: menuItem.id, quantity: input.quantity })
-      }
+        payload: JSON.stringify({
+          orderId: order.id,
+          menuItemId: menuItem.id,
+          quantity: input.quantity,
+        }),
+      },
     });
 
     return updated;
   },
 
-  async updateOrderStatus(session: RequestSession, orderId: string, input: UpdateRestaurantOrderStatusInput) {
+  async updateOrderStatus(
+    session: RequestSession,
+    orderId: string,
+    input: UpdateRestaurantOrderStatusInput,
+  ) {
     const order = await prisma.restaurantOrder.findFirst({
       where: { id: orderId, tenantId: session.tenant.id },
       include: {
         table: true,
-        orderItems: { include: { menuItem: true }, orderBy: { createdAt: "asc" } }
-      }
+        orderItems: {
+          include: { menuItem: true },
+          orderBy: { createdAt: "asc" },
+        },
+      },
     });
 
     if (!order) {
@@ -471,10 +533,15 @@ export const restaurantService = {
       ...order,
       status: input.status,
       paymentStatus: input.paymentStatus ?? order.paymentStatus,
-      notes: input.notes ?? order.notes
+      notes: input.notes ?? order.notes,
     });
 
-    if ((input.status === "KOT" || input.status === "SERVED" || input.status === "CLOSED") && readiness.blockers.length > 0) {
+    if (
+      (input.status === "KOT" ||
+        input.status === "SERVED" ||
+        input.status === "CLOSED") &&
+      readiness.blockers.length > 0
+    ) {
       throw new Error(readiness.blockers[0]!);
     }
 
@@ -483,25 +550,32 @@ export const restaurantService = {
       data: {
         status: input.status,
         paymentStatus: input.paymentStatus ?? order.paymentStatus,
-        notes: input.notes ?? order.notes
+        notes: input.notes ?? order.notes,
       },
       include: {
         table: true,
-        orderItems: { include: { menuItem: true }, orderBy: { createdAt: "asc" } }
-      }
+        orderItems: {
+          include: { menuItem: true },
+          orderBy: { createdAt: "asc" },
+        },
+      },
     });
 
-    if (input.status === "OPEN" || input.status === "KOT" || input.status === "SERVED") {
+    if (
+      input.status === "OPEN" ||
+      input.status === "KOT" ||
+      input.status === "SERVED"
+    ) {
       await prisma.restaurantTable.update({
         where: { id: order.tableId },
-        data: { status: "OCCUPIED" }
+        data: { status: "OCCUPIED" },
       });
     }
 
     if (input.status === "CLOSED" || input.status === "CANCELLED") {
       await prisma.restaurantTable.update({
         where: { id: order.tableId },
-        data: { status: "AVAILABLE" }
+        data: { status: "AVAILABLE" },
       });
     }
 
@@ -512,8 +586,11 @@ export const restaurantService = {
         action: "restaurant.order.update",
         entityType: "restaurant_order",
         entityId: updated.id,
-        payload: JSON.stringify({ status: updated.status, paymentStatus: updated.paymentStatus })
-      }
+        payload: JSON.stringify({
+          status: updated.status,
+          paymentStatus: updated.paymentStatus,
+        }),
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -521,19 +598,26 @@ export const restaurantService = {
       sourceRef: updated.id,
       title: `Restaurant order ${updated.orderNo} moved to ${updated.status}`,
       content: `Order ${updated.orderNo} on table ${updated.table.tableNumber} is now ${updated.status} with payment status ${updated.paymentStatus}.`,
-      tags: ["restaurant", "order-status", updated.status.toLowerCase()]
+      tags: ["restaurant", "order-status", updated.status.toLowerCase()],
     });
 
     return updated;
   },
 
-  async collectPayment(session: RequestSession, orderId: string, input: CollectRestaurantPaymentInput) {
+  async collectPayment(
+    session: RequestSession,
+    orderId: string,
+    input: CollectRestaurantPaymentInput,
+  ) {
     const order = await prisma.restaurantOrder.findFirst({
       where: { id: orderId, tenantId: session.tenant.id },
       include: {
         table: true,
-        orderItems: { include: { menuItem: true }, orderBy: { createdAt: "asc" } }
-      }
+        orderItems: {
+          include: { menuItem: true },
+          orderBy: { createdAt: "asc" },
+        },
+      },
     });
 
     if (!order) {
@@ -552,12 +636,15 @@ export const restaurantService = {
       where: { id: order.id },
       data: {
         paymentStatus: input.paymentStatus,
-        notes: input.notes ?? order.notes
+        notes: input.notes ?? order.notes,
       },
       include: {
         table: true,
-        orderItems: { include: { menuItem: true }, orderBy: { createdAt: "asc" } }
-      }
+        orderItems: {
+          include: { menuItem: true },
+          orderBy: { createdAt: "asc" },
+        },
+      },
     });
 
     await prisma.auditLog.create({
@@ -567,8 +654,8 @@ export const restaurantService = {
         action: "restaurant.order.payment_collect",
         entityType: "restaurant_order",
         entityId: updated.id,
-        payload: JSON.stringify({ paymentStatus: updated.paymentStatus })
-      }
+        payload: JSON.stringify({ paymentStatus: updated.paymentStatus }),
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -576,9 +663,9 @@ export const restaurantService = {
       sourceRef: updated.id,
       title: `Restaurant payment updated for ${updated.orderNo}`,
       content: `Order ${updated.orderNo} on table ${updated.table.tableNumber} now has payment status ${updated.paymentStatus}.`,
-      tags: ["restaurant", "payment", updated.paymentStatus.toLowerCase()]
+      tags: ["restaurant", "payment", updated.paymentStatus.toLowerCase()],
     });
 
     return updated;
-  }
+  },
 };
