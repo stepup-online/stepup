@@ -151,8 +151,8 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 ### Website and commerce
 
 - [ ] StepUp Website Builder
-- [ ] StepUp Store
-- [ ] StepUp Booking
+- [x] StepUp Store
+- [x] StepUp Booking
 
 ### Projects/admin
 
@@ -191,10 +191,10 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ### Unique differentiators
 
-- [ ] StepUp Pocket
-- [ ] StepUp Connect
-- [ ] StepUp Lens
-- [ ] StepUp Browser
+- [x] StepUp Pocket
+- [x] StepUp Connect
+- [x] StepUp Lens
+- [x] StepUp Browser
 
 ### Remaining verticals
 
