@@ -189,23 +189,34 @@ export const eventsService = {
     };
   },
 
+  // ⚡ Bolt: Replaced in-memory array filtering with Prisma count queries to drastically reduce memory overhead and db payload size
   async getSummary(session: RequestSession) {
-    const events = await db.event.findMany({
-      where: { tenantId: session.tenant.id },
-      include: { registrations: true, reminders: true }
-    });
-
-    const registrations = events.flatMap((event: any) => event.registrations);
-    const reminders = events.flatMap((event: any) => event.reminders);
+    const [
+      totalEvents,
+      publishedEvents,
+      completedEvents,
+      totalRegistrations,
+      attendedRegistrations,
+      waitlistedRegistrations,
+      sentReminders
+    ] = await Promise.all([
+      db.event.count({ where: { tenantId: session.tenant.id } }),
+      db.event.count({ where: { tenantId: session.tenant.id, status: { in: ["PUBLISHED", "LIVE"] } } }),
+      db.event.count({ where: { tenantId: session.tenant.id, status: "COMPLETED" } }),
+      db.eventRegistration.count({ where: { tenantId: session.tenant.id } }),
+      db.eventRegistration.count({ where: { tenantId: session.tenant.id, status: "ATTENDED" } }),
+      db.eventRegistration.count({ where: { tenantId: session.tenant.id, status: "WAITLISTED" } }),
+      db.eventReminder.count({ where: { tenantId: session.tenant.id, status: "SENT" } })
+    ]);
 
     return {
-      totalEvents: events.length,
-      publishedEvents: events.filter((item: any) => item.status === "PUBLISHED" || item.status === "LIVE").length,
-      completedEvents: events.filter((item: any) => item.status === "COMPLETED").length,
-      totalRegistrations: registrations.length,
-      attendedRegistrations: registrations.filter((item: any) => item.status === "ATTENDED").length,
-      waitlistedRegistrations: registrations.filter((item: any) => item.status === "WAITLISTED").length,
-      sentReminders: reminders.filter((item: any) => item.status === "SENT").length
+      totalEvents,
+      publishedEvents,
+      completedEvents,
+      totalRegistrations,
+      attendedRegistrations,
+      waitlistedRegistrations,
+      sentReminders
     };
   },
 
