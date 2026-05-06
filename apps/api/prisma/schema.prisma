@@ -4172,3 +4172,75 @@ model AdPayment {
   @@index([adId, createdAt])
   @@index([status, createdAt])
 }
+
+// BEGIN: store models
+model StoreProduct {
+  id        String   @id @default(cuid())
+  tenantId  String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+// END: store models
+
+// BEGIN: booking models
+model BookingService {
+  id        String   @id @default(cuid())
+  tenantId  String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+// END: booking models
+
+// BEGIN: pocket models
+model PocketAlert {
+  id        String   @id @default(cuid())
+  tenantId  String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+// END: pocket models
+
+// BEGIN: connect models
+model ConnectOrder {
+  id        String   @id @default(cuid())
+  tenantId  String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+// END: connect models
+
+// BEGIN: lens models
+model LensSession {
+  id        String   @id @default(cuid())
+  tenantId  String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+// END: lens models
+
+// BEGIN: browser models
+model BrowserProfile {
+  id        String   @id @default(cuid())
+  tenantId  String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+// END: browser models

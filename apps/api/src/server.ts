@@ -87,6 +87,12 @@ import { writerRouter } from "./modules/writer/writer.router";
 import { notebookRouter } from "./modules/notebook/notebook.router";
 import { agentsRouter } from "./modules/agents/agents.router";
 import { skillsRouter } from "./modules/skills/skills.router";
+import { storeRouter } from "./modules/store/store.router";
+import { bookingRouter } from "./modules/booking/booking.router";
+import { pocketRouter } from "./modules/pocket/pocket.router";
+import { connectRouter } from "./modules/connect/connect.router";
+import { lensRouter } from "./modules/lens/lens.router";
+import { browserRouter } from "./modules/browser/browser.router";
 import { registerAuth } from "./plugins/auth";
 import { closeQueueResources } from "./lib/queue";
 import { initializeSocket } from "./lib/socket";
@@ -250,6 +256,12 @@ async function startServer() {
   await server.register(voiceRouter);
   await server.register(writerRouter);
   await server.register(notebookRouter);
+  await server.register(browserRouter);
+  await server.register(lensRouter);
+  await server.register(connectRouter);
+  await server.register(pocketRouter);
+  await server.register(bookingRouter);
+  await server.register(storeRouter);
 
   try {
     await server.listen({ port: env.PORT, host: env.HOST });
