@@ -1,0 +1,3 @@
+## 2024-05-06 - Interactive Widget Accessibility
+**Learning:** When building or modifying interactive widgets (such as chatbots or floating panels) that toggle visibility, it is critical to explicitly manage focus to maintain keyboard accessibility, especially when the widget's open state is dynamically controlled.
+**Action:** Use a `useRef` combined with a `useEffect` to reliably set focus on the primary input when opened, and restore focus to the toggle button when closed (using an `isInitialMount` ref to prevent stealing focus on initial render). Ensure `Escape` key dismissal is implemented with cleanup, and bind `aria-expanded` dynamically to the widget's open state.
