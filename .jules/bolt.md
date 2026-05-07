@@ -1,0 +1,3 @@
+## 2024-05-07 - Optimize getSummary queries from findMany to count
+**Learning:** Found a memory bottleneck in getSummary functions (like in clinic) where prisma.model.findMany() was used to fetch all records into memory just to calculate lengths and filter counts.
+**Action:** Replace findMany() calls with Prisma's native count() combined with database-level where clauses to calculate totals directly in the database. This significantly reduces memory overhead and database payload sizes.
