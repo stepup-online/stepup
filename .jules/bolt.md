@@ -1,0 +1,3 @@
+## 2024-05-07 - Optimize Backend getSummary Endpoints
+**Learning:** I noticed a recurring pattern where `getSummary()` methods use `prisma.model.findMany()` to fetch all records into memory just to calculate lengths or filtered counts. This is a huge memory bottleneck as the database grows.
+**Action:** I will optimize these by replacing them with Prisma's native `count()` queries, which significantly reduces the memory footprint and database payload size.
