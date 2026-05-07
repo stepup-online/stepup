@@ -7,20 +7,38 @@ import "./globals.css";
 const zillaSlab = Zilla_Slab({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  display: "swap"
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://stepup-online.net"),
-  title: "StepUp",
-  description: "StepUp Business OS foundation dashboard",
+  title: {
+    default: "StepUp Business OS",
+    template: "%s | StepUp",
+  },
+  description:
+    "StepUp Business OS foundation dashboard. The ultimate platform to manage your business efficiently. Learn all things of each thing.",
+  keywords: ["Business OS", "StepUp", "Management", "Dashboard", "ERP", "CRM"],
+  openGraph: {
+    title: "StepUp Business OS",
+    description: "The ultimate platform to manage your business efficiently.",
+    url: "https://stepup-online.net",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "StepUp Business OS",
+    description: "The ultimate platform to manage your business efficiently.",
+  },
   alternates: {
-    canonical: "/"
-  }
+    canonical: "/",
+  },
 };
 
 export default function RootLayout({
-  children
+  children,
 }: Readonly<{ children: React.ReactNode }>) {
   const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim();
 
