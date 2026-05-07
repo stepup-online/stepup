@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import DOMPurify from "isomorphic-dompurify";
 
 type RichTextEditorProps = {
   name: string;
@@ -9,21 +10,25 @@ type RichTextEditorProps = {
   minHeight?: number;
 };
 
-const toolbarActions: Array<{ label: string; command: string; value?: string }> = [
+const toolbarActions: Array<{
+  label: string;
+  command: string;
+  value?: string;
+}> = [
   { label: "B", command: "bold" },
   { label: "I", command: "italic" },
   { label: "H2", command: "formatBlock", value: "<h2>" },
   { label: "H3", command: "formatBlock", value: "<h3>" },
   { label: "• List", command: "insertUnorderedList" },
   { label: "1. List", command: "insertOrderedList" },
-  { label: "Code", command: "formatBlock", value: "<pre>" }
+  { label: "Code", command: "formatBlock", value: "<pre>" },
 ];
 
 export function RichTextEditor({
   name,
   initialValue = "",
   placeholder = "Start writing...",
-  minHeight = 220
+  minHeight = 220,
 }: RichTextEditorProps) {
   const editorRef = useRef<HTMLDivElement | null>(null);
   const [value, setValue] = useState(initialValue);
@@ -31,7 +36,7 @@ export function RichTextEditor({
   useEffect(() => {
     setValue(initialValue);
     if (editorRef.current && editorRef.current.innerHTML !== initialValue) {
-      editorRef.current.innerHTML = initialValue;
+      editorRef.current.innerHTML = DOMPurify.sanitize(initialValue);
     }
   }, [initialValue]);
 
@@ -55,14 +60,16 @@ export function RichTextEditor({
           </button>
         ))}
       </div>
-      <input type="hidden" name={name} value={value} />
+      <input type="hidden" name={name} value={DOMPurify.sanitize(value)} />
       <div
         ref={editorRef}
         className="rich-editor-surface"
         contentEditable
-        dangerouslySetInnerHTML={{ __html: initialValue }}
+        dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(initialValue) }}
         data-placeholder={placeholder}
-        onInput={(event) => setValue((event.target as HTMLDivElement).innerHTML)}
+        onInput={(event) =>
+          setValue((event.target as HTMLDivElement).innerHTML)
+        }
         style={{ minHeight }}
         suppressContentEditableWarning
       />
