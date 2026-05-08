@@ -680,18 +680,23 @@ export const tablesService = {
   async getSummary(session: RequestSession) {
     const tables = await db.table.findMany({
       where: { tenantId: session.tenant.id },
-      include: {
-        rows: true,
-        fields: true
+      select: {
+        name: true,
+        _count: {
+          select: {
+            rows: true,
+            fields: true
+          }
+        }
       }
     });
 
     return {
       totalTables: tables.length,
-      totalFields: tables.reduce((sum: number, table: any) => sum + table.fields.length, 0),
-      totalRows: tables.reduce((sum: number, table: any) => sum + table.rows.length, 0),
+      totalFields: tables.reduce((sum: number, table: any) => sum + table._count.fields, 0),
+      totalRows: tables.reduce((sum: number, table: any) => sum + table._count.rows, 0),
       largestTable: tables
-        .map((table: any) => ({ name: table.name, rowCount: table.rows.length }))
+        .map((table: any) => ({ name: table.name, rowCount: table._count.rows }))
         .sort((left: any, right: any) => right.rowCount - left.rowCount)[0] ?? null
     };
   },
