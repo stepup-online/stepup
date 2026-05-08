@@ -1,0 +1,3 @@
+## 2025-03-05 - Interactive Widget Keyboard Accessibility
+**Learning:** For toggled interactive widgets (like a chatbot panel) that rely on conditional rendering (`open ? <div/> : null`) rather than just CSS display changes, managing focus requires skipping the initial component mount using a tracking ref. If not skipped, the `useEffect` incorrectly attempts to manage focus when the state initializes to false, breaking natural keyboard flow on page load.
+**Action:** Always use an `isInitialMount` ref pattern inside focus-management `useEffect` hooks for visibility-toggled components to ensure focus is only moved *after* user interaction.
