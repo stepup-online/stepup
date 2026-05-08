@@ -1,0 +1,4 @@
+## 2024-05-24 - Cross-Site Scripting (XSS) via dangerouslySetInnerHTML
+**Vulnerability:** Direct, unsanitized user content was passed into `dangerouslySetInnerHTML` in `rich-text-editor.tsx`, `writer/[shareToken]/page.tsx`, and `workspace/show/page.tsx`.
+**Learning:** In Next.js applications, using `dangerouslySetInnerHTML` directly on user-controlled strings, such as database-stored documents or component props, exposes the application to massive XSS risks.
+**Prevention:** Always use `isomorphic-dompurify` to sanitize HTML payload with `DOMPurify.sanitize()` prior to injecting it using `dangerouslySetInnerHTML`.
