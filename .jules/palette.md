@@ -1,0 +1,3 @@
+## 2024-05-09 - Focus Management and Dismissal for Toggleable Widgets
+**Learning:** Toggled widgets like chatbots that mount/unmount conditionally need explicit focus management. Simply relying on tab order is insufficient when components appear dynamically. We also need a tracking ref to avoid stealing focus on initial mount when state initializes to false.
+**Action:** Implement `useRef` and `useEffect` with an `isInitialMount` tracker to explicitly call `.focus()` on the primary input when opening, return focus to the toggle button when closing, and ensure `Escape` key dismissal works globally while open.
