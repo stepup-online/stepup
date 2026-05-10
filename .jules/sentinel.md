@@ -1,0 +1,4 @@
+## 2025-05-18 - Prevent Timing Attacks in Webhook Signature Verification
+**Vulnerability:** Razorpay webhook signature verification used a direct string equality check (`===`), which is vulnerable to timing attacks. This could allow an attacker to forge webhook signatures by analyzing response times.
+**Learning:** String equality comparisons evaluate characters one by one and exit early upon mismatch, leaking information about the matching prefix.
+**Prevention:** Always use `crypto.timingSafeEqual` for cryptographic string comparisons. Ensure the inputs are converted to Buffers and their `byteLength` is verified before calling `timingSafeEqual` to avoid exceptions.
