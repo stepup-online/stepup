@@ -1,0 +1,3 @@
+## 2025-05-10 - Site Chatbot Accessibility
+**Learning:** The site chatbot was lacking keyboard accessibility. Without programmatic focus management and `aria-expanded` attributes, users navigating with a keyboard or screen reader had poor experiences.
+**Action:** Always ensure custom disclosure widgets (like chatbots) correctly manage focus on open/close and support `Escape` key dismissal. Ensure toggle buttons use `aria-expanded` bound to the open state.
