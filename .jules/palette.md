@@ -1,0 +1,3 @@
+## 2024-05-10 - Added programmatic focus management for interactive widgets
+**Learning:** Managing focus when toggling widget visibility (like chatbots) improves accessibility. Using a ref to track initial mount prevents unexpected focus stealing on page load when visibility state defaults to false. Adding `aria-expanded` clarifies state for screen readers. Support for `Escape` dismissal is essential for keyboard navigation.
+**Action:** When building custom interactive widgets that toggle visibility, use a `useRef` based focus management within a `useEffect`, ensuring to skip initial mount. Include `aria-expanded` and `Escape` key handlers for comprehensive keyboard support.
