@@ -1,0 +1,3 @@
+## 2024-05-10 - Site Chatbot Accessibility
+**Learning:** Found that custom toggled panels like the ATMA chatbot require explicit programmatic focus management and `aria-expanded` attributes. Also, attaching keyboard event listeners (like Escape to close) requires proper unmount cleanup and using an `isInitialMount` ref to avoid stealing focus on the initial page load when the state is initialized.
+**Action:** Always implement focus loops (focusing the input on open and returning focus to the trigger button on close) and handle the Escape key natively when building floating panels or dialogs to ensure proper keyboard accessibility.
