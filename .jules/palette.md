@@ -1,0 +1,3 @@
+## 2024-05-11 - Focus Management in Toggle Widgets
+**Learning:** When building interactive toggles (like chatbots), managing focus on state changes is crucial. However, `useEffect` triggers on initial mount as well, which can steal focus unnecessarily if the widget starts closed and then re-renders or initializes logic incorrectly.
+**Action:** Always use an `isInitialMount` ref in `useEffect` when shifting focus based on open/close state changes to ensure focus transitions are only triggered by explicit user interaction. Additionally, support `Escape` key dismissals and dynamic `aria-expanded` attributes.
