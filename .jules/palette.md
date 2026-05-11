@@ -1,0 +1,3 @@
+## 2025-05-11 - Make ATMA chatbot keyboard accessible
+**Learning:** For interactive widgets like chatbots, focus management is critical. Using a tracking ref (`isInitialMount`) in the `useEffect` hook prevents focus from incorrectly stealing on initial component mount when the state initializes to false. Adding an Escape key listener ensures users can dismiss the widget without relying on a mouse.
+**Action:** When building interactive widgets, ensure they manage focus correctly and support Escape key dismissal to be fully keyboard accessible. Include an `aria-expanded` attribute on the toggle button.
