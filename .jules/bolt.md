@@ -1,0 +1,3 @@
+## 2024-03-22 - Replacing in-memory lengths with native Prisma _count
+**Learning:** Using `include: { relation: true }` solely to calculate the `.length` of a nested relationship retrieves all relational entities into application memory, causing huge payload sizes and N+1 memory bloat. Prisma natively supports `_count: { select: { relation: true } }` which translates to a lightweight aggregate query at the database level.
+**Action:** Always prefer Prisma's native `_count` aggregation instead of loading nested structures in memory, especially when summarizing large data collections like tables and rows.
