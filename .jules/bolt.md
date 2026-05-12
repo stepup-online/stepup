@@ -1,0 +1,3 @@
+## 2025-03-09 - Prisma aggregate and groupBy syntax for count
+**Learning:** When using Prisma's `aggregate` or `groupBy` functions, setting `_count: true` throws a `PrismaClientValidationError` at runtime. The `_count` property must specify the fields to count or use `_all`, like `_count: { _all: true }`. Additionally, the result object returns the count nested under `_count._all`, not as a flat number. Using `_count: true` will break the application logic and return incorrect data structures.
+**Action:** When replacing `findMany().length` optimizations with `aggregate` or `groupBy` in Prisma, always use `_count: { _all: true }` and access the value via `result._count._all`.
