@@ -7,18 +7,18 @@ const cannedReplies: Array<{ keywords: string[]; reply: string }> = [
   {
     keywords: ["price", "pricing", "cost"],
     reply:
-      "StepUp is positioned as a rollout-led business platform with flexible deployment, stronger governance, and India-specific operations, not a copy of any competitor's pricing structure."
+      "StepUp is positioned as a rollout-led business platform with flexible deployment, stronger governance, and India-specific operations, not a copy of any competitor's pricing structure.",
   },
   {
     keywords: ["security", "safe", "compliance", "enterprise"],
     reply:
-      "StepUp's site now highlights zero-knowledge vault direction, tenant isolation, auditability, TLS 1.3, AES-256, and readiness for enterprise controls like SOC 2 and DPDP-aligned handling."
+      "StepUp's site now highlights zero-knowledge vault direction, tenant isolation, auditability, TLS 1.3, AES-256, and readiness for enterprise controls like SOC 2 and DPDP-aligned handling.",
   },
   {
     keywords: ["scale", "1000", "core", "kubernetes"],
     reply:
-      "The positioning is now explicitly built around PostgreSQL 16, Redis Cluster, BullMQ, Fastify, LiveKit, Docker, and Kubernetes so the scale narrative matches the architecture."
-  }
+      "The positioning is now explicitly built around PostgreSQL 16, Redis Cluster, BullMQ, Fastify, LiveKit, Docker, and Kubernetes so the scale narrative matches the architecture.",
+  },
 ];
 
 export function SiteChatbot() {
@@ -32,7 +32,7 @@ export function SiteChatbot() {
     }
 
     const match = cannedReplies.find((item) =>
-      item.keywords.some((keyword) => normalized.includes(keyword))
+      item.keywords.some((keyword) => normalized.includes(keyword)),
     );
 
     return (
@@ -47,11 +47,13 @@ export function SiteChatbot() {
         className="site-chatbot-toggle"
         type="button"
         onClick={() => setOpen((current) => !current)}
+        aria-expanded={open}
+        aria-controls="chatbot-panel"
       >
         ATMA Chat
       </button>
       {open ? (
-        <div className="site-chatbot-panel">
+        <div id="chatbot-panel" className="site-chatbot-panel">
           <div className="site-chatbot-head">
             <strong>ATMA Concierge</strong>
             <span>Website assistant</span>
