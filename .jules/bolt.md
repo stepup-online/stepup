@@ -1,0 +1,3 @@
+## 2024-05-24 - Avoid findMany to calculate relation lengths
+**Learning:** Using `prisma.model.findMany()` just to calculate `.length` or filter rows in memory causes memory bloat (OOM risks) and slows down queries because the application loads entire entities.
+**Action:** Always use native `prisma.model.count()` with appropriate `where` clauses to fetch aggregated numbers from the database instead.
