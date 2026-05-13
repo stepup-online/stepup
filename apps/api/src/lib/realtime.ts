@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 type RealtimeEvent = {
   id: string;
   tenantId: string;
@@ -16,22 +17,23 @@ type RealtimeSubscriber = {
 const tenantSubscribers = new Map<string, Map<string, RealtimeSubscriber>>();
 
 function createEventId() {
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  return `${Date.now()}-${randomBytes(4).toString("hex")}`;
 }
 
 export function subscribeToTenantEvents(
   tenantId: string,
   topics: string[],
-  send: (event: RealtimeEvent) => void
+  send: (event: RealtimeEvent) => void,
 ) {
   const subscriberId = createEventId();
   const normalizedTopics = new Set(topics.filter(Boolean));
-  const tenantMap = tenantSubscribers.get(tenantId) ?? new Map<string, RealtimeSubscriber>();
+  const tenantMap =
+    tenantSubscribers.get(tenantId) ?? new Map<string, RealtimeSubscriber>();
 
   tenantMap.set(subscriberId, {
     id: subscriberId,
     topics: normalizedTopics,
-    send
+    send,
   });
 
   tenantSubscribers.set(tenantId, tenantMap);
@@ -68,11 +70,15 @@ export function publishTenantEvent(input: {
     topic: input.topic,
     type: input.type,
     createdAt: new Date().toISOString(),
-    payload: input.payload
+    payload: input.payload,
   };
 
   for (const subscriber of tenantMap.values()) {
-    if (!subscriber.topics.size || subscriber.topics.has(input.topic) || subscriber.topics.has("*")) {
+    if (
+      !subscriber.topics.size ||
+      subscriber.topics.has(input.topic) ||
+      subscriber.topics.has("*")
+    ) {
       subscriber.send(event);
     }
   }
@@ -81,6 +87,9 @@ export function publishTenantEvent(input: {
 export function getRealtimeStatus() {
   return {
     tenants: tenantSubscribers.size,
-    subscribers: Array.from(tenantSubscribers.values()).reduce((sum, subscribers) => sum + subscribers.size, 0)
+    subscribers: Array.from(tenantSubscribers.values()).reduce(
+      (sum, subscribers) => sum + subscribers.size,
+      0,
+    ),
   };
 }
