@@ -1,0 +1,4 @@
+## 2024-05-30 - Prevent Timing Attacks in HMAC Verification
+**Vulnerability:** Widespread timing attack vulnerabilities in the codebase where HMAC signatures for payments (Razorpay) were verified using simple string equality (`===`) instead of constant-time comparison in `checkout`, `advertiser`, and `invoicing` modules.
+**Learning:** This existed because developers used standard equality operators out of habit, overlooking the fact that early-exit string comparisons leak information about the signature's validity byte-by-byte, making it easier to brute-force the HMAC.
+**Prevention:** Always use `crypto.timingSafeEqual` when comparing HMAC signatures, cryptographic hashes, or tokens. Ensure to compare the `byteLength` of the `Buffer` objects before calling `timingSafeEqual` to avoid exceptions from UTF-8 byte length differences.
