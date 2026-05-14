@@ -1,0 +1,4 @@
+## 2025-05-18 - Fix XSS Vulnerability in Rich Text Rendering
+**Vulnerability:** User-controlled HTML content was directly rendered using `dangerouslySetInnerHTML` without any sanitization, allowing potential Cross-Site Scripting (XSS) attacks in `rich-text-editor.tsx`, `writer/[shareToken]/page.tsx`, and `workspace/show/page.tsx`.
+**Learning:** Next.js applications require SSR-compatible HTML sanitization. The standard `dompurify` package crashes during SSR, requiring the use of `isomorphic-dompurify` to safely sanitize input on both the server and the client.
+**Prevention:** Always wrap variables passed to `dangerouslySetInnerHTML` with `DOMPurify.sanitize()` using `isomorphic-dompurify` when rendering rich text.
