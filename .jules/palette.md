@@ -1,0 +1,3 @@
+## 2024-05-14 - Improve accessibility and tooltips for Rich Text Editor
+**Learning:** Custom `contentEditable` elements and toolbar groups require explicit ARIA roles (e.g., `role="textbox"`, `role="toolbar"`) and labels to ensure proper screen reader support, as native HTML semantics are lost. Adding tooltips via the `title` attribute to toolbar buttons also improves discoverability for sighted users.
+**Action:** Always apply `role="textbox"`, `aria-multiline="true"`, and appropriate labels to `contentEditable` surfaces. Use `role="toolbar"` for formatting groups and provide descriptive `aria-label` and `title` attributes for toolbar buttons.
