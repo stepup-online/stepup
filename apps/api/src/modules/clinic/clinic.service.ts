@@ -121,26 +121,30 @@ export const clinicService = {
   },
 
   async getSummary(session: RequestSession) {
-    const [doctors, patients, appointments] = await Promise.all([
-      prisma.clinicDoctor.findMany({ where: { tenantId: session.tenant.id } }),
-      prisma.clinicPatient.findMany({ where: { tenantId: session.tenant.id } }),
-      prisma.clinicAppointment.findMany({ where: { tenantId: session.tenant.id } })
+    const todayStart = new Date();
+    todayStart.setHours(0, 0, 0, 0);
+    const todayEnd = new Date();
+    todayEnd.setHours(23, 59, 59, 999);
+
+    const [totalDoctors, totalPatients, activePatients, scheduledToday, pendingAppointments] = await Promise.all([
+      prisma.clinicDoctor.count({ where: { tenantId: session.tenant.id } }),
+      prisma.clinicPatient.count({ where: { tenantId: session.tenant.id } }),
+      prisma.clinicPatient.count({ where: { tenantId: session.tenant.id, status: "ACTIVE" } }),
+      prisma.clinicAppointment.count({
+        where: {
+          tenantId: session.tenant.id,
+          scheduledAt: { gte: todayStart, lte: todayEnd }
+        }
+      }),
+      prisma.clinicAppointment.count({ where: { tenantId: session.tenant.id, status: "SCHEDULED" } })
     ]);
 
     return {
-      totalDoctors: doctors.length,
-      totalPatients: patients.length,
-      activePatients: patients.filter((patient: any) => patient.status === "ACTIVE").length,
-      scheduledToday: appointments.filter((appointment: any) => {
-        const scheduled = new Date(appointment.scheduledAt);
-        const now = new Date();
-        return (
-          scheduled.getFullYear() === now.getFullYear() &&
-          scheduled.getMonth() === now.getMonth() &&
-          scheduled.getDate() === now.getDate()
-        );
-      }).length,
-      pendingAppointments: appointments.filter((appointment: any) => appointment.status === "SCHEDULED").length
+      totalDoctors,
+      totalPatients,
+      activePatients,
+      scheduledToday,
+      pendingAppointments
     };
   },
   async getOpsQueue(session: RequestSession) {
