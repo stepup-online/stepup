@@ -1,0 +1,3 @@
+## 2024-05-18 - Replacing findMany with count for Summary Stats
+**Learning:** In the backend `getSummary` functions (like in `restaurant.service.ts`, `salon.service.ts`, `hotel.service.ts`, etc.), the codebase often uses `prisma.model.findMany()` to fetch entire tables into memory just to calculate lengths and filter statuses using JavaScript array methods (`.filter(...).length`). This causes memory bloat and performance degradation, especially as the number of records grows.
+**Action:** Replace these in-memory calculations with native Prisma `.count()` queries using appropriate `where` clauses. This delegates the counting to the database, significantly reducing memory usage and improving query response time.
