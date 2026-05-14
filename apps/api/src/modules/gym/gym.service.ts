@@ -74,14 +74,26 @@ export const gymService = {
     });
   },
   async getSummary(session: RequestSession) {
-    const members = await prisma.gymMember.findMany({ where: { tenantId: session.tenant.id } });
-    const plans = await prisma.gymPlan.count({ where: { tenantId: session.tenant.id } });
     const today = new Date();
+    const nextWeek = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+
+    const [totalPlans, totalMembers, activeMembers, expiringSoon] = await Promise.all([
+      prisma.gymPlan.count({ where: { tenantId: session.tenant.id } }),
+      prisma.gymMember.count({ where: { tenantId: session.tenant.id } }),
+      prisma.gymMember.count({ where: { tenantId: session.tenant.id, status: "ACTIVE" } }),
+      prisma.gymMember.count({
+        where: {
+          tenantId: session.tenant.id,
+          expiryDate: { lte: nextWeek }
+        }
+      })
+    ]);
+
     return {
-      totalPlans: plans,
-      totalMembers: members.length,
-      activeMembers: members.filter((member: any) => member.status === "ACTIVE").length,
-      expiringSoon: members.filter((member: any) => member.expiryDate && new Date(member.expiryDate).getTime() <= today.getTime() + 7 * 24 * 60 * 60 * 1000).length
+      totalPlans,
+      totalMembers,
+      activeMembers,
+      expiringSoon
     };
   },
   async getOpsQueue(session: RequestSession) {
