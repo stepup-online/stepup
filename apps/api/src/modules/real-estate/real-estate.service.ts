@@ -5,11 +5,12 @@ import type {
   CreateRealEstateLeadInput,
   CreateRealEstateListingInput,
   CreateRealEstateVisitInput,
-  UpdateRealEstateVisitStatusInput
+  UpdateRealEstateVisitStatusInput,
 } from "./real-estate.schema";
 
 function hoursUntil(value: Date | string) {
-  const time = value instanceof Date ? value.getTime() : new Date(value).getTime();
+  const time =
+    value instanceof Date ? value.getTime() : new Date(value).getTime();
   return Math.floor((time - Date.now()) / (1000 * 60 * 60));
 }
 
@@ -45,7 +46,7 @@ function getVisitReadiness(visit: any) {
       status: visit.status,
       scheduledAt: visit.scheduledAt,
       listingTitle: visit.listing?.title ?? null,
-      leadName: visit.lead?.fullName ?? null
+      leadName: visit.lead?.fullName ?? null,
     },
     blockers,
     warnings,
@@ -59,10 +60,14 @@ function getVisitReadiness(visit: any) {
             : "review_pipeline",
     metrics: {
       hoursToVisit,
-      hasLeadContact: Boolean(visit.lead?.phone?.trim() || visit.lead?.email?.trim()),
+      hasLeadContact: Boolean(
+        visit.lead?.phone?.trim() || visit.lead?.email?.trim(),
+      ),
       hasNotes: Boolean(visit.notes?.trim()),
-      hasPrice: Boolean(visit.listing?.askingPrice && visit.listing.askingPrice > 0)
-    }
+      hasPrice: Boolean(
+        visit.listing?.askingPrice && visit.listing.askingPrice > 0,
+      ),
+    },
   };
 }
 
@@ -72,9 +77,9 @@ export const realEstateService = {
       where: { tenantId: session.tenant.id },
       include: {
         leads: { orderBy: { updatedAt: "desc" }, take: 5 },
-        visits: { orderBy: { scheduledAt: "desc" }, take: 5 }
+        visits: { orderBy: { scheduledAt: "desc" }, take: 5 },
       },
-      orderBy: { updatedAt: "desc" }
+      orderBy: { updatedAt: "desc" },
     });
   },
 
@@ -86,10 +91,10 @@ export const realEstateService = {
         visits: {
           include: { listing: true },
           orderBy: { scheduledAt: "desc" },
-          take: 5
-        }
+          take: 5,
+        },
       },
-      orderBy: { updatedAt: "desc" }
+      orderBy: { updatedAt: "desc" },
     });
   },
 
@@ -97,23 +102,45 @@ export const realEstateService = {
     return prisma.realEstateVisit.findMany({
       where: { tenantId: session.tenant.id },
       include: { listing: true, lead: true },
-      orderBy: [{ scheduledAt: "asc" }]
+      orderBy: [{ scheduledAt: "asc" }],
     });
   },
 
   async getSummary(session: RequestSession) {
-    const [listings, leads, visits] = await Promise.all([
-      prisma.realEstateListing.findMany({ where: { tenantId: session.tenant.id } }),
-      prisma.realEstateLead.findMany({ where: { tenantId: session.tenant.id } }),
-      prisma.realEstateVisit.findMany({ where: { tenantId: session.tenant.id } })
+    const [
+      totalListings,
+      activeListings,
+      totalLeads,
+      qualifiedLeads,
+      scheduledVisits,
+    ] = await Promise.all([
+      prisma.realEstateListing.count({
+        where: { tenantId: session.tenant.id },
+      }),
+      prisma.realEstateListing.count({
+        where: { tenantId: session.tenant.id, status: "ACTIVE" },
+      }),
+      prisma.realEstateLead.count({ where: { tenantId: session.tenant.id } }),
+      prisma.realEstateLead.count({
+        where: {
+          tenantId: session.tenant.id,
+          status: { in: ["QUALIFIED", "VISIT_SCHEDULED", "NEGOTIATION"] },
+        },
+      }),
+      prisma.realEstateVisit.count({
+        where: {
+          tenantId: session.tenant.id,
+          status: { in: ["SCHEDULED", "CONFIRMED"] },
+        },
+      }),
     ]);
 
     return {
-      totalListings: listings.length,
-      activeListings: listings.filter((listing) => listing.status === "ACTIVE").length,
-      totalLeads: leads.length,
-      qualifiedLeads: leads.filter((lead) => ["QUALIFIED", "VISIT_SCHEDULED", "NEGOTIATION"].includes(lead.status)).length,
-      scheduledVisits: visits.filter((visit) => ["SCHEDULED", "CONFIRMED"].includes(visit.status)).length
+      totalListings,
+      activeListings,
+      totalLeads,
+      qualifiedLeads,
+      scheduledVisits,
     };
   },
 
@@ -121,25 +148,27 @@ export const realEstateService = {
     const [listings, leads, visits] = await Promise.all([
       prisma.realEstateListing.findMany({
         where: { tenantId: session.tenant.id },
-        orderBy: { updatedAt: "desc" }
+        orderBy: { updatedAt: "desc" },
       }),
       prisma.realEstateLead.findMany({
         where: { tenantId: session.tenant.id },
         include: { listing: true },
-        orderBy: { updatedAt: "desc" }
+        orderBy: { updatedAt: "desc" },
       }),
       prisma.realEstateVisit.findMany({
         where: { tenantId: session.tenant.id },
         include: { listing: true, lead: true },
-        orderBy: { updatedAt: "desc" }
-      })
+        orderBy: { updatedAt: "desc" },
+      }),
     ]);
 
     const listingItems = listings
       .map((listing) => {
         const reasons: string[] = [];
-        if (listing.askingPrice <= 0) reasons.push("Listing asking price is not configured.");
-        if (!listing.ownerPhone?.trim()) reasons.push("Owner phone is missing.");
+        if (listing.askingPrice <= 0)
+          reasons.push("Listing asking price is not configured.");
+        if (!listing.ownerPhone?.trim())
+          reasons.push("Owner phone is missing.");
         if (!reasons.length) return null;
         return {
           id: listing.id,
@@ -148,7 +177,7 @@ export const realEstateService = {
           priority: listing.askingPrice <= 0 ? "high" : "medium",
           reasons,
           recommendedAction: "complete_listing_profile",
-          updatedAt: listing.updatedAt
+          updatedAt: listing.updatedAt,
         };
       })
       .filter(Boolean);
@@ -156,7 +185,8 @@ export const realEstateService = {
     const leadItems = leads
       .map((lead) => {
         const reasons: string[] = [];
-        if (!lead.phone?.trim() && !lead.email?.trim()) reasons.push("Lead contact details are missing.");
+        if (!lead.phone?.trim() && !lead.email?.trim())
+          reasons.push("Lead contact details are missing.");
         if (lead.budget <= 0) reasons.push("Lead budget is not captured.");
         if (!lead.listingId) reasons.push("Lead is not mapped to a listing.");
         if (!reasons.length) return null;
@@ -164,10 +194,11 @@ export const realEstateService = {
           id: lead.id,
           kind: "lead",
           title: lead.fullName,
-          priority: !lead.phone?.trim() && !lead.email?.trim() ? "high" : "medium",
+          priority:
+            !lead.phone?.trim() && !lead.email?.trim() ? "high" : "medium",
           reasons,
           recommendedAction: "qualify_lead",
-          updatedAt: lead.updatedAt
+          updatedAt: lead.updatedAt,
         };
       })
       .filter(Boolean);
@@ -189,30 +220,32 @@ export const realEstateService = {
                 : "medium",
           reasons,
           recommendedAction: readiness.recommendedAction,
-          updatedAt: visit.updatedAt
+          updatedAt: visit.updatedAt,
         };
       })
       .filter(Boolean);
 
     const items = [...listingItems, ...leadItems, ...visitItems].sort(
-      (left: any, right: any) => +new Date(right.updatedAt) - +new Date(left.updatedAt)
+      (left: any, right: any) =>
+        +new Date(right.updatedAt) - +new Date(left.updatedAt),
     );
 
     return {
       summary: {
         total: items.length,
-        critical: items.filter((item: any) => item.priority === "critical").length,
+        critical: items.filter((item: any) => item.priority === "critical")
+          .length,
         high: items.filter((item: any) => item.priority === "high").length,
-        medium: items.filter((item: any) => item.priority === "medium").length
+        medium: items.filter((item: any) => item.priority === "medium").length,
       },
-      items
+      items,
     };
   },
 
   async getVisitReadiness(session: RequestSession, visitId: string) {
     const visit = await prisma.realEstateVisit.findFirst({
       where: { id: visitId, tenantId: session.tenant.id },
-      include: { listing: true, lead: true }
+      include: { listing: true, lead: true },
     });
 
     if (!visit) {
@@ -222,14 +255,17 @@ export const realEstateService = {
     return getVisitReadiness(visit);
   },
 
-  async createListing(session: RequestSession, input: CreateRealEstateListingInput) {
+  async createListing(
+    session: RequestSession,
+    input: CreateRealEstateListingInput,
+  ) {
     const created = await prisma.realEstateListing.create({
       data: {
         tenantId: session.tenant.id,
         createdBy: session.user.id,
         ...input,
-        status: "ACTIVE"
-      }
+        status: "ACTIVE",
+      },
     });
 
     await prisma.auditLog.create({
@@ -238,8 +274,8 @@ export const realEstateService = {
         actorId: session.user.id,
         action: "real-estate.listing.create",
         entityType: "real_estate_listing",
-        entityId: created.id
-      }
+        entityId: created.id,
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -247,7 +283,7 @@ export const realEstateService = {
       sourceRef: created.id,
       title: `Property listed: ${created.title}`,
       content: `${created.title} in ${created.locality} was listed at ${created.askingPrice}.`,
-      tags: ["real-estate", "listing", created.propertyType.toLowerCase()]
+      tags: ["real-estate", "listing", created.propertyType.toLowerCase()],
     });
 
     return created;
@@ -256,7 +292,7 @@ export const realEstateService = {
   async createLead(session: RequestSession, input: CreateRealEstateLeadInput) {
     if (input.listingId) {
       const listing = await prisma.realEstateListing.findFirst({
-        where: { id: input.listingId, tenantId: session.tenant.id }
+        where: { id: input.listingId, tenantId: session.tenant.id },
       });
       if (!listing) throw new Error("Real estate listing not found.");
     }
@@ -266,9 +302,9 @@ export const realEstateService = {
         tenantId: session.tenant.id,
         createdBy: session.user.id,
         ...input,
-        status: "NEW"
+        status: "NEW",
       },
-      include: { listing: true }
+      include: { listing: true },
     });
 
     await prisma.auditLog.create({
@@ -277,8 +313,8 @@ export const realEstateService = {
         actorId: session.user.id,
         action: "real-estate.lead.create",
         entityType: "real_estate_lead",
-        entityId: created.id
-      }
+        entityId: created.id,
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -286,16 +322,23 @@ export const realEstateService = {
       sourceRef: created.id,
       title: `Lead captured: ${created.fullName}`,
       content: `${created.fullName} entered the property pipeline${created.listing ? ` for ${created.listing.title}` : ""}.`,
-      tags: ["real-estate", "lead", created.source.toLowerCase()]
+      tags: ["real-estate", "lead", created.source.toLowerCase()],
     });
 
     return created;
   },
 
-  async createVisit(session: RequestSession, input: CreateRealEstateVisitInput) {
+  async createVisit(
+    session: RequestSession,
+    input: CreateRealEstateVisitInput,
+  ) {
     const [listing, lead] = await Promise.all([
-      prisma.realEstateListing.findFirst({ where: { id: input.listingId, tenantId: session.tenant.id } }),
-      prisma.realEstateLead.findFirst({ where: { id: input.leadId, tenantId: session.tenant.id } })
+      prisma.realEstateListing.findFirst({
+        where: { id: input.listingId, tenantId: session.tenant.id },
+      }),
+      prisma.realEstateLead.findFirst({
+        where: { id: input.leadId, tenantId: session.tenant.id },
+      }),
     ]);
 
     if (!listing) throw new Error("Real estate listing not found.");
@@ -310,14 +353,14 @@ export const realEstateService = {
         leadId: lead.id,
         scheduledAt: new Date(input.scheduledAt),
         notes: input.notes,
-        status: "SCHEDULED"
+        status: "SCHEDULED",
       },
-      include: { listing: true, lead: true }
+      include: { listing: true, lead: true },
     });
 
     await prisma.realEstateLead.update({
       where: { id: lead.id },
-      data: { status: "VISIT_SCHEDULED" }
+      data: { status: "VISIT_SCHEDULED" },
     });
 
     await prisma.auditLog.create({
@@ -326,8 +369,8 @@ export const realEstateService = {
         actorId: session.user.id,
         action: "real-estate.visit.create",
         entityType: "real_estate_visit",
-        entityId: created.id
-      }
+        entityId: created.id,
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -335,16 +378,20 @@ export const realEstateService = {
       sourceRef: created.id,
       title: `Site visit scheduled: ${created.visitRef}`,
       content: `Visit ${created.visitRef} was scheduled for ${created.lead.fullName} at ${created.listing.title} on ${created.scheduledAt.toISOString()}.`,
-      tags: ["real-estate", "visit", "schedule"]
+      tags: ["real-estate", "visit", "schedule"],
     });
 
     return created;
   },
 
-  async updateVisitStatus(session: RequestSession, visitId: string, input: UpdateRealEstateVisitStatusInput) {
+  async updateVisitStatus(
+    session: RequestSession,
+    visitId: string,
+    input: UpdateRealEstateVisitStatusInput,
+  ) {
     const visit = await prisma.realEstateVisit.findFirst({
       where: { id: visitId, tenantId: session.tenant.id },
-      include: { listing: true, lead: true }
+      include: { listing: true, lead: true },
     });
 
     if (!visit) {
@@ -354,7 +401,7 @@ export const realEstateService = {
     const readiness = getVisitReadiness({
       ...visit,
       status: input.status,
-      notes: input.notes ?? visit.notes
+      notes: input.notes ?? visit.notes,
     });
 
     if (input.status === "COMPLETED" && readiness.blockers.length > 0) {
@@ -365,9 +412,9 @@ export const realEstateService = {
       where: { id: visit.id },
       data: {
         status: input.status,
-        notes: input.notes ?? visit.notes
+        notes: input.notes ?? visit.notes,
       },
-      include: { listing: true, lead: true }
+      include: { listing: true, lead: true },
     });
 
     const mappedLeadStatus =
@@ -383,7 +430,7 @@ export const realEstateService = {
 
     await prisma.realEstateLead.update({
       where: { id: updated.leadId },
-      data: { status: mappedLeadStatus }
+      data: { status: mappedLeadStatus },
     });
 
     await prisma.auditLog.create({
@@ -393,8 +440,8 @@ export const realEstateService = {
         action: "real-estate.visit.update",
         entityType: "real_estate_visit",
         entityId: updated.id,
-        payload: JSON.stringify({ status: updated.status })
-      }
+        payload: JSON.stringify({ status: updated.status }),
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -402,9 +449,9 @@ export const realEstateService = {
       sourceRef: updated.id,
       title: `Site visit ${updated.visitRef} moved to ${updated.status}`,
       content: `Visit ${updated.visitRef} for ${updated.lead.fullName} at ${updated.listing.title} is now ${updated.status}.`,
-      tags: ["real-estate", "visit-status", updated.status.toLowerCase()]
+      tags: ["real-estate", "visit-status", updated.status.toLowerCase()],
     });
 
     return updated;
-  }
+  },
 };
