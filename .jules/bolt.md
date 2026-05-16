@@ -1,0 +1,3 @@
+## 2024-05-16 - Replace in-memory array filtering with database counts
+**Learning:** The codebase has a pattern of fetching entire lists of entities (like `prisma.salonService.findMany()`) into memory solely to calculate their `.length` or to filter them for a dashboard summary. This can cause severe memory bloat and OOM risks as the tenant's data grows.
+**Action:** When calculating lengths of nested relations or filtered collections in Prisma queries, use Prisma's native `count` or `_count` selection to fetch aggregated numbers directly from the database instead of loading full entities into memory.
