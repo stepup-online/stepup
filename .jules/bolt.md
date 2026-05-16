@@ -1,0 +1,3 @@
+## 2024-05-16 - DB Count Optimization
+**Learning:** Found a widespread anti-pattern in `getSummary` methods across multiple modules (Salon, Construction, Invoicing, etc.) where `prisma.model.findMany()` is used to load entire tables into memory just to calculate `.length` or filter statuses. This leads to massive memory bloat and N+1-like performance cliffs as data grows.
+**Action:** Always replace in-memory `.length` calculations and `.filter()` operations on full entity lists with native `prisma.model.count()` using appropriate `where` clauses (e.g., `where: { status: { in: [...] } }`) to let the database handle aggregation efficiently.
