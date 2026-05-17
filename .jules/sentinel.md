@@ -1,0 +1,4 @@
+## 2024-05-18 - Insecure Random Number Generation
+**Vulnerability:** Widespread use of `Math.random()` to generate unique IDs, keys, and slugs across the codebase (e.g., in agents, settings, field-service, skills, meet, and realtime modules).
+**Learning:** `Math.random()` is not a cryptographically secure pseudo-random number generator (CSPRNG) and produces predictable values, which can lead to ID collisions or allow attackers to guess access keys and slugs.
+**Prevention:** Always use cryptographically secure random number generators like `crypto.randomBytes` or `crypto.randomUUID` for generating sensitive identifiers.
