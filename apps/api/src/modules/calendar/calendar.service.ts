@@ -9,7 +9,7 @@ import type {
   CalendarReminderSweepInput,
   CreateCalendarEventInput,
   ExportCalendarQueryInput,
-  UpdateCalendarEventInput
+  UpdateCalendarEventInput,
 } from "./calendar.schema";
 
 const db = prisma as any;
@@ -65,8 +65,8 @@ async function getOwnedMeetRoom(session: RequestSession, roomId: string) {
   const room = await db.meetRoom.findFirst({
     where: {
       id: roomId,
-      tenantId: session.tenant.id
-    }
+      tenantId: session.tenant.id,
+    },
   });
 
   if (!room) {
@@ -83,7 +83,7 @@ async function syncLinkedMeetRoom(
     description?: string | null;
     startAt: Date;
     endAt: Date;
-  }
+  },
 ) {
   await db.meetRoom.update({
     where: { id: meetRoomId },
@@ -91,8 +91,8 @@ async function syncLinkedMeetRoom(
       name: input.title,
       description: input.description ?? null,
       scheduledStartAt: input.startAt,
-      scheduledEndAt: input.endAt
-    }
+      scheduledEndAt: input.endAt,
+    },
   });
 }
 
@@ -102,7 +102,7 @@ function parseRule(rule: string | null) {
     rule.split(";").map((part) => {
       const [key, value] = part.split("=");
       return [key?.toUpperCase() ?? "", value ?? ""];
-    })
+    }),
   );
 }
 
@@ -143,7 +143,9 @@ function calendarNumberArray(value: unknown) {
     return [];
   }
 
-  return value.filter((item): item is number => typeof item === "number" && Number.isFinite(item));
+  return value.filter(
+    (item): item is number => typeof item === "number" && Number.isFinite(item),
+  );
 }
 
 function calendarAttendeeStatusArray(value: unknown) {
@@ -154,16 +156,16 @@ function calendarAttendeeStatusArray(value: unknown) {
   return value.filter((item): item is CalendarAttendeeStatus => {
     return Boolean(
       item &&
-        typeof item === "object" &&
-        typeof (item as CalendarAttendeeStatus).email === "string" &&
-        typeof (item as CalendarAttendeeStatus).status === "string"
+      typeof item === "object" &&
+      typeof (item as CalendarAttendeeStatus).email === "string" &&
+      typeof (item as CalendarAttendeeStatus).status === "string",
     );
   });
 }
 
 export function buildCalendarAttendeeStatuses(
   attendees: string[],
-  existingStatuses?: CalendarAttendeeStatus[] | null
+  existingStatuses?: CalendarAttendeeStatus[] | null,
 ): CalendarAttendeeStatus[] {
   const current = new Map(
     (existingStatuses ?? []).map((item) => [
@@ -171,9 +173,9 @@ export function buildCalendarAttendeeStatuses(
       {
         email: item.email,
         status: item.status,
-        respondedAt: item.respondedAt ?? null
-      }
-    ])
+        respondedAt: item.respondedAt ?? null,
+      },
+    ]),
   );
 
   return attendees.map((email) => {
@@ -182,13 +184,15 @@ export function buildCalendarAttendeeStatuses(
       existing ?? {
         email,
         status: "PENDING" as const,
-        respondedAt: null
+        respondedAt: null,
       }
     );
   });
 }
 
-function buildCalendarAttendeeSummary(attendeeStatuses: CalendarAttendeeStatus[]) {
+function buildCalendarAttendeeSummary(
+  attendeeStatuses: CalendarAttendeeStatus[],
+) {
   return attendeeStatuses.reduce(
     (summary, item) => {
       if (item.status === "ACCEPTED") summary.accepted += 1;
@@ -197,7 +201,7 @@ function buildCalendarAttendeeSummary(attendeeStatuses: CalendarAttendeeStatus[]
       else summary.pending += 1;
       return summary;
     },
-    { accepted: 0, tentative: 0, declined: 0, pending: 0 }
+    { accepted: 0, tentative: 0, declined: 0, pending: 0 },
   );
 }
 
@@ -206,7 +210,9 @@ export function deriveCalendarReminderDeliveryState(input: {
   lastReminderSweepAt?: string | null;
 }) {
   const sendAt = new Date(input.sendAt);
-  const sweepAt = input.lastReminderSweepAt ? new Date(input.lastReminderSweepAt) : null;
+  const sweepAt = input.lastReminderSweepAt
+    ? new Date(input.lastReminderSweepAt)
+    : null;
   if (sweepAt && sweepAt.getTime() >= sendAt.getTime()) {
     return "SENT";
   }
@@ -226,16 +232,18 @@ function getEventEnd(event: CalendarEventInstance) {
   return event.instanceEndAt ?? event.endAt;
 }
 
-function mapCalendarEventRecord(event: CalendarEventRecord & {
-  attendees?: unknown;
-  attendeeStatuses?: unknown;
-  reminderMinutes?: unknown;
-  resourceRefs?: unknown;
-}) {
+function mapCalendarEventRecord(
+  event: CalendarEventRecord & {
+    attendees?: unknown;
+    attendeeStatuses?: unknown;
+    reminderMinutes?: unknown;
+    resourceRefs?: unknown;
+  },
+) {
   const attendees = calendarStringArray(event.attendees);
   const attendeeStatuses = buildCalendarAttendeeStatuses(
     attendees,
-    calendarAttendeeStatusArray(event.attendeeStatuses)
+    calendarAttendeeStatusArray(event.attendeeStatuses),
   );
 
   return {
@@ -245,11 +253,16 @@ function mapCalendarEventRecord(event: CalendarEventRecord & {
     reminderMinutes: calendarNumberArray(event.reminderMinutes),
     resourceRefs: calendarStringArray(event.resourceRefs),
     reminderAutomationState: event.reminderAutomationState ?? "PENDING",
-    lastReminderSweepAt: event.lastReminderSweepAt ?? null
+    lastReminderSweepAt: event.lastReminderSweepAt ?? null,
   };
 }
 
-function overlapsRange(startAt: Date, endAt: Date, rangeStart?: Date, rangeEnd?: Date) {
+function overlapsRange(
+  startAt: Date,
+  endAt: Date,
+  rangeStart?: Date,
+  rangeEnd?: Date,
+) {
   if (!rangeStart || !rangeEnd) return true;
   return startAt < rangeEnd && endAt > rangeStart;
 }
@@ -269,7 +282,7 @@ async function buildConflictReport(
     attendees?: string[];
     resourceRefs?: string[];
     eventId?: string;
-  }
+  },
 ) {
   ensureChronologicalRange(input.startAt, input.endAt);
 
@@ -279,74 +292,97 @@ async function buildConflictReport(
       ...(input.eventId ? { id: { not: input.eventId } } : {}),
       startAt: { lt: input.endAt },
       endAt: { gt: input.startAt },
-      status: { not: "CANCELLED" }
+      status: { not: "CANCELLED" },
     },
-    orderBy: [{ startAt: "asc" }]
+    orderBy: [{ startAt: "asc" }],
   });
 
   const attendees = input.attendees ?? [];
   const resourceRefs = input.resourceRefs ?? [];
 
   const items = overlappingEvents
-    .map((event: CalendarEventRecord & { attendees?: unknown; resourceRefs?: unknown }) => {
-      const eventAttendees = calendarStringArray(event.attendees);
-      const eventResources = calendarStringArray(event.resourceRefs);
-      const attendeeOverlap = attendees.filter((attendee) => eventAttendees.includes(attendee));
-      const resourceOverlap = resourceRefs.filter((resourceRef) => eventResources.includes(resourceRef));
-      const calendarCollision = Boolean(input.calendarName && event.calendarName === input.calendarName);
+    .map(
+      (
+        event: CalendarEventRecord & {
+          attendees?: unknown;
+          resourceRefs?: unknown;
+        },
+      ) => {
+        const eventAttendees = calendarStringArray(event.attendees);
+        const eventResources = calendarStringArray(event.resourceRefs);
+        const attendeeOverlap = attendees.filter((attendee) =>
+          eventAttendees.includes(attendee),
+        );
+        const resourceOverlap = resourceRefs.filter((resourceRef) =>
+          eventResources.includes(resourceRef),
+        );
+        const calendarCollision = Boolean(
+          input.calendarName && event.calendarName === input.calendarName,
+        );
 
-      if (!attendeeOverlap.length && !resourceOverlap.length && !calendarCollision) {
-        return null;
-      }
+        if (
+          !attendeeOverlap.length &&
+          !resourceOverlap.length &&
+          !calendarCollision
+        ) {
+          return null;
+        }
 
-      return {
-        eventId: event.id,
-        title: event.title,
-        calendarName: event.calendarName,
-        startAt: event.startAt.toISOString(),
-        endAt: event.endAt.toISOString(),
-        attendeeOverlap,
-        resourceOverlap,
-        calendarCollision,
-        severity:
-          resourceOverlap.length || attendeeOverlap.length
-            ? "HIGH"
-            : "MEDIUM"
-      };
-    })
-    .filter((item: {
-      eventId: string;
-      title: string;
-      calendarName: string;
-      startAt: string;
-      endAt: string;
-      attendeeOverlap: string[];
-      resourceOverlap: string[];
-      calendarCollision: boolean;
-      severity: string;
-    } | null): item is NonNullable<typeof item> => Boolean(item));
+        return {
+          eventId: event.id,
+          title: event.title,
+          calendarName: event.calendarName,
+          startAt: event.startAt.toISOString(),
+          endAt: event.endAt.toISOString(),
+          attendeeOverlap,
+          resourceOverlap,
+          calendarCollision,
+          severity:
+            resourceOverlap.length || attendeeOverlap.length
+              ? "HIGH"
+              : "MEDIUM",
+        };
+      },
+    )
+    .filter(
+      (
+        item: {
+          eventId: string;
+          title: string;
+          calendarName: string;
+          startAt: string;
+          endAt: string;
+          attendeeOverlap: string[];
+          resourceOverlap: string[];
+          calendarCollision: boolean;
+          severity: string;
+        } | null,
+      ): item is NonNullable<typeof item> => Boolean(item),
+    );
 
   const availability = await calendarService.getAvailability(session, {
     dateFrom: input.startAt.toISOString(),
     dateTo: input.endAt.toISOString(),
-    calendarName: input.calendarName
+    calendarName: input.calendarName,
   });
 
   return {
     totals: {
       conflicts: items.length,
-      attendeeConflicts: items.filter((item: {
-        attendeeOverlap: string[];
-      }) => item.attendeeOverlap.length > 0).length,
-      resourceConflicts: items.filter((item: {
-        resourceOverlap: string[];
-      }) => item.resourceOverlap.length > 0).length,
-      calendarConflicts: items.filter((item: {
-        calendarCollision: boolean;
-      }) => item.calendarCollision).length
+      attendeeConflicts: items.filter(
+        (item: { attendeeOverlap: string[] }) =>
+          item.attendeeOverlap.length > 0,
+      ).length,
+      resourceConflicts: items.filter(
+        (item: { resourceOverlap: string[] }) =>
+          item.resourceOverlap.length > 0,
+      ).length,
+      calendarConflicts: items.filter(
+        (item: { calendarCollision: boolean }) => item.calendarCollision,
+      ).length,
     },
     items,
-    suggestedFreeSlots: availability.freeSlots.slice(0, 5)
+    suggestedFreeSlots: availability.freeSlots.slice(0, 5),
   };
 }
 
@@ -365,10 +401,13 @@ async function buildCalendarReadiness(
     resourceRefs?: string[];
     location?: string | null;
     meetRoomId?: string | null;
-  }
+  },
 ) {
   const attendees = input.attendees ?? [];
-  const attendeeStatuses = buildCalendarAttendeeStatuses(attendees, input.attendeeStatuses ?? []);
+  const attendeeStatuses = buildCalendarAttendeeStatuses(
+    attendees,
+    input.attendeeStatuses ?? [],
+  );
   const attendeeSummary = buildCalendarAttendeeSummary(attendeeStatuses);
   const reminderMinutes = input.reminderMinutes ?? [];
   const resourceRefs = input.resourceRefs ?? [];
@@ -383,7 +422,7 @@ async function buildCalendarReadiness(
     endAt: input.endAt,
     attendees,
     resourceRefs,
-    eventId: input.eventId
+    eventId: input.eventId,
   });
 
   if (input.status === "CONFIRMED") {
@@ -392,11 +431,15 @@ async function buildCalendarReadiness(
     }
 
     if (attendees.length > 1 && !input.location && !input.meetRoomId) {
-      blockers.push("Multi-person events need either a location or a linked Meet room.");
+      blockers.push(
+        "Multi-person events need either a location or a linked Meet room.",
+      );
     }
 
     if (conflicts.totals.conflicts > 0) {
-      blockers.push("Resolve attendee, resource, or calendar conflicts before confirming.");
+      blockers.push(
+        "Resolve attendee, resource, or calendar conflicts before confirming.",
+      );
     }
   }
 
@@ -417,7 +460,9 @@ async function buildCalendarReadiness(
   }
 
   if (attendees.length > 8 && !input.meetRoomId && !input.location) {
-    warnings.push("Large events usually need a room or meet link before go-live.");
+    warnings.push(
+      "Large events usually need a room or meet link before go-live.",
+    );
   }
 
   return {
@@ -434,8 +479,10 @@ async function buildCalendarReadiness(
       reminderCount: reminderMinutes.length,
       resourceCount: resourceRefs.length,
       hasVenue: Boolean(input.location || input.meetRoomId),
-      durationMinutes: Math.round((input.endAt.getTime() - input.startAt.getTime()) / 60000)
-    }
+      durationMinutes: Math.round(
+        (input.endAt.getTime() - input.startAt.getTime()) / 60000,
+      ),
+    },
   };
 }
 
@@ -455,11 +502,18 @@ type CalendarOpsItem = {
 function expandRecurringEvent(
   event: CalendarEventRecord,
   rangeStart?: Date,
-  rangeEnd?: Date
+  rangeEnd?: Date,
 ) {
   if (!event.recurrenceRule || !rangeStart || !rangeEnd) {
     return overlapsRange(event.startAt, event.endAt, rangeStart, rangeEnd)
-      ? [{ ...event, instanceStartAt: event.startAt, instanceEndAt: event.endAt, sourceEventId: event.id }]
+      ? [
+          {
+            ...event,
+            instanceStartAt: event.startAt,
+            instanceEndAt: event.endAt,
+            sourceEventId: event.id,
+          },
+        ]
       : [];
   }
 
@@ -470,7 +524,13 @@ function expandRecurringEvent(
   const countLimit = Number(rule.COUNT || "0") || 0;
   const byDay = rule.BYDAY ? rule.BYDAY.split(",") : [];
   const duration = event.endAt.getTime() - event.startAt.getTime();
-  const instances: Array<CalendarEventRecord & { instanceStartAt: Date; instanceEndAt: Date; sourceEventId: string }> = [];
+  const instances: Array<
+    CalendarEventRecord & {
+      instanceStartAt: Date;
+      instanceEndAt: Date;
+      sourceEventId: string;
+    }
+  > = [];
 
   let cursor = new Date(event.startAt);
   let produced = 0;
@@ -483,16 +543,21 @@ function expandRecurringEvent(
     if (until && cursor > until) break;
     if (countLimit && produced >= countLimit) break;
 
-    const dayCode = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"][cursor.getUTCDay()];
+    const dayCode = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"][
+      cursor.getUTCDay()
+    ];
     const dayAllowed = !byDay.length || byDay.includes(dayCode);
     const instanceEnd = new Date(cursor.getTime() + duration);
 
-    if (dayAllowed && overlapsRange(cursor, instanceEnd, rangeStart, rangeEnd)) {
+    if (
+      dayAllowed &&
+      overlapsRange(cursor, instanceEnd, rangeStart, rangeEnd)
+    ) {
       instances.push({
         ...event,
         instanceStartAt: new Date(cursor),
         instanceEndAt: instanceEnd,
-        sourceEventId: event.id
+        sourceEventId: event.id,
       });
     }
 
@@ -518,24 +583,40 @@ function expandRecurringEvent(
 }
 
 function escapeIcsText(value: string) {
-  return value.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+  return value
+    .replace(/\\/g, "\\\\")
+    .replace(/\n/g, "\\n")
+    .replace(/,/g, "\\,")
+    .replace(/;/g, "\\;");
 }
 
 function toIcsDate(value: Date) {
-  return value.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  return value
+    .toISOString()
+    .replace(/[-:]/g, "")
+    .replace(/\.\d{3}Z$/, "Z");
 }
 
 export const calendarService = {
   async getSummary(session: RequestSession) {
-    const events = await db.calendarEvent.findMany({
-      where: { tenantId: session.tenant.id }
-    });
+    const [total, confirmed, tentative, withMeet] = await Promise.all([
+      db.calendarEvent.count({ where: { tenantId: session.tenant.id } }),
+      db.calendarEvent.count({
+        where: { tenantId: session.tenant.id, status: "CONFIRMED" },
+      }),
+      db.calendarEvent.count({
+        where: { tenantId: session.tenant.id, status: "TENTATIVE" },
+      }),
+      db.calendarEvent.count({
+        where: { tenantId: session.tenant.id, meetRoomId: { not: null } },
+      }),
+    ]);
 
     return {
-      total: events.length,
-      confirmed: events.filter((event: any) => event.status === "CONFIRMED").length,
-      tentative: events.filter((event: any) => event.status === "TENTATIVE").length,
-      withMeet: events.filter((event: any) => Boolean(event.meetRoomId)).length
+      total,
+      confirmed,
+      tentative,
+      withMeet,
     };
   },
 
@@ -545,9 +626,9 @@ export const calendarService = {
     const events = await db.calendarEvent.findMany({
       where: {
         tenantId: session.tenant.id,
-        startAt: { gte: addDays(now, -2), lte: horizon }
+        startAt: { gte: addDays(now, -2), lte: horizon },
       },
-      orderBy: [{ startAt: "asc" }]
+      orderBy: [{ startAt: "asc" }],
     });
 
     const readinessItems = await Promise.all(
@@ -560,21 +641,33 @@ export const calendarService = {
           endAt: event.endAt,
           status: event.status,
           attendees: calendarStringArray(event.attendees),
-          attendeeStatuses: calendarAttendeeStatusArray((event as { attendeeStatuses?: unknown }).attendeeStatuses),
+          attendeeStatuses: calendarAttendeeStatusArray(
+            (event as { attendeeStatuses?: unknown }).attendeeStatuses,
+          ),
           reminderMinutes: calendarNumberArray(event.reminderMinutes),
           resourceRefs: calendarStringArray(event.resourceRefs),
           location: event.location,
-          meetRoomId: event.meetRoomId
+          meetRoomId: event.meetRoomId,
         });
 
         const reasons = [...readiness.blockers, ...readiness.warnings];
-        const minutesUntilStart = Math.round((new Date(event.startAt).getTime() - now.getTime()) / 60000);
+        const minutesUntilStart = Math.round(
+          (new Date(event.startAt).getTime() - now.getTime()) / 60000,
+        );
 
-        if (event.status === "TENTATIVE" && minutesUntilStart <= 1440 && minutesUntilStart >= -60) {
+        if (
+          event.status === "TENTATIVE" &&
+          minutesUntilStart <= 1440 &&
+          minutesUntilStart >= -60
+        ) {
           reasons.unshift("Tentative event starts within 24 hours.");
         }
 
-        if (event.status !== "CANCELLED" && minutesUntilStart < 0 && calendarNumberArray(event.reminderMinutes).length === 0) {
+        if (
+          event.status !== "CANCELLED" &&
+          minutesUntilStart < 0 &&
+          calendarNumberArray(event.reminderMinutes).length === 0
+        ) {
           reasons.push("Event ran without reminders configured.");
         }
 
@@ -585,7 +678,11 @@ export const calendarService = {
         const priority: CalendarOpsItem["priority"] =
           readiness.blockers.length > 0 || minutesUntilStart < 120
             ? "critical"
-            : reasons.some((reason) => reason.toLowerCase().includes("tentative") || reason.toLowerCase().includes("conflict"))
+            : reasons.some(
+                  (reason) =>
+                    reason.toLowerCase().includes("tentative") ||
+                    reason.toLowerCase().includes("conflict"),
+                )
               ? "high"
               : "medium";
 
@@ -597,46 +694,65 @@ export const calendarService = {
           recommendedAction:
             readiness.blockers.length > 0
               ? "fix_readiness"
-              : reasons.some((reason) => reason.toLowerCase().includes("tentative"))
+              : reasons.some((reason) =>
+                    reason.toLowerCase().includes("tentative"),
+                  )
                 ? "confirm_event"
-                : reasons.some((reason) => reason.toLowerCase().includes("reminder"))
+                : reasons.some((reason) =>
+                      reason.toLowerCase().includes("reminder"),
+                    )
                   ? "add_reminders"
                   : "review_event",
           status: event.status,
           startAt: new Date(event.startAt).toISOString(),
           calendarName: event.calendarName,
           blockerCount: readiness.blockers.length,
-          warningCount: readiness.warnings.length
+          warningCount: readiness.warnings.length,
         } satisfies CalendarOpsItem;
-      })
+      }),
     );
 
-    const items = readinessItems.filter((item: CalendarOpsItem | null): item is CalendarOpsItem => Boolean(item));
+    const items = readinessItems.filter(
+      (item: CalendarOpsItem | null): item is CalendarOpsItem => Boolean(item),
+    );
 
     return {
       items,
       counts: {
-        critical: items.filter((item: CalendarOpsItem) => item.priority === "critical").length,
-        high: items.filter((item: CalendarOpsItem) => item.priority === "high").length,
-        medium: items.filter((item: CalendarOpsItem) => item.priority === "medium").length
-      }
+        critical: items.filter(
+          (item: CalendarOpsItem) => item.priority === "critical",
+        ).length,
+        high: items.filter((item: CalendarOpsItem) => item.priority === "high")
+          .length,
+        medium: items.filter(
+          (item: CalendarOpsItem) => item.priority === "medium",
+        ).length,
+      },
     };
   },
 
   async listEvents(
     session: RequestSession,
-    input?: { dateFrom?: string; dateTo?: string; calendarName?: string; expandRecurring?: boolean }
+    input?: {
+      dateFrom?: string;
+      dateTo?: string;
+      calendarName?: string;
+      expandRecurring?: boolean;
+    },
   ) {
     const rangeStart = input?.dateFrom ? new Date(input.dateFrom) : undefined;
     const rangeEnd = input?.dateTo ? new Date(input.dateTo) : undefined;
 
     const events = await db.calendarEvent.findMany({
       where: { tenantId: session.tenant.id },
-      orderBy: [{ startAt: "asc" }, { createdAt: "desc" }]
+      orderBy: [{ startAt: "asc" }, { createdAt: "desc" }],
     });
 
     const filtered = input?.calendarName
-      ? events.filter((event: CalendarEventRecord) => event.calendarName === input.calendarName)
+      ? events.filter(
+          (event: CalendarEventRecord) =>
+            event.calendarName === input.calendarName,
+        )
       : events;
     const normalized = filtered.map(mapCalendarEventRecord);
 
@@ -644,12 +760,14 @@ export const calendarService = {
       return normalized;
     }
 
-    return normalized.flatMap((event: CalendarEventRecord) => expandRecurringEvent(event, rangeStart, rangeEnd));
+    return normalized.flatMap((event: CalendarEventRecord) =>
+      expandRecurringEvent(event, rangeStart, rangeEnd),
+    );
   },
 
   async getAvailability(
     session: RequestSession,
-    input: { dateFrom: string; dateTo: string; calendarName?: string }
+    input: { dateFrom: string; dateTo: string; calendarName?: string },
   ) {
     const start = new Date(input.dateFrom);
     const end = new Date(input.dateTo);
@@ -658,16 +776,20 @@ export const calendarService = {
         tenantId: session.tenant.id,
         ...(input.calendarName ? { calendarName: input.calendarName } : {}),
         startAt: { lt: end },
-        endAt: { gt: start }
+        endAt: { gt: start },
       },
-      orderBy: [{ startAt: "asc" }]
+      orderBy: [{ startAt: "asc" }],
     });
 
     const sortedEvents = [...events].sort(
       (left: CalendarEventRecord, right: CalendarEventRecord) =>
-        new Date(left.startAt).getTime() - new Date(right.startAt).getTime()
+        new Date(left.startAt).getTime() - new Date(right.startAt).getTime(),
     );
-    const freeSlots: Array<{ startAt: string; endAt: string; durationMinutes: number }> = [];
+    const freeSlots: Array<{
+      startAt: string;
+      endAt: string;
+      durationMinutes: number;
+    }> = [];
     let cursor = new Date(start);
 
     for (const event of sortedEvents) {
@@ -678,7 +800,10 @@ export const calendarService = {
         freeSlots.push({
           startAt: cursor.toISOString(),
           endAt: eventStart.toISOString(),
-          durationMinutes: Math.max(0, Math.round((eventStart.getTime() - cursor.getTime()) / 60000))
+          durationMinutes: Math.max(
+            0,
+            Math.round((eventStart.getTime() - cursor.getTime()) / 60000),
+          ),
         });
       }
 
@@ -691,29 +816,36 @@ export const calendarService = {
       freeSlots.push({
         startAt: cursor.toISOString(),
         endAt: end.toISOString(),
-        durationMinutes: Math.max(0, Math.round((end.getTime() - cursor.getTime()) / 60000))
+        durationMinutes: Math.max(
+          0,
+          Math.round((end.getTime() - cursor.getTime()) / 60000),
+        ),
       });
     }
 
     return {
       items: events.map((event: CalendarEventRecord) => ({
-        ...mapCalendarEventRecord(event)
+        ...mapCalendarEventRecord(event),
       })),
-      freeSlots: freeSlots.filter((slot) => slot.durationMinutes >= 15).slice(0, 8),
+      freeSlots: freeSlots
+        .filter((slot) => slot.durationMinutes >= 15)
+        .slice(0, 8),
       meta: {
         total: events.length,
         busyHours: events.reduce((sum: number, event: any) => {
           const hours =
-            (new Date(event.endAt).getTime() - new Date(event.startAt).getTime()) / 3600000;
+            (new Date(event.endAt).getTime() -
+              new Date(event.startAt).getTime()) /
+            3600000;
           return sum + Math.max(0, hours);
-        }, 0)
-      }
+        }, 0),
+      },
     };
   },
 
   async getReminderQueue(
     session: RequestSession,
-    input?: { dateFrom?: string; dateTo?: string }
+    input?: { dateFrom?: string; dateTo?: string },
   ) {
     const now = input?.dateFrom ? new Date(input.dateFrom) : new Date();
     const horizon = input?.dateTo ? new Date(input.dateTo) : addDays(now, 7);
@@ -721,44 +853,55 @@ export const calendarService = {
       where: {
         tenantId: session.tenant.id,
         startAt: { gte: now, lte: horizon },
-        status: { not: "CANCELLED" }
+        status: { not: "CANCELLED" },
       },
-      orderBy: [{ startAt: "asc" }]
+      orderBy: [{ startAt: "asc" }],
     });
 
     return events.flatMap((event: CalendarEventRecord) =>
-      calendarNumberArray((event as { reminderMinutes?: unknown }).reminderMinutes).map((minutes) => ({
+      calendarNumberArray(
+        (event as { reminderMinutes?: unknown }).reminderMinutes,
+      ).map((minutes) => ({
         eventId: event.id,
         title: event.title,
         calendarName: event.calendarName,
         reminderMinutes: minutes,
-        sendAt: new Date(new Date(event.startAt).getTime() - minutes * 60000).toISOString(),
+        sendAt: new Date(
+          new Date(event.startAt).getTime() - minutes * 60000,
+        ).toISOString(),
         startAt: new Date(event.startAt).toISOString(),
-        attendees: calendarStringArray((event as { attendees?: unknown }).attendees),
-        status: event.status
-        ,
+        attendees: calendarStringArray(
+          (event as { attendees?: unknown }).attendees,
+        ),
+        status: event.status,
         deliveryState: deriveCalendarReminderDeliveryState({
-          sendAt: new Date(new Date(event.startAt).getTime() - minutes * 60000).toISOString(),
-          lastReminderSweepAt: event.lastReminderSweepAt?.toISOString() ?? null
-        })
-      }))
+          sendAt: new Date(
+            new Date(event.startAt).getTime() - minutes * 60000,
+          ).toISOString(),
+          lastReminderSweepAt: event.lastReminderSweepAt?.toISOString() ?? null,
+        }),
+      })),
     );
   },
 
   async getResourceSummary(
     session: RequestSession,
-    input?: { dateFrom?: string; dateTo?: string }
+    input?: { dateFrom?: string; dateTo?: string },
   ) {
-    const start = input?.dateFrom ? new Date(input.dateFrom) : calendarStartOfDay(new Date());
-    const end = input?.dateTo ? new Date(input.dateTo) : addDays(calendarEndOfDay(new Date()), 7);
+    const start = input?.dateFrom
+      ? new Date(input.dateFrom)
+      : calendarStartOfDay(new Date());
+    const end = input?.dateTo
+      ? new Date(input.dateTo)
+      : addDays(calendarEndOfDay(new Date()), 7);
     const events = await db.calendarEvent.findMany({
       where: {
         tenantId: session.tenant.id,
         startAt: { lt: end },
         endAt: { gt: start },
-        status: { not: "CANCELLED" }
+        status: { not: "CANCELLED" },
       },
-      orderBy: [{ startAt: "asc" }]
+      orderBy: [{ startAt: "asc" }],
     });
 
     const resourceMap = new Map<
@@ -772,16 +915,21 @@ export const calendarService = {
     >();
 
     for (const event of events as CalendarEventRecord[]) {
-      const resources = calendarStringArray((event as { resourceRefs?: unknown }).resourceRefs);
+      const resources = calendarStringArray(
+        (event as { resourceRefs?: unknown }).resourceRefs,
+      );
       for (const resourceRef of resources) {
         const current = resourceMap.get(resourceRef) ?? {
           resourceRef,
           bookings: 0,
           nextEventTitle: null,
-          nextStartAt: null
+          nextStartAt: null,
         };
         current.bookings += 1;
-        if (!current.nextStartAt || new Date(event.startAt) < new Date(current.nextStartAt)) {
+        if (
+          !current.nextStartAt ||
+          new Date(event.startAt) < new Date(current.nextStartAt)
+        ) {
           current.nextStartAt = new Date(event.startAt).toISOString();
           current.nextEventTitle = event.title;
         }
@@ -789,64 +937,91 @@ export const calendarService = {
       }
     }
 
-    return Array.from(resourceMap.values()).sort((left, right) => right.bookings - left.bookings);
+    return Array.from(resourceMap.values()).sort(
+      (left, right) => right.bookings - left.bookings,
+    );
   },
   async getReport(
     session: RequestSession,
-    input?: { dateFrom?: string; dateTo?: string; calendarName?: string }
+    input?: { dateFrom?: string; dateTo?: string; calendarName?: string },
   ) {
     const events = await this.listEvents(session, {
       ...input,
-      expandRecurring: true
+      expandRecurring: true,
     });
 
     const totalDurationHours = events.reduce((sum: number, event: any) => {
-      return sum + Math.max(0, (getEventEnd(event).getTime() - getEventStart(event).getTime()) / 3600000);
+      return (
+        sum +
+        Math.max(
+          0,
+          (getEventEnd(event).getTime() - getEventStart(event).getTime()) /
+            3600000,
+        )
+      );
     }, 0);
 
-    const calendarMix = events.reduce((accumulator: Record<string, number>, event: CalendarEventInstance) => {
-      accumulator[event.calendarName] = (accumulator[event.calendarName] ?? 0) + 1;
-      return accumulator;
-    }, {});
+    const calendarMix = events.reduce(
+      (accumulator: Record<string, number>, event: CalendarEventInstance) => {
+        accumulator[event.calendarName] =
+          (accumulator[event.calendarName] ?? 0) + 1;
+        return accumulator;
+      },
+      {},
+    );
 
     return {
       totals: {
         events: events.length,
-        meetLinked: events.filter((event: any) => Boolean(event.meetRoomId)).length,
-        recurringInstances: events.filter((event: any) => Boolean(event.sourceEventId)).length,
+        meetLinked: events.filter((event: any) => Boolean(event.meetRoomId))
+          .length,
+        recurringInstances: events.filter((event: any) =>
+          Boolean(event.sourceEventId),
+        ).length,
         busyHours: Number(totalDurationHours.toFixed(1)),
         acceptedAttendees: events.reduce(
           (sum: number, event: any) =>
-            sum + buildCalendarAttendeeSummary(event.attendeeStatuses ?? []).accepted,
-          0
+            sum +
+            buildCalendarAttendeeSummary(event.attendeeStatuses ?? []).accepted,
+          0,
         ),
         pendingAttendees: events.reduce(
           (sum: number, event: any) =>
-            sum + buildCalendarAttendeeSummary(event.attendeeStatuses ?? []).pending,
-          0
-        )
+            sum +
+            buildCalendarAttendeeSummary(event.attendeeStatuses ?? []).pending,
+          0,
+        ),
       },
       calendarMix: (Object.entries(calendarMix) as Array<[string, number]>)
         .sort((left, right) => right[1] - left[1])
         .map(([calendarName, count]) => ({ calendarName, count })),
       nextEvents: events
         .slice()
-        .sort((left: CalendarEventInstance, right: CalendarEventInstance) => getEventStart(left).getTime() - getEventStart(right).getTime())
-        .slice(0, 8)
+        .sort(
+          (left: CalendarEventInstance, right: CalendarEventInstance) =>
+            getEventStart(left).getTime() - getEventStart(right).getTime(),
+        )
+        .slice(0, 8),
     };
   },
-  async getConflictReport(session: RequestSession, input: CalendarConflictCheckInput) {
+  async getConflictReport(
+    session: RequestSession,
+    input: CalendarConflictCheckInput,
+  ) {
     return buildConflictReport(session, {
       calendarName: input.calendarName,
       startAt: new Date(input.startAt),
       endAt: new Date(input.endAt),
       attendees: input.attendees ?? [],
       resourceRefs: input.resourceRefs ?? [],
-      eventId: input.eventId
+      eventId: input.eventId,
     });
   },
 
-  async getBookingPlan(session: RequestSession, input: CalendarBookingPlanInput) {
+  async getBookingPlan(
+    session: RequestSession,
+    input: CalendarBookingPlanInput,
+  ) {
     const rangeStart = new Date(input.dateFrom);
     const rangeEnd = new Date(input.dateTo);
     ensureChronologicalRange(rangeStart, rangeEnd);
@@ -854,7 +1029,7 @@ export const calendarService = {
     const availability = await this.getAvailability(session, {
       dateFrom: rangeStart.toISOString(),
       dateTo: rangeEnd.toISOString(),
-      calendarName: input.calendarName
+      calendarName: input.calendarName,
     });
 
     const suggestions: Array<{
@@ -878,14 +1053,16 @@ export const calendarService = {
         startAt,
         endAt,
         attendees: input.attendees ?? [],
-        resourceRefs: input.resourceRefs ?? []
+        resourceRefs: input.resourceRefs ?? [],
       });
 
       const reasons: string[] = [];
       if (conflictReport.totals.conflicts === 0) {
         reasons.push("No attendee or resource conflicts in this slot.");
       } else {
-        reasons.push(`${conflictReport.totals.conflicts} overlaps still need review.`);
+        reasons.push(
+          `${conflictReport.totals.conflicts} overlaps still need review.`,
+        );
       }
       if (input.requireMeetRoom) {
         reasons.push("This slot is suitable for an auto-created Meet room.");
@@ -895,30 +1072,38 @@ export const calendarService = {
       }
 
       const spareMinutes = slot.durationMinutes - input.durationMinutes;
-      const score = Math.max(0, 100 - conflictReport.totals.conflicts * 40 - Math.min(spareMinutes, 180) / 6);
+      const score = Math.max(
+        0,
+        100 -
+          conflictReport.totals.conflicts * 40 -
+          Math.min(spareMinutes, 180) / 6,
+      );
       suggestions.push({
         startAt: startAt.toISOString(),
         endAt: endAt.toISOString(),
         durationMinutes: input.durationMinutes,
         score,
-        fit: spareMinutes >= 60 ? "best" : spareMinutes >= 15 ? "good" : "tight",
-        reasons
+        fit:
+          spareMinutes >= 60 ? "best" : spareMinutes >= 15 ? "good" : "tight",
+        reasons,
       });
     }
 
     return {
       totals: {
         freeSlots: availability.freeSlots.length,
-        suggested: suggestions.length
+        suggested: suggestions.length,
       },
       suggestions: suggestions
         .sort((left, right) => {
           if (right.score !== left.score) {
             return right.score - left.score;
           }
-          return new Date(left.startAt).getTime() - new Date(right.startAt).getTime();
+          return (
+            new Date(left.startAt).getTime() - new Date(right.startAt).getTime()
+          );
         })
-        .slice(0, 8)
+        .slice(0, 8),
     };
   },
 
@@ -926,8 +1111,8 @@ export const calendarService = {
     const event = await db.calendarEvent.findFirst({
       where: {
         id: eventId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!event) {
@@ -946,22 +1131,25 @@ export const calendarService = {
       reminderMinutes: calendarNumberArray(event.reminderMinutes),
       resourceRefs: calendarStringArray(event.resourceRefs),
       location: event.location,
-      meetRoomId: event.meetRoomId
+      meetRoomId: event.meetRoomId,
     });
 
     return {
       eventId: event.id,
       title: event.title,
       status: event.status,
-      ...readiness
+      ...readiness,
     };
   },
-  async exportCalendar(session: RequestSession, input: ExportCalendarQueryInput) {
+  async exportCalendar(
+    session: RequestSession,
+    input: ExportCalendarQueryInput,
+  ) {
     const events = await this.listEvents(session, {
       dateFrom: input.dateFrom,
       dateTo: input.dateTo,
       calendarName: input.calendarName,
-      expandRecurring: true
+      expandRecurring: true,
     });
 
     await prisma.auditLog.create({
@@ -971,18 +1159,22 @@ export const calendarService = {
         action: "calendar.export",
         entityType: "calendar_event",
         entityId: session.tenant.id,
-        payload: JSON.stringify({ format: input.format, count: events.length, calendarName: input.calendarName ?? null })
-      }
+        payload: JSON.stringify({
+          format: input.format,
+          count: events.length,
+          calendarName: input.calendarName ?? null,
+        }),
+      },
     });
 
     if (input.format === "json") {
       return JSON.stringify(
         {
           exportedAt: new Date().toISOString(),
-          items: events
+          items: events,
         },
         null,
-        2
+        2,
       );
     }
 
@@ -990,18 +1182,23 @@ export const calendarService = {
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
       "PRODID:-//StepUp//Calendar Export//EN",
-      ...events.flatMap((event: CalendarEventInstance) => [
-        "BEGIN:VEVENT",
-        `UID:${event.sourceEventId ?? event.id}@stepup`,
-        `DTSTAMP:${toIcsDate(new Date())}`,
-        `DTSTART:${toIcsDate(getEventStart(event))}`,
-        `DTEND:${toIcsDate(getEventEnd(event))}`,
-        `SUMMARY:${escapeIcsText(event.title)}`,
-        event.description ? `DESCRIPTION:${escapeIcsText(event.description)}` : null,
-        event.location ? `LOCATION:${escapeIcsText(event.location)}` : null,
-        "END:VEVENT"
-      ].filter(Boolean) as string[]),
-      "END:VCALENDAR"
+      ...events.flatMap(
+        (event: CalendarEventInstance) =>
+          [
+            "BEGIN:VEVENT",
+            `UID:${event.sourceEventId ?? event.id}@stepup`,
+            `DTSTAMP:${toIcsDate(new Date())}`,
+            `DTSTART:${toIcsDate(getEventStart(event))}`,
+            `DTEND:${toIcsDate(getEventEnd(event))}`,
+            `SUMMARY:${escapeIcsText(event.title)}`,
+            event.description
+              ? `DESCRIPTION:${escapeIcsText(event.description)}`
+              : null,
+            event.location ? `LOCATION:${escapeIcsText(event.location)}` : null,
+            "END:VEVENT",
+          ].filter(Boolean) as string[],
+      ),
+      "END:VCALENDAR",
     ];
 
     return lines.join("\r\n");
@@ -1012,7 +1209,9 @@ export const calendarService = {
     const endAt = new Date(input.endAt);
 
     if (input.createMeetRoom && input.meetRoomId) {
-      throw new Error("Choose either an existing Meet room or auto-create a new room, not both.");
+      throw new Error(
+        "Choose either an existing Meet room or auto-create a new room, not both.",
+      );
     }
 
     const conflicts = await buildConflictReport(session, {
@@ -1020,11 +1219,13 @@ export const calendarService = {
       startAt,
       endAt,
       attendees: input.attendees ?? [],
-      resourceRefs: input.resourceRefs ?? []
+      resourceRefs: input.resourceRefs ?? [],
     });
 
     if (conflicts.totals.conflicts > 0 && !input.allowConflicts) {
-      throw new Error("Calendar conflicts detected. Review attendee/resource overlaps or resubmit with conflict override.");
+      throw new Error(
+        "Calendar conflicts detected. Review attendee/resource overlaps or resubmit with conflict override.",
+      );
     }
 
     let meetRoomId: string | undefined;
@@ -1045,8 +1246,8 @@ export const calendarService = {
           accessMode: "PRIVATE",
           scheduledStartAt: startAt,
           scheduledEndAt: endAt,
-          aiSummary: `ATMA will summarize the calendar-linked meeting for ${input.title}.`
-        }
+          aiSummary: `ATMA will summarize the calendar-linked meeting for ${input.title}.`,
+        },
       });
 
       meetRoomId = room.id;
@@ -1063,11 +1264,13 @@ export const calendarService = {
       reminderMinutes: input.reminderMinutes ?? [60],
       resourceRefs: input.resourceRefs ?? [],
       location: input.location ?? null,
-      meetRoomId: meetRoomId ?? null
+      meetRoomId: meetRoomId ?? null,
     });
 
     if (!readiness.ready) {
-      throw new Error(readiness.blockers[0] ?? "This event is not ready to confirm.");
+      throw new Error(
+        readiness.blockers[0] ?? "This event is not ready to confirm.",
+      );
     }
 
     const created = await db.calendarEvent.create({
@@ -1089,8 +1292,8 @@ export const calendarService = {
         resourceRefs: input.resourceRefs ?? [],
         status: "CONFIRMED",
         meetRoomId,
-        reminderAutomationState: "PENDING"
-      }
+        reminderAutomationState: "PENDING",
+      },
     });
 
     if (meetRoomId) {
@@ -1098,7 +1301,7 @@ export const calendarService = {
         title: input.title,
         description: input.description ?? null,
         startAt,
-        endAt
+        endAt,
       });
     }
 
@@ -1109,8 +1312,11 @@ export const calendarService = {
         action: "calendar.event.create",
         entityType: "calendar_event",
         entityId: created.id,
-        payload: JSON.stringify({ calendarName: created.calendarName, meetRoomId: created.meetRoomId })
-      }
+        payload: JSON.stringify({
+          calendarName: created.calendarName,
+          meetRoomId: created.meetRoomId,
+        }),
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -1118,18 +1324,22 @@ export const calendarService = {
       sourceRef: created.id,
       title: `Calendar event scheduled: ${created.title}`,
       content: `Event ${created.title} is booked from ${created.startAt.toISOString()} to ${created.endAt.toISOString()} on calendar ${created.calendarName}.${created.meetRoomId ? " A linked Meet room was created." : ""}`,
-      tags: ["calendar", created.calendarName.toLowerCase()]
+      tags: ["calendar", created.calendarName.toLowerCase()],
     });
 
     return created;
   },
 
-  async updateEvent(session: RequestSession, eventId: string, input: UpdateCalendarEventInput) {
+  async updateEvent(
+    session: RequestSession,
+    eventId: string,
+    input: UpdateCalendarEventInput,
+  ) {
     const existing = await db.calendarEvent.findFirst({
       where: {
         id: eventId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!existing) {
@@ -1137,7 +1347,9 @@ export const calendarService = {
     }
 
     if (input.createMeetRoom && input.meetRoomId) {
-      throw new Error("Choose either an existing Meet room or auto-create a new room, not both.");
+      throw new Error(
+        "Choose either an existing Meet room or auto-create a new room, not both.",
+      );
     }
 
     let meetRoomId = existing.meetRoomId;
@@ -1153,12 +1365,14 @@ export const calendarService = {
         : input.endAt
           ? new Date(input.endAt)
           : existing.endAt;
-    const nextAttendees = input.attendees ?? calendarStringArray(existing.attendees);
+    const nextAttendees =
+      input.attendees ?? calendarStringArray(existing.attendees);
     const nextAttendeeStatuses = buildCalendarAttendeeStatuses(
       nextAttendees,
-      calendarAttendeeStatusArray(existing.attendeeStatuses)
+      calendarAttendeeStatusArray(existing.attendeeStatuses),
     );
-    const nextResources = input.resourceRefs ?? calendarStringArray(existing.resourceRefs);
+    const nextResources =
+      input.resourceRefs ?? calendarStringArray(existing.resourceRefs);
     const nextCalendarName = input.calendarName ?? existing.calendarName;
     const conflicts = await buildConflictReport(session, {
       calendarName: nextCalendarName,
@@ -1166,11 +1380,13 @@ export const calendarService = {
       endAt: nextEndAt,
       attendees: nextAttendees,
       resourceRefs: nextResources,
-      eventId: existing.id
+      eventId: existing.id,
     });
 
     if (conflicts.totals.conflicts > 0 && !input.allowConflicts) {
-      throw new Error("Calendar conflicts detected. Review attendee/resource overlaps or resubmit with conflict override.");
+      throw new Error(
+        "Calendar conflicts detected. Review attendee/resource overlaps or resubmit with conflict override.",
+      );
     }
 
     if (input.meetRoomId !== undefined) {
@@ -1194,8 +1410,8 @@ export const calendarService = {
           accessMode: "PRIVATE",
           scheduledStartAt: nextStartAt,
           scheduledEndAt: nextEndAt,
-          aiSummary: `ATMA will summarize the calendar-linked meeting for ${input.title ?? existing.title}.`
-        }
+          aiSummary: `ATMA will summarize the calendar-linked meeting for ${input.title ?? existing.title}.`,
+        },
       });
 
       meetRoomId = room.id;
@@ -1217,14 +1433,14 @@ export const calendarService = {
           : input.reminderMinutes,
       resourceRefs: nextResources,
       location:
-        input.location === undefined
-          ? existing.location
-          : input.location,
-      meetRoomId
+        input.location === undefined ? existing.location : input.location,
+      meetRoomId,
     });
 
     if (nextStatus === "CONFIRMED" && !readiness.ready) {
-      throw new Error(readiness.blockers[0] ?? "This event is not ready to confirm.");
+      throw new Error(
+        readiness.blockers[0] ?? "This event is not ready to confirm.",
+      );
     }
 
     const updated = await db.calendarEvent.update({
@@ -1232,13 +1448,15 @@ export const calendarService = {
       data: {
         calendarName: input.calendarName,
         title: input.title,
-        description: input.description === undefined ? undefined : input.description,
+        description:
+          input.description === undefined ? undefined : input.description,
         startAt: input.startAt === undefined ? undefined : nextStartAt,
         endAt: input.endAt === undefined ? undefined : nextEndAt,
         location: input.location === undefined ? undefined : input.location,
         color: input.color,
         isAllDay: input.isAllDay,
-        recurrenceRule: input.recurrenceRule === undefined ? undefined : input.recurrenceRule,
+        recurrenceRule:
+          input.recurrenceRule === undefined ? undefined : input.recurrenceRule,
         attendees: input.attendees,
         attendeeStatuses: nextAttendeeStatuses,
         reminderMinutes: input.reminderMinutes,
@@ -1248,8 +1466,8 @@ export const calendarService = {
         reminderAutomationState:
           input.reminderMinutes === undefined && nextStatus === existing.status
             ? undefined
-            : "PENDING"
-      }
+            : "PENDING",
+      },
     });
 
     await prisma.auditLog.create({
@@ -1259,15 +1477,15 @@ export const calendarService = {
         action: "calendar.event.update",
         entityType: "calendar_event",
         entityId: updated.id,
-        payload: JSON.stringify(input)
-      }
+        payload: JSON.stringify(input),
+      },
     });
 
     await atmaIngestService.addPersonalMemory(session, {
       source: "DOC",
       title: `Calendar change: ${updated.title}`,
       content: `Event ${updated.title} is now ${updated.status} and scheduled for ${updated.startAt.toISOString()}.`,
-      tags: ["calendar", updated.status.toLowerCase()]
+      tags: ["calendar", updated.status.toLowerCase()],
     });
 
     if (meetRoomId) {
@@ -1278,7 +1496,7 @@ export const calendarService = {
             ? existing.description
             : input.description,
         startAt: nextStartAt,
-        endAt: nextEndAt
+        endAt: nextEndAt,
       });
     }
 
@@ -1288,13 +1506,13 @@ export const calendarService = {
   async recordAttendeeResponse(
     session: RequestSession,
     eventId: string,
-    input: CalendarAttendeeResponseInput
+    input: CalendarAttendeeResponseInput,
   ) {
     const existing = await db.calendarEvent.findFirst({
       where: {
         id: eventId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!existing) {
@@ -1302,28 +1520,33 @@ export const calendarService = {
     }
 
     const attendees = calendarStringArray(existing.attendees);
-    if (!attendees.some((email) => email.toLowerCase() === input.email.toLowerCase())) {
+    if (
+      !attendees.some(
+        (email) => email.toLowerCase() === input.email.toLowerCase(),
+      )
+    ) {
       throw new Error("Attendee is not part of this event.");
     }
 
     const attendeeStatuses = buildCalendarAttendeeStatuses(
       attendees,
-      calendarAttendeeStatusArray(existing.attendeeStatuses)
+      calendarAttendeeStatusArray(existing.attendeeStatuses),
     ).map((item) =>
       item.email.toLowerCase() === input.email.toLowerCase()
         ? {
             ...item,
             status: input.status,
-            respondedAt: input.status === "PENDING" ? null : new Date().toISOString()
+            respondedAt:
+              input.status === "PENDING" ? null : new Date().toISOString(),
           }
-        : item
+        : item,
     );
 
     const updated = await db.calendarEvent.update({
       where: { id: existing.id },
       data: {
-        attendeeStatuses
-      }
+        attendeeStatuses,
+      },
     });
 
     await prisma.auditLog.create({
@@ -1333,8 +1556,8 @@ export const calendarService = {
         action: "calendar.attendee.response",
         entityType: "calendar_event",
         entityId: updated.id,
-        payload: JSON.stringify(input)
-      }
+        payload: JSON.stringify(input),
+      },
     });
 
     return mapCalendarEventRecord(updated);
@@ -1342,7 +1565,7 @@ export const calendarService = {
 
   async runReminderSweep(
     session: RequestSession,
-    input: CalendarReminderSweepInput
+    input: CalendarReminderSweepInput,
   ) {
     const now = input.dateFrom ? new Date(input.dateFrom) : new Date();
     const horizon = input.dateTo ? new Date(input.dateTo) : addDays(now, 7);
@@ -1350,8 +1573,8 @@ export const calendarService = {
       where: {
         tenantId: session.tenant.id,
         startAt: { gte: addDays(now, -1), lte: horizon },
-        status: { not: "CANCELLED" }
-      }
+        status: { not: "CANCELLED" },
+      },
     });
 
     let scanned = 0;
@@ -1359,18 +1582,25 @@ export const calendarService = {
     let alreadySent = 0;
 
     for (const event of events as CalendarEventRecord[]) {
-      const reminders = calendarNumberArray((event as { reminderMinutes?: unknown }).reminderMinutes);
+      const reminders = calendarNumberArray(
+        (event as { reminderMinutes?: unknown }).reminderMinutes,
+      );
       if (!reminders.length) {
         continue;
       }
 
       scanned += 1;
       const hasDueReminder = reminders.some((minutes) => {
-        const sendAt = new Date(new Date(event.startAt).getTime() - minutes * 60000).toISOString();
-        return deriveCalendarReminderDeliveryState({
-          sendAt,
-          lastReminderSweepAt: event.lastReminderSweepAt?.toISOString() ?? null
-        }) === "DUE";
+        const sendAt = new Date(
+          new Date(event.startAt).getTime() - minutes * 60000,
+        ).toISOString();
+        return (
+          deriveCalendarReminderDeliveryState({
+            sendAt,
+            lastReminderSweepAt:
+              event.lastReminderSweepAt?.toISOString() ?? null,
+          }) === "DUE"
+        );
       });
 
       if (!hasDueReminder) {
@@ -1382,8 +1612,8 @@ export const calendarService = {
         where: { id: event.id },
         data: {
           reminderAutomationState: "SENT",
-          lastReminderSweepAt: now
-        }
+          lastReminderSweepAt: now,
+        },
       });
       queued += 1;
     }
@@ -1392,7 +1622,7 @@ export const calendarService = {
       scanned,
       queued,
       alreadySent,
-      sweptAt: now.toISOString()
+      sweptAt: now.toISOString(),
     };
   },
 
@@ -1400,8 +1630,8 @@ export const calendarService = {
     const existing = await db.calendarEvent.findFirst({
       where: {
         id: eventId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!existing) {
@@ -1422,14 +1652,16 @@ export const calendarService = {
         isAllDay: existing.isAllDay,
         recurrenceRule: existing.recurrenceRule,
         attendees: existing.attendees ?? [],
-        attendeeStatuses: buildCalendarAttendeeStatuses(calendarStringArray(existing.attendees)),
+        attendeeStatuses: buildCalendarAttendeeStatuses(
+          calendarStringArray(existing.attendees),
+        ),
         reminderMinutes: existing.reminderMinutes ?? [],
         resourceRefs: existing.resourceRefs ?? [],
         status: "TENTATIVE",
         meetRoomId: null,
         reminderAutomationState: "PENDING",
-        lastReminderSweepAt: null
-      }
+        lastReminderSweepAt: null,
+      },
     });
 
     await prisma.auditLog.create({
@@ -1439,8 +1671,8 @@ export const calendarService = {
         action: "calendar.event.duplicate",
         entityType: "calendar_event",
         entityId: duplicated.id,
-        payload: JSON.stringify({ sourceEventId: existing.id })
-      }
+        payload: JSON.stringify({ sourceEventId: existing.id }),
+      },
     });
 
     return mapCalendarEventRecord(duplicated);
@@ -1450,8 +1682,8 @@ export const calendarService = {
     const existing = await db.calendarEvent.findFirst({
       where: {
         id: eventId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!existing) {
@@ -1459,7 +1691,7 @@ export const calendarService = {
     }
 
     await db.calendarEvent.delete({
-      where: { id: existing.id }
+      where: { id: existing.id },
     });
 
     await prisma.auditLog.create({
@@ -1469,8 +1701,11 @@ export const calendarService = {
         action: "calendar.event.delete",
         entityType: "calendar_event",
         entityId: existing.id,
-        payload: JSON.stringify({ title: existing.title, calendarName: existing.calendarName })
-      }
+        payload: JSON.stringify({
+          title: existing.title,
+          calendarName: existing.calendarName,
+        }),
+      },
     });
-  }
+  },
 };
