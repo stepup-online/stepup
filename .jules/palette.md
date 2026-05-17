@@ -1,0 +1,3 @@
+## 2024-05-17 - Chatbot Overlay Keyboard Accessibility
+**Learning:** Users navigating floating overlay components (like chatbots) often get trapped or experience friction if focus isn't managed. Auto-focusing the primary input on open and providing an Escape key handler provides a seamless keyboard experience without requiring manual tab traversal.
+**Action:** Implement `autoFocus`, Escape key listeners, and standard `aria-expanded`/`aria-controls` attributes for floating overlays.
