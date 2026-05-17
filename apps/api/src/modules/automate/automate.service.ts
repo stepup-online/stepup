@@ -141,23 +141,34 @@ export const automateService = {
     return db.automateWorkflow.findMany({ where: { tenantId: session.tenant.id }, include: { runs: { orderBy: { createdAt: "desc" } } }, orderBy: { updatedAt: "desc" } });
   },
   async getSummary(session: RequestSession) {
-    const workflows = await this.listWorkflows(session);
-    const runs = workflows.flatMap((workflow: any) => workflow.runs ?? []);
-    const queued = runs.filter((run: any) => run.status === "QUEUED").length;
-    const running = runs.filter((run: any) => run.status === "RUNNING").length;
-    const succeeded = runs.filter((run: any) => run.status === "SUCCEEDED").length;
-    const failed = runs.filter((run: any) => run.status === "FAILED").length;
+    const db = prisma as any;
+    const [totalWorkflows, totalRuns, workflowsWithRuns, workflowStatusCounts, runStatusCounts] = await Promise.all([
+      db.automateWorkflow.count({ where: { tenantId: session.tenant.id } }),
+      db.automateRun.count({ where: { tenantId: session.tenant.id } }),
+      db.automateWorkflow.count({ where: { tenantId: session.tenant.id, runs: { some: {} } } }),
+      db.automateWorkflow.groupBy({ by: ["status"], where: { tenantId: session.tenant.id }, _count: { _all: true } }),
+      db.automateRun.groupBy({ by: ["status"], where: { tenantId: session.tenant.id }, _count: { _all: true } })
+    ]);
+
+    const activeWorkflows = workflowStatusCounts.find((g: any) => g.status === "ACTIVE")?._count._all ?? 0;
+    const pausedWorkflows = workflowStatusCounts.filter((g: any) => g.status !== "ACTIVE").reduce((sum: number, g: any) => sum + g._count._all, 0);
+
+    const queuedRuns = runStatusCounts.find((g: any) => g.status === "QUEUED")?._count._all ?? 0;
+    const runningRuns = runStatusCounts.find((g: any) => g.status === "RUNNING")?._count._all ?? 0;
+    const succeededRuns = runStatusCounts.find((g: any) => g.status === "SUCCEEDED")?._count._all ?? 0;
+    const failedRuns = runStatusCounts.find((g: any) => g.status === "FAILED")?._count._all ?? 0;
+
     return {
-      totalWorkflows: workflows.length,
-      activeWorkflows: workflows.filter((workflow: any) => workflow.status === "ACTIVE").length,
-      pausedWorkflows: workflows.filter((workflow: any) => workflow.status !== "ACTIVE").length,
-      totalRuns: runs.length,
-      queuedRuns: queued,
-      runningRuns: running,
-      succeededRuns: succeeded,
-      failedRuns: failed,
-      successRate: runs.length ? Math.round((succeeded / runs.length) * 100) : 0,
-      workflowsWithRuns: workflows.filter((workflow: any) => (workflow.runs?.length ?? 0) > 0).length
+      totalWorkflows,
+      activeWorkflows,
+      pausedWorkflows,
+      totalRuns,
+      queuedRuns,
+      runningRuns,
+      succeededRuns,
+      failedRuns,
+      successRate: totalRuns ? Math.round((succeededRuns / totalRuns) * 100) : 0,
+      workflowsWithRuns
     };
   },
   async getWorkflowReadiness(session: RequestSession, workflowId: string) {
