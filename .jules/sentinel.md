@@ -1,0 +1,4 @@
+## 2024-05-18 - Replacing Insecure Random Number Generation
+**Vulnerability:** Weak, insecure random number generation using `Math.random()` for creating potentially sensitive identifiers (agent IDs, room slugs, realtime event IDs, field-service work orders, etc.).
+**Learning:** Legacy codebase used `Math.random().toString(36)` to generate tokens and IDs because it's convenient and short. However, `Math.random()` is not cryptographically secure and the resulting tokens are predictable, potentially leading to identifier collisions, guessing, or brute force vulnerabilities (like guessing meeting room slugs).
+**Prevention:** Always use cryptographically secure pseudo-random number generators like `crypto.randomBytes(n).toString('hex')` or `crypto.randomUUID()` when generating tokens, passwords, slugs, or internal tracking IDs across all modules.
