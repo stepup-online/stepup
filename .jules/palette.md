@@ -1,0 +1,3 @@
+## 2025-05-18 - Improve Chatbot Accessibility and Interaction
+**Learning:** Chatbots and similar popover panels often lack critical accessibility attributes like aria-expanded/aria-controls and keyboard interaction support (e.g., closing on Escape, focusing the input automatically).
+**Action:** Always add aria-expanded, aria-controls, Escape key handler, and autoFocus (when appropriate) to toggleable UI panels.
