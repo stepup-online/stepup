@@ -125,18 +125,26 @@ export const restaurantService = {
   },
 
   async getSummary(session: RequestSession) {
-    const [tables, menuItems, orders] = await Promise.all([
-      prisma.restaurantTable.findMany({ where: { tenantId: session.tenant.id } }),
-      prisma.restaurantMenuItem.findMany({ where: { tenantId: session.tenant.id } }),
-      prisma.restaurantOrder.findMany({ where: { tenantId: session.tenant.id } })
+    const [
+      totalTables,
+      occupiedTables,
+      availableMenuItems,
+      openOrders,
+      pendingSettlement
+    ] = await Promise.all([
+      prisma.restaurantTable.count({ where: { tenantId: session.tenant.id } }),
+      prisma.restaurantTable.count({ where: { tenantId: session.tenant.id, status: "OCCUPIED" } }),
+      prisma.restaurantMenuItem.count({ where: { tenantId: session.tenant.id, isAvailable: true } }),
+      prisma.restaurantOrder.count({ where: { tenantId: session.tenant.id, status: { in: ["OPEN", "KOT", "SERVED"] } } }),
+      prisma.restaurantOrder.count({ where: { tenantId: session.tenant.id, status: { not: "CANCELLED" }, paymentStatus: { not: "PAID" } } })
     ]);
 
     return {
-      totalTables: tables.length,
-      occupiedTables: tables.filter((table: any) => table.status === "OCCUPIED").length,
-      availableMenuItems: menuItems.filter((item: any) => item.isAvailable).length,
-      openOrders: orders.filter((order: any) => ["OPEN", "KOT", "SERVED"].includes(order.status)).length,
-      pendingSettlement: orders.filter((order: any) => order.status !== "CANCELLED" && order.paymentStatus !== "PAID").length
+      totalTables,
+      occupiedTables,
+      availableMenuItems,
+      openOrders,
+      pendingSettlement
     };
   },
 
