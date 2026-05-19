@@ -44,6 +44,7 @@ export function SiteChatbot() {
   return (
     <div className={`site-chatbot${open ? " is-open" : ""}`}>
       <button
+        aria-label="Toggle chat"
         className="site-chatbot-toggle"
         type="button"
         onClick={() => setOpen((current) => !current)}
