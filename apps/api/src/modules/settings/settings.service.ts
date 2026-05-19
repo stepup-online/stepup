@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { prisma } from "../../lib/prisma";
 import { getStorageStatus } from "../../lib/storage";
 import type { RequestSession } from "../../types/fastify";
@@ -6,7 +7,7 @@ import type {
   CreateTenantApiKeyInput,
   CreateTenantWebhookInput,
   SettingsExportQueryInput,
-  UpdateTenantWebhookStatusInput
+  UpdateTenantWebhookStatusInput,
 } from "./settings.schema";
 
 const db = prisma as any;
@@ -67,13 +68,21 @@ function buildSettingsTxtExport(report: SettingsReport) {
     `Audit events: ${report.audit.total}`,
     "",
     "API Keys",
-    ...report.apiKeys.items.map((key) => `- ${key.name} | ${key.keyPreview} | ${key.revokedAt ? "revoked" : "active"}`),
+    ...report.apiKeys.items.map(
+      (key) =>
+        `- ${key.name} | ${key.keyPreview} | ${key.revokedAt ? "revoked" : "active"}`,
+    ),
     "",
     "Webhooks",
-    ...report.webhooks.items.map((hook) => `- ${hook.name} | ${hook.eventKey} | ${hook.status} | ${hook.url}`),
+    ...report.webhooks.items.map(
+      (hook) =>
+        `- ${hook.name} | ${hook.eventKey} | ${hook.status} | ${hook.url}`,
+    ),
     "",
     "Recent Audit",
-    ...report.audit.items.map((entry) => `- ${entry.action} | ${entry.entityType}:${entry.entityId}`)
+    ...report.audit.items.map(
+      (entry) => `- ${entry.action} | ${entry.entityType}:${entry.entityId}`,
+    ),
   ].join("\n");
 }
 
@@ -90,10 +99,10 @@ function buildSettingsCsvExport(report: SettingsReport) {
         key.keyPreview,
         "",
         "",
-        ""
+        "",
       ]
-        .map((value) => `"${String(value).replace(/"/g, "\"\"")}"`)
-        .join(",")
+        .map((value) => `"${String(value).replace(/"/g, '""')}"`)
+        .join(","),
     ),
     ...report.webhooks.items.map((hook) =>
       [
@@ -105,10 +114,10 @@ function buildSettingsCsvExport(report: SettingsReport) {
         "",
         "",
         "",
-        ""
+        "",
       ]
-        .map((value) => `"${String(value).replace(/"/g, "\"\"")}"`)
-        .join(",")
+        .map((value) => `"${String(value).replace(/"/g, '""')}"`)
+        .join(","),
     ),
     ...report.audit.items.map((entry) =>
       [
@@ -120,11 +129,11 @@ function buildSettingsCsvExport(report: SettingsReport) {
         "",
         entry.entityType,
         entry.entityId,
-        entry.action
+        entry.action,
       ]
-        .map((value) => `"${String(value).replace(/"/g, "\"\"")}"`)
-        .join(",")
-    )
+        .map((value) => `"${String(value).replace(/"/g, '""')}"`)
+        .join(","),
+    ),
   ];
 
   return rows.join("\n");
@@ -139,8 +148,8 @@ export const settingsService = {
         slug: true,
         name: true,
         createdAt: true,
-        updatedAt: true
-      }
+        updatedAt: true,
+      },
     });
   },
 
@@ -150,7 +159,7 @@ export const settingsService = {
       settingsService.listApiKeys(session),
       settingsService.listWebhooks(session),
       settingsService.getAuditLogs(session),
-      settingsService.getStorageStatus(session)
+      settingsService.getStorageStatus(session),
     ]);
 
     const report: SettingsReport = {
@@ -161,8 +170,8 @@ export const settingsService = {
         items: apiKeys.map((item: any) => ({
           name: item.name,
           keyPreview: item.keyPreview,
-          revokedAt: item.revokedAt ? item.revokedAt.toISOString() : null
-        }))
+          revokedAt: item.revokedAt ? item.revokedAt.toISOString() : null,
+        })),
       },
       webhooks: {
         total: webhooks.length,
@@ -171,21 +180,21 @@ export const settingsService = {
           name: item.name,
           eventKey: item.eventKey,
           status: item.status,
-          url: item.url
-        }))
+          url: item.url,
+        })),
       },
       audit: {
         total: audit.length,
         items: audit.map((item) => ({
           action: item.action,
           entityType: item.entityType,
-          entityId: item.entityId
-        }))
+          entityId: item.entityId,
+        })),
       },
       storage: {
         recentAssets: [],
-        ...storage
-      }
+        ...storage,
+      },
     };
 
     return report;
@@ -209,8 +218,8 @@ export const settingsService = {
     const tenant = await prisma.tenant.update({
       where: { id: session.tenant.id },
       data: {
-        name: input.name
-      }
+        name: input.name,
+      },
     });
 
     await prisma.auditLog.create({
@@ -221,9 +230,9 @@ export const settingsService = {
         entityType: "tenant",
         entityId: tenant.id,
         payload: JSON.stringify({
-          name: tenant.name
-        })
-      }
+          name: tenant.name,
+        }),
+      },
     });
 
     return tenant;
@@ -245,17 +254,17 @@ export const settingsService = {
           select: {
             id: true,
             fullName: true,
-            email: true
-          }
-        }
-      }
+            email: true,
+          },
+        },
+      },
     });
   },
 
   async listApiKeys(session: RequestSession) {
     return prisma.tenantApiKey.findMany({
       where: { tenantId: session.tenant.id },
-      orderBy: { createdAt: "desc" }
+      orderBy: { createdAt: "desc" },
     });
   },
 
@@ -264,11 +273,11 @@ export const settingsService = {
       data: {
         tenantId: session.tenant.id,
         name: input.name,
-        keyPreview: `stepup_${Math.random().toString(36).slice(2, 10)}`,
+        keyPreview: `stepup_${randomBytes(4).toString("hex")}`,
         scopesJson: input.scopes,
         expiresAt: input.expiresAt ? new Date(input.expiresAt) : null,
-        createdBy: session.user.id
-      }
+        createdBy: session.user.id,
+      },
     });
 
     await prisma.auditLog.create({
@@ -278,8 +287,11 @@ export const settingsService = {
         action: "settings.api_key.create",
         entityType: "tenant_api_key",
         entityId: created.id,
-        payload: JSON.stringify({ name: created.name, keyPreview: created.keyPreview })
-      }
+        payload: JSON.stringify({
+          name: created.name,
+          keyPreview: created.keyPreview,
+        }),
+      },
     });
 
     return created;
@@ -287,7 +299,7 @@ export const settingsService = {
 
   async revokeApiKey(session: RequestSession, apiKeyId: string) {
     const existing = await prisma.tenantApiKey.findFirst({
-      where: { id: apiKeyId, tenantId: session.tenant.id }
+      where: { id: apiKeyId, tenantId: session.tenant.id },
     });
 
     if (!existing) {
@@ -297,8 +309,8 @@ export const settingsService = {
     const updated = await prisma.tenantApiKey.update({
       where: { id: existing.id },
       data: {
-        revokedAt: new Date()
-      }
+        revokedAt: new Date(),
+      },
     });
 
     await prisma.auditLog.create({
@@ -308,8 +320,8 @@ export const settingsService = {
         action: "settings.api_key.revoke",
         entityType: "tenant_api_key",
         entityId: updated.id,
-        payload: JSON.stringify({ name: updated.name })
-      }
+        payload: JSON.stringify({ name: updated.name }),
+      },
     });
 
     return updated;
@@ -317,7 +329,7 @@ export const settingsService = {
 
   async deleteApiKey(session: RequestSession, apiKeyId: string) {
     const existing = await prisma.tenantApiKey.findFirst({
-      where: { id: apiKeyId, tenantId: session.tenant.id }
+      where: { id: apiKeyId, tenantId: session.tenant.id },
     });
 
     if (!existing) {
@@ -333,19 +345,22 @@ export const settingsService = {
         action: "settings.api_key.delete",
         entityType: "tenant_api_key",
         entityId: existing.id,
-        payload: JSON.stringify({ name: existing.name })
-      }
+        payload: JSON.stringify({ name: existing.name }),
+      },
     });
   },
 
   async listWebhooks(session: RequestSession) {
     return prisma.tenantWebhook.findMany({
       where: { tenantId: session.tenant.id },
-      orderBy: { createdAt: "desc" }
+      orderBy: { createdAt: "desc" },
     });
   },
 
-  async createWebhook(session: RequestSession, input: CreateTenantWebhookInput) {
+  async createWebhook(
+    session: RequestSession,
+    input: CreateTenantWebhookInput,
+  ) {
     const created = await prisma.tenantWebhook.create({
       data: {
         tenantId: session.tenant.id,
@@ -353,8 +368,8 @@ export const settingsService = {
         url: input.url,
         eventKey: input.eventKey,
         secretPreview: input.secretPreview,
-        createdBy: session.user.id
-      }
+        createdBy: session.user.id,
+      },
     });
 
     await prisma.auditLog.create({
@@ -364,16 +379,23 @@ export const settingsService = {
         action: "settings.webhook.create",
         entityType: "tenant_webhook",
         entityId: created.id,
-        payload: JSON.stringify({ name: created.name, eventKey: created.eventKey })
-      }
+        payload: JSON.stringify({
+          name: created.name,
+          eventKey: created.eventKey,
+        }),
+      },
     });
 
     return created;
   },
 
-  async updateWebhookStatus(session: RequestSession, webhookId: string, input: UpdateTenantWebhookStatusInput) {
+  async updateWebhookStatus(
+    session: RequestSession,
+    webhookId: string,
+    input: UpdateTenantWebhookStatusInput,
+  ) {
     const existing = await prisma.tenantWebhook.findFirst({
-      where: { id: webhookId, tenantId: session.tenant.id }
+      where: { id: webhookId, tenantId: session.tenant.id },
     });
 
     if (!existing) {
@@ -383,8 +405,8 @@ export const settingsService = {
     const updated = await prisma.tenantWebhook.update({
       where: { id: existing.id },
       data: {
-        status: input.status
-      }
+        status: input.status,
+      },
     });
 
     await prisma.auditLog.create({
@@ -394,8 +416,11 @@ export const settingsService = {
         action: "settings.webhook.status.update",
         entityType: "tenant_webhook",
         entityId: updated.id,
-        payload: JSON.stringify({ status: updated.status, eventKey: updated.eventKey })
-      }
+        payload: JSON.stringify({
+          status: updated.status,
+          eventKey: updated.eventKey,
+        }),
+      },
     });
 
     return updated;
@@ -403,7 +428,7 @@ export const settingsService = {
 
   async deleteWebhook(session: RequestSession, webhookId: string) {
     const existing = await prisma.tenantWebhook.findFirst({
-      where: { id: webhookId, tenantId: session.tenant.id }
+      where: { id: webhookId, tenantId: session.tenant.id },
     });
 
     if (!existing) {
@@ -419,14 +444,17 @@ export const settingsService = {
         action: "settings.webhook.delete",
         entityType: "tenant_webhook",
         entityId: existing.id,
-        payload: JSON.stringify({ name: existing.name, eventKey: existing.eventKey })
-      }
+        payload: JSON.stringify({
+          name: existing.name,
+          eventKey: existing.eventKey,
+        }),
+      },
     });
   },
 
   async testWebhook(session: RequestSession, webhookId: string) {
     const existing = await prisma.tenantWebhook.findFirst({
-      where: { id: webhookId, tenantId: session.tenant.id }
+      where: { id: webhookId, tenantId: session.tenant.id },
     });
 
     if (!existing) {
@@ -436,8 +464,8 @@ export const settingsService = {
     const updated = await prisma.tenantWebhook.update({
       where: { id: existing.id },
       data: {
-        lastTriggeredAt: new Date()
-      }
+        lastTriggeredAt: new Date(),
+      },
     });
 
     await prisma.auditLog.create({
@@ -447,8 +475,11 @@ export const settingsService = {
         action: "settings.webhook.test",
         entityType: "tenant_webhook",
         entityId: updated.id,
-        payload: JSON.stringify({ eventKey: updated.eventKey, url: updated.url })
-      }
+        payload: JSON.stringify({
+          eventKey: updated.eventKey,
+          url: updated.url,
+        }),
+      },
     });
 
     return updated;
@@ -462,7 +493,7 @@ export const settingsService = {
     return db.fileAsset.findMany({
       where: { tenantId: session.tenant.id },
       orderBy: { createdAt: "desc" },
-      take: 10
+      take: 10,
     });
-  }
+  },
 };
