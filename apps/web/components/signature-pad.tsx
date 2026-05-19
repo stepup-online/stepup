@@ -25,7 +25,8 @@ export function SignaturePad({ value, onChange }: SignaturePadProps) {
 
     if (value) {
       const image = new Image();
-      image.onload = () => context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      image.onload = () =>
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
       image.src = value;
     }
   }, [value]);
@@ -75,7 +76,9 @@ export function SignaturePad({ value, onChange }: SignaturePadProps) {
         width={720}
         height={240}
         onMouseDown={(event) => startStroke(event.clientX, event.clientY)}
-        onMouseMove={(event) => drawingRef.current && draw(event.clientX, event.clientY)}
+        onMouseMove={(event) =>
+          drawingRef.current && draw(event.clientX, event.clientY)
+        }
         onMouseUp={stopStroke}
         onMouseLeave={stopStroke}
         onTouchStart={(event) => {
@@ -89,7 +92,14 @@ export function SignaturePad({ value, onChange }: SignaturePadProps) {
         onTouchEnd={stopStroke}
       />
       <div className="hero-actions">
-        <button className="button button-secondary" type="button" onClick={clearSignature}>Clear signature</button>
+        <button
+          aria-label="Clear signature"
+          className="button button-secondary"
+          type="button"
+          onClick={clearSignature}
+        >
+          Clear signature
+        </button>
       </div>
     </div>
   );
