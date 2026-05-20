@@ -1,5 +1,11 @@
+import crypto from "node:crypto";
 import { prisma } from "../../lib/prisma";
-import { deleteLivekitRoom, ensureLivekitRoom, generateLivekitToken, getLivekitRoomName } from "../../lib/livekit";
+import {
+  deleteLivekitRoom,
+  ensureLivekitRoom,
+  generateLivekitToken,
+  getLivekitRoomName,
+} from "../../lib/livekit";
 import { atmaIngestService } from "../atma/atma-ingest.service";
 import type { RequestSession } from "../../types/fastify";
 import type {
@@ -17,7 +23,7 @@ import type {
   StopRecordingInput,
   UpdateMeetParticipantInput,
   UpdateMeetRoomInput,
-  UpdateWebinarModeInput
+  UpdateWebinarModeInput,
 } from "./meet.schema";
 
 const db = prisma as any;
@@ -49,7 +55,11 @@ function getStoreKey(tenantId: string, roomId: string, sessionId: string) {
   return `${tenantId}:${roomId}:${sessionId}`;
 }
 
-function buildSessionSummary(roomName: string, participantCount: number, agenda?: string) {
+function buildSessionSummary(
+  roomName: string,
+  participantCount: number,
+  agenda?: string,
+) {
   const agendaText = agenda ? ` Agenda: ${agenda}` : "";
   return `ATMA will summarize ${roomName} with ${participantCount} participants.${agendaText}`;
 }
@@ -60,14 +70,14 @@ function getParticipantPermissions(role: string) {
     return {
       canPublish: false,
       canSubscribe: true,
-      canPublishData: true
+      canPublishData: true,
     };
   }
 
   return {
     canPublish: true,
     canSubscribe: true,
-    canPublishData: true
+    canPublishData: true,
   };
 }
 
@@ -80,7 +90,7 @@ function buildMeetTxtExport(room: any, sessions: any[], participants: any[]) {
     `Recording: ${room.recordingEnabled ? "Enabled" : "Disabled"}`,
     `Participants: ${participants.length}`,
     `Sessions: ${sessions.length}`,
-    ""
+    "",
   ].join("\n");
 
   const sessionBlocks = sessions.map((item) =>
@@ -91,11 +101,13 @@ function buildMeetTxtExport(room: any, sessions: any[], participants: any[]) {
       item.endedAt ? `Ended: ${new Date(item.endedAt).toISOString()}` : null,
       `Participants: ${item.participantCount}`,
       item.summary ? `Summary: ${item.summary}` : null,
-      item.actionItems?.length ? `Action items: ${item.actionItems.join(", ")}` : null,
-      ""
+      item.actionItems?.length
+        ? `Action items: ${item.actionItems.join(", ")}`
+        : null,
+      "",
     ]
       .filter(Boolean)
-      .join("\n")
+      .join("\n"),
   );
 
   return [header, ...sessionBlocks].join("\n------------------------------\n");
@@ -130,27 +142,41 @@ function toCsv(rows: Array<Record<string, unknown>>): string {
     rows.reduce((set, row) => {
       Object.keys(row).forEach((key) => set.add(key));
       return set;
-    }, new Set<string>())
+    }, new Set<string>()),
   );
 
-  const escapeCell = (value: unknown) => `"${stringifyExportValue(value).replace(/"/g, "\"\"")}"`;
+  const escapeCell = (value: unknown) =>
+    `"${stringifyExportValue(value).replace(/"/g, '""')}"`;
 
   return [
     headers.map(escapeCell).join(","),
-    ...rows.map((row) => headers.map((header) => escapeCell(row[header])).join(","))
+    ...rows.map((row) =>
+      headers.map((header) => escapeCell(row[header])).join(","),
+    ),
   ].join("\n");
 }
 
 function differenceInMinutes(from: Date | string, to: Date | string) {
-  return Math.max(0, Math.round((new Date(to).getTime() - new Date(from).getTime()) / 60000));
+  return Math.max(
+    0,
+    Math.round((new Date(to).getTime() - new Date(from).getTime()) / 60000),
+  );
 }
 
-function differenceInDays(from: Date | string | null | undefined, to = new Date()) {
+function differenceInDays(
+  from: Date | string | null | undefined,
+  to = new Date(),
+) {
   if (!from) {
     return null;
   }
 
-  return Math.max(0, Math.floor((to.getTime() - new Date(from).getTime()) / (1000 * 60 * 60 * 24)));
+  return Math.max(
+    0,
+    Math.floor(
+      (to.getTime() - new Date(from).getTime()) / (1000 * 60 * 60 * 24),
+    ),
+  );
 }
 
 type MeetOpsItem = {
@@ -196,8 +222,8 @@ async function getOwnedRoom(session: RequestSession, roomId: string) {
   const room = await db.meetRoom.findFirst({
     where: {
       id: roomId,
-      tenantId: session.tenant.id
-    }
+      tenantId: session.tenant.id,
+    },
   });
 
   if (!room) {
@@ -212,9 +238,9 @@ async function getActiveSession(session: RequestSession, roomId: string) {
     where: {
       tenantId: session.tenant.id,
       roomId,
-      status: "LIVE"
+      status: "LIVE",
     },
-    orderBy: { startedAt: "desc" }
+    orderBy: { startedAt: "desc" },
   });
 }
 
@@ -230,11 +256,19 @@ function buildStartSessionBlockers(room: {
   }
 
   if (room.status === "COMPLETED") {
-    blockers.push("Completed rooms need to be moved out of completed status before starting a new session.");
+    blockers.push(
+      "Completed rooms need to be moved out of completed status before starting a new session.",
+    );
   }
 
-  if (room.scheduledStartAt && room.scheduledEndAt && new Date(room.scheduledEndAt) <= new Date(room.scheduledStartAt)) {
-    blockers.push("Scheduled end time must be after the start time before starting a session.");
+  if (
+    room.scheduledStartAt &&
+    room.scheduledEndAt &&
+    new Date(room.scheduledEndAt) <= new Date(room.scheduledStartAt)
+  ) {
+    blockers.push(
+      "Scheduled end time must be after the start time before starting a session.",
+    );
   }
 
   return blockers;
@@ -260,46 +294,87 @@ function buildMeetSessionReadiness(
   },
   participants: Array<{
     leftAt: Date | string | null;
-  }>
+  }>,
 ): MeetSessionReadinessState {
   const blockers: string[] = [];
   const warnings: string[] = [];
-  const totalParticipants = participants.length || Math.max(0, meetingSession.participantCount ?? 0);
+  const totalParticipants =
+    participants.length || Math.max(0, meetingSession.participantCount ?? 0);
   const activeParticipants = participants.filter((item) => !item.leftAt).length;
-  const durationMinutes = differenceInMinutes(meetingSession.startedAt, meetingSession.endedAt ?? new Date());
-  const actionItemCount = meetingSession.actionItems?.filter(Boolean).length ?? 0;
+  const durationMinutes = differenceInMinutes(
+    meetingSession.startedAt,
+    meetingSession.endedAt ?? new Date(),
+  );
+  const actionItemCount =
+    meetingSession.actionItems?.filter(Boolean).length ?? 0;
   const hasSummary = Boolean(meetingSession.summary?.trim());
   const hasRecordingUrl = Boolean(meetingSession.recordingUrl?.trim());
 
-  if (meetingSession.status === "LIVE" && totalParticipants > 0 && !hasSummary) {
-    blockers.push("Capture a session summary before closing a live session that already had participants.");
+  if (
+    meetingSession.status === "LIVE" &&
+    totalParticipants > 0 &&
+    !hasSummary
+  ) {
+    blockers.push(
+      "Capture a session summary before closing a live session that already had participants.",
+    );
   }
 
-  if (meetingSession.status === "LIVE" && totalParticipants > 0 && actionItemCount === 0) {
-    warnings.push("This meeting had participants but no action items are captured yet.");
+  if (
+    meetingSession.status === "LIVE" &&
+    totalParticipants > 0 &&
+    actionItemCount === 0
+  ) {
+    warnings.push(
+      "This meeting had participants but no action items are captured yet.",
+    );
   }
 
-  if (meetingSession.status === "LIVE" && meetingSession.recordingEnabled && !hasRecordingUrl) {
-    blockers.push("Recording-enabled sessions need a recording URL before they can be closed.");
+  if (
+    meetingSession.status === "LIVE" &&
+    meetingSession.recordingEnabled &&
+    !hasRecordingUrl
+  ) {
+    blockers.push(
+      "Recording-enabled sessions need a recording URL before they can be closed.",
+    );
   }
 
   if (meetingSession.status === "LIVE" && activeParticipants > 0) {
     warnings.push("Participants are still marked present in this session.");
   }
 
-  if (meetingSession.status === "LIVE" && durationMinutes >= 90 && !hasSummary) {
-    warnings.push("Long-running meetings should usually capture a summary before they are wrapped.");
+  if (
+    meetingSession.status === "LIVE" &&
+    durationMinutes >= 90 &&
+    !hasSummary
+  ) {
+    warnings.push(
+      "Long-running meetings should usually capture a summary before they are wrapped.",
+    );
   }
 
   if (meetingSession.status === "LIVE" && room.status === "CANCELLED") {
-    blockers.push("The room is cancelled, so the live session should be corrected before closing flow continues.");
+    blockers.push(
+      "The room is cancelled, so the live session should be corrected before closing flow continues.",
+    );
   }
 
-  if (meetingSession.status === "ENDED" && meetingSession.recordingEnabled && !hasRecordingUrl) {
-    warnings.push("This completed session still has recording enabled but no recording URL.");
+  if (
+    meetingSession.status === "ENDED" &&
+    meetingSession.recordingEnabled &&
+    !hasRecordingUrl
+  ) {
+    warnings.push(
+      "This completed session still has recording enabled but no recording URL.",
+    );
   }
 
-  if (meetingSession.status === "ENDED" && totalParticipants > 0 && !hasSummary) {
+  if (
+    meetingSession.status === "ENDED" &&
+    totalParticipants > 0 &&
+    !hasSummary
+  ) {
     warnings.push("This completed session is missing its captured summary.");
   }
 
@@ -312,7 +387,7 @@ function buildMeetSessionReadiness(
       recordingEnabled: meetingSession.recordingEnabled,
       participantCount: totalParticipants,
       startedAt: meetingSession.startedAt,
-      endedAt: meetingSession.endedAt ?? null
+      endedAt: meetingSession.endedAt ?? null,
     },
     blockers,
     warnings,
@@ -322,8 +397,8 @@ function buildMeetSessionReadiness(
       durationMinutes,
       actionItemCount,
       hasSummary,
-      hasRecordingUrl
-    }
+      hasRecordingUrl,
+    },
   };
 }
 
@@ -335,7 +410,7 @@ async function createLiveSession(
     description: string | null;
     recordingEnabled: boolean;
   },
-  input: StartMeetSessionInput
+  input: StartMeetSessionInput,
 ) {
   const created = await db.meetSession.create({
     data: {
@@ -346,16 +421,16 @@ async function createLiveSession(
       agenda: input.agenda,
       status: "LIVE",
       recordingEnabled: input.recordingEnabled,
-      summary: buildSessionSummary(room.name, 0, input.agenda)
-    }
+      summary: buildSessionSummary(room.name, 0, input.agenda),
+    },
   });
 
   await db.meetRoom.update({
     where: { id: room.id },
     data: {
       status: "LIVE",
-      aiSummary: created.summary
-    }
+      aiSummary: created.summary,
+    },
   });
 
   await prisma.auditLog.create({
@@ -365,8 +440,12 @@ async function createLiveSession(
       action: "meet.session.start",
       entityType: "meet_session",
       entityId: created.id,
-      payload: JSON.stringify({ roomId: room.id, title: created.title, recordingEnabled: created.recordingEnabled })
-    }
+      payload: JSON.stringify({
+        roomId: room.id,
+        title: created.title,
+        recordingEnabled: created.recordingEnabled,
+      }),
+    },
   });
 
   await atmaIngestService.addCompanyKnowledge(session, {
@@ -374,7 +453,11 @@ async function createLiveSession(
     sourceRef: created.id,
     title: `Meeting session started: ${created.title}`,
     content: `Live session ${created.title} started for room ${room.name} with recording ${created.recordingEnabled ? "enabled" : "disabled"}.`,
-    tags: ["meet", "session", created.recordingEnabled ? "recording" : "no-recording"]
+    tags: [
+      "meet",
+      "session",
+      created.recordingEnabled ? "recording" : "no-recording",
+    ],
   });
 
   return created;
@@ -389,24 +472,24 @@ export const meetService = {
         include: {
           participants: {
             orderBy: { joinedAt: "desc" },
-            take: 10
+            take: 10,
           },
           sessions: {
             include: {
               participants: {
                 orderBy: { joinedAt: "desc" },
-                take: 10
-              }
+                take: 10,
+              },
             },
             orderBy: [{ startedAt: "desc" }, { createdAt: "desc" }],
-            take: 3
-          }
+            take: 3,
+          },
         },
         orderBy: [{ scheduledStartAt: "asc" }, { createdAt: "desc" }],
         skip: (query.page - 1) * query.pageSize,
-        take: query.pageSize
+        take: query.pageSize,
       }),
-      db.meetRoom.count({ where })
+      db.meetRoom.count({ where }),
     ]);
 
     return {
@@ -415,8 +498,8 @@ export const meetService = {
         page: query.page,
         pageSize: query.pageSize,
         total,
-        hasNextPage: query.page * query.pageSize < total
-      }
+        hasNextPage: query.page * query.pageSize < total,
+      },
     };
   },
 
@@ -427,23 +510,27 @@ export const meetService = {
         include: {
           sessions: {
             include: {
-              participants: true
-            }
-          }
-        }
+              participants: true,
+            },
+          },
+        },
       }),
       db.meetParticipant.findMany({
-        where: { tenantId: session.tenant.id }
+        where: { tenantId: session.tenant.id },
       }),
       db.meetSession.findMany({
         where: { tenantId: session.tenant.id },
         orderBy: { startedAt: "desc" },
-        take: 5
-      })
+        take: 5,
+      }),
     ]);
 
-    const activeSessions = sessions.filter((item: any) => item.status === "LIVE");
-    const completedSessions = sessions.filter((item: any) => item.status === "ENDED");
+    const activeSessions = sessions.filter(
+      (item: any) => item.status === "LIVE",
+    );
+    const completedSessions = sessions.filter(
+      (item: any) => item.status === "ENDED",
+    );
     const liveRooms = rooms.filter((room: any) => room.status === "LIVE");
     const latestSession = sessions[0] ?? null;
 
@@ -463,20 +550,20 @@ export const meetService = {
             participantCount: latestSession.participantCount,
             startedAt: latestSession.startedAt,
             endedAt: latestSession.endedAt,
-            summary: latestSession.summary
+            summary: latestSession.summary,
           }
         : null,
       aiSummary:
         latestSession?.summary ??
         rooms[0]?.aiSummary ??
-        "StepUp Meet is ready for live sessions, participant tracking, and summary capture."
+        "StepUp Meet is ready for live sessions, participant tracking, and summary capture.",
     };
   },
 
   async exportSuite(session: RequestSession, query: ExportMeetSuiteQueryInput) {
     const where = {
       tenantId: session.tenant.id,
-      ...(query.status ? { status: query.status } : {})
+      ...(query.status ? { status: query.status } : {}),
     };
 
     const rooms = await db.meetRoom.findMany({
@@ -484,27 +571,33 @@ export const meetService = {
       include: {
         sessions: {
           include: {
-            participants: true
+            participants: true,
           },
-          orderBy: [{ startedAt: "desc" }, { createdAt: "desc" }]
+          orderBy: [{ startedAt: "desc" }, { createdAt: "desc" }],
         },
-        participants: true
+        participants: true,
       },
-      orderBy: [{ scheduledStartAt: "asc" }, { createdAt: "desc" }]
+      orderBy: [{ scheduledStartAt: "asc" }, { createdAt: "desc" }],
     });
 
     const summary = {
       generatedAt: new Date().toISOString(),
       tenantId: session.tenant.id,
       filters: {
-        status: query.status ?? null
+        status: query.status ?? null,
       },
       totals: {
         rooms: rooms.length,
-        sessions: rooms.reduce((sum: number, room: any) => sum + room.sessions.length, 0),
+        sessions: rooms.reduce(
+          (sum: number, room: any) => sum + room.sessions.length,
+          0,
+        ),
         liveRooms: rooms.filter((room: any) => room.status === "LIVE").length,
-        participants: rooms.reduce((sum: number, room: any) => sum + room.participants.length, 0)
-      }
+        participants: rooms.reduce(
+          (sum: number, room: any) => sum + room.participants.length,
+          0,
+        ),
+      },
     };
 
     const roomRows = rooms.map((room: any) => ({
@@ -520,7 +613,7 @@ export const meetService = {
       sessionCount: room.sessions.length,
       latestSessionTitle: room.sessions[0]?.title ?? "",
       latestSessionStatus: room.sessions[0]?.status ?? "",
-      latestSummary: room.sessions[0]?.summary ?? room.aiSummary ?? ""
+      latestSummary: room.sessions[0]?.summary ?? room.aiSummary ?? "",
     }));
 
     await prisma.auditLog.create({
@@ -533,9 +626,9 @@ export const meetService = {
         payload: JSON.stringify({
           format: query.format,
           status: query.status ?? null,
-          roomCount: rooms.length
-        })
-      }
+          roomCount: rooms.length,
+        }),
+      },
     });
 
     if (query.format === "csv") {
@@ -543,7 +636,7 @@ export const meetService = {
         format: "csv" as const,
         filename: `meet-suite-${summary.generatedAt.slice(0, 10)}.csv`,
         content: toCsv(roomRows),
-        summary
+        summary,
       };
     }
 
@@ -571,7 +664,7 @@ export const meetService = {
               joinedAt: participant.joinedAt,
               leftAt: participant.leftAt,
               isMuted: participant.isMuted,
-              sessionId: participant.sessionId
+              sessionId: participant.sessionId,
             })),
             sessions: room.sessions.map((item: any) => ({
               id: item.id,
@@ -583,14 +676,14 @@ export const meetService = {
               recordingEnabled: item.recordingEnabled,
               recordingUrl: item.recordingUrl,
               summary: item.summary,
-              actionItems: item.actionItems ?? []
-            }))
-          }))
+              actionItems: item.actionItems ?? [],
+            })),
+          })),
         },
         null,
-        2
+        2,
       ),
-      summary
+      summary,
     };
   },
 
@@ -607,11 +700,15 @@ export const meetService = {
         description: input.description,
         accessMode: input.accessMode,
         roomPassword: input.roomPassword,
-        scheduledStartAt: input.scheduledStartAt ? new Date(input.scheduledStartAt) : undefined,
-        scheduledEndAt: input.scheduledEndAt ? new Date(input.scheduledEndAt) : undefined,
+        scheduledStartAt: input.scheduledStartAt
+          ? new Date(input.scheduledStartAt)
+          : undefined,
+        scheduledEndAt: input.scheduledEndAt
+          ? new Date(input.scheduledEndAt)
+          : undefined,
         recordingEnabled: input.recordingEnabled,
-        aiSummary: `ATMA will summarize the decisions and action items for ${input.name}.`
-      }
+        aiSummary: `ATMA will summarize the decisions and action items for ${input.name}.`,
+      },
     });
 
     await prisma.auditLog.create({
@@ -621,8 +718,11 @@ export const meetService = {
         action: "meet.room.create",
         entityType: "meet_room",
         entityId: created.id,
-        payload: JSON.stringify({ slug: created.slug, accessMode: created.accessMode })
-      }
+        payload: JSON.stringify({
+          slug: created.slug,
+          accessMode: created.accessMode,
+        }),
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -630,22 +730,32 @@ export const meetService = {
       sourceRef: created.id,
       title: `Meeting room scheduled: ${created.name}`,
       content: `Meeting room ${created.name} is scheduled with access mode ${created.accessMode}${created.scheduledStartAt ? ` starting at ${created.scheduledStartAt.toISOString()}` : ""}.`,
-      tags: ["meet", created.accessMode.toLowerCase()]
+      tags: ["meet", created.accessMode.toLowerCase()],
     });
 
     return created;
   },
 
-  async updateRoom(session: RequestSession, roomId: string, input: UpdateMeetRoomInput) {
+  async updateRoom(
+    session: RequestSession,
+    roomId: string,
+    input: UpdateMeetRoomInput,
+  ) {
     const room = await getOwnedRoom(session, roomId);
 
     const updated = await db.meetRoom.update({
       where: { id: room.id },
       data: {
         name: input.name ?? room.name,
-        description: input.description === undefined ? room.description : input.description,
+        description:
+          input.description === undefined
+            ? room.description
+            : input.description,
         accessMode: input.accessMode ?? room.accessMode,
-        roomPassword: input.roomPassword === undefined ? room.roomPassword : input.roomPassword,
+        roomPassword:
+          input.roomPassword === undefined
+            ? room.roomPassword
+            : input.roomPassword,
         scheduledStartAt:
           input.scheduledStartAt === undefined
             ? room.scheduledStartAt
@@ -659,8 +769,8 @@ export const meetService = {
               ? new Date(input.scheduledEndAt)
               : null,
         recordingEnabled: input.recordingEnabled ?? room.recordingEnabled,
-        status: input.status ?? room.status
-      }
+        status: input.status ?? room.status,
+      },
     });
 
     await prisma.auditLog.create({
@@ -674,9 +784,9 @@ export const meetService = {
           name: updated.name,
           accessMode: updated.accessMode,
           status: updated.status,
-          recordingEnabled: updated.recordingEnabled
-        })
-      }
+          recordingEnabled: updated.recordingEnabled,
+        }),
+      },
     });
 
     return updated;
@@ -689,7 +799,7 @@ export const meetService = {
         tenantId: session.tenant.id,
         hostUserId: session.user.id,
         name: `${room.name} copy`,
-        slug: `${room.slug}-${Math.random().toString(36).slice(2, 8)}`,
+        slug: `${room.slug}-${crypto.randomBytes(3).toString("hex")}`,
         description: room.description,
         accessMode: room.accessMode,
         roomPassword: room.roomPassword,
@@ -697,8 +807,8 @@ export const meetService = {
         scheduledEndAt: room.scheduledEndAt,
         recordingEnabled: room.recordingEnabled,
         status: "SCHEDULED",
-        aiSummary: room.aiSummary
-      }
+        aiSummary: room.aiSummary,
+      },
     });
 
     await prisma.auditLog.create({
@@ -708,8 +818,8 @@ export const meetService = {
         action: "meet.room.duplicate",
         entityType: "meet_room",
         entityId: duplicated.id,
-        payload: JSON.stringify({ sourceRoomId: room.id })
-      }
+        payload: JSON.stringify({ sourceRoomId: room.id }),
+      },
     });
 
     return duplicated;
@@ -723,13 +833,13 @@ export const meetService = {
     }
 
     await db.meetParticipant.deleteMany({
-      where: { tenantId: session.tenant.id, roomId: room.id }
+      where: { tenantId: session.tenant.id, roomId: room.id },
     });
     await db.meetSession.deleteMany({
-      where: { tenantId: session.tenant.id, roomId: room.id }
+      where: { tenantId: session.tenant.id, roomId: room.id },
     });
     await db.meetRoom.delete({
-      where: { id: room.id }
+      where: { id: room.id },
     });
 
     await prisma.auditLog.create({
@@ -739,21 +849,25 @@ export const meetService = {
         action: "meet.room.delete",
         entityType: "meet_room",
         entityId: room.id,
-        payload: JSON.stringify({ name: room.name })
-      }
+        payload: JSON.stringify({ name: room.name }),
+      },
     });
 
     await deleteLivekitRoom(getLivekitRoomName(session.tenant.slug, room.slug));
   },
 
-  async duplicateSession(session: RequestSession, roomId: string, sessionId: string) {
+  async duplicateSession(
+    session: RequestSession,
+    roomId: string,
+    sessionId: string,
+  ) {
     const room = await getOwnedRoom(session, roomId);
     const existing = await db.meetSession.findFirst({
       where: {
         id: sessionId,
         tenantId: session.tenant.id,
-        roomId: room.id
-      }
+        roomId: room.id,
+      },
     });
 
     if (!existing) {
@@ -770,8 +884,8 @@ export const meetService = {
         status: "SCHEDULED",
         recordingEnabled: existing.recordingEnabled,
         summary: existing.summary,
-        actionItems: existing.actionItems ?? []
-      }
+        actionItems: existing.actionItems ?? [],
+      },
     });
 
     await prisma.auditLog.create({
@@ -781,21 +895,28 @@ export const meetService = {
         action: "meet.session.duplicate",
         entityType: "meet_session",
         entityId: duplicated.id,
-        payload: JSON.stringify({ sourceSessionId: existing.id, roomId: room.id })
-      }
+        payload: JSON.stringify({
+          sourceSessionId: existing.id,
+          roomId: room.id,
+        }),
+      },
     });
 
     return duplicated;
   },
 
-  async deleteSession(session: RequestSession, roomId: string, sessionId: string) {
+  async deleteSession(
+    session: RequestSession,
+    roomId: string,
+    sessionId: string,
+  ) {
     const room = await getOwnedRoom(session, roomId);
     const existing = await db.meetSession.findFirst({
       where: {
         id: sessionId,
         tenantId: session.tenant.id,
-        roomId: room.id
-      }
+        roomId: room.id,
+      },
     });
 
     if (!existing) {
@@ -807,10 +928,10 @@ export const meetService = {
     }
 
     await db.meetParticipant.deleteMany({
-      where: { tenantId: session.tenant.id, sessionId: existing.id }
+      where: { tenantId: session.tenant.id, sessionId: existing.id },
     });
     await db.meetSession.delete({
-      where: { id: existing.id }
+      where: { id: existing.id },
     });
 
     await prisma.auditLog.create({
@@ -820,8 +941,8 @@ export const meetService = {
         action: "meet.session.delete",
         entityType: "meet_session",
         entityId: existing.id,
-        payload: JSON.stringify({ roomId: room.id, title: existing.title })
-      }
+        payload: JSON.stringify({ roomId: room.id, title: existing.title }),
+      },
     });
   },
 
@@ -831,14 +952,14 @@ export const meetService = {
     return db.meetSession.findMany({
       where: {
         tenantId: session.tenant.id,
-        roomId: room.id
+        roomId: room.id,
       },
       include: {
         participants: {
-          orderBy: { joinedAt: "desc" }
-        }
+          orderBy: { joinedAt: "desc" },
+        },
       },
-      orderBy: [{ startedAt: "desc" }, { createdAt: "desc" }]
+      orderBy: [{ startedAt: "desc" }, { createdAt: "desc" }],
     });
   },
   async getRoomReport(session: RequestSession, roomId: string) {
@@ -847,35 +968,55 @@ export const meetService = {
       db.meetSession.findMany({
         where: {
           tenantId: session.tenant.id,
-          roomId: room.id
+          roomId: room.id,
         },
         include: {
-          participants: true
+          participants: true,
         },
-        orderBy: [{ startedAt: "desc" }, { createdAt: "desc" }]
+        orderBy: [{ startedAt: "desc" }, { createdAt: "desc" }],
       }),
       db.meetParticipant.findMany({
         where: {
           tenantId: session.tenant.id,
-          roomId: room.id
+          roomId: room.id,
         },
-        orderBy: { joinedAt: "desc" }
-      })
+        orderBy: { joinedAt: "desc" },
+      }),
     ]);
 
-    const completedSessions = sessions.filter((item: any) => item.status === "ENDED");
-    const totalMinutes = completedSessions.reduce((total: number, item: any) => {
-      if (!item.endedAt) {
-        return total;
-      }
-      return total + Math.max(0, Math.round((new Date(item.endedAt).getTime() - new Date(item.startedAt).getTime()) / 60000));
-    }, 0);
+    const completedSessions = sessions.filter(
+      (item: any) => item.status === "ENDED",
+    );
+    const totalMinutes = completedSessions.reduce(
+      (total: number, item: any) => {
+        if (!item.endedAt) {
+          return total;
+        }
+        return (
+          total +
+          Math.max(
+            0,
+            Math.round(
+              (new Date(item.endedAt).getTime() -
+                new Date(item.startedAt).getTime()) /
+                60000,
+            ),
+          )
+        );
+      },
+      0,
+    );
 
-    const uniqueAttendees = Array.from(new Set(participants.map((item: any) => item.userId)));
-    const roleMix = participants.reduce((accumulator: Record<string, number>, item: any) => {
-      accumulator[item.role] = (accumulator[item.role] ?? 0) + 1;
-      return accumulator;
-    }, {});
+    const uniqueAttendees = Array.from(
+      new Set(participants.map((item: any) => item.userId)),
+    );
+    const roleMix = participants.reduce(
+      (accumulator: Record<string, number>, item: any) => {
+        accumulator[item.role] = (accumulator[item.role] ?? 0) + 1;
+        return accumulator;
+      },
+      {},
+    );
 
     return {
       room: {
@@ -886,14 +1027,15 @@ export const meetService = {
         accessMode: room.accessMode,
         recordingEnabled: room.recordingEnabled,
         scheduledStartAt: room.scheduledStartAt,
-        scheduledEndAt: room.scheduledEndAt
+        scheduledEndAt: room.scheduledEndAt,
       },
       totals: {
         sessions: sessions.length,
         completedSessions: completedSessions.length,
         uniqueAttendees: uniqueAttendees.length,
-        currentlyPresent: participants.filter((item: any) => !item.leftAt).length,
-        totalMinutes
+        currentlyPresent: participants.filter((item: any) => !item.leftAt)
+          .length,
+        totalMinutes,
       },
       roleMix,
       recentSessions: sessions.slice(0, 5).map((item: any) => ({
@@ -905,9 +1047,9 @@ export const meetService = {
         endedAt: item.endedAt,
         recordingEnabled: item.recordingEnabled,
         recordingUrl: item.recordingUrl,
-        summary: item.summary
+        summary: item.summary,
       })),
-      latestParticipants: participants.slice(0, 8)
+      latestParticipants: participants.slice(0, 8),
     };
   },
   async getRoomReadiness(session: RequestSession, roomId: string) {
@@ -916,23 +1058,24 @@ export const meetService = {
       db.meetSession.findMany({
         where: {
           tenantId: session.tenant.id,
-          roomId: room.id
+          roomId: room.id,
         },
         include: {
-          participants: true
+          participants: true,
         },
-        orderBy: [{ startedAt: "desc" }, { createdAt: "desc" }]
+        orderBy: [{ startedAt: "desc" }, { createdAt: "desc" }],
       }),
       db.meetParticipant.findMany({
         where: {
           tenantId: session.tenant.id,
-          roomId: room.id
+          roomId: room.id,
         },
-        orderBy: { joinedAt: "desc" }
-      })
+        orderBy: { joinedAt: "desc" },
+      }),
     ]);
 
-    const liveSession = sessions.find((item: any) => item.status === "LIVE") ?? null;
+    const liveSession =
+      sessions.find((item: any) => item.status === "LIVE") ?? null;
     const blockers: string[] = [];
     const warnings: string[] = [];
 
@@ -940,20 +1083,35 @@ export const meetService = {
       blockers.push("Scheduled rooms need a planned start time.");
     }
 
-    if (room.scheduledStartAt && room.scheduledEndAt && new Date(room.scheduledEndAt) <= new Date(room.scheduledStartAt)) {
+    if (
+      room.scheduledStartAt &&
+      room.scheduledEndAt &&
+      new Date(room.scheduledEndAt) <= new Date(room.scheduledStartAt)
+    ) {
       blockers.push("Scheduled end time must be after the start time.");
     }
 
     if (room.accessMode === "PRIVATE" && !room.roomPassword) {
-      warnings.push("Private rooms should usually have a room password or explicit controlled access.");
+      warnings.push(
+        "Private rooms should usually have a room password or explicit controlled access.",
+      );
     }
 
-    if (room.recordingEnabled && sessions.some((item: any) => item.status === "ENDED" && !item.recordingUrl)) {
-      warnings.push("Recording is enabled, but one or more completed sessions still lack a recording URL.");
+    if (
+      room.recordingEnabled &&
+      sessions.some(
+        (item: any) => item.status === "ENDED" && !item.recordingUrl,
+      )
+    ) {
+      warnings.push(
+        "Recording is enabled, but one or more completed sessions still lack a recording URL.",
+      );
     }
 
     if (liveSession && liveSession.participantCount === 0) {
-      warnings.push("The room is live, but no participants are currently tracked in the live session.");
+      warnings.push(
+        "The room is live, but no participants are currently tracked in the live session.",
+      );
     }
 
     const lastSession = sessions[0] ?? null;
@@ -966,7 +1124,7 @@ export const meetService = {
         accessMode: room.accessMode,
         scheduledStartAt: room.scheduledStartAt,
         scheduledEndAt: room.scheduledEndAt,
-        recordingEnabled: room.recordingEnabled
+        recordingEnabled: room.recordingEnabled,
       },
       blockers,
       warnings,
@@ -974,20 +1132,32 @@ export const meetService = {
         sessions: sessions.length,
         liveSessions: liveSession ? 1 : 0,
         totalParticipants: participants.length,
-        currentlyPresent: participants.filter((item: any) => !item.leftAt).length,
-        missingRecordings: sessions.filter((item: any) => item.status === "ENDED" && item.recordingEnabled && !item.recordingUrl).length,
-        lastSessionDays: differenceInDays(lastSession?.startedAt ?? lastSession?.createdAt ?? null)
-      }
+        currentlyPresent: participants.filter((item: any) => !item.leftAt)
+          .length,
+        missingRecordings: sessions.filter(
+          (item: any) =>
+            item.status === "ENDED" &&
+            item.recordingEnabled &&
+            !item.recordingUrl,
+        ).length,
+        lastSessionDays: differenceInDays(
+          lastSession?.startedAt ?? lastSession?.createdAt ?? null,
+        ),
+      },
     };
   },
-  async getSessionReadiness(session: RequestSession, roomId: string, sessionId: string) {
+  async getSessionReadiness(
+    session: RequestSession,
+    roomId: string,
+    sessionId: string,
+  ) {
     const room = await getOwnedRoom(session, roomId);
     const meetingSession = await db.meetSession.findFirst({
       where: {
         id: sessionId,
         tenantId: session.tenant.id,
-        roomId: room.id
-      }
+        roomId: room.id,
+      },
     });
 
     if (!meetingSession) {
@@ -997,9 +1167,9 @@ export const meetService = {
     const participants = await db.meetParticipant.findMany({
       where: {
         tenantId: session.tenant.id,
-        sessionId: meetingSession.id
+        sessionId: meetingSession.id,
       },
-      orderBy: { joinedAt: "asc" }
+      orderBy: { joinedAt: "asc" },
     });
 
     return buildMeetSessionReadiness(room, meetingSession, participants);
@@ -1008,29 +1178,38 @@ export const meetService = {
     const rooms = await db.meetRoom.findMany({
       where: {
         tenantId: session.tenant.id,
-        ...(roomId ? { id: roomId } : {})
+        ...(roomId ? { id: roomId } : {}),
       },
       include: {
         sessions: {
           include: {
-            participants: true
+            participants: true,
           },
-          orderBy: [{ startedAt: "desc" }, { createdAt: "desc" }]
+          orderBy: [{ startedAt: "desc" }, { createdAt: "desc" }],
         },
-        participants: true
+        participants: true,
       },
-      orderBy: [{ scheduledStartAt: "asc" }, { createdAt: "desc" }]
+      orderBy: [{ scheduledStartAt: "asc" }, { createdAt: "desc" }],
     });
 
     const now = new Date();
     const items = rooms.flatMap((room: any): MeetOpsItem[] => {
       const queue: MeetOpsItem[] = [];
-      const liveSession = room.sessions.find((item: any) => item.status === "LIVE") ?? null;
+      const liveSession =
+        room.sessions.find((item: any) => item.status === "LIVE") ?? null;
       const endedWithoutRecording = room.sessions.filter(
-        (item: any) => item.status === "ENDED" && item.recordingEnabled && !item.recordingUrl
+        (item: any) =>
+          item.status === "ENDED" &&
+          item.recordingEnabled &&
+          !item.recordingUrl,
       );
 
-      if (room.status === "SCHEDULED" && room.scheduledStartAt && new Date(room.scheduledStartAt) < now && room.sessions.length === 0) {
+      if (
+        room.status === "SCHEDULED" &&
+        room.scheduledStartAt &&
+        new Date(room.scheduledStartAt) < now &&
+        room.sessions.length === 0
+      ) {
         queue.push({
           id: `schedule-${room.id}`,
           type: "SCHEDULE",
@@ -1043,26 +1222,31 @@ export const meetService = {
             id: room.id,
             name: room.name,
             slug: room.slug,
-            status: room.status
-          }
+            status: room.status,
+          },
         });
       }
 
-      if (room.status === "LIVE" && (!liveSession || liveSession.participantCount === 0)) {
+      if (
+        room.status === "LIVE" &&
+        (!liveSession || liveSession.participantCount === 0)
+      ) {
         queue.push({
           id: `live-${room.id}`,
           type: "LIVE_HEALTH",
           priority: "critical",
           title: "Live room has no active participant presence",
           summary: `${room.name} is marked live but participant tracking is empty.`,
-          reasons: ["Join the room, verify the session, or close the room if the meeting ended."],
+          reasons: [
+            "Join the room, verify the session, or close the room if the meeting ended.",
+          ],
           actionLabel: "Inspect live room",
           room: {
             id: room.id,
             name: room.name,
             slug: room.slug,
-            status: room.status
-          }
+            status: room.status,
+          },
         });
       }
 
@@ -1081,85 +1265,109 @@ export const meetService = {
             id: room.id,
             name: room.name,
             slug: room.slug,
-            status: room.status
-          }
+            status: room.status,
+          },
         });
       }
 
-      if (liveSession && differenceInMinutes(liveSession.startedAt, now) >= 120) {
+      if (
+        liveSession &&
+        differenceInMinutes(liveSession.startedAt, now) >= 120
+      ) {
         queue.push({
           id: `runtime-${room.id}`,
           type: "LONG_RUNNING",
           priority: "medium",
           title: "Live session has been running for a long time",
           summary: `${room.name} has a session that may need closure or recap handling.`,
-          reasons: [`The live session has been running for ${differenceInMinutes(liveSession.startedAt, now)} minutes.`],
+          reasons: [
+            `The live session has been running for ${differenceInMinutes(liveSession.startedAt, now)} minutes.`,
+          ],
           actionLabel: "Close session",
           room: {
             id: room.id,
             name: room.name,
             slug: room.slug,
-            status: room.status
-          }
+            status: room.status,
+          },
         });
       }
 
-      if (room.status === "SCHEDULED" && room.accessMode === "PRIVATE" && !room.roomPassword) {
+      if (
+        room.status === "SCHEDULED" &&
+        room.accessMode === "PRIVATE" &&
+        !room.roomPassword
+      ) {
         queue.push({
           id: `access-${room.id}`,
           type: "ACCESS",
           priority: "medium",
           title: "Private room has no password",
           summary: `${room.name} is private but does not have a room password.`,
-          reasons: ["Set a password or switch the room to the intended access mode."],
+          reasons: [
+            "Set a password or switch the room to the intended access mode.",
+          ],
           actionLabel: "Update access",
           room: {
             id: room.id,
             name: room.name,
             slug: room.slug,
-            status: room.status
-          }
+            status: room.status,
+          },
         });
       }
 
       return queue;
     });
 
-    const priorityRank: Record<MeetOpsItem["priority"], number> = { critical: 0, high: 1, medium: 2 };
+    const priorityRank: Record<MeetOpsItem["priority"], number> = {
+      critical: 0,
+      high: 1,
+      medium: 2,
+    };
     items.sort(
-      (left: MeetOpsItem, right: MeetOpsItem) => priorityRank[left.priority] - priorityRank[right.priority]
+      (left: MeetOpsItem, right: MeetOpsItem) =>
+        priorityRank[left.priority] - priorityRank[right.priority],
     );
 
     return {
       counts: {
         total: items.length,
-        critical: items.filter((item: MeetOpsItem) => item.priority === "critical").length,
-        high: items.filter((item: MeetOpsItem) => item.priority === "high").length,
-        medium: items.filter((item: MeetOpsItem) => item.priority === "medium").length
+        critical: items.filter(
+          (item: MeetOpsItem) => item.priority === "critical",
+        ).length,
+        high: items.filter((item: MeetOpsItem) => item.priority === "high")
+          .length,
+        medium: items.filter((item: MeetOpsItem) => item.priority === "medium")
+          .length,
       },
-      items: items.slice(0, 20)
+      items: items.slice(0, 20),
     };
   },
-  async exportRoom(session: RequestSession, roomId: string, format: ExportMeetRoomQueryInput["format"]) {
+  async exportRoom(
+    session: RequestSession,
+    roomId: string,
+    format: ExportMeetRoomQueryInput["format"],
+  ) {
     const room = await getOwnedRoom(session, roomId);
     const [sessions, participants] = await Promise.all([
       db.meetSession.findMany({
         where: {
           tenantId: session.tenant.id,
-          roomId: room.id
+          roomId: room.id,
         },
         include: {
-          participants: true
+          participants: true,
         },
-        orderBy: [{ startedAt: "asc" }, { createdAt: "asc" }]
+        orderBy: [{ startedAt: "asc" }, { createdAt: "asc" }],
       }),
       db.meetParticipant.findMany({
         where: {
           tenantId: session.tenant.id,
-          roomId: room.id
+          roomId: room.id,
         },
-        orderBy: { joinedAt: "asc" }
-      })
+        orderBy: { joinedAt: "asc" },
+      }),
     ]);
 
     const payload = {
@@ -1167,7 +1375,7 @@ export const meetService = {
       tenantId: session.tenant.id,
       room,
       sessions,
-      participants
+      participants,
     };
 
     await prisma.auditLog.create({
@@ -1177,14 +1385,24 @@ export const meetService = {
         action: "meet.room.export",
         entityType: "meet_room",
         entityId: room.id,
-        payload: JSON.stringify({ roomId: room.id, sessionCount: sessions.length, participantCount: participants.length })
-      }
+        payload: JSON.stringify({
+          roomId: room.id,
+          sessionCount: sessions.length,
+          participantCount: participants.length,
+        }),
+      },
     });
 
-    return format === "json" ? JSON.stringify(payload, null, 2) : buildMeetTxtExport(room, sessions, participants);
+    return format === "json"
+      ? JSON.stringify(payload, null, 2)
+      : buildMeetTxtExport(room, sessions, participants);
   },
 
-  async startSession(session: RequestSession, roomId: string, input: StartMeetSessionInput) {
+  async startSession(
+    session: RequestSession,
+    roomId: string,
+    input: StartMeetSessionInput,
+  ) {
     const room = await getOwnedRoom(session, roomId);
     const existingLive = await getActiveSession(session, room.id);
 
@@ -1200,14 +1418,19 @@ export const meetService = {
     return createLiveSession(session, room, input);
   },
 
-  async endSession(session: RequestSession, roomId: string, sessionId: string, input: EndMeetSessionInput) {
+  async endSession(
+    session: RequestSession,
+    roomId: string,
+    sessionId: string,
+    input: EndMeetSessionInput,
+  ) {
     const room = await getOwnedRoom(session, roomId);
     const meetingSession = await db.meetSession.findFirst({
       where: {
         id: sessionId,
         tenantId: session.tenant.id,
-        roomId: room.id
-      }
+        roomId: room.id,
+      },
     });
 
     if (!meetingSession) {
@@ -1217,14 +1440,11 @@ export const meetService = {
     const participantCount = await db.meetParticipant.count({
       where: {
         tenantId: session.tenant.id,
-        sessionId: meetingSession.id
-      }
+        sessionId: meetingSession.id,
+      },
     });
 
-    const summary =
-      input.summary ??
-      meetingSession.summary ??
-      null;
+    const summary = input.summary ?? meetingSession.summary ?? null;
     const actionItems = input.actionItems ?? meetingSession.actionItems ?? [];
     const recordingUrl = input.recordingUrl ?? meetingSession.recordingUrl;
     const readiness = buildMeetSessionReadiness(
@@ -1234,14 +1454,14 @@ export const meetService = {
         summary,
         actionItems,
         recordingUrl,
-        participantCount
+        participantCount,
       },
       await db.meetParticipant.findMany({
         where: {
           tenantId: session.tenant.id,
-          sessionId: meetingSession.id
-        }
-      })
+          sessionId: meetingSession.id,
+        },
+      }),
     );
 
     if (readiness.blockers.length) {
@@ -1253,30 +1473,36 @@ export const meetService = {
       data: {
         status: "ENDED",
         endedAt: new Date(),
-        summary: summary ?? buildSessionSummary(room.name, participantCount, meetingSession.agenda ?? undefined),
+        summary:
+          summary ??
+          buildSessionSummary(
+            room.name,
+            participantCount,
+            meetingSession.agenda ?? undefined,
+          ),
         recordingUrl,
         actionItems,
-        participantCount
-      }
+        participantCount,
+      },
     });
 
     await db.meetParticipant.updateMany({
       where: {
         tenantId: session.tenant.id,
         sessionId: meetingSession.id,
-        leftAt: null
+        leftAt: null,
       },
       data: {
-        leftAt: new Date()
-      }
+        leftAt: new Date(),
+      },
     });
 
     await db.meetRoom.update({
       where: { id: room.id },
       data: {
         status: "COMPLETED",
-        aiSummary: summary
-      }
+        aiSummary: summary,
+      },
     });
 
     await prisma.auditLog.create({
@@ -1286,8 +1512,11 @@ export const meetService = {
         action: "meet.session.end",
         entityType: "meet_session",
         entityId: ended.id,
-        payload: JSON.stringify({ roomId: room.id, actionItems: input.actionItems ?? [] })
-      }
+        payload: JSON.stringify({
+          roomId: room.id,
+          actionItems: input.actionItems ?? [],
+        }),
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -1295,7 +1524,7 @@ export const meetService = {
       sourceRef: ended.id,
       title: `Meeting summary captured: ${ended.title}`,
       content: summary,
-      tags: ["meet", "summary", "action-items"]
+      tags: ["meet", "summary", "action-items"],
     });
 
     await deleteLivekitRoom(getLivekitRoomName(session.tenant.slug, room.slug));
@@ -1303,7 +1532,11 @@ export const meetService = {
     return ended;
   },
 
-  async joinRoom(session: RequestSession, roomId: string, input: JoinMeetRoomInput) {
+  async joinRoom(
+    session: RequestSession,
+    roomId: string,
+    input: JoinMeetRoomInput,
+  ) {
     const room = await getOwnedRoom(session, roomId);
     const livekitRoomName = getLivekitRoomName(session.tenant.slug, room.slug);
     await ensureLivekitRoom(livekitRoomName);
@@ -1312,7 +1545,7 @@ export const meetService = {
       (await createLiveSession(session, room, {
         title: `${room.name} live session`,
         agenda: room.description ?? undefined,
-        recordingEnabled: room.recordingEnabled
+        recordingEnabled: room.recordingEnabled,
       }));
 
     const participant = await db.meetParticipant.create({
@@ -1321,28 +1554,34 @@ export const meetService = {
         roomId: room.id,
         sessionId: activeSession.id,
         userId: session.user.id,
-        role: input.role
-      }
+        role: input.role,
+      },
     });
 
     const participantCount = await db.meetParticipant.count({
       where: {
         tenantId: session.tenant.id,
-        sessionId: activeSession.id
-      }
+        sessionId: activeSession.id,
+      },
     });
 
     await db.meetSession.update({
       where: { id: activeSession.id },
       data: {
         participantCount,
-        summary: activeSession.summary ?? buildSessionSummary(room.name, participantCount, activeSession.agenda ?? undefined)
-      }
+        summary:
+          activeSession.summary ??
+          buildSessionSummary(
+            room.name,
+            participantCount,
+            activeSession.agenda ?? undefined,
+          ),
+      },
     });
 
     await db.meetRoom.update({
       where: { id: room.id },
-      data: { status: "LIVE" }
+      data: { status: "LIVE" },
     });
 
     await prisma.auditLog.create({
@@ -1352,15 +1591,19 @@ export const meetService = {
         action: "meet.room.join",
         entityType: "meet_participant",
         entityId: participant.id,
-        payload: JSON.stringify({ roomId: room.id, sessionId: activeSession.id, role: participant.role })
-      }
+        payload: JSON.stringify({
+          roomId: room.id,
+          sessionId: activeSession.id,
+          role: participant.role,
+        }),
+      },
     });
 
     await atmaIngestService.addPersonalMemory(session, {
       source: "CHAT",
       title: `Joined meeting: ${room.name}`,
       content: `You joined meeting room ${room.name} as ${participant.role} in session ${activeSession.title}.`,
-      tags: ["meet", participant.role.toLowerCase(), "session"]
+      tags: ["meet", participant.role.toLowerCase(), "session"],
     });
 
     return {
@@ -1378,14 +1621,18 @@ export const meetService = {
           tenantId: session.tenant.id,
           roomId: room.id,
           sessionId: activeSession.id,
-          role: participant.role
+          role: participant.role,
         }),
-        ...getParticipantPermissions(participant.role)
-      })
+        ...getParticipantPermissions(participant.role),
+      }),
     };
   },
 
-  async generateToken(session: RequestSession, roomId: string, input: GenerateMeetTokenInput) {
+  async generateToken(
+    session: RequestSession,
+    roomId: string,
+    input: GenerateMeetTokenInput,
+  ) {
     const room = await getOwnedRoom(session, roomId);
     const livekitRoomName = getLivekitRoomName(session.tenant.slug, room.slug);
     await ensureLivekitRoom(livekitRoomName);
@@ -1397,9 +1644,9 @@ export const meetService = {
       metadata: JSON.stringify({
         tenantId: session.tenant.id,
         roomId: room.id,
-        role: input.role
+        role: input.role,
       }),
-      ...getParticipantPermissions(input.role)
+      ...getParticipantPermissions(input.role),
     });
   },
 
@@ -1407,15 +1654,15 @@ export const meetService = {
     session: RequestSession,
     roomId: string,
     participantId: string,
-    input: UpdateMeetParticipantInput
+    input: UpdateMeetParticipantInput,
   ) {
     const room = await getOwnedRoom(session, roomId);
     const participant = await db.meetParticipant.findFirst({
       where: {
         id: participantId,
         tenantId: session.tenant.id,
-        roomId: room.id
-      }
+        roomId: room.id,
+      },
     });
 
     if (!participant) {
@@ -1427,8 +1674,8 @@ export const meetService = {
       data: {
         isMuted: input.isMuted ?? participant.isMuted,
         role: input.role ?? participant.role,
-        leftAt: input.leftAt ? new Date(input.leftAt) : participant.leftAt
-      }
+        leftAt: input.leftAt ? new Date(input.leftAt) : participant.leftAt,
+      },
     });
 
     if (participant.sessionId) {
@@ -1436,15 +1683,15 @@ export const meetService = {
         where: {
           tenantId: session.tenant.id,
           sessionId: participant.sessionId,
-          leftAt: null
-        }
+          leftAt: null,
+        },
       });
 
       await db.meetSession.update({
         where: { id: participant.sessionId },
         data: {
-          participantCount
-        }
+          participantCount,
+        },
       });
     }
 
@@ -1459,9 +1706,9 @@ export const meetService = {
           roomId: room.id,
           role: updated.role,
           isMuted: updated.isMuted,
-          leftAt: updated.leftAt
-        })
-      }
+          leftAt: updated.leftAt,
+        }),
+      },
     });
 
     return updated;
@@ -1478,23 +1725,28 @@ export const meetService = {
       roomName: livekitRoomName,
       metadata: JSON.stringify({
         tenantId: session.tenant.id,
-        roomId: room.id
+        roomId: room.id,
       }),
       canPublish: true,
       canSubscribe: true,
-      canPublishData: true
+      canPublishData: true,
     });
 
     return {
       url: tokenResult.url ?? "",
-      token: tokenResult.token ?? ""
+      token: tokenResult.token ?? "",
     };
   },
 
-  async startRecording(session: RequestSession, roomId: string, sessionId: string, input: StartRecordingInput) {
+  async startRecording(
+    session: RequestSession,
+    roomId: string,
+    sessionId: string,
+    input: StartRecordingInput,
+  ) {
     await getOwnedRoom(session, roomId);
     const meetingSession = await db.meetSession.findFirst({
-      where: { id: sessionId, tenantId: session.tenant.id, roomId }
+      where: { id: sessionId, tenantId: session.tenant.id, roomId },
     });
 
     if (!meetingSession) {
@@ -1516,7 +1768,7 @@ export const meetService = {
       sessionId,
       startedAt: new Date(),
       status: "RUNNING",
-      url: input.url
+      url: input.url,
     };
 
     existing.push(recording);
@@ -1529,17 +1781,22 @@ export const meetService = {
         action: "meet.recording.start",
         entityType: "meet_session",
         entityId: sessionId,
-        payload: JSON.stringify({ recordingId: recording.id })
-      }
+        payload: JSON.stringify({ recordingId: recording.id }),
+      },
     });
 
     return recording;
   },
 
-  async stopRecording(session: RequestSession, roomId: string, sessionId: string, input: StopRecordingInput) {
+  async stopRecording(
+    session: RequestSession,
+    roomId: string,
+    sessionId: string,
+    input: StopRecordingInput,
+  ) {
     await getOwnedRoom(session, roomId);
     const meetingSession = await db.meetSession.findFirst({
-      where: { id: sessionId, tenantId: session.tenant.id, roomId }
+      where: { id: sessionId, tenantId: session.tenant.id, roomId },
     });
 
     if (!meetingSession) {
@@ -1569,23 +1826,32 @@ export const meetService = {
         action: "meet.recording.stop",
         entityType: "meet_session",
         entityId: sessionId,
-        payload: JSON.stringify({ recordingId: active.id })
-      }
+        payload: JSON.stringify({ recordingId: active.id }),
+      },
     });
 
     return active;
   },
 
-  async listRecordings(session: RequestSession, roomId: string, sessionId: string) {
+  async listRecordings(
+    session: RequestSession,
+    roomId: string,
+    sessionId: string,
+  ) {
     await getOwnedRoom(session, roomId);
     const key = getStoreKey(session.tenant.id, roomId, sessionId);
     return recordingsStore.get(key) ?? [];
   },
 
-  async appendTranscript(session: RequestSession, roomId: string, sessionId: string, input: AppendTranscriptInput) {
+  async appendTranscript(
+    session: RequestSession,
+    roomId: string,
+    sessionId: string,
+    input: AppendTranscriptInput,
+  ) {
     await getOwnedRoom(session, roomId);
     const meetingSession = await db.meetSession.findFirst({
-      where: { id: sessionId, tenantId: session.tenant.id, roomId }
+      where: { id: sessionId, tenantId: session.tenant.id, roomId },
     });
 
     if (!meetingSession) {
@@ -1598,7 +1864,7 @@ export const meetService = {
       speaker: segment.speaker,
       text: segment.text,
       timestamp: segment.timestamp ?? new Date().toISOString(),
-      createdAt: new Date()
+      createdAt: new Date(),
     }));
 
     existing.push(...segments);
@@ -1611,27 +1877,36 @@ export const meetService = {
         action: "meet.transcript.append",
         entityType: "meet_session",
         entityId: sessionId,
-        payload: JSON.stringify({ segmentCount: segments.length })
-      }
+        payload: JSON.stringify({ segmentCount: segments.length }),
+      },
     });
 
     return { appended: segments.length, total: existing.length };
   },
 
-  async listTranscripts(session: RequestSession, roomId: string, sessionId: string) {
+  async listTranscripts(
+    session: RequestSession,
+    roomId: string,
+    sessionId: string,
+  ) {
     await getOwnedRoom(session, roomId);
     const key = getStoreKey(session.tenant.id, roomId, sessionId);
     return transcriptsStore.get(key) ?? [];
   },
 
-  async kickParticipant(session: RequestSession, roomId: string, participantId: string, _input: KickParticipantInput) {
+  async kickParticipant(
+    session: RequestSession,
+    roomId: string,
+    participantId: string,
+    _input: KickParticipantInput,
+  ) {
     const room = await getOwnedRoom(session, roomId);
     const participant = await db.meetParticipant.findFirst({
       where: {
         id: participantId,
         tenantId: session.tenant.id,
-        roomId: room.id
-      }
+        roomId: room.id,
+      },
     });
 
     if (!participant) {
@@ -1640,7 +1915,7 @@ export const meetService = {
 
     const updated = await db.meetParticipant.update({
       where: { id: participant.id },
-      data: { leftAt: new Date() }
+      data: { leftAt: new Date() },
     });
 
     if (participant.sessionId) {
@@ -1648,13 +1923,13 @@ export const meetService = {
         where: {
           tenantId: session.tenant.id,
           sessionId: participant.sessionId,
-          leftAt: null
-        }
+          leftAt: null,
+        },
       });
 
       await db.meetSession.update({
         where: { id: participant.sessionId },
-        data: { participantCount }
+        data: { participantCount },
       });
     }
 
@@ -1665,21 +1940,29 @@ export const meetService = {
         action: "meet.participant.kick",
         entityType: "meet_participant",
         entityId: updated.id,
-        payload: JSON.stringify({ roomId: room.id, sessionId: participant.sessionId })
-      }
+        payload: JSON.stringify({
+          roomId: room.id,
+          sessionId: participant.sessionId,
+        }),
+      },
     });
 
     return updated;
   },
 
-  async updateScreenShare(session: RequestSession, roomId: string, participantId: string, enabled: boolean) {
+  async updateScreenShare(
+    session: RequestSession,
+    roomId: string,
+    participantId: string,
+    enabled: boolean,
+  ) {
     const room = await getOwnedRoom(session, roomId);
     const participant = await db.meetParticipant.findFirst({
       where: {
         id: participantId,
         tenantId: session.tenant.id,
-        roomId: room.id
-      }
+        roomId: room.id,
+      },
     });
 
     if (!participant) {
@@ -1696,20 +1979,31 @@ export const meetService = {
         action: "meet.participant.screenShare",
         entityType: "meet_participant",
         entityId: participantId,
-        payload: JSON.stringify({ enabled })
-      }
+        payload: JSON.stringify({ enabled }),
+      },
     });
 
     return { participantId, screenSharingEnabled: enabled };
   },
 
-  async getScreenShareState(session: RequestSession, roomId: string, participantId: string) {
+  async getScreenShareState(
+    session: RequestSession,
+    roomId: string,
+    participantId: string,
+  ) {
     await getOwnedRoom(session, roomId);
     const key = `${session.tenant.id}:${roomId}:${participantId}`;
-    return { participantId, screenSharingEnabled: participantScreenShare.get(key) ?? false };
+    return {
+      participantId,
+      screenSharingEnabled: participantScreenShare.get(key) ?? false,
+    };
   },
 
-  async setWebinarMode(session: RequestSession, roomId: string, input: UpdateWebinarModeInput) {
+  async setWebinarMode(
+    session: RequestSession,
+    roomId: string,
+    input: UpdateWebinarModeInput,
+  ) {
     const room = await getOwnedRoom(session, roomId);
     roomWebinarMode.set(room.id, input.enabled);
 
@@ -1720,8 +2014,8 @@ export const meetService = {
         action: "meet.room.webinarMode",
         entityType: "meet_room",
         entityId: room.id,
-        payload: JSON.stringify({ enabled: input.enabled })
-      }
+        payload: JSON.stringify({ enabled: input.enabled }),
+      },
     });
 
     return { roomId: room.id, webinarMode: input.enabled };
@@ -1729,6 +2023,9 @@ export const meetService = {
 
   async getWebinarMode(session: RequestSession, roomId: string) {
     const room = await getOwnedRoom(session, roomId);
-    return { roomId: room.id, webinarMode: roomWebinarMode.get(room.id) ?? false };
-  }
+    return {
+      roomId: room.id,
+      webinarMode: roomWebinarMode.get(room.id) ?? false,
+    };
+  },
 };
