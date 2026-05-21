@@ -9,48 +9,65 @@ import type {
   ExportEventsQueryInput,
   ListEventsQueryInput,
   UpdateEventInput,
-  UpdateEventRegistrationInput
+  UpdateEventRegistrationInput,
 } from "./events.schema";
 
 const db = prisma as any;
 
 function enrichEvent(event: any) {
-  const registrations = Array.isArray(event.registrations) ? event.registrations : [];
+  const registrations = Array.isArray(event.registrations)
+    ? event.registrations
+    : [];
   const ticketTypes = Array.isArray(event.ticketTypes) ? event.ticketTypes : [];
   const reminders = Array.isArray(event.reminders) ? event.reminders : [];
   const activeRegistrations = registrations.filter(
     (registration: any) =>
       registration.status === "REGISTERED" ||
       registration.status === "CONFIRMED" ||
-      registration.status === "ATTENDED"
+      registration.status === "ATTENDED",
   );
 
   return {
     ...event,
     registrationCounts: {
       total: registrations.length,
-      confirmed: registrations.filter((registration: any) => registration.status === "CONFIRMED").length,
-      attended: registrations.filter((registration: any) => registration.status === "ATTENDED").length,
-      waitlisted: registrations.filter((registration: any) => registration.status === "WAITLISTED").length,
-      cancelled: registrations.filter((registration: any) => registration.status === "CANCELLED").length
+      confirmed: registrations.filter(
+        (registration: any) => registration.status === "CONFIRMED",
+      ).length,
+      attended: registrations.filter(
+        (registration: any) => registration.status === "ATTENDED",
+      ).length,
+      waitlisted: registrations.filter(
+        (registration: any) => registration.status === "WAITLISTED",
+      ).length,
+      cancelled: registrations.filter(
+        (registration: any) => registration.status === "CANCELLED",
+      ).length,
     },
     reminderCounts: {
       total: reminders.length,
       sent: reminders.filter((item: any) => item.status === "SENT").length,
-      pending: reminders.filter((item: any) => item.status === "PENDING").length
+      pending: reminders.filter((item: any) => item.status === "PENDING")
+        .length,
     },
     totalTicketRevenuePotential: ticketTypes.reduce(
-      (sum: number, ticketType: any) => sum + Number(ticketType.priceInr ?? 0) * Number(ticketType.soldCount ?? 0),
-      0
+      (sum: number, ticketType: any) =>
+        sum +
+        Number(ticketType.priceInr ?? 0) * Number(ticketType.soldCount ?? 0),
+      0,
     ),
-    seatsRemaining: Math.max(0, Number(event.capacity ?? 0) - activeRegistrations.length)
+    seatsRemaining: Math.max(
+      0,
+      Number(event.capacity ?? 0) - activeRegistrations.length,
+    ),
   };
 }
 
 function stringifyExportValue(value: unknown) {
   if (value === null || value === undefined) return "";
   if (typeof value === "string") return value;
-  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  if (typeof value === "number" || typeof value === "boolean")
+    return String(value);
   return JSON.stringify(value);
 }
 
@@ -60,10 +77,16 @@ function toCsv(rows: Array<Record<string, unknown>>) {
     rows.reduce((set, row) => {
       Object.keys(row).forEach((key) => set.add(key));
       return set;
-    }, new Set<string>())
+    }, new Set<string>()),
   );
-  const escape = (value: unknown) => `"${stringifyExportValue(value).replace(/"/g, "\"\"")}"`;
-  return [headers.join(","), ...rows.map((row) => headers.map((header) => escape(row[header])).join(","))].join("\n");
+  const escape = (value: unknown) =>
+    `"${stringifyExportValue(value).replace(/"/g, '""')}"`;
+  return [
+    headers.join(","),
+    ...rows.map((row) =>
+      headers.map((header) => escape(row[header])).join(","),
+    ),
+  ].join("\n");
 }
 
 function hoursUntil(value: string | Date | null | undefined) {
@@ -72,29 +95,47 @@ function hoursUntil(value: string | Date | null | undefined) {
 }
 
 function getEventReadiness(event: any) {
-  const registrations = Array.isArray(event.registrations) ? event.registrations : [];
+  const registrations = Array.isArray(event.registrations)
+    ? event.registrations
+    : [];
   const ticketTypes = Array.isArray(event.ticketTypes) ? event.ticketTypes : [];
   const reminders = Array.isArray(event.reminders) ? event.reminders : [];
   const blockers: string[] = [];
   const warnings: string[] = [];
 
   if (!event.location?.trim()) blockers.push("location_missing");
-  if (!event.startAt || !event.endAt || new Date(event.endAt).getTime() <= new Date(event.startAt).getTime()) {
+  if (
+    !event.startAt ||
+    !event.endAt ||
+    new Date(event.endAt).getTime() <= new Date(event.startAt).getTime()
+  ) {
     blockers.push("schedule_invalid");
   }
-  if (["PUBLISHED", "LIVE", "COMPLETED"].includes(event.status) && ticketTypes.length === 0) {
+  if (
+    ["PUBLISHED", "LIVE", "COMPLETED"].includes(event.status) &&
+    ticketTypes.length === 0
+  ) {
     blockers.push("ticket_types_missing");
   }
   if (event.status === "LIVE" && registrations.length === 0) {
     blockers.push("registrations_missing");
   }
-  if (event.status === "COMPLETED" && !registrations.some((registration: any) => registration.status === "ATTENDED")) {
+  if (
+    event.status === "COMPLETED" &&
+    !registrations.some(
+      (registration: any) => registration.status === "ATTENDED",
+    )
+  ) {
     blockers.push("attendance_missing");
   }
   if (["PUBLISHED", "LIVE"].includes(event.status) && reminders.length === 0) {
     warnings.push("reminders_missing");
   }
-  if (event.status === "PUBLISHED" && hoursUntil(event.startAt) <= 24 && reminders.length === 0) {
+  if (
+    event.status === "PUBLISHED" &&
+    hoursUntil(event.startAt) <= 24 &&
+    reminders.length === 0
+  ) {
     warnings.push("launch_window_without_reminder");
   }
   if (event.status === "LIVE" && hoursUntil(event.endAt) < 0) {
@@ -104,7 +145,7 @@ function getEventReadiness(event: any) {
   return {
     blockers,
     warnings,
-    isReady: blockers.length === 0
+    isReady: blockers.length === 0,
   };
 }
 
@@ -126,7 +167,7 @@ export const eventsService = {
   async exportData(session: RequestSession, query: ExportEventsQueryInput) {
     const [summary, result] = await Promise.all([
       this.getSummary(session),
-      this.listEvents(session, { page: 1, pageSize: 50 })
+      this.listEvents(session, { page: 1, pageSize: 50 }),
     ]);
 
     if (query.format === "json") {
@@ -135,8 +176,8 @@ export const eventsService = {
         generatedAt: new Date().toISOString(),
         data: {
           summary,
-          events: result.items
-        }
+          events: result.items,
+        },
       };
     }
 
@@ -158,8 +199,8 @@ export const eventsService = {
             ticketType: "",
             registrationStatus: "",
             reminderCount: event.reminderCounts.total,
-            ticketTypeCount: event.ticketTypes.length
-          }
+            ticketTypeCount: event.ticketTypes.length,
+          },
         ];
       }
 
@@ -178,34 +219,57 @@ export const eventsService = {
         ticketType: registration.ticketType,
         registrationStatus: registration.status,
         reminderCount: event.reminderCounts.total,
-        ticketTypeCount: event.ticketTypes.length
+        ticketTypeCount: event.ticketTypes.length,
       }));
     });
 
     return {
       format: "csv",
       generatedAt: new Date().toISOString(),
-      data: toCsv(rows)
+      data: toCsv(rows),
     };
   },
 
   async getSummary(session: RequestSession) {
-    const events = await db.event.findMany({
-      where: { tenantId: session.tenant.id },
-      include: { registrations: true, reminders: true }
-    });
-
-    const registrations = events.flatMap((event: any) => event.registrations);
-    const reminders = events.flatMap((event: any) => event.reminders);
+    const [
+      totalEvents,
+      publishedEvents,
+      completedEvents,
+      totalRegistrations,
+      attendedRegistrations,
+      waitlistedRegistrations,
+      sentReminders,
+    ] = await Promise.all([
+      db.event.count({ where: { tenantId: session.tenant.id } }),
+      db.event.count({
+        where: {
+          tenantId: session.tenant.id,
+          status: { in: ["PUBLISHED", "LIVE"] },
+        },
+      }),
+      db.event.count({
+        where: { tenantId: session.tenant.id, status: "COMPLETED" },
+      }),
+      db.eventRegistration.count({ where: { tenantId: session.tenant.id } }),
+      db.eventRegistration.count({
+        where: { tenantId: session.tenant.id, status: "ATTENDED" },
+      }),
+      db.eventRegistration.count({
+        where: { tenantId: session.tenant.id, status: "WAITLISTED" },
+      }),
+      db.eventReminder.count({
+        where: { tenantId: session.tenant.id, status: "SENT" },
+      }),
+    ]);
 
     return {
-      totalEvents: events.length,
-      publishedEvents: events.filter((item: any) => item.status === "PUBLISHED" || item.status === "LIVE").length,
-      completedEvents: events.filter((item: any) => item.status === "COMPLETED").length,
-      totalRegistrations: registrations.length,
-      attendedRegistrations: registrations.filter((item: any) => item.status === "ATTENDED").length,
-      waitlistedRegistrations: registrations.filter((item: any) => item.status === "WAITLISTED").length,
-      sentReminders: reminders.filter((item: any) => item.status === "SENT").length
+      totalEvents,
+      publishedEvents,
+      completedEvents,
+      totalRegistrations,
+      attendedRegistrations,
+      waitlistedRegistrations,
+      sentReminders,
     };
   },
 
@@ -215,9 +279,9 @@ export const eventsService = {
       include: {
         registrations: true,
         ticketTypes: true,
-        reminders: true
+        reminders: true,
       },
-      orderBy: [{ startAt: "asc" }, { createdAt: "desc" }]
+      orderBy: [{ startAt: "asc" }, { createdAt: "desc" }],
     });
 
     const items = events
@@ -230,7 +294,10 @@ export const eventsService = {
         if (enriched.registrationCounts.waitlisted > 0) {
           reasons.push("waitlist_pending");
         }
-        if (enriched.seatsRemaining <= 5 && ["PUBLISHED", "LIVE"].includes(event.status)) {
+        if (
+          enriched.seatsRemaining <= 5 &&
+          ["PUBLISHED", "LIVE"].includes(event.status)
+        ) {
           reasons.push("capacity_near_full");
         }
 
@@ -255,21 +322,36 @@ export const eventsService = {
           blockerCount: readiness.blockers.length,
           warningCount: readiness.warnings.length,
           reasons,
-          priority: priorityScore >= 40 ? "critical" : priorityScore >= 20 ? "high" : "medium"
+          priority:
+            priorityScore >= 40
+              ? "critical"
+              : priorityScore >= 20
+                ? "high"
+                : "medium",
         };
       })
-      .filter((item: EventsOpsQueueItem | null): item is EventsOpsQueueItem => Boolean(item))
+      .filter((item: EventsOpsQueueItem | null): item is EventsOpsQueueItem =>
+        Boolean(item),
+      )
       .slice(0, query.limit);
 
     return {
       totals: {
         items: items.length,
-        critical: items.filter((item: EventsOpsQueueItem) => item.priority === "critical").length,
-        high: items.filter((item: EventsOpsQueueItem) => item.priority === "high").length,
-        blockedEvents: items.filter((item: EventsOpsQueueItem) => item.blockerCount > 0).length,
-        waitlistEvents: items.filter((item: EventsOpsQueueItem) => item.reasons.includes("waitlist_pending")).length
+        critical: items.filter(
+          (item: EventsOpsQueueItem) => item.priority === "critical",
+        ).length,
+        high: items.filter(
+          (item: EventsOpsQueueItem) => item.priority === "high",
+        ).length,
+        blockedEvents: items.filter(
+          (item: EventsOpsQueueItem) => item.blockerCount > 0,
+        ).length,
+        waitlistEvents: items.filter((item: EventsOpsQueueItem) =>
+          item.reasons.includes("waitlist_pending"),
+        ).length,
       },
-      items
+      items,
     };
   },
 
@@ -283,10 +365,10 @@ export const eventsService = {
               { name: { contains: query.q } },
               { slug: { contains: query.q } },
               { location: { contains: query.q } },
-              { description: { contains: query.q } }
-            ]
+              { description: { contains: query.q } },
+            ],
           }
-        : {})
+        : {}),
     };
 
     const [items, total] = await Promise.all([
@@ -295,13 +377,13 @@ export const eventsService = {
         include: {
           registrations: { orderBy: { createdAt: "desc" } },
           ticketTypes: { orderBy: { createdAt: "asc" } },
-          reminders: { orderBy: { createdAt: "desc" } }
+          reminders: { orderBy: { createdAt: "desc" } },
         },
         orderBy: [{ startAt: "asc" }, { createdAt: "desc" }],
         skip: (query.page - 1) * query.pageSize,
-        take: query.pageSize
+        take: query.pageSize,
       }),
-      db.event.count({ where })
+      db.event.count({ where }),
     ]);
 
     return {
@@ -310,8 +392,8 @@ export const eventsService = {
         page: query.page,
         pageSize: query.pageSize,
         total,
-        hasNextPage: query.page * query.pageSize < total
-      }
+        hasNextPage: query.page * query.pageSize < total,
+      },
     };
   },
 
@@ -319,13 +401,13 @@ export const eventsService = {
     const event = await db.event.findFirst({
       where: {
         id: eventId,
-        tenantId: session.tenant.id
+        tenantId: session.tenant.id,
       },
       include: {
         registrations: { orderBy: { createdAt: "desc" } },
         ticketTypes: { orderBy: { createdAt: "asc" } },
-        reminders: { orderBy: { createdAt: "desc" } }
-      }
+        reminders: { orderBy: { createdAt: "desc" } },
+      },
     });
 
     if (!event) {
@@ -352,8 +434,8 @@ export const eventsService = {
         capacity: input.capacity,
         registrationMode: input.registrationMode,
         status: input.status,
-        createdBy: session.user.id
-      }
+        createdBy: session.user.id,
+      },
     });
 
     await prisma.auditLog.create({
@@ -366,28 +448,36 @@ export const eventsService = {
         payload: JSON.stringify({
           slug: created.slug,
           location: created.location,
-          status: created.status
-        })
-      }
+          status: created.status,
+        }),
+      },
     });
 
     return this.getEvent(session, created.id);
   },
 
-  async updateEvent(session: RequestSession, eventId: string, input: UpdateEventInput) {
+  async updateEvent(
+    session: RequestSession,
+    eventId: string,
+    input: UpdateEventInput,
+  ) {
     const event = await db.event.findFirst({
       where: {
         id: eventId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!event) {
       throw new Error("Event not found.");
     }
 
-    const nextStartAt = input.startAt ? new Date(input.startAt) : new Date(event.startAt);
-    const nextEndAt = input.endAt ? new Date(input.endAt) : new Date(event.endAt);
+    const nextStartAt = input.startAt
+      ? new Date(input.startAt)
+      : new Date(event.startAt);
+    const nextEndAt = input.endAt
+      ? new Date(input.endAt)
+      : new Date(event.endAt);
     if (nextEndAt.getTime() <= nextStartAt.getTime()) {
       throw new Error("Event end time must be after start time.");
     }
@@ -398,11 +488,17 @@ export const eventsService = {
       ...input,
       startAt: nextStartAt,
       endAt: nextEndAt,
-      status: input.status ?? event.status
+      status: input.status ?? event.status,
     };
     const readiness = getEventReadiness(prospectiveEvent);
-    if (input.status && ["PUBLISHED", "LIVE", "COMPLETED"].includes(input.status) && readiness.blockers.length) {
-      throw new Error(`Event is not ready for ${input.status.toLowerCase()}: ${readiness.blockers.join(", ")}`);
+    if (
+      input.status &&
+      ["PUBLISHED", "LIVE", "COMPLETED"].includes(input.status) &&
+      readiness.blockers.length
+    ) {
+      throw new Error(
+        `Event is not ready for ${input.status.toLowerCase()}: ${readiness.blockers.join(", ")}`,
+      );
     }
 
     const data: Record<string, unknown> = {};
@@ -414,12 +510,13 @@ export const eventsService = {
     if (input.startAt !== undefined) data.startAt = new Date(input.startAt);
     if (input.endAt !== undefined) data.endAt = new Date(input.endAt);
     if (input.capacity !== undefined) data.capacity = input.capacity;
-    if (input.registrationMode !== undefined) data.registrationMode = input.registrationMode;
+    if (input.registrationMode !== undefined)
+      data.registrationMode = input.registrationMode;
     if (input.status !== undefined) data.status = input.status;
 
     await db.event.update({
       where: { id: event.id },
-      data
+      data,
     });
 
     await prisma.auditLog.create({
@@ -429,16 +526,20 @@ export const eventsService = {
         action: "events.event.update",
         entityType: "event",
         entityId: event.id,
-        payload: JSON.stringify({ updatedFields: Object.keys(data) })
-      }
+        payload: JSON.stringify({ updatedFields: Object.keys(data) }),
+      },
     });
 
     return this.getEvent(session, event.id);
   },
 
-  async createTicketType(session: RequestSession, eventId: string, input: CreateEventTicketTypeInput) {
+  async createTicketType(
+    session: RequestSession,
+    eventId: string,
+    input: CreateEventTicketTypeInput,
+  ) {
     const event = await db.event.findFirst({
-      where: { id: eventId, tenantId: session.tenant.id }
+      where: { id: eventId, tenantId: session.tenant.id },
     });
 
     if (!event) {
@@ -451,8 +552,8 @@ export const eventsService = {
         eventId: event.id,
         name: input.name,
         priceInr: input.priceInr,
-        capacity: input.capacity
-      }
+        capacity: input.capacity,
+      },
     });
 
     await prisma.auditLog.create({
@@ -462,20 +563,27 @@ export const eventsService = {
         action: "events.ticket_type.create",
         entityType: "event_ticket_type",
         entityId: created.id,
-        payload: JSON.stringify({ eventId: event.id, priceInr: created.priceInr })
-      }
+        payload: JSON.stringify({
+          eventId: event.id,
+          priceInr: created.priceInr,
+        }),
+      },
     });
 
     return created;
   },
 
-  async registerAttendee(session: RequestSession, eventId: string, input: CreateEventRegistrationInput) {
+  async registerAttendee(
+    session: RequestSession,
+    eventId: string,
+    input: CreateEventRegistrationInput,
+  ) {
     const event = await db.event.findFirst({
       where: {
         id: eventId,
-        tenantId: session.tenant.id
+        tenantId: session.tenant.id,
       },
-      include: { ticketTypes: true }
+      include: { ticketTypes: true },
     });
 
     if (!event) {
@@ -491,8 +599,8 @@ export const eventsService = {
       where: {
         tenantId: session.tenant.id,
         eventId: event.id,
-        attendeeEmail: normalizedEmail
-      }
+        attendeeEmail: normalizedEmail,
+      },
     });
 
     if (existingRegistration) {
@@ -503,12 +611,13 @@ export const eventsService = {
       where: {
         tenantId: session.tenant.id,
         eventId: event.id,
-        status: { in: ["REGISTERED", "CONFIRMED", "ATTENDED"] }
-      }
+        status: { in: ["REGISTERED", "CONFIRMED", "ATTENDED"] },
+      },
     });
 
     const nextStatus =
-      event.registrationMode === "WAITLIST_ONLY" || committedSeats >= event.capacity
+      event.registrationMode === "WAITLIST_ONLY" ||
+      committedSeats >= event.capacity
         ? "WAITLISTED"
         : input.status;
 
@@ -522,19 +631,22 @@ export const eventsService = {
         ticketType: input.ticketType,
         status: nextStatus,
         notes: input.notes,
-        createdBy: session.user.id
-      }
+        createdBy: session.user.id,
+      },
     });
 
     await db.eventTicketType.updateMany({
       where: {
         tenantId: session.tenant.id,
         eventId: event.id,
-        name: input.ticketType
+        name: input.ticketType,
       },
       data: {
-        soldCount: { increment: nextStatus === "WAITLISTED" || nextStatus === "CANCELLED" ? 0 : 1 }
-      }
+        soldCount: {
+          increment:
+            nextStatus === "WAITLISTED" || nextStatus === "CANCELLED" ? 0 : 1,
+        },
+      },
     });
 
     await prisma.auditLog.create({
@@ -544,8 +656,12 @@ export const eventsService = {
         action: "events.registration.create",
         entityType: "event_registration",
         entityId: created.id,
-        payload: JSON.stringify({ eventId: event.id, status: created.status, ticketType: created.ticketType })
-      }
+        payload: JSON.stringify({
+          eventId: event.id,
+          status: created.status,
+          ticketType: created.ticketType,
+        }),
+      },
     });
 
     return created;
@@ -555,13 +671,13 @@ export const eventsService = {
     session: RequestSession,
     eventId: string,
     registrationId: string,
-    input: UpdateEventRegistrationInput
+    input: UpdateEventRegistrationInput,
   ) {
     const event = await db.event.findFirst({
       where: {
         id: eventId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!event) {
@@ -572,8 +688,8 @@ export const eventsService = {
       where: {
         id: registrationId,
         tenantId: session.tenant.id,
-        eventId: event.id
-      }
+        eventId: event.id,
+      },
     });
 
     if (!registration) {
@@ -582,14 +698,19 @@ export const eventsService = {
 
     const nextStatus = input.status;
     const promotingIntoSeat =
-      nextStatus === "REGISTERED" || nextStatus === "CONFIRMED" || nextStatus === "ATTENDED";
-    if (promotingIntoSeat && !["REGISTERED", "CONFIRMED", "ATTENDED"].includes(registration.status)) {
+      nextStatus === "REGISTERED" ||
+      nextStatus === "CONFIRMED" ||
+      nextStatus === "ATTENDED";
+    if (
+      promotingIntoSeat &&
+      !["REGISTERED", "CONFIRMED", "ATTENDED"].includes(registration.status)
+    ) {
       const committedSeats = await db.eventRegistration.count({
         where: {
           tenantId: session.tenant.id,
           eventId: event.id,
-          status: { in: ["REGISTERED", "CONFIRMED", "ATTENDED"] }
-        }
+          status: { in: ["REGISTERED", "CONFIRMED", "ATTENDED"] },
+        },
       });
 
       if (committedSeats >= event.capacity) {
@@ -597,7 +718,10 @@ export const eventsService = {
       }
     }
 
-    if (nextStatus === "ATTENDED" && !["CONFIRMED", "ATTENDED"].includes(registration.status)) {
+    if (
+      nextStatus === "ATTENDED" &&
+      !["CONFIRMED", "ATTENDED"].includes(registration.status)
+    ) {
       throw new Error("Only confirmed attendees can be checked in.");
     }
 
@@ -608,9 +732,9 @@ export const eventsService = {
         notes: input.notes ?? registration.notes,
         checkedInAt:
           nextStatus === "ATTENDED" || nextStatus === "CONFIRMED"
-            ? registration.checkedInAt ?? new Date()
-            : registration.checkedInAt
-      }
+            ? (registration.checkedInAt ?? new Date())
+            : registration.checkedInAt,
+      },
     });
 
     await prisma.auditLog.create({
@@ -622,25 +746,31 @@ export const eventsService = {
         entityId: updated.id,
         payload: JSON.stringify({
           eventId: event.id,
-          status: updated.status
-        })
-      }
+          status: updated.status,
+        }),
+      },
     });
 
     return updated;
   },
 
-  async createReminder(session: RequestSession, eventId: string, input: CreateEventReminderInput) {
+  async createReminder(
+    session: RequestSession,
+    eventId: string,
+    input: CreateEventReminderInput,
+  ) {
     const event = await db.event.findFirst({
       where: { id: eventId, tenantId: session.tenant.id },
-      include: { registrations: true }
+      include: { registrations: true },
     });
 
     if (!event) {
       throw new Error("Event not found.");
     }
 
-    const registrations = event.registrations.filter((item: any) => item.status !== "CANCELLED");
+    const registrations = event.registrations.filter(
+      (item: any) => item.status !== "CANCELLED",
+    );
 
     const reminders = await Promise.all(
       registrations.map((registration: any) =>
@@ -654,10 +784,10 @@ export const eventsService = {
             sendAt: input.sendAt ? new Date(input.sendAt) : new Date(),
             status: input.sendAt ? "PENDING" : "SENT",
             sentAt: input.sendAt ? null : new Date(),
-            createdBy: session.user.id
-          }
-        })
-      )
+            createdBy: session.user.id,
+          },
+        }),
+      ),
     );
 
     await prisma.auditLog.create({
@@ -667,14 +797,18 @@ export const eventsService = {
         action: "events.reminder.create",
         entityType: "event",
         entityId: event.id,
-        payload: JSON.stringify({ registrations: reminders.length, channel: input.channel })
-      }
+        payload: JSON.stringify({
+          registrations: reminders.length,
+          channel: input.channel,
+        }),
+      },
     });
 
     return {
       total: reminders.length,
       sent: reminders.filter((item: any) => item.status === "SENT").length,
-      pending: reminders.filter((item: any) => item.status === "PENDING").length
+      pending: reminders.filter((item: any) => item.status === "PENDING")
+        .length,
     };
   },
 
@@ -684,37 +818,61 @@ export const eventsService = {
       include: {
         registrations: true,
         ticketTypes: true,
-        reminders: true
-      }
+        reminders: true,
+      },
     });
 
     if (!event) {
       throw new Error("Event not found.");
     }
 
-    const registrations = Array.isArray(event.registrations) ? event.registrations : [];
-    const ticketTypes = Array.isArray(event.ticketTypes) ? event.ticketTypes : [];
+    const registrations = Array.isArray(event.registrations)
+      ? event.registrations
+      : [];
+    const ticketTypes = Array.isArray(event.ticketTypes)
+      ? event.ticketTypes
+      : [];
     const reminders = Array.isArray(event.reminders) ? event.reminders : [];
 
-    const registrationsByTicket = registrations.reduce((acc: Record<string, number>, item: any) => {
-      acc[item.ticketType] = (acc[item.ticketType] ?? 0) + 1;
-      return acc;
-    }, {});
+    const registrationsByTicket = registrations.reduce(
+      (acc: Record<string, number>, item: any) => {
+        acc[item.ticketType] = (acc[item.ticketType] ?? 0) + 1;
+        return acc;
+      },
+      {},
+    );
 
     return {
       eventId: event.id,
       totalRegistrations: registrations.length,
       confirmedRate: registrations.length
-        ? Number(((registrations.filter((item: any) => item.status === "CONFIRMED").length / registrations.length) * 100).toFixed(2))
+        ? Number(
+            (
+              (registrations.filter((item: any) => item.status === "CONFIRMED")
+                .length /
+                registrations.length) *
+              100
+            ).toFixed(2),
+          )
         : 0,
       attendanceRate: registrations.length
-        ? Number(((registrations.filter((item: any) => item.status === "ATTENDED").length / registrations.length) * 100).toFixed(2))
+        ? Number(
+            (
+              (registrations.filter((item: any) => item.status === "ATTENDED")
+                .length /
+                registrations.length) *
+              100
+            ).toFixed(2),
+          )
         : 0,
-      sentReminders: reminders.filter((item: any) => item.status === "SENT").length,
-      pendingReminders: reminders.filter((item: any) => item.status === "PENDING").length,
+      sentReminders: reminders.filter((item: any) => item.status === "SENT")
+        .length,
+      pendingReminders: reminders.filter(
+        (item: any) => item.status === "PENDING",
+      ).length,
       registrationsByTicket,
       ticketTypes,
-      latestReminders: reminders.slice(0, 20)
+      latestReminders: reminders.slice(0, 20),
     };
   },
 
@@ -731,7 +889,7 @@ export const eventsService = {
       warnings: readiness.warnings,
       nextWindowHours: Number(hoursUntil(event.startAt).toFixed(2)),
       seatsRemaining: event.seatsRemaining,
-      waitlisted: event.registrationCounts.waitlisted
+      waitlisted: event.registrationCounts.waitlisted,
     };
-  }
+  },
 };
