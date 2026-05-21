@@ -12,7 +12,7 @@ import type {
   ForgotPasswordInput,
   LoginInput,
   RegisterInput,
-  ResetPasswordInput
+  ResetPasswordInput,
 } from "./auth.schema";
 
 const secret = new TextEncoder().encode(env.JWT_SECRET);
@@ -24,13 +24,16 @@ function hashResetToken(token: string) {
 }
 
 function parseTimeWindow(windowStr: string): number {
-  const match = windowStr.match(/^(\d+)\s*(minute|minutes|min|hour|hours|h|second|seconds|sec|s)$/i);
+  const match = windowStr.match(
+    /^(\d+)\s*(minute|minutes|min|hour|hours|h|second|seconds|sec|s)$/i,
+  );
   if (!match) return 60_000;
   const value = parseInt(match[1], 10);
   const unit = match[2].toLowerCase();
   if (unit.startsWith("minute") || unit === "min") return value * 60_000;
   if (unit.startsWith("hour") || unit === "h") return value * 60 * 60_000;
-  if (unit.startsWith("second") || unit === "sec" || unit === "s") return value * 1_000;
+  if (unit.startsWith("second") || unit === "sec" || unit === "s")
+    return value * 1_000;
   return value * 60_000;
 }
 
@@ -41,7 +44,11 @@ type SessionContext = {
 
 const loginAttemptStore = new Map<string, { count: number; resetAt: number }>();
 
-function isRateLimited(key: string, maxAttempts: number, windowMs: number): boolean {
+function isRateLimited(
+  key: string,
+  maxAttempts: number,
+  windowMs: number,
+): boolean {
   const now = Date.now();
   const entry = loginAttemptStore.get(key);
   if (!entry || entry.resetAt <= now) {
@@ -61,7 +68,7 @@ export const authService = {
 
   async register(input: RegisterInput, context: SessionContext) {
     const existingTenant = await prisma.tenant.findUnique({
-      where: { slug: input.companySlug }
+      where: { slug: input.companySlug },
     });
 
     if (existingTenant) {
@@ -79,13 +86,13 @@ export const authService = {
             email: input.email.toLowerCase(),
             passwordHash,
             fullName: input.fullName,
-            role: UserRole.OWNER
-          }
-        }
+            role: UserRole.OWNER,
+          },
+        },
       },
       include: {
-        users: true
-      }
+        users: true,
+      },
     });
 
     const user = created.users[0];
@@ -99,11 +106,11 @@ export const authService = {
         userId: user.id,
         role: user.role,
         email: user.email,
-        fullName: user.fullName
+        fullName: user.fullName,
       },
       context,
       "auth.register",
-      user.id
+      user.id,
     );
   },
 
@@ -113,14 +120,14 @@ export const authService = {
       isRateLimited(
         rateLimitKey,
         env.AUTH_RATE_LIMIT_MAX,
-        parseTimeWindow(env.AUTH_RATE_LIMIT_WINDOW)
+        parseTimeWindow(env.AUTH_RATE_LIMIT_WINDOW),
       )
     ) {
       throw new Error("Too many login attempts. Please try again later.");
     }
 
     const tenant = await prisma.tenant.findUnique({
-      where: { slug: input.companySlug }
+      where: { slug: input.companySlug },
     });
 
     if (!tenant) {
@@ -131,16 +138,19 @@ export const authService = {
       where: {
         tenantId_email: {
           tenantId: tenant.id,
-          email: input.email.toLowerCase()
-        }
-      }
+          email: input.email.toLowerCase(),
+        },
+      },
     });
 
     if (!user || !user.isActive) {
       throw new Error("Invalid company or credentials.");
     }
 
-    const passwordMatches = await bcrypt.compare(input.password, user.passwordHash);
+    const passwordMatches = await bcrypt.compare(
+      input.password,
+      user.passwordHash,
+    );
 
     if (!passwordMatches) {
       throw new Error("Invalid company or credentials.");
@@ -148,7 +158,7 @@ export const authService = {
 
     await prisma.user.update({
       where: { id: user.id },
-      data: { lastLoginAt: new Date() }
+      data: { lastLoginAt: new Date() },
     });
 
     await permissionsService.ensureTenantRoles(tenant.id, user.id);
@@ -160,23 +170,23 @@ export const authService = {
         userId: user.id,
         role: user.role,
         email: user.email,
-        fullName: user.fullName
+        fullName: user.fullName,
       },
       context,
       "auth.login",
-      user.id
+      user.id,
     );
   },
 
   async requestPasswordReset(input: ForgotPasswordInput) {
     const tenant = await prisma.tenant.findUnique({
-      where: { slug: input.companySlug }
+      where: { slug: input.companySlug },
     });
 
     if (!tenant) {
       return {
         accepted: true,
-        delivery: "NOOP"
+        delivery: "NOOP",
       };
     }
 
@@ -184,32 +194,34 @@ export const authService = {
       where: {
         tenantId_email: {
           tenantId: tenant.id,
-          email: input.email.toLowerCase()
-        }
-      }
+          email: input.email.toLowerCase(),
+        },
+      },
     });
 
     if (!user || !user.isActive) {
       return {
         accepted: true,
-        delivery: "NOOP"
+        delivery: "NOOP",
       };
     }
 
     const token = randomBytes(32).toString("hex");
     const tokenHash = hashResetToken(token);
-    const expiresAt = new Date(Date.now() + env.PASSWORD_RESET_TOKEN_TTL_MINUTES * 60 * 1000);
+    const expiresAt = new Date(
+      Date.now() + env.PASSWORD_RESET_TOKEN_TTL_MINUTES * 60 * 1000,
+    );
     const resetUrl = `${env.APP_ORIGIN.replace(/\/$/, "")}/login?resetToken=${encodeURIComponent(token)}`;
 
     await db.passwordResetToken.updateMany({
       where: {
         tenantId: tenant.id,
         userId: user.id,
-        usedAt: null
+        usedAt: null,
       },
       data: {
-        usedAt: new Date()
-      }
+        usedAt: new Date(),
+      },
     });
 
     await db.passwordResetToken.create({
@@ -217,8 +229,8 @@ export const authService = {
         tenantId: tenant.id,
         userId: user.id,
         tokenHash,
-        expiresAt
-      }
+        expiresAt,
+      },
     });
 
     const emailPayload = {
@@ -233,21 +245,25 @@ export const authService = {
         `Reset link: ${resetUrl}`,
         `This link expires in ${env.PASSWORD_RESET_TOKEN_TTL_MINUTES} minutes.`,
         "",
-        "If you did not request this, you can ignore this email."
+        "If you did not request this, you can ignore this email.",
       ].join("\n"),
       html: [
         `<p>Hello ${user.fullName},</p>`,
         `<p>We received a request to reset your password.</p>`,
         `<p><a href="${resetUrl}">Reset your password</a></p>`,
         `<p>This link expires in ${env.PASSWORD_RESET_TOKEN_TTL_MINUTES} minutes.</p>`,
-        `<p>If you did not request this, you can ignore this email.</p>`
-      ].join("")
+        `<p>If you did not request this, you can ignore this email.</p>`,
+      ].join(""),
     };
 
     let delivery: "QUEUED" | "SENT" | "UNAVAILABLE" = "UNAVAILABLE";
 
     if (isQueueEnabled()) {
-      const queued = await enqueueJob(queueNames.email, "transactional.send", emailPayload);
+      const queued = await enqueueJob(
+        queueNames.email,
+        "transactional.send",
+        emailPayload,
+      );
       if (queued.queued) {
         delivery = "QUEUED";
       }
@@ -258,7 +274,7 @@ export const authService = {
         to: emailPayload.to,
         subject: emailPayload.subject,
         text: emailPayload.text,
-        html: emailPayload.html
+        html: emailPayload.html,
       });
       delivery = sent.sent ? "SENT" : "UNAVAILABLE";
     }
@@ -272,14 +288,14 @@ export const authService = {
         entityId: user.id,
         payload: JSON.stringify({
           delivery,
-          expiresAt: expiresAt.toISOString()
-        })
-      }
+          expiresAt: expiresAt.toISOString(),
+        }),
+      },
     });
 
     return {
       accepted: true,
-      delivery
+      delivery,
     };
   },
 
@@ -290,16 +306,16 @@ export const authService = {
         tokenHash,
         usedAt: null,
         expiresAt: {
-          gt: new Date()
-        }
+          gt: new Date(),
+        },
       },
       include: {
         user: {
           include: {
-            tenant: true
-          }
-        }
-      }
+            tenant: true,
+          },
+        },
+      },
     });
 
     if (!resetToken) {
@@ -312,25 +328,25 @@ export const authService = {
       prisma.user.update({
         where: { id: resetToken.userId },
         data: {
-          passwordHash
-        }
+          passwordHash,
+        },
       }),
       db.passwordResetToken.update({
         where: { id: resetToken.id },
         data: {
-          usedAt: new Date()
-        }
+          usedAt: new Date(),
+        },
       }),
       prisma.session.updateMany({
         where: {
           tenantId: resetToken.tenantId,
           userId: resetToken.userId,
-          revokedAt: null
+          revokedAt: null,
         },
         data: {
-          revokedAt: new Date()
-        }
-      })
+          revokedAt: new Date(),
+        },
+      }),
     ]);
 
     await prisma.auditLog.create({
@@ -339,16 +355,16 @@ export const authService = {
         actorId: resetToken.userId,
         action: "auth.password_reset.complete",
         entityType: "user",
-        entityId: resetToken.userId
-      }
+        entityId: resetToken.userId,
+      },
     });
 
     return {
       reset: true,
       tenant: {
         id: resetToken.user.tenant.id,
-        slug: resetToken.user.tenant.slug
-      }
+        slug: resetToken.user.tenant.slug,
+      },
     };
   },
 
@@ -364,26 +380,27 @@ export const authService = {
       where: { tokenId },
       include: {
         user: true,
-        tenant: true
-      }
+        tenant: true,
+      },
     });
 
     if (!session || session.revokedAt || session.expiresAt <= new Date()) {
       throw new Error("Session expired.");
     }
 
-    const effectiveAccess = await permissionsService.resolveEffectivePermissions(
-      session.tenant.id,
-      session.user.id,
-      session.user.role
-    );
+    const effectiveAccess =
+      await permissionsService.resolveEffectivePermissions(
+        session.tenant.id,
+        session.user.id,
+        session.user.role,
+      );
 
     return {
       sessionId: session.id,
       tenant: {
         id: session.tenant.id,
         name: session.tenant.name,
-        slug: session.tenant.slug
+        slug: session.tenant.slug,
       },
       permissions: effectiveAccess.permissions,
       user: {
@@ -391,8 +408,8 @@ export const authService = {
         email: session.user.email,
         fullName: session.user.fullName,
         role: session.user.role,
-        tenantRoles: effectiveAccess.tenantRoles
-      }
+        tenantRoles: effectiveAccess.tenantRoles,
+      },
     };
   },
 
@@ -405,7 +422,7 @@ export const authService = {
     }
 
     const existing = await prisma.session.findUnique({
-      where: { tokenId }
+      where: { tokenId },
     });
 
     if (!existing || existing.revokedAt) {
@@ -414,7 +431,7 @@ export const authService = {
 
     await prisma.session.update({
       where: { tokenId },
-      data: { revokedAt: new Date() }
+      data: { revokedAt: new Date() },
     });
 
     await prisma.auditLog.create({
@@ -423,8 +440,8 @@ export const authService = {
         actorId: existing.userId,
         action: "auth.logout",
         entityType: "session",
-        entityId: tokenId
-      }
+        entityId: tokenId,
+      },
     });
   },
 
@@ -438,7 +455,7 @@ export const authService = {
 
     const existing = await prisma.session.findUnique({
       where: { tokenId: oldTokenId },
-      include: { user: true, tenant: true }
+      include: { user: true, tenant: true },
     });
 
     if (!existing || existing.revokedAt || existing.expiresAt <= new Date()) {
@@ -447,7 +464,7 @@ export const authService = {
 
     await prisma.session.update({
       where: { tokenId: oldTokenId },
-      data: { revokedAt: new Date() }
+      data: { revokedAt: new Date() },
     });
 
     return this.createSession(
@@ -457,11 +474,11 @@ export const authService = {
         userId: existing.userId,
         role: existing.user.role,
         email: existing.user.email,
-        fullName: existing.user.fullName
+        fullName: existing.user.fullName,
       },
       context,
       "auth.session.rotate",
-      existing.userId
+      existing.userId,
     );
   },
 
@@ -476,15 +493,16 @@ export const authService = {
     },
     context: SessionContext,
     auditAction: string,
-    actorId: string
+    actorId: string,
   ) {
     const tokenId = randomUUID();
     const expiresAt = new Date(Date.now() + SESSION_TTL_MS);
-    const effectiveAccess = await permissionsService.resolveEffectivePermissions(
-      identity.tenantId,
-      identity.userId,
-      identity.role
-    );
+    const effectiveAccess =
+      await permissionsService.resolveEffectivePermissions(
+        identity.tenantId,
+        identity.userId,
+        identity.role,
+      );
 
     await prisma.session.create({
       data: {
@@ -493,8 +511,8 @@ export const authService = {
         tokenId,
         userAgent: context.userAgent,
         ipAddress: context.ipAddress,
-        expiresAt
-      }
+        expiresAt,
+      },
     });
 
     await prisma.auditLog.create({
@@ -506,16 +524,16 @@ export const authService = {
         entityId: tokenId,
         payload: JSON.stringify({
           ipAddress: context.ipAddress,
-          userAgent: context.userAgent
-        })
-      }
+          userAgent: context.userAgent,
+        }),
+      },
     });
 
     const token = await new SignJWT({
       tenantId: identity.tenantId,
       tenantSlug: identity.tenantSlug,
       userId: identity.userId,
-      role: identity.role
+      role: identity.role,
     })
       .setProtectedHeader({ alg: "HS256" })
       .setJti(tokenId)
@@ -528,7 +546,7 @@ export const authService = {
       expiresAt: expiresAt.toISOString(),
       tenant: {
         id: identity.tenantId,
-        slug: identity.tenantSlug
+        slug: identity.tenantSlug,
       },
       permissions: effectiveAccess.permissions,
       user: {
@@ -536,24 +554,35 @@ export const authService = {
         email: identity.email,
         fullName: identity.fullName,
         role: identity.role,
-        tenantRoles: effectiveAccess.tenantRoles
-      }
+        tenantRoles: effectiveAccess.tenantRoles,
+      },
     };
   },
 
-  async beginMfaChallenge(_userId: string, _method: "totp" | "sms" | "email"): Promise<{ challengeId: string } > {
-    return { challengeId: randomUUID() };
+  async beginMfaChallenge(
+    _userId: string,
+    _method: "totp" | "sms" | "email",
+  ): Promise<{ challengeId: string }> {
+    throw new Error("MFA is not fully implemented yet.");
   },
 
   async verifyMfaChallenge(_userId: string, _code: string): Promise<boolean> {
-    return true;
+    throw new Error("MFA is not fully implemented yet.");
   },
 
-  async exchangeOAuthCode(_provider: string, _code: string): Promise<OAuthProfile> {
+  async exchangeOAuthCode(
+    _provider: string,
+    _code: string,
+  ): Promise<OAuthProfile> {
     throw new Error("OAuth exchange not configured.");
   },
 
-  buildOAuthAdapter(config: { provider: string; clientId: string; clientSecret: string; redirectUri: string }): OAuthAdapter {
+  buildOAuthAdapter(config: {
+    provider: string;
+    clientId: string;
+    clientSecret: string;
+    redirectUri: string;
+  }): OAuthAdapter {
     return {
       provider: config.provider,
       getAuthorizationUrl(state: string) {
@@ -562,7 +591,7 @@ export const authService = {
           redirect_uri: config.redirectUri,
           response_type: "code",
           state,
-          scope: "openid email profile"
+          scope: "openid email profile",
         });
         return `https://oauth.${config.provider}.com/authorize?${params.toString()}`;
       },
@@ -572,9 +601,9 @@ export const authService = {
           providerAccountId: randomUUID(),
           email: "user@example.com",
           fullName: "OAuth User",
-          picture: null
+          picture: null,
         };
-      }
+      },
     };
-  }
+  },
 };
