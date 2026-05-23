@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomUUID, randomBytes } from "node:crypto";
 import nodemailer from "nodemailer";
 import { prisma } from "../../lib/prisma";
 import { env } from "../../config/env";
@@ -22,7 +22,7 @@ export function createFieldWorkOrderNo() {
   const datePart = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(
     now.getDate()
   ).padStart(2, "0")}`;
-  const randomPart = Math.random().toString(36).slice(2, 6).toUpperCase();
+  const randomPart = randomBytes(2).toString("hex").toUpperCase();
   return `FS-${datePart}-${randomPart}`;
 }
 

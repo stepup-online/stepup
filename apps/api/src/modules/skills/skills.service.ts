@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { ollamaChat, ollamaIsAvailable } from "../../lib/ollama";
 
@@ -21,7 +22,7 @@ type ExecutionRecord = {
 const executionHistory: ExecutionRecord[] = [];
 
 function generateId() {
-  return `exec_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+  return `exec_${Date.now()}_${randomBytes(4).toString("hex")}`;
 }
 
 async function generateWithSkillFallback(prompt: string): Promise<string> {
