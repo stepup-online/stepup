@@ -1,0 +1,4 @@
+## 2025-03-05 - Insecure ID Generation with Math.random()
+**Vulnerability:** Widespread use of `Math.random()` to generate unique identifiers, API key previews, slugs, and tokens across various API modules (e.g., `agents`, `settings`, `field-service`, `skills`, `meet`, `realtime`).
+**Learning:** `Math.random()` is not cryptographically secure and its outputs can be predicted, leading to potential ID collisions, predictability of API key previews, and insecure token generation. The codebase had historically used this method for convenience instead of secure alternatives.
+**Prevention:** Always use cryptographically secure random number generators like `crypto.randomBytes` or `crypto.randomUUID` from the Node.js `crypto` module when generating identifiers, tokens, keys, or passwords. Maintain equivalent lengths (e.g., using `.toString('hex')`) to ensure backwards compatibility with database schemas.
