@@ -1,0 +1,3 @@
+## 2024-05-24 - Desk Analytics Multi-Pass Bottleneck
+**Learning:** Found a severe bottleneck in `desk.service.ts` where generating analytics required ~24 separate O(N) array passes (via chained `.filter().length`, `.map()`, and `.reduce()`). In V8, chaining these methods creates multiple intermediate array allocations which drastically increase memory pressure and Garbage Collection latency, especially on large arrays.
+**Action:** Replace functional array pipelines with single-pass `for...of` loops and manual accumulator records (`{}`) to collapse O(N*M) iteration logic into a true O(N) traversal.
