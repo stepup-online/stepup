@@ -158,13 +158,25 @@ export const booksService = {
     return db.bookAccount.findMany({ where: { tenantId: session.tenant.id }, include: { entries: { orderBy: { entryDate: "desc" } } }, orderBy: { code: "asc" } });
   },
   async getSummary(session: RequestSession) {
+    // ⚡ Bolt: Replace memory-heavy findMany + array reduce with efficient DB aggregation
     const db = prisma;
-    const accounts = await db.bookAccount.findMany({ where: { tenantId: session.tenant.id } });
+    const accountStats = await db.bookAccount.groupBy({
+      by: ["category"],
+      where: { tenantId: session.tenant.id },
+      _count: { _all: true },
+      _sum: { balance: true }
+    });
+
+    const totalAccounts = accountStats.reduce((sum, stat) => sum + stat._count._all, 0);
+    const totalAssets = accountStats.find((s) => s.category === "ASSET")?._sum.balance ?? 0;
+    const totalLiabilities = accountStats.find((s) => s.category === "LIABILITY")?._sum.balance ?? 0;
+    const netPosition = accountStats.reduce((sum, stat) => sum + (stat._sum.balance ?? 0), 0);
+
     return {
-      totalAccounts: accounts.length,
-      totalAssets: accounts.filter((a: any) => a.category === "ASSET").reduce((s: number, a: any) => s + a.balance, 0),
-      totalLiabilities: accounts.filter((a: any) => a.category === "LIABILITY").reduce((s: number, a: any) => s + a.balance, 0),
-      netPosition: accounts.reduce((s: number, a: any) => s + a.balance, 0)
+      totalAccounts,
+      totalAssets,
+      totalLiabilities,
+      netPosition
     };
   },
   async getOpsQueue(session: RequestSession, query?: BooksOpsQueryInput) {
