@@ -1,6 +1,18 @@
+import { Metadata } from "next";
 import { SiteFrame } from "../../components/site-frame";
 import Image from "next/image";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "Pricing",
+  description: "Explore StepUp Business OS pricing plans. Find the perfect tier for rolling out core apps and streamlining your organization's workflow.",
+  keywords: ["StepUp Pricing", "Business OS Pricing", "SaaS Pricing", "Enterprise Software Cost"],
+  openGraph: {
+    title: "Pricing | StepUp Business OS",
+    description: "Flexible deployment scope and pricing for StepUp Business OS core workspace and beyond.",
+    url: "https://stepup-online.net/pricing",
+  }
+};
 
 const tiers = [
   {

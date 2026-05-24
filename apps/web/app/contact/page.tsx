@@ -1,6 +1,18 @@
+import { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "../../components/site-frame";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description: "Get in touch with the StepUp team. We're here to help with sales, support, implementations, and partnership inquiries.",
+  keywords: ["Contact StepUp", "StepUp Support", "StepUp Sales", "Business OS Implementation"],
+  openGraph: {
+    title: "Contact StepUp | Business Operating System",
+    description: "Reach out to discuss your Business OS needs, partnerships, or product access.",
+    url: "https://stepup-online.net/contact",
+  }
+};
 
 const contactChannels = [
   {
