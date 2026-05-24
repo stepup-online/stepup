@@ -1,6 +1,18 @@
+import { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "../../components/site-frame";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description: "Learn about the mission, vision, and principles behind StepUp Business OS. We are building the foundational operating layer for modern businesses.",
+  keywords: ["About StepUp", "StepUp Mission", "Business OS Vision", "Company Principles"],
+  openGraph: {
+    title: "About StepUp | Business Operating System",
+    description: "Discover the principles guiding StepUp Business OS—one shared platform spine for your business.",
+    url: "https://stepup-online.net/about",
+  }
+};
 
 const principles = [
   "One shared platform spine before feature sprawl",
