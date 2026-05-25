@@ -1,17 +1,30 @@
 import { prisma } from "../../lib/prisma";
-import { chatWithOllama, generateEmbedding, cosineSimilarity } from "../../lib/ollama";
+import {
+  chatWithOllama,
+  generateEmbedding,
+  cosineSimilarity,
+} from "../../lib/ollama";
+import crypto from "node:crypto";
 import { enqueueJob } from "../../lib/queue";
 import type { RequestSession } from "../../types/fastify";
 import type {
   AgentCreateInput,
   AgentTaskInput,
   AgentTaskResultInput,
-  SwarmRunInput
+  SwarmRunInput,
 } from "./agents.schema";
 
 const db = prisma as any;
 
-export const agentRegistry: Map<string, AgentCreateInput & { id: string; tenantId: string; status: string; createdAt: Date }> = new Map();
+export const agentRegistry: Map<
+  string,
+  AgentCreateInput & {
+    id: string;
+    tenantId: string;
+    status: string;
+    createdAt: Date;
+  }
+> = new Map();
 
 export const agentTaskQueue: Map<
   string,
@@ -43,7 +56,8 @@ let swarmRuns: Array<{
 }> = [];
 
 function generateId(prefix: string) {
-  return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+  // Use cryptographically secure random values instead of Math.random
+  return `${prefix}_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
 }
 
 export const agentsService = {
@@ -54,7 +68,7 @@ export const agentsService = {
       createdBy: session.user.id,
       status: "ACTIVE",
       createdAt: new Date(),
-      ...input
+      ...input,
     };
     agentRegistry.set(agent.id, agent);
     await db.auditLog.create({
@@ -64,24 +78,30 @@ export const agentsService = {
         action: "agent.create",
         entityType: "agent",
         entityId: agent.id,
-        payload: JSON.stringify({ name: input.name, role: input.role })
-      }
+        payload: JSON.stringify({ name: input.name, role: input.role }),
+      },
     });
     return agent;
   },
 
   async listAgents(session: RequestSession) {
     const agents = Array.from(agentRegistry.values()).filter(
-      (a) => a.tenantId === session.tenant.id
+      (a) => a.tenantId === session.tenant.id,
     );
     const tasks = Array.from(agentTaskQueue.values()).filter(
-      (t) => t.tenantId === session.tenant.id
+      (t) => t.tenantId === session.tenant.id,
     );
     return agents.map((agent) => ({
       ...agent,
-      pendingTasks: tasks.filter((t) => t.agentId === agent.id && t.status === "PENDING").length,
-      runningTasks: tasks.filter((t) => t.agentId === agent.id && t.status === "RUNNING").length,
-      completedTasks: tasks.filter((t) => t.agentId === agent.id && t.status === "COMPLETED").length
+      pendingTasks: tasks.filter(
+        (t) => t.agentId === agent.id && t.status === "PENDING",
+      ).length,
+      runningTasks: tasks.filter(
+        (t) => t.agentId === agent.id && t.status === "RUNNING",
+      ).length,
+      completedTasks: tasks.filter(
+        (t) => t.agentId === agent.id && t.status === "COMPLETED",
+      ).length,
     }));
   },
 
@@ -91,7 +111,7 @@ export const agentsService = {
       throw new Error("Agent not found.");
     }
     const tasks = Array.from(agentTaskQueue.values()).filter(
-      (t) => t.agentId === id && t.tenantId === session.tenant.id
+      (t) => t.agentId === id && t.tenantId === session.tenant.id,
     );
     return { ...agent, tasks };
   },
@@ -117,8 +137,8 @@ export const agentsService = {
         actorId: session.user.id,
         action: "agent.delete",
         entityType: "agent",
-        entityId: id
-      }
+        entityId: id,
+      },
     });
     return { deleted: true };
   },
@@ -135,7 +155,7 @@ export const agentsService = {
       status: "PENDING" as const,
       createdAt: new Date(),
       updatedAt: new Date(),
-      ...input
+      ...input,
     };
     agentTaskQueue.set(task.id, task);
 
@@ -143,17 +163,24 @@ export const agentsService = {
       await enqueueJob(
         "automate",
         "agent-task-run",
-        { taskId: task.id, tenantId: session.tenant.id, userId: session.user.id },
-        { attempts: 2, backoffMs: 5000 }
+        {
+          taskId: task.id,
+          tenantId: session.tenant.id,
+          userId: session.user.id,
+        },
+        { attempts: 2, backoffMs: 5000 },
       );
     }
 
     return task;
   },
 
-  async listTasks(session: RequestSession, filters?: { agentId?: string; status?: string }) {
+  async listTasks(
+    session: RequestSession,
+    filters?: { agentId?: string; status?: string },
+  ) {
     let tasks = Array.from(agentTaskQueue.values()).filter(
-      (t) => t.tenantId === session.tenant.id
+      (t) => t.tenantId === session.tenant.id,
     );
     if (filters?.agentId) {
       tasks = tasks.filter((t) => t.agentId === filters.agentId);
@@ -198,22 +225,26 @@ export const agentsService = {
 
       const result = await chatWithOllama(
         [
-          { role: "system", content: `You are an autonomous agent named "${agent.name}" with role ${agent.role}. Respond concisely and actionably.` },
-          { role: "user", content: prompt }
+          {
+            role: "system",
+            content: `You are an autonomous agent named "${agent.name}" with role ${agent.role}. Respond concisely and actionably.`,
+          },
+          { role: "user", content: prompt },
         ],
-        { model: agent.model, temperature: agent.temperature, maxTokens: 2048 }
+        { model: agent.model, temperature: agent.temperature, maxTokens: 2048 },
       );
 
       task.status = "COMPLETED";
       task.output = result.content;
       task.artifactJson = {
         metrics: result.metrics,
-        modelUsed: agent.model
+        modelUsed: agent.model,
       };
       task.updatedAt = new Date();
     } catch (error) {
       task.status = "FAILED";
-      task.errorMessage = error instanceof Error ? error.message : String(error);
+      task.errorMessage =
+        error instanceof Error ? error.message : String(error);
       task.updatedAt = new Date();
     }
 
@@ -229,12 +260,14 @@ export const agentsService = {
       progress: 0,
       createdAt: new Date(),
       updatedAt: new Date(),
-      ...input
+      ...input,
     };
     swarmRuns.push(run);
 
     const selectedAgents = Array.from(agentRegistry.values())
-      .filter((a) => a.tenantId === session.tenant.id && input.agents.includes(a.id))
+      .filter(
+        (a) => a.tenantId === session.tenant.id && input.agents.includes(a.id),
+      )
       .slice(0, input.agents.length);
 
     if (selectedAgents.length === 0) {
@@ -256,7 +289,7 @@ export const agentsService = {
           inputData: { swarmRunId: run.id, goal: input.goal },
           status: "PENDING" as const,
           createdAt: new Date(),
-          updatedAt: new Date()
+          updatedAt: new Date(),
         };
         agentTaskQueue.set(task.id, task);
       }
@@ -272,29 +305,48 @@ export const agentsService = {
         action: "swarm.create",
         entityType: "swarm_run",
         entityId: run.id,
-        payload: JSON.stringify({ name: input.name, taskCount: input.taskCount })
-      }
+        payload: JSON.stringify({
+          name: input.name,
+          taskCount: input.taskCount,
+        }),
+      },
     });
 
     return run;
   },
 
   async getSwarmRun(session: RequestSession, id: string) {
-    const run = swarmRuns.find((r) => r.id === id && r.tenantId === session.tenant.id);
+    const run = swarmRuns.find(
+      (r) => r.id === id && r.tenantId === session.tenant.id,
+    );
     if (!run) {
       throw new Error("Swarm run not found.");
     }
     const tasks = Array.from(agentTaskQueue.values()).filter(
-      (t) => t.tenantId === session.tenant.id && t.inputData?.swarmRunId === id
+      (t) => t.tenantId === session.tenant.id && t.inputData?.swarmRunId === id,
     );
     const completed = tasks.filter((t) => t.status === "COMPLETED").length;
     const failed = tasks.filter((t) => t.status === "FAILED").length;
-    const progress = tasks.length > 0 ? Math.round(((completed + failed) / tasks.length) * 100) : 0;
+    const progress =
+      tasks.length > 0
+        ? Math.round(((completed + failed) / tasks.length) * 100)
+        : 0;
     run.progress = progress;
     if (progress >= 100) {
-      run.status = failed > 0 && failed === tasks.length ? "FAILED" : "COMPLETED";
+      run.status =
+        failed > 0 && failed === tasks.length ? "FAILED" : "COMPLETED";
     }
-    return { ...run, tasks, summary: { total: tasks.length, completed, failed, pending: tasks.filter((t) => t.status === "PENDING").length, running: tasks.filter((t) => t.status === "RUNNING").length } };
+    return {
+      ...run,
+      tasks,
+      summary: {
+        total: tasks.length,
+        completed,
+        failed,
+        pending: tasks.filter((t) => t.status === "PENDING").length,
+        running: tasks.filter((t) => t.status === "RUNNING").length,
+      },
+    };
   },
 
   async listSwarmRuns(session: RequestSession) {
@@ -305,11 +357,13 @@ export const agentsService = {
 
   async findAgentForSkill(session: RequestSession, skillSlug: string) {
     const agents = Array.from(agentRegistry.values()).filter(
-      (a) => a.tenantId === session.tenant.id && a.status === "ACTIVE"
+      (a) => a.tenantId === session.tenant.id && a.status === "ACTIVE",
     );
     if (agents.length === 0) return null;
 
-    const skillEmbedding = await generateEmbedding(skillSlug, { model: "nomic-embed-text" }).catch(() => null);
+    const skillEmbedding = await generateEmbedding(skillSlug, {
+      model: "nomic-embed-text",
+    }).catch(() => null);
     if (!skillEmbedding) return agents[0];
 
     let best = agents[0];
@@ -317,7 +371,9 @@ export const agentsService = {
     for (const agent of agents) {
       const agentSkills = (agent.skills ?? []).join(" ");
       if (!agentSkills) continue;
-      const agentEmbedding = await generateEmbedding(agentSkills, { model: "nomic-embed-text" }).catch(() => null);
+      const agentEmbedding = await generateEmbedding(agentSkills, {
+        model: "nomic-embed-text",
+      }).catch(() => null);
       if (agentEmbedding) {
         const score = cosineSimilarity(skillEmbedding, agentEmbedding);
         if (score > bestScore) {
@@ -327,5 +383,5 @@ export const agentsService = {
       }
     }
     return best;
-  }
+  },
 };
