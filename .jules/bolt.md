@@ -1,0 +1,3 @@
+## 2025-05-25 - Avoid fetching full rows to memory for simple aggregates
+**Learning:** The `getCsatSummary` method in the `desk` module was fetching all CSAT ticket rows into memory using `findMany`, just to calculate the total responses, average score, and grouping them by inbox. For a large number of CSAT responses, this poses memory bloat and performance issues. This is an N+1/data load problem where the database can do the work much more efficiently.
+**Action:** Use native Prisma aggregations like `aggregate()` and `groupBy()` directly in the database instead of pulling all rows into memory to process array `.map()` and `.reduce()` operations.
