@@ -1,0 +1,4 @@
+## 2024-05-24 - Replace Insecure Math.random() Usage for IDs and Slugs
+**Vulnerability:** Weak random number generation was used across several API modules (settings, agents, field-service, skills, meet, realtime) to generate unique identifiers, slugs, and API key previews using `Math.random().toString(36)`.
+**Learning:** `Math.random()` is not cryptographically secure and can be predictable, which poses a security risk when used for sensitive identifiers or tokens like API keys.
+**Prevention:** Always use cryptographically secure random number generators like `crypto.randomBytes` or `crypto.randomUUID` from the built-in `node:crypto` module for generating any sensitive IDs, keys, or security tokens.
