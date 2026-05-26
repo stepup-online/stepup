@@ -10,7 +10,7 @@ import type {
   QueueTimesheetReminderInput,
   SyncTimesheetPeriodInput,
   UpdateTimesheetPeriodStatusInput,
-  UpdateTimesheetStatusInput
+  UpdateTimesheetStatusInput,
 } from "./timesheets.schema";
 
 const db = prisma as any;
@@ -35,7 +35,7 @@ export function getPeriodRange(key: string) {
   end.setUTCDate(end.getUTCDate() + 6);
   return {
     startDate: start,
-    endDate: end
+    endDate: end,
   };
 }
 
@@ -45,7 +45,7 @@ function getPeriodLabel(startDate: string, endDate: string) {
 
 async function resolveScopedUserIds(
   session: RequestSession,
-  filters?: Pick<ListTimesheetQueryInput, "scope" | "userId">
+  filters?: Pick<ListTimesheetQueryInput, "scope" | "userId">,
 ) {
   const scope = filters?.scope ?? "self";
 
@@ -58,32 +58,36 @@ async function resolveScopedUserIds(
       where: {
         tenantId: session.tenant.id,
         managerId: session.user.id,
-        isActive: true
+        isActive: true,
       },
       select: {
-        id: true
-      }
+        id: true,
+      },
     });
 
     const userIds = teamUsers.map((user: { id: string }) => user.id);
-    return filters?.userId ? userIds.filter((userId: string) => userId === filters.userId) : userIds;
+    return filters?.userId
+      ? userIds.filter((userId: string) => userId === filters.userId)
+      : userIds;
   }
 
   const allUsers = await db.user.findMany({
     where: {
       tenantId: session.tenant.id,
-      ...(filters?.userId ? { id: filters.userId } : {})
+      ...(filters?.userId ? { id: filters.userId } : {}),
     },
     select: {
-      id: true
-    }
+      id: true,
+    },
   });
 
   return allUsers.map((user: { id: string }) => user.id);
 }
 
 function isPrivilegedReviewer(session: RequestSession) {
-  return session.user.role === UserRole.OWNER || session.user.role === UserRole.ADMIN;
+  return (
+    session.user.role === UserRole.OWNER || session.user.role === UserRole.ADMIN
+  );
 }
 
 function canReviewEntry(session: RequestSession, entry: any) {
@@ -98,21 +102,33 @@ function canSubmitEntry(session: RequestSession, entry: any) {
   return entry.userId === session.user.id && entry.status !== "APPROVED";
 }
 
-export function buildPeriodWorkflow(period: any, entryCount: number, blockedEntries: number) {
+export function buildPeriodWorkflow(
+  period: any,
+  entryCount: number,
+  blockedEntries: number,
+) {
   const locked = period.status === "LOCKED";
   return {
     locked,
     canLock: period.status === "OPEN" && blockedEntries === 0,
     canUnlock: locked,
-    canQueueReminder: period.reminderState !== "QUEUED" && period.reminderState !== "SENT",
-    canSyncPayroll: locked && period.payrollSyncState !== "SYNCED" && entryCount > 0 && blockedEntries === 0,
+    canQueueReminder:
+      period.reminderState !== "QUEUED" && period.reminderState !== "SENT",
+    canSyncPayroll:
+      locked &&
+      period.payrollSyncState !== "SYNCED" &&
+      entryCount > 0 &&
+      blockedEntries === 0,
     canSyncProjectBilling:
-      locked && period.projectBillingSyncState !== "SYNCED" && entryCount > 0 && blockedEntries === 0,
+      locked &&
+      period.projectBillingSyncState !== "SYNCED" &&
+      entryCount > 0 &&
+      blockedEntries === 0,
     blocker: locked
       ? "This timesheet period is locked."
       : blockedEntries > 0
         ? "Some entries in this period are still waiting on approval."
-        : null
+        : null,
   };
 }
 
@@ -126,14 +142,18 @@ function buildEntryWorkflowState(session: RequestSession, entry: any) {
     canSubmit: submitAllowed && entry.status !== "SUBMITTED" && !periodLocked,
     canApprove: reviewAllowed && entry.status === "SUBMITTED" && !periodLocked,
     canReject: reviewAllowed && entry.status === "SUBMITTED" && !periodLocked,
-    reviewOwner: reviewAllowed ? (isPrivilegedReviewer(session) ? "admin" : "manager") : "self",
+    reviewOwner: reviewAllowed
+      ? isPrivilegedReviewer(session)
+        ? "admin"
+        : "manager"
+      : "self",
     blocker: periodLocked
       ? "This period is locked for payroll and billing sync."
       : entry.status === "APPROVED"
         ? "Approved timesheets are locked for further workflow changes."
         : entry.status === "SUBMITTED" && !reviewAllowed
           ? "Awaiting manager or admin review."
-          : null
+          : null,
   };
 }
 
@@ -162,7 +182,7 @@ function buildTeamSummary(items: any[]) {
       entries: 0,
       approved: 0,
       submitted: 0,
-      rejected: 0
+      rejected: 0,
     };
 
     current.entries += 1;
@@ -174,7 +194,9 @@ function buildTeamSummary(items: any[]) {
     acc.set(key, current);
   }
 
-  return Array.from(acc.values()).sort((left, right) => right.totalHours - left.totalHours);
+  return Array.from(acc.values()).sort(
+    (left, right) => right.totalHours - left.totalHours,
+  );
 }
 
 function buildProjectSummary(items: any[]) {
@@ -207,7 +229,7 @@ function buildProjectSummary(items: any[]) {
       billableHours: 0,
       entries: 0,
       approved: 0,
-      submitted: 0
+      submitted: 0,
     };
 
     current.entries += 1;
@@ -218,62 +240,76 @@ function buildProjectSummary(items: any[]) {
     acc.set(item.projectId, current);
   }
 
-  return Array.from(acc.values()).sort((left, right) => right.totalHours - left.totalHours);
+  return Array.from(acc.values()).sort(
+    (left, right) => right.totalHours - left.totalHours,
+  );
 }
 
 async function enrichEntries(tenantId: string, items: any[]) {
-  const userIds = Array.from(new Set(items.map((item) => item.userId).filter(Boolean)));
-  const approverIds = Array.from(new Set(items.map((item) => item.approvedBy).filter(Boolean)));
+  const userIds = Array.from(
+    new Set(items.map((item) => item.userId).filter(Boolean)),
+  );
+  const approverIds = Array.from(
+    new Set(items.map((item) => item.approvedBy).filter(Boolean)),
+  );
   const users = [...userIds, ...approverIds].length
     ? await db.user.findMany({
         where: {
           tenantId,
           id: {
-            in: [...userIds, ...approverIds]
-          }
+            in: [...userIds, ...approverIds],
+          },
         },
         select: {
           id: true,
           fullName: true,
           email: true,
-          managerId: true
-        }
+          managerId: true,
+        },
       })
     : [];
   const userById = new Map(users.map((user: any) => [user.id, user]));
-  const projectIds = Array.from(new Set(items.map((item) => item.projectId).filter(Boolean)));
+  const projectIds = Array.from(
+    new Set(items.map((item) => item.projectId).filter(Boolean)),
+  );
   const projects = projectIds.length
     ? await db.project.findMany({
         where: {
           tenantId,
-          id: { in: projectIds }
+          id: { in: projectIds },
         },
         select: {
           id: true,
           name: true,
           slug: true,
-          status: true
-        }
+          status: true,
+        },
       })
     : [];
-  const projectById = new Map(projects.map((project: any) => [project.id, project]));
-  const periodKeys = Array.from(new Set(items.map((item) => item.periodKey).filter(Boolean)));
+  const projectById = new Map(
+    projects.map((project: any) => [project.id, project]),
+  );
+  const periodKeys = Array.from(
+    new Set(items.map((item) => item.periodKey).filter(Boolean)),
+  );
   const periods = periodKeys.length
     ? await db.timesheetPeriod.findMany({
         where: {
           tenantId,
-          key: { in: periodKeys }
-        }
+          key: { in: periodKeys },
+        },
       })
     : [];
-  const periodByKey = new Map(periods.map((period: any) => [period.key, period]));
+  const periodByKey = new Map(
+    periods.map((period: any) => [period.key, period]),
+  );
 
   return items.map((item) => ({
     ...item,
     user: userById.get(item.userId) ?? null,
-    approver: item.approvedBy ? userById.get(item.approvedBy) ?? null : null,
-    project: item.projectId ? projectById.get(item.projectId) ?? null : null,
-    period: item.periodKey ? periodByKey.get(item.periodKey) ?? null : null
+    approver: item.approvedBy ? (userById.get(item.approvedBy) ?? null) : null,
+    project: item.projectId ? (projectById.get(item.projectId) ?? null) : null,
+    period: item.periodKey ? (periodByKey.get(item.periodKey) ?? null) : null,
   }));
 }
 
@@ -281,8 +317,8 @@ async function getPeriodOrThrow(session: RequestSession, periodId: string) {
   const period = await db.timesheetPeriod.findFirst({
     where: {
       id: periodId,
-      tenantId: session.tenant.id
-    }
+      tenantId: session.tenant.id,
+    },
   });
 
   if (!period) {
@@ -296,23 +332,34 @@ async function summarizePeriodEntries(tenantId: string, periodKey: string) {
   const items = await db.timesheetEntry.findMany({
     where: {
       tenantId,
-      periodKey
-    }
+      periodKey,
+    },
   });
 
   return {
     items,
     entryCount: items.length,
-    blockedEntries: items.filter((item: any) => item.status !== "APPROVED").length,
-    submittedCount: items.filter((item: any) => item.status === "SUBMITTED").length,
-    approvedCount: items.filter((item: any) => item.status === "APPROVED").length,
-    totalHours: items.reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0),
-    billableHours: items.filter((item: any) => item.billable).reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0)
+    blockedEntries: items.filter((item: any) => item.status !== "APPROVED")
+      .length,
+    submittedCount: items.filter((item: any) => item.status === "SUBMITTED")
+      .length,
+    approvedCount: items.filter((item: any) => item.status === "APPROVED")
+      .length,
+    totalHours: items.reduce(
+      (sum: number, item: any) => sum + Number(item.hours ?? 0),
+      0,
+    ),
+    billableHours: items
+      .filter((item: any) => item.billable)
+      .reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0),
   };
 }
 
 export const timesheetsService = {
-  async listEntries(session: RequestSession, filters?: ListTimesheetQueryInput) {
+  async listEntries(
+    session: RequestSession,
+    filters?: ListTimesheetQueryInput,
+  ) {
     const query = filters?.q?.trim();
     const scopedUserIds = await resolveScopedUserIds(session, filters);
 
@@ -328,8 +375,8 @@ export const timesheetsService = {
           rejected: 0,
           weeklySummary: {},
           teamSummary: [],
-          projectSummary: []
-        }
+          projectSummary: [],
+        },
       };
     }
 
@@ -338,51 +385,75 @@ export const timesheetsService = {
         tenantId: session.tenant.id,
         userId: { in: scopedUserIds },
         ...(filters?.status ? { status: filters.status } : {}),
-        ...(filters?.billable === "true" ? { billable: true } : filters?.billable === "false" ? { billable: false } : {}),
+        ...(filters?.billable === "true"
+          ? { billable: true }
+          : filters?.billable === "false"
+            ? { billable: false }
+            : {}),
         ...(filters?.dateFrom || filters?.dateTo
           ? {
               workDate: {
-                ...(filters?.dateFrom ? { gte: new Date(filters.dateFrom) } : {}),
-                ...(filters?.dateTo ? { lte: new Date(filters.dateTo) } : {})
-              }
+                ...(filters?.dateFrom
+                  ? { gte: new Date(filters.dateFrom) }
+                  : {}),
+                ...(filters?.dateTo ? { lte: new Date(filters.dateTo) } : {}),
+              },
             }
           : {}),
         ...(query
           ? {
-              OR: [{ description: { contains: query } }, { projectId: { contains: query } }, { userId: { contains: query } }]
+              OR: [
+                { description: { contains: query } },
+                { projectId: { contains: query } },
+                { userId: { contains: query } },
+              ],
             }
-          : {})
+          : {}),
       },
-      orderBy: [{ workDate: "desc" }, { updatedAt: "desc" }]
+      orderBy: [{ workDate: "desc" }, { updatedAt: "desc" }],
     });
 
     const enrichedItems = await enrichEntries(session.tenant.id, items);
-    const weeklySummary = enrichedItems.reduce((acc: Record<string, { hours: number; entries: number }>, item: any) => {
-      const key = getWeekStartKey(item.workDate);
-      if (!acc[key]) {
-        acc[key] = { hours: 0, entries: 0 };
-      }
-      acc[key].hours += Number(item.hours ?? 0);
-      acc[key].entries += 1;
-      return acc;
-    }, {});
+    const weeklySummary = enrichedItems.reduce(
+      (acc: Record<string, { hours: number; entries: number }>, item: any) => {
+        const key = getWeekStartKey(item.workDate);
+        if (!acc[key]) {
+          acc[key] = { hours: 0, entries: 0 };
+        }
+        acc[key].hours += Number(item.hours ?? 0);
+        acc[key].entries += 1;
+        return acc;
+      },
+      {},
+    );
 
     return {
       items: enrichedItems.map((item: any) => ({
         ...item,
-        workflow: buildEntryWorkflowState(session, item)
+        workflow: buildEntryWorkflowState(session, item),
       })),
       meta: {
         total: enrichedItems.length,
-        totalHours: enrichedItems.reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0),
-        billableHours: enrichedItems.filter((item: any) => item.billable).reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0),
-        submitted: enrichedItems.filter((item: any) => item.status === "SUBMITTED").length,
-        approved: enrichedItems.filter((item: any) => item.status === "APPROVED").length,
-        rejected: enrichedItems.filter((item: any) => item.status === "REJECTED").length,
+        totalHours: enrichedItems.reduce(
+          (sum: number, item: any) => sum + Number(item.hours ?? 0),
+          0,
+        ),
+        billableHours: enrichedItems
+          .filter((item: any) => item.billable)
+          .reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0),
+        submitted: enrichedItems.filter(
+          (item: any) => item.status === "SUBMITTED",
+        ).length,
+        approved: enrichedItems.filter(
+          (item: any) => item.status === "APPROVED",
+        ).length,
+        rejected: enrichedItems.filter(
+          (item: any) => item.status === "REJECTED",
+        ).length,
         weeklySummary,
         teamSummary: buildTeamSummary(enrichedItems),
-        projectSummary: buildProjectSummary(enrichedItems)
-      }
+        projectSummary: buildProjectSummary(enrichedItems),
+      },
     };
   },
 
@@ -397,8 +468,8 @@ export const timesheetsService = {
         meta: {
           total: 0,
           totalHours: 0,
-          submittedUsers: 0
-        }
+          submittedUsers: 0,
+        },
       };
     }
 
@@ -406,9 +477,9 @@ export const timesheetsService = {
       where: {
         tenantId: session.tenant.id,
         userId: { in: scopedUserIds },
-        status: "SUBMITTED"
+        status: "SUBMITTED",
       },
-      orderBy: [{ workDate: "desc" }, { updatedAt: "desc" }]
+      orderBy: [{ workDate: "desc" }, { updatedAt: "desc" }],
     });
 
     const enrichedItems = await enrichEntries(session.tenant.id, items);
@@ -416,22 +487,29 @@ export const timesheetsService = {
       .filter((item: any) => canReviewEntry(session, item))
       .map((item: any) => ({
         ...item,
-        workflow: buildEntryWorkflowState(session, item)
+        workflow: buildEntryWorkflowState(session, item),
       }));
 
     return {
       items: visibleItems,
       meta: {
         total: visibleItems.length,
-        totalHours: visibleItems.reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0),
-        submittedUsers: new Set(visibleItems.map((item: any) => item.userId)).size
-      }
+        totalHours: visibleItems.reduce(
+          (sum: number, item: any) => sum + Number(item.hours ?? 0),
+          0,
+        ),
+        submittedUsers: new Set(visibleItems.map((item: any) => item.userId))
+          .size,
+      },
     };
   },
 
   async getReport(
     session: RequestSession,
-    filters?: Pick<ListTimesheetQueryInput, "dateFrom" | "dateTo" | "scope" | "userId">
+    filters?: Pick<
+      ListTimesheetQueryInput,
+      "dateFrom" | "dateTo" | "scope" | "userId"
+    >,
   ) {
     const scopedUserIds = await resolveScopedUserIds(session, filters);
     if (!scopedUserIds.length) {
@@ -442,7 +520,7 @@ export const timesheetsService = {
         byStatus: {},
         recentEntries: [],
         teamSummary: [],
-        projectSummary: []
+        projectSummary: [],
       };
     }
 
@@ -453,33 +531,46 @@ export const timesheetsService = {
         ...(filters?.dateFrom || filters?.dateTo
           ? {
               workDate: {
-                ...(filters?.dateFrom ? { gte: new Date(filters.dateFrom) } : {}),
-                ...(filters?.dateTo ? { lte: new Date(filters.dateTo) } : {})
-              }
+                ...(filters?.dateFrom
+                  ? { gte: new Date(filters.dateFrom) }
+                  : {}),
+                ...(filters?.dateTo ? { lte: new Date(filters.dateTo) } : {}),
+              },
             }
-          : {})
+          : {}),
       },
-      orderBy: [{ workDate: "desc" }]
+      orderBy: [{ workDate: "desc" }],
     });
 
     const enrichedItems = await enrichEntries(session.tenant.id, items);
-    const byStatus = enrichedItems.reduce((acc: Record<string, number>, item: any) => {
-      acc[item.status] = (acc[item.status] ?? 0) + 1;
-      return acc;
-    }, {});
+    const byStatus = enrichedItems.reduce(
+      (acc: Record<string, number>, item: any) => {
+        acc[item.status] = (acc[item.status] ?? 0) + 1;
+        return acc;
+      },
+      {},
+    );
 
     return {
       totalEntries: enrichedItems.length,
-      totalHours: enrichedItems.reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0),
-      billableHours: enrichedItems.filter((item: any) => item.billable).reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0),
+      totalHours: enrichedItems.reduce(
+        (sum: number, item: any) => sum + Number(item.hours ?? 0),
+        0,
+      ),
+      billableHours: enrichedItems
+        .filter((item: any) => item.billable)
+        .reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0),
       byStatus,
       recentEntries: enrichedItems.slice(0, 20),
       teamSummary: buildTeamSummary(enrichedItems),
-      projectSummary: buildProjectSummary(enrichedItems)
+      projectSummary: buildProjectSummary(enrichedItems),
     };
   },
 
-  async exportEntries(session: RequestSession, filters: ExportTimesheetQueryInput) {
+  async exportEntries(
+    session: RequestSession,
+    filters: ExportTimesheetQueryInput,
+  ) {
     const report = await this.getReport(session, filters);
     const entries = await this.listEntries(session, filters);
 
@@ -489,29 +580,31 @@ export const timesheetsService = {
           exportedAt: new Date().toISOString(),
           scope: filters.scope,
           report,
-          entries: entries.items
+          entries: entries.items,
         },
         null,
-        2
+        2,
       );
     }
 
-    const lines = [[
-      "entryId",
-      "userId",
-      "userName",
-      "workDate",
-      "hours",
-      "billable",
-      "status",
-      "periodKey",
-      "payrollSyncStatus",
-      "projectBillingSyncStatus",
-      "projectId",
-      "approvedBy",
-      "approverName",
-      "description"
-    ].join(",")];
+    const lines = [
+      [
+        "entryId",
+        "userId",
+        "userName",
+        "workDate",
+        "hours",
+        "billable",
+        "status",
+        "periodKey",
+        "payrollSyncStatus",
+        "projectBillingSyncStatus",
+        "projectId",
+        "approvedBy",
+        "approverName",
+        "description",
+      ].join(","),
+    ];
 
     for (const item of entries.items) {
       const row = [
@@ -528,7 +621,7 @@ export const timesheetsService = {
         item.projectId ?? "",
         item.approvedBy ?? "",
         item.approver?.fullName ?? "",
-        `"${String(item.description ?? "").replaceAll('"', '""')}"`
+        `"${String(item.description ?? "").replaceAll('"', '""')}"`,
       ];
       lines.push(row.join(","));
     }
@@ -539,39 +632,90 @@ export const timesheetsService = {
   async listPeriods(session: RequestSession) {
     const periods = await db.timesheetPeriod.findMany({
       where: {
-        tenantId: session.tenant.id
+        tenantId: session.tenant.id,
       },
-      orderBy: [{ startDate: "desc" }, { updatedAt: "desc" }]
+      orderBy: [{ startDate: "desc" }, { updatedAt: "desc" }],
     });
 
-    const items = await Promise.all(
-      periods.map(async (period: any) => {
-        const summary = await summarizePeriodEntries(session.tenant.id, period.key);
-        return {
-          ...period,
-          entryCount: summary.entryCount,
-          submittedCount: summary.submittedCount,
-          approvedCount: summary.approvedCount,
-          totalHours: summary.totalHours,
-          billableHours: summary.billableHours,
-          workflow: buildPeriodWorkflow(period, summary.entryCount, summary.blockedEntries)
-        };
-      })
-    );
+    // Extract keys for batch query
+    const periodKeys = periods.map((p: any) => p.key);
+
+    // Batch fetch all relevant entries
+    const allEntries = await db.timesheetEntry.findMany({
+      where: {
+        tenantId: session.tenant.id,
+        periodKey: { in: periodKeys },
+      },
+    });
+
+    // Group entries by periodKey in-memory
+    const entriesByPeriod = new Map<string, any[]>();
+    for (const entry of allEntries) {
+      const arr = entriesByPeriod.get(entry.periodKey) || [];
+      arr.push(entry);
+      entriesByPeriod.set(entry.periodKey, arr);
+    }
+
+    const items: any[] = [];
+
+    // Calculate summary synchronously in a single pass
+    for (const period of periods) {
+      const periodEntries = entriesByPeriod.get(period.key) || [];
+
+      let blockedEntries = 0;
+      let submittedCount = 0;
+      let approvedCount = 0;
+      let totalHours = 0;
+      let billableHours = 0;
+
+      for (const item of periodEntries) {
+        if (item.status !== "APPROVED") blockedEntries++;
+        if (item.status === "SUBMITTED") submittedCount++;
+        if (item.status === "APPROVED") approvedCount++;
+        totalHours += Number(item.hours ?? 0);
+        if (item.billable) {
+          billableHours += Number(item.hours ?? 0);
+        }
+      }
+
+      items.push({
+        ...period,
+        entryCount: periodEntries.length,
+        submittedCount,
+        approvedCount,
+        totalHours,
+        billableHours,
+        workflow: buildPeriodWorkflow(
+          period,
+          periodEntries.length,
+          blockedEntries,
+        ),
+      });
+    }
 
     return {
       items,
       meta: {
         total: items.length,
         locked: items.filter((item: any) => item.status === "LOCKED").length,
-        queuedReminders: items.filter((item: any) => item.reminderState === "QUEUED" || item.reminderState === "SENT").length,
-        payrollSynced: items.filter((item: any) => item.payrollSyncState === "SYNCED").length,
-        projectBillingSynced: items.filter((item: any) => item.projectBillingSyncState === "SYNCED").length
-      }
+        queuedReminders: items.filter(
+          (item: any) =>
+            item.reminderState === "QUEUED" || item.reminderState === "SENT",
+        ).length,
+        payrollSynced: items.filter(
+          (item: any) => item.payrollSyncState === "SYNCED",
+        ).length,
+        projectBillingSynced: items.filter(
+          (item: any) => item.projectBillingSyncState === "SYNCED",
+        ).length,
+      },
     };
   },
 
-  async createPeriod(session: RequestSession, input: CreateTimesheetPeriodInput) {
+  async createPeriod(
+    session: RequestSession,
+    input: CreateTimesheetPeriodInput,
+  ) {
     const range = getPeriodRange(input.key);
     if (!range) {
       throw new Error("Invalid timesheet period key.");
@@ -585,8 +729,8 @@ export const timesheetsService = {
     const existing = await db.timesheetPeriod.findFirst({
       where: {
         tenantId: session.tenant.id,
-        key: input.key
-      }
+        key: input.key,
+      },
     });
     if (existing) {
       throw new Error("Timesheet period already exists.");
@@ -596,11 +740,14 @@ export const timesheetsService = {
       data: {
         tenantId: session.tenant.id,
         key: input.key,
-        label: getPeriodLabel(input.key, range.endDate.toISOString().slice(0, 10)),
+        label: getPeriodLabel(
+          input.key,
+          range.endDate.toISOString().slice(0, 10),
+        ),
         startDate: range.startDate,
         endDate: range.endDate,
-        createdBy: session.user.id
-      }
+        createdBy: session.user.id,
+      },
     });
 
     await prisma.auditLog.create({
@@ -610,8 +757,8 @@ export const timesheetsService = {
         action: "timesheets.period.create",
         entityType: "timesheet_period",
         entityId: created.id,
-        payload: JSON.stringify(input)
-      }
+        payload: JSON.stringify(input),
+      },
     });
 
     return created;
@@ -622,12 +769,12 @@ export const timesheetsService = {
       const project = await db.project.findFirst({
         where: {
           id: input.projectId,
-          tenantId: session.tenant.id
+          tenantId: session.tenant.id,
         },
         select: {
           id: true,
-          status: true
-        }
+          status: true,
+        },
       });
 
       if (!project) {
@@ -635,7 +782,9 @@ export const timesheetsService = {
       }
 
       if (project.status === "ARCHIVED") {
-        throw new Error("Archived projects cannot receive new timesheet entries.");
+        throw new Error(
+          "Archived projects cannot receive new timesheet entries.",
+        );
       }
     }
 
@@ -643,8 +792,8 @@ export const timesheetsService = {
     const periodLookup = await db.timesheetPeriod.findFirst({
       where: {
         tenantId: session.tenant.id,
-        key: periodKey
-      }
+        key: periodKey,
+      },
     });
 
     if (periodLookup?.status === "LOCKED") {
@@ -661,8 +810,8 @@ export const timesheetsService = {
         workDate: new Date(input.workDate),
         hours: input.hours,
         description: input.description,
-        billable: input.billable
-      }
+        billable: input.billable,
+      },
     });
 
     await prisma.auditLog.create({
@@ -671,23 +820,31 @@ export const timesheetsService = {
         actorId: session.user.id,
         action: "timesheets.entry.create",
         entityType: "timesheet_entry",
-        entityId: created.id
-      }
+        entityId: created.id,
+      },
     });
 
     await atmaIngestService.addPersonalMemory(session, {
       source: "TIMESHEET",
       title: `Timesheet logged: ${created.hours}h`,
       content: created.description,
-      tags: ["timesheets", created.billable ? "billable" : "internal", periodKey]
+      tags: [
+        "timesheets",
+        created.billable ? "billable" : "internal",
+        periodKey,
+      ],
     });
 
     return created;
   },
 
-  async updateStatus(session: RequestSession, entryId: string, input: UpdateTimesheetStatusInput) {
+  async updateStatus(
+    session: RequestSession,
+    entryId: string,
+    input: UpdateTimesheetStatusInput,
+  ) {
     const existing = await db.timesheetEntry.findFirst({
-      where: { id: entryId, tenantId: session.tenant.id }
+      where: { id: entryId, tenantId: session.tenant.id },
     });
     if (!existing) {
       throw new Error("Timesheet entry not found.");
@@ -703,15 +860,21 @@ export const timesheetsService = {
     }
 
     if (input.status === "SUBMITTED" && !canSubmitEntry(session, entryUser)) {
-      throw new Error("Only the entry owner can submit or resubmit this timesheet.");
+      throw new Error(
+        "Only the entry owner can submit or resubmit this timesheet.",
+      );
     }
 
     if (["APPROVED", "REJECTED"].includes(input.status)) {
       if (!canReviewEntry(session, entryUser)) {
-        throw new Error("Only the assigned manager, admin, or owner can review this timesheet.");
+        throw new Error(
+          "Only the assigned manager, admin, or owner can review this timesheet.",
+        );
       }
       if (existing.status !== "SUBMITTED") {
-        throw new Error("Only submitted timesheet entries can be approved or rejected.");
+        throw new Error(
+          "Only submitted timesheet entries can be approved or rejected.",
+        );
       }
     }
 
@@ -719,10 +882,19 @@ export const timesheetsService = {
       where: { id: existing.id },
       data: {
         status: input.status,
-        approvedBy: input.status === "APPROVED" ? session.user.id : input.status === "REJECTED" ? null : existing.approvedBy,
-        payrollSyncStatus: input.status === "APPROVED" ? "READY" : existing.payrollSyncStatus,
-        projectBillingSyncStatus: input.status === "APPROVED" && existing.billable ? "READY" : existing.projectBillingSyncStatus
-      }
+        approvedBy:
+          input.status === "APPROVED"
+            ? session.user.id
+            : input.status === "REJECTED"
+              ? null
+              : existing.approvedBy,
+        payrollSyncStatus:
+          input.status === "APPROVED" ? "READY" : existing.payrollSyncStatus,
+        projectBillingSyncStatus:
+          input.status === "APPROVED" && existing.billable
+            ? "READY"
+            : existing.projectBillingSyncStatus,
+      },
     });
 
     await prisma.auditLog.create({
@@ -732,14 +904,18 @@ export const timesheetsService = {
         action: "timesheets.entry.update",
         entityType: "timesheet_entry",
         entityId: updated.id,
-        payload: JSON.stringify(input)
-      }
+        payload: JSON.stringify(input),
+      },
     });
 
     return updated;
   },
 
-  async updatePeriodStatus(session: RequestSession, periodId: string, input: UpdateTimesheetPeriodStatusInput) {
+  async updatePeriodStatus(
+    session: RequestSession,
+    periodId: string,
+    input: UpdateTimesheetPeriodStatusInput,
+  ) {
     const period = await getPeriodOrThrow(session, periodId);
     const summary = await summarizePeriodEntries(session.tenant.id, period.key);
 
@@ -752,8 +928,8 @@ export const timesheetsService = {
       data: {
         status: input.status,
         lockedAt: input.status === "LOCKED" ? new Date() : null,
-        lockedBy: input.status === "LOCKED" ? session.user.id : null
-      }
+        lockedBy: input.status === "LOCKED" ? session.user.id : null,
+      },
     });
 
     await prisma.auditLog.create({
@@ -763,14 +939,18 @@ export const timesheetsService = {
         action: "timesheets.period.status",
         entityType: "timesheet_period",
         entityId: updated.id,
-        payload: JSON.stringify(input)
-      }
+        payload: JSON.stringify(input),
+      },
     });
 
     return updated;
   },
 
-  async queueReminder(session: RequestSession, periodId: string, input: QueueTimesheetReminderInput) {
+  async queueReminder(
+    session: RequestSession,
+    periodId: string,
+    input: QueueTimesheetReminderInput,
+  ) {
     const period = await getPeriodOrThrow(session, periodId);
     const reminderAt = new Date();
 
@@ -778,20 +958,20 @@ export const timesheetsService = {
       where: {
         tenantId: session.tenant.id,
         periodKey: period.key,
-        status: { not: "APPROVED" }
+        status: { not: "APPROVED" },
       },
       data: {
         reminderState: "QUEUED",
-        reminderSentAt: reminderAt
-      }
+        reminderSentAt: reminderAt,
+      },
     });
 
     const updated = await db.timesheetPeriod.update({
       where: { id: period.id },
       data: {
         reminderState: "QUEUED",
-        reminderNote: input.note ?? period.reminderNote
-      }
+        reminderNote: input.note ?? period.reminderNote,
+      },
     });
 
     await prisma.auditLog.create({
@@ -801,19 +981,25 @@ export const timesheetsService = {
         action: "timesheets.period.remind",
         entityType: "timesheet_period",
         entityId: updated.id,
-        payload: JSON.stringify(input)
-      }
+        payload: JSON.stringify(input),
+      },
     });
 
     return updated;
   },
 
-  async syncPeriod(session: RequestSession, periodId: string, input: SyncTimesheetPeriodInput) {
+  async syncPeriod(
+    session: RequestSession,
+    periodId: string,
+    input: SyncTimesheetPeriodInput,
+  ) {
     const period = await getPeriodOrThrow(session, periodId);
     const summary = await summarizePeriodEntries(session.tenant.id, period.key);
 
     if (period.status !== "LOCKED") {
-      throw new Error("Lock the period before syncing payroll or project billing.");
+      throw new Error(
+        "Lock the period before syncing payroll or project billing.",
+      );
     }
 
     if (summary.blockedEntries > 0) {
@@ -829,22 +1015,22 @@ export const timesheetsService = {
       await db.timesheetEntry.updateMany({
         where: {
           tenantId: session.tenant.id,
-          periodKey: period.key
+          periodKey: period.key,
         },
         data: {
-          payrollSyncStatus: "SYNCED"
-        }
+          payrollSyncStatus: "SYNCED",
+        },
       });
     } else {
       await db.timesheetEntry.updateMany({
         where: {
           tenantId: session.tenant.id,
           periodKey: period.key,
-          billable: true
+          billable: true,
         },
         data: {
-          projectBillingSyncStatus: "SYNCED"
-        }
+          projectBillingSyncStatus: "SYNCED",
+        },
       });
     }
 
@@ -854,25 +1040,28 @@ export const timesheetsService = {
         input.target === "PAYROLL"
           ? {
               payrollSyncState: "SYNCED",
-              syncedAt
+              syncedAt,
             }
           : {
               projectBillingSyncState: "SYNCED",
-              syncedAt
-            }
+              syncedAt,
+            },
     });
 
     await prisma.auditLog.create({
       data: {
         tenantId: session.tenant.id,
         actorId: session.user.id,
-        action: input.target === "PAYROLL" ? "timesheets.period.sync.payroll" : "timesheets.period.sync.project_billing",
+        action:
+          input.target === "PAYROLL"
+            ? "timesheets.period.sync.payroll"
+            : "timesheets.period.sync.project_billing",
         entityType: "timesheet_period",
         entityId: updated.id,
-        payload: JSON.stringify(input)
-      }
+        payload: JSON.stringify(input),
+      },
     });
 
     return updated;
-  }
+  },
 };
