@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomUUID, randomBytes } from "node:crypto";
 import nodemailer from "nodemailer";
 import { prisma } from "../../lib/prisma";
 import { env } from "../../config/env";
@@ -12,7 +12,7 @@ import type {
   ExportFieldServiceQueryInput,
   SendWorkOrderUpdateInput,
   SubmitPublicWorkOrderNoteInput,
-  UpdateWorkOrderInput
+  UpdateWorkOrderInput,
 } from "./field-service.schema";
 
 const db = prisma as any;
@@ -20,9 +20,9 @@ const db = prisma as any;
 export function createFieldWorkOrderNo() {
   const now = new Date();
   const datePart = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(
-    now.getDate()
+    now.getDate(),
   ).padStart(2, "0")}`;
-  const randomPart = Math.random().toString(36).slice(2, 6).toUpperCase();
+  const randomPart = randomBytes(2).toString("hex").toUpperCase();
   return `FS-${datePart}-${randomPart}`;
 }
 
@@ -31,7 +31,7 @@ function getWorkOrderPublicUrl(publicToken: string) {
 }
 
 function normalizePartsUsed(
-  parts: Array<{ name: string; quantity: number; unit: string }> | undefined
+  parts: Array<{ name: string; quantity: number; unit: string }> | undefined,
 ) {
   if (!parts?.length) {
     return [];
@@ -41,9 +41,14 @@ function normalizePartsUsed(
     .map((part) => ({
       name: part.name.trim(),
       quantity: Number(part.quantity),
-      unit: part.unit.trim() || "unit"
+      unit: part.unit.trim() || "unit",
     }))
-    .filter((part) => part.name.length > 0 && Number.isFinite(part.quantity) && part.quantity > 0);
+    .filter(
+      (part) =>
+        part.name.length > 0 &&
+        Number.isFinite(part.quantity) &&
+        part.quantity > 0,
+    );
 }
 
 function parsePartsJson(value: unknown) {
@@ -52,21 +57,38 @@ function parsePartsJson(value: unknown) {
   }
 
   return value
-    .filter((item): item is { name?: unknown; quantity?: unknown; unit?: unknown } => !!item && typeof item === "object")
+    .filter(
+      (item): item is { name?: unknown; quantity?: unknown; unit?: unknown } =>
+        !!item && typeof item === "object",
+    )
     .map((item) => ({
       name: typeof item.name === "string" ? item.name : "Part",
-      quantity: typeof item.quantity === "number" ? item.quantity : Number(item.quantity ?? 0),
-      unit: typeof item.unit === "string" ? item.unit : "unit"
+      quantity:
+        typeof item.quantity === "number"
+          ? item.quantity
+          : Number(item.quantity ?? 0),
+      unit: typeof item.unit === "string" ? item.unit : "unit",
     }))
-    .filter((part) => part.name.trim().length > 0 && Number.isFinite(part.quantity) && part.quantity > 0);
+    .filter(
+      (part) =>
+        part.name.trim().length > 0 &&
+        Number.isFinite(part.quantity) &&
+        part.quantity > 0,
+    );
 }
 
-function checkpointStatus(checkpoint: CreateWorkOrderCheckpointInput["checkpoint"]) {
+function checkpointStatus(
+  checkpoint: CreateWorkOrderCheckpointInput["checkpoint"],
+) {
   if (checkpoint === "EN_ROUTE") {
     return "DISPATCHED";
   }
 
-  if (checkpoint === "ARRIVED" || checkpoint === "WORK_STARTED" || checkpoint === "WORK_PAUSED") {
+  if (
+    checkpoint === "ARRIVED" ||
+    checkpoint === "WORK_STARTED" ||
+    checkpoint === "WORK_PAUSED"
+  ) {
     return "IN_PROGRESS";
   }
 
@@ -94,9 +116,10 @@ function parseCheckpointPayload(value: string | null | undefined) {
     return {
       checkpoint: parsed.checkpoint,
       note: parsed.note ?? null,
-      etaMinutes: typeof parsed.etaMinutes === "number" ? parsed.etaMinutes : null,
+      etaMinutes:
+        typeof parsed.etaMinutes === "number" ? parsed.etaMinutes : null,
       assignedTo: parsed.assignedTo ?? null,
-      status: parsed.status ?? null
+      status: parsed.status ?? null,
     };
   } catch {
     return null;
@@ -125,14 +148,24 @@ function parseCompletionPayload(value: string | null | undefined) {
 
     return {
       summary: parsed.summary.trim(),
-      resolutionCode: typeof parsed.resolutionCode === "string" ? parsed.resolutionCode : "FIXED",
+      resolutionCode:
+        typeof parsed.resolutionCode === "string"
+          ? parsed.resolutionCode
+          : "FIXED",
       proofLinks: Array.isArray(parsed.proofLinks)
-        ? parsed.proofLinks.filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+        ? parsed.proofLinks.filter(
+            (item): item is string =>
+              typeof item === "string" && item.trim().length > 0,
+          )
         : [],
       customerConfirmed: Boolean(parsed.customerConfirmed),
       followUpRequired: Boolean(parsed.followUpRequired),
-      followUpNotes: typeof parsed.followUpNotes === "string" ? parsed.followUpNotes : null,
-      customerSignatureName: typeof parsed.customerSignatureName === "string" ? parsed.customerSignatureName : null
+      followUpNotes:
+        typeof parsed.followUpNotes === "string" ? parsed.followUpNotes : null,
+      customerSignatureName:
+        typeof parsed.customerSignatureName === "string"
+          ? parsed.customerSignatureName
+          : null,
     };
   } catch {
     return null;
@@ -157,17 +190,21 @@ function parseCustomerConfirmationPayload(value: string | null | undefined) {
     }
 
     return {
-      customerName: typeof parsed.customerName === "string" ? parsed.customerName : null,
-      customerEmail: typeof parsed.customerEmail === "string" ? parsed.customerEmail : null,
+      customerName:
+        typeof parsed.customerName === "string" ? parsed.customerName : null,
+      customerEmail:
+        typeof parsed.customerEmail === "string" ? parsed.customerEmail : null,
       satisfied: parsed.satisfied,
-      note: typeof parsed.note === "string" ? parsed.note : null
+      note: typeof parsed.note === "string" ? parsed.note : null,
     };
   } catch {
     return null;
   }
 }
 
-function buildLatestCheckpoint(auditLogs: Array<{ payload: string | null; createdAt: Date }>) {
+function buildLatestCheckpoint(
+  auditLogs: Array<{ payload: string | null; createdAt: Date }>,
+) {
   for (const entry of auditLogs) {
     const parsed = parseCheckpointPayload(entry.payload);
     if (!parsed) {
@@ -176,14 +213,16 @@ function buildLatestCheckpoint(auditLogs: Array<{ payload: string | null; create
 
     return {
       ...parsed,
-      createdAt: entry.createdAt
+      createdAt: entry.createdAt,
     };
   }
 
   return null;
 }
 
-function buildLatestCompletionProof(auditLogs: Array<{ payload: string | null; createdAt: Date }>) {
+function buildLatestCompletionProof(
+  auditLogs: Array<{ payload: string | null; createdAt: Date }>,
+) {
   for (const entry of auditLogs) {
     const parsed = parseCompletionPayload(entry.payload);
     if (!parsed) {
@@ -192,14 +231,16 @@ function buildLatestCompletionProof(auditLogs: Array<{ payload: string | null; c
 
     return {
       ...parsed,
-      createdAt: entry.createdAt
+      createdAt: entry.createdAt,
     };
   }
 
   return null;
 }
 
-function buildLatestCustomerConfirmation(auditLogs: Array<{ payload: string | null; createdAt: Date }>) {
+function buildLatestCustomerConfirmation(
+  auditLogs: Array<{ payload: string | null; createdAt: Date }>,
+) {
   for (const entry of auditLogs) {
     const parsed = parseCustomerConfirmationPayload(entry.payload);
     if (!parsed) {
@@ -208,7 +249,7 @@ function buildLatestCustomerConfirmation(auditLogs: Array<{ payload: string | nu
 
     return {
       ...parsed,
-      createdAt: entry.createdAt
+      createdAt: entry.createdAt,
     };
   }
 
@@ -239,7 +280,8 @@ function scoreRouteStopGap(previous: Date | null, next: Date | null) {
 function stringifyExportValue(value: unknown) {
   if (value === null || value === undefined) return "";
   if (typeof value === "string") return value;
-  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  if (typeof value === "number" || typeof value === "boolean")
+    return String(value);
   return JSON.stringify(value);
 }
 
@@ -249,10 +291,16 @@ function toCsv(rows: Array<Record<string, unknown>>) {
     rows.reduce((set, row) => {
       Object.keys(row).forEach((key) => set.add(key));
       return set;
-    }, new Set<string>())
+    }, new Set<string>()),
   );
-  const escape = (value: unknown) => `"${stringifyExportValue(value).replace(/"/g, "\"\"")}"`;
-  return [headers.join(","), ...rows.map((row) => headers.map((header) => escape(row[header])).join(","))].join("\n");
+  const escape = (value: unknown) =>
+    `"${stringifyExportValue(value).replace(/"/g, '""')}"`;
+  return [
+    headers.join(","),
+    ...rows.map((row) =>
+      headers.map((header) => escape(row[header])).join(","),
+    ),
+  ].join("\n");
 }
 
 function createRouteOptimizationTip(input: {
@@ -269,14 +317,30 @@ function createRouteOptimizationTip(input: {
     return "No scheduled stops yet.";
   }
 
-  const urgentCount = input.stops.filter((stop) => stop.priority === "URGENT" || stop.priority === "HIGH").length;
-  const unscheduledCount = input.stops.filter((stop) => !stop.scheduledFor).length;
+  const urgentCount = input.stops.filter(
+    (stop) => stop.priority === "URGENT" || stop.priority === "HIGH",
+  ).length;
+  const unscheduledCount = input.stops.filter(
+    (stop) => !stop.scheduledFor,
+  ).length;
   const tightGaps = input.stops.reduce((count, stop, index) => {
-    if (index === 0 || !stop.scheduledFor || !input.stops[index - 1]?.scheduledFor) {
+    if (
+      index === 0 ||
+      !stop.scheduledFor ||
+      !input.stops[index - 1]?.scheduledFor
+    ) {
       return count;
     }
 
-    return count + (scoreRouteStopGap(input.stops[index - 1]!.scheduledFor, stop.scheduledFor) >= 15 ? 1 : 0);
+    return (
+      count +
+      (scoreRouteStopGap(
+        input.stops[index - 1]!.scheduledFor,
+        stop.scheduledFor,
+      ) >= 15
+        ? 1
+        : 0)
+    );
   }, 0);
 
   if (unscheduledCount > 0) {
@@ -311,26 +375,29 @@ async function sendFieldServiceEmail(input: {
       env.SMTP_USER.trim() && env.SMTP_PASS.trim()
         ? {
             user: env.SMTP_USER,
-            pass: env.SMTP_PASS
+            pass: env.SMTP_PASS,
           }
-        : undefined
+        : undefined,
   });
 
   await transporter.sendMail({
     from: env.SUPPORT_EMAIL_FROM,
     to: input.to,
     subject: input.subject,
-    text: input.text
+    text: input.text,
   });
 
   return { sent: true, mode: "EMAIL" as const };
 }
 
 export const fieldServiceService = {
-  async exportData(session: RequestSession, query: ExportFieldServiceQueryInput) {
+  async exportData(
+    session: RequestSession,
+    query: ExportFieldServiceQueryInput,
+  ) {
     const [workOrders, routePlan] = await Promise.all([
       this.listWorkOrders(session),
-      this.getRoutePlan(session)
+      this.getRoutePlan(session),
     ]);
 
     if (query.format === "json") {
@@ -339,8 +406,8 @@ export const fieldServiceService = {
         generatedAt: new Date().toISOString(),
         data: {
           workOrders,
-          routePlan
-        }
+          routePlan,
+        },
       };
     }
 
@@ -354,7 +421,9 @@ export const fieldServiceService = {
       priority: item.priority,
       status: item.status,
       assignedTo: item.assignedTo ?? "",
-      scheduledFor: item.scheduledFor ? new Date(item.scheduledFor).toISOString() : "",
+      scheduledFor: item.scheduledFor
+        ? new Date(item.scheduledFor).toISOString()
+        : "",
       linkedTicketId: item.linkedTicketId ?? "",
       latestCheckpoint: item.latestCheckpoint?.checkpoint ?? "",
       latestCheckpointAt: item.latestCheckpoint?.createdAt
@@ -366,21 +435,23 @@ export const fieldServiceService = {
           : "",
       completionResolution: item.latestCompletionProof?.resolutionCode ?? "",
       partsUsed: Array.isArray(item.partsUsed)
-        ? item.partsUsed.map((part: any) => `${part.name} x${part.quantity} ${part.unit}`).join(" | ")
-        : ""
+        ? item.partsUsed
+            .map((part: any) => `${part.name} x${part.quantity} ${part.unit}`)
+            .join(" | ")
+        : "",
     }));
 
     return {
       format: "csv",
       generatedAt: new Date().toISOString(),
-      data: toCsv(rows)
+      data: toCsv(rows),
     };
   },
 
   async listWorkOrders(session: RequestSession) {
     const items = await db.fieldServiceWorkOrder.findMany({
       where: { tenantId: session.tenant.id },
-      orderBy: [{ updatedAt: "desc" }]
+      orderBy: [{ updatedAt: "desc" }],
     });
     const auditLogs = items.length
       ? await prisma.auditLog.findMany({
@@ -392,17 +463,25 @@ export const fieldServiceService = {
               in: [
                 "field_service.work_order.checkpoint",
                 "field_service.work_order.completion_proof",
-                "field_service.work_order.customer_confirmation"
-              ]
-            }
+                "field_service.work_order.customer_confirmation",
+              ],
+            },
           },
-          orderBy: [{ createdAt: "desc" }]
+          orderBy: [{ createdAt: "desc" }],
         })
       : [];
-    const latestCheckpointByWorkOrder = new Map<string, ReturnType<typeof buildLatestCheckpoint>>();
-    const latestCompletionProofByWorkOrder = new Map<string, ReturnType<typeof buildLatestCompletionProof>>();
-    const latestCustomerConfirmationByWorkOrder =
-      new Map<string, ReturnType<typeof buildLatestCustomerConfirmation>>();
+    const latestCheckpointByWorkOrder = new Map<
+      string,
+      ReturnType<typeof buildLatestCheckpoint>
+    >();
+    const latestCompletionProofByWorkOrder = new Map<
+      string,
+      ReturnType<typeof buildLatestCompletionProof>
+    >();
+    const latestCustomerConfirmationByWorkOrder = new Map<
+      string,
+      ReturnType<typeof buildLatestCustomerConfirmation>
+    >();
 
     auditLogs.forEach((entry) => {
       if (
@@ -411,7 +490,9 @@ export const fieldServiceService = {
       ) {
         latestCheckpointByWorkOrder.set(
           entry.entityId,
-          buildLatestCheckpoint([{ payload: entry.payload, createdAt: entry.createdAt }])
+          buildLatestCheckpoint([
+            { payload: entry.payload, createdAt: entry.createdAt },
+          ]),
         );
       }
 
@@ -421,7 +502,9 @@ export const fieldServiceService = {
       ) {
         latestCompletionProofByWorkOrder.set(
           entry.entityId,
-          buildLatestCompletionProof([{ payload: entry.payload, createdAt: entry.createdAt }])
+          buildLatestCompletionProof([
+            { payload: entry.payload, createdAt: entry.createdAt },
+          ]),
         );
       }
 
@@ -431,7 +514,9 @@ export const fieldServiceService = {
       ) {
         latestCustomerConfirmationByWorkOrder.set(
           entry.entityId,
-          buildLatestCustomerConfirmation([{ payload: entry.payload, createdAt: entry.createdAt }])
+          buildLatestCustomerConfirmation([
+            { payload: entry.payload, createdAt: entry.createdAt },
+          ]),
         );
       }
     });
@@ -441,15 +526,18 @@ export const fieldServiceService = {
         ...item,
         partsUsed: parsePartsJson(item.partsJson),
         latestCheckpoint: latestCheckpointByWorkOrder.get(item.id) ?? null,
-        latestCompletionProof: latestCompletionProofByWorkOrder.get(item.id) ?? null,
-        latestCustomerConfirmation: latestCustomerConfirmationByWorkOrder.get(item.id) ?? null
+        latestCompletionProof:
+          latestCompletionProofByWorkOrder.get(item.id) ?? null,
+        latestCustomerConfirmation:
+          latestCustomerConfirmationByWorkOrder.get(item.id) ?? null,
       })),
       meta: {
         total: items.length,
         open: items.filter((item: any) => item.status === "OPEN").length,
-        inProgress: items.filter((item: any) => item.status === "IN_PROGRESS").length,
-        done: items.filter((item: any) => item.status === "DONE").length
-      }
+        inProgress: items.filter((item: any) => item.status === "IN_PROGRESS")
+          .length,
+        done: items.filter((item: any) => item.status === "DONE").length,
+      },
     };
   },
 
@@ -469,8 +557,8 @@ export const fieldServiceService = {
         scheduledFor: input.scheduledFor ? new Date(input.scheduledFor) : null,
         linkedTicketId: input.linkedTicketId,
         notes: input.notes,
-        createdBy: session.user.id
-      }
+        createdBy: session.user.id,
+      },
     });
 
     await prisma.auditLog.create({
@@ -479,8 +567,8 @@ export const fieldServiceService = {
         actorId: session.user.id,
         action: "field_service.work_order.create",
         entityType: "field_service_work_order",
-        entityId: created.id
-      }
+        entityId: created.id,
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -488,7 +576,7 @@ export const fieldServiceService = {
       sourceRef: created.id,
       title: `Field work order ${created.workOrderNo}`,
       content: `${created.customerName} at ${created.siteAddress}: ${created.issueSummary}`,
-      tags: ["field-service", created.priority.toLowerCase()]
+      tags: ["field-service", created.priority.toLowerCase()],
     });
 
     return created;
@@ -496,7 +584,7 @@ export const fieldServiceService = {
 
   async getPublicWorkOrder(workOrderToken: string) {
     const workOrder = await db.fieldServiceWorkOrder.findFirst({
-      where: { publicToken: workOrderToken }
+      where: { publicToken: workOrderToken },
     });
 
     if (!workOrder) {
@@ -507,9 +595,9 @@ export const fieldServiceService = {
       where: {
         tenantId: workOrder.tenantId,
         entityType: "field_service_work_order",
-        entityId: workOrder.id
+        entityId: workOrder.id,
       },
-      orderBy: [{ createdAt: "asc" }]
+      orderBy: [{ createdAt: "asc" }],
     });
 
     return {
@@ -526,41 +614,53 @@ export const fieldServiceService = {
       partsUsed: parsePartsJson(workOrder.partsJson),
       latestCheckpoint: buildLatestCheckpoint(
         auditLogs
-          .filter((entry) => entry.action === "field_service.work_order.checkpoint")
+          .filter(
+            (entry) => entry.action === "field_service.work_order.checkpoint",
+          )
           .map((entry) => ({
             payload: entry.payload,
-            createdAt: entry.createdAt
-          }))
+            createdAt: entry.createdAt,
+          })),
       ),
       latestCompletionProof: buildLatestCompletionProof(
         auditLogs
-          .filter((entry) => entry.action === "field_service.work_order.completion_proof")
+          .filter(
+            (entry) =>
+              entry.action === "field_service.work_order.completion_proof",
+          )
           .map((entry) => ({
             payload: entry.payload,
-            createdAt: entry.createdAt
-          }))
+            createdAt: entry.createdAt,
+          })),
       ),
       latestCustomerConfirmation: buildLatestCustomerConfirmation(
         auditLogs
-          .filter((entry) => entry.action === "field_service.work_order.customer_confirmation")
+          .filter(
+            (entry) =>
+              entry.action === "field_service.work_order.customer_confirmation",
+          )
           .map((entry) => ({
             payload: entry.payload,
-            createdAt: entry.createdAt
-          }))
+            createdAt: entry.createdAt,
+          })),
       ),
       updatedAt: workOrder.updatedAt,
       timeline: auditLogs.map((entry) => ({
         id: `audit-${entry.id}`,
         createdAt: entry.createdAt,
         title: entry.action,
-        description: entry.payload ?? `${entry.entityType}:${entry.entityId}`
-      }))
+        description: entry.payload ?? `${entry.entityType}:${entry.entityId}`,
+      })),
     };
   },
 
-  async updateWorkOrder(session: RequestSession, workOrderId: string, input: UpdateWorkOrderInput) {
+  async updateWorkOrder(
+    session: RequestSession,
+    workOrderId: string,
+    input: UpdateWorkOrderInput,
+  ) {
     const existing = await db.fieldServiceWorkOrder.findFirst({
-      where: { id: workOrderId, tenantId: session.tenant.id }
+      where: { id: workOrderId, tenantId: session.tenant.id },
     });
 
     if (!existing) {
@@ -572,7 +672,9 @@ export const fieldServiceService = {
       data: {
         status: input.status,
         assignedTo: input.assignedTo,
-        scheduledFor: input.scheduledFor ? new Date(input.scheduledFor) : existing.scheduledFor,
+        scheduledFor: input.scheduledFor
+          ? new Date(input.scheduledFor)
+          : existing.scheduledFor,
         notes: input.notes,
         partsJson:
           input.partsUsed !== undefined
@@ -581,8 +683,8 @@ export const fieldServiceService = {
         issueSummary:
           input.technicianSummary && input.technicianSummary.trim().length
             ? `${existing.issueSummary}\n\nTechnician update: ${input.technicianSummary.trim()}`
-            : existing.issueSummary
-      }
+            : existing.issueSummary,
+      },
     });
 
     await prisma.auditLog.create({
@@ -594,24 +696,26 @@ export const fieldServiceService = {
         entityId: updated.id,
         payload: JSON.stringify({
           ...input,
-          partsUsed: input.partsUsed ? normalizePartsUsed(input.partsUsed) : undefined
-        })
-      }
+          partsUsed: input.partsUsed
+            ? normalizePartsUsed(input.partsUsed)
+            : undefined,
+        }),
+      },
     });
 
     return {
       ...updated,
-      partsUsed: parsePartsJson(updated.partsJson)
+      partsUsed: parsePartsJson(updated.partsJson),
     };
   },
 
   async sendCustomerUpdate(
     session: RequestSession,
     workOrderId: string,
-    input: SendWorkOrderUpdateInput
+    input: SendWorkOrderUpdateInput,
   ) {
     const workOrder = await db.fieldServiceWorkOrder.findFirst({
-      where: { id: workOrderId, tenantId: session.tenant.id }
+      where: { id: workOrderId, tenantId: session.tenant.id },
     });
 
     if (!workOrder) {
@@ -623,7 +727,9 @@ export const fieldServiceService = {
     }
 
     if (!workOrder.publicToken) {
-      throw new Error("This work order does not have a public tracking link yet.");
+      throw new Error(
+        "This work order does not have a public tracking link yet.",
+      );
     }
 
     const publicUrl = getWorkOrderPublicUrl(workOrder.publicToken);
@@ -631,11 +737,13 @@ export const fieldServiceService = {
       input.body?.trim() ||
       [
         `Your StepUp field service request ${workOrder.workOrderNo} is currently ${workOrder.status}.`,
-        workOrder.assignedTo ? `Assigned technician: ${workOrder.assignedTo}.` : null,
+        workOrder.assignedTo
+          ? `Assigned technician: ${workOrder.assignedTo}.`
+          : null,
         workOrder.scheduledFor
           ? `Scheduled visit: ${new Date(workOrder.scheduledFor).toLocaleString("en-IN")}.`
           : null,
-        `Track the latest status here: ${publicUrl}`
+        `Track the latest status here: ${publicUrl}`,
       ]
         .filter(Boolean)
         .join(" ");
@@ -649,8 +757,8 @@ export const fieldServiceService = {
         body,
         "",
         `Issue: ${workOrder.issueSummary}`,
-        `Service location: ${workOrder.siteAddress}`
-      ].join("\n")
+        `Service location: ${workOrder.siteAddress}`,
+      ].join("\n"),
     });
 
     await prisma.auditLog.create({
@@ -663,9 +771,9 @@ export const fieldServiceService = {
         payload: JSON.stringify({
           mode: delivery.mode,
           customerEmail: workOrder.customerEmail,
-          publicUrl
-        })
-      }
+          publicUrl,
+        }),
+      },
     });
 
     return {
@@ -673,17 +781,17 @@ export const fieldServiceService = {
       sent: delivery.sent,
       mode: delivery.mode,
       recipient: workOrder.customerEmail,
-      publicUrl
+      publicUrl,
     };
   },
 
   async createCheckpoint(
     session: RequestSession,
     workOrderId: string,
-    input: CreateWorkOrderCheckpointInput
+    input: CreateWorkOrderCheckpointInput,
   ) {
     const workOrder = await db.fieldServiceWorkOrder.findFirst({
-      where: { id: workOrderId, tenantId: session.tenant.id }
+      where: { id: workOrderId, tenantId: session.tenant.id },
     });
 
     if (!workOrder) {
@@ -697,8 +805,8 @@ export const fieldServiceService = {
         : await db.fieldServiceWorkOrder.update({
             where: { id: workOrder.id },
             data: {
-              status: nextStatus
-            }
+              status: nextStatus,
+            },
           });
 
     await prisma.auditLog.create({
@@ -713,25 +821,25 @@ export const fieldServiceService = {
           note: input.note ?? null,
           etaMinutes: input.etaMinutes ?? null,
           status: updated.status,
-          assignedTo: updated.assignedTo
-        })
-      }
+          assignedTo: updated.assignedTo,
+        }),
+      },
     });
 
     return {
       workOrderId: workOrder.id,
       checkpoint: input.checkpoint,
-      status: updated.status
+      status: updated.status,
     };
   },
 
   async completeWorkOrder(
     session: RequestSession,
     workOrderId: string,
-    input: CompleteWorkOrderInput
+    input: CompleteWorkOrderInput,
   ) {
     const workOrder = await db.fieldServiceWorkOrder.findFirst({
-      where: { id: workOrderId, tenantId: session.tenant.id }
+      where: { id: workOrderId, tenantId: session.tenant.id },
     });
 
     if (!workOrder) {
@@ -747,11 +855,11 @@ export const fieldServiceService = {
           `Completion summary: ${input.summary.trim()}`,
           input.followUpRequired && input.followUpNotes?.trim()
             ? `Follow-up: ${input.followUpNotes.trim()}`
-            : null
+            : null,
         ]
           .filter(Boolean)
-          .join("\n\n")
-      }
+          .join("\n\n"),
+      },
     });
 
     await prisma.auditLog.createMany({
@@ -767,8 +875,8 @@ export const fieldServiceService = {
             note: input.summary.trim(),
             etaMinutes: null,
             status: updated.status,
-            assignedTo: updated.assignedTo
-          })
+            assignedTo: updated.assignedTo,
+          }),
         },
         {
           tenantId: session.tenant.id,
@@ -783,25 +891,25 @@ export const fieldServiceService = {
             customerConfirmed: input.customerConfirmed,
             followUpRequired: input.followUpRequired,
             followUpNotes: input.followUpNotes?.trim() || null,
-            customerSignatureName: input.customerSignatureName?.trim() || null
-          })
-        }
-      ]
+            customerSignatureName: input.customerSignatureName?.trim() || null,
+          }),
+        },
+      ],
     });
 
     return {
       workOrderId: updated.id,
       status: updated.status,
-      completionRecorded: true
+      completionRecorded: true,
     };
   },
 
   async submitPublicWorkOrderNote(
     workOrderToken: string,
-    input: SubmitPublicWorkOrderNoteInput
+    input: SubmitPublicWorkOrderNoteInput,
   ) {
     const workOrder = await db.fieldServiceWorkOrder.findFirst({
-      where: { publicToken: workOrderToken }
+      where: { publicToken: workOrderToken },
     });
 
     if (!workOrder) {
@@ -818,20 +926,23 @@ export const fieldServiceService = {
         payload: JSON.stringify({
           customerName: input.customerName ?? workOrder.customerName,
           customerEmail: input.customerEmail ?? workOrder.customerEmail ?? null,
-          body: input.body
-        })
-      }
+          body: input.body,
+        }),
+      },
     });
 
     return {
       ok: true,
-      submittedAt: new Date().toISOString()
+      submittedAt: new Date().toISOString(),
     };
   },
 
-  async confirmPublicWorkOrder(workOrderToken: string, input: ConfirmPublicWorkOrderInput) {
+  async confirmPublicWorkOrder(
+    workOrderToken: string,
+    input: ConfirmPublicWorkOrderInput,
+  ) {
     const workOrder = await db.fieldServiceWorkOrder.findFirst({
-      where: { publicToken: workOrderToken }
+      where: { publicToken: workOrderToken },
     });
 
     if (!workOrder) {
@@ -849,14 +960,14 @@ export const fieldServiceService = {
           customerName: input.customerName ?? workOrder.customerName,
           customerEmail: input.customerEmail ?? workOrder.customerEmail ?? null,
           satisfied: input.satisfied,
-          note: input.note?.trim() || null
-        })
-      }
+          note: input.note?.trim() || null,
+        }),
+      },
     });
 
     return {
       ok: true,
-      confirmedAt: new Date().toISOString()
+      confirmedAt: new Date().toISOString(),
     };
   },
 
@@ -864,9 +975,13 @@ export const fieldServiceService = {
     const items = await db.fieldServiceWorkOrder.findMany({
       where: {
         tenantId: session.tenant.id,
-        status: { in: ["OPEN", "DISPATCHED", "IN_PROGRESS"] }
+        status: { in: ["OPEN", "DISPATCHED", "IN_PROGRESS"] },
       },
-      orderBy: [{ assignedTo: "asc" }, { scheduledFor: "asc" }, { priority: "desc" }]
+      orderBy: [
+        { assignedTo: "asc" },
+        { scheduledFor: "asc" },
+        { priority: "desc" },
+      ],
     });
 
     const grouped = new Map<
@@ -892,25 +1007,29 @@ export const fieldServiceService = {
         siteAddress: item.siteAddress,
         priority: item.priority,
         status: item.status,
-        scheduledFor: item.scheduledFor
+        scheduledFor: item.scheduledFor,
       });
       grouped.set(key, bucket);
     });
 
     const routes = Array.from(grouped.entries()).map(([technician, stops]) => {
-      const normalizedStops = stops
-        .slice()
-        .sort((left, right) => {
-          const leftTime = left.scheduledFor ? left.scheduledFor.getTime() : Number.MAX_SAFE_INTEGER;
-          const rightTime = right.scheduledFor ? right.scheduledFor.getTime() : Number.MAX_SAFE_INTEGER;
-          return leftTime - rightTime;
-        });
+      const normalizedStops = stops.slice().sort((left, right) => {
+        const leftTime = left.scheduledFor
+          ? left.scheduledFor.getTime()
+          : Number.MAX_SAFE_INTEGER;
+        const rightTime = right.scheduledFor
+          ? right.scheduledFor.getTime()
+          : Number.MAX_SAFE_INTEGER;
+        return leftTime - rightTime;
+      });
 
       const riskScore = normalizedStops.reduce((score, stop, index) => {
-        const previous = index > 0 ? normalizedStops[index - 1]?.scheduledFor ?? null : null;
+        const previous =
+          index > 0 ? (normalizedStops[index - 1]?.scheduledFor ?? null) : null;
         const next = stop.scheduledFor ?? null;
         const gapRisk = scoreRouteStopGap(previous, next);
-        const priorityRisk = stop.priority === "URGENT" ? 15 : stop.priority === "HIGH" ? 8 : 0;
+        const priorityRisk =
+          stop.priority === "URGENT" ? 15 : stop.priority === "HIGH" ? 8 : 0;
         const unscheduledRisk = !stop.scheduledFor ? 12 : 0;
         return score + gapRisk + priorityRisk + unscheduledRisk;
       }, 0);
@@ -918,27 +1037,32 @@ export const fieldServiceService = {
       return {
         technician,
         stopCount: normalizedStops.length,
-        urgentStops: normalizedStops.filter((stop) => stop.priority === "URGENT" || stop.priority === "HIGH")
+        urgentStops: normalizedStops.filter(
+          (stop) => stop.priority === "URGENT" || stop.priority === "HIGH",
+        ).length,
+        unscheduledStops: normalizedStops.filter((stop) => !stop.scheduledFor)
           .length,
-        unscheduledStops: normalizedStops.filter((stop) => !stop.scheduledFor).length,
         riskScore,
-        recommendation: createRouteOptimizationTip({ technician, stops: normalizedStops }),
+        recommendation: createRouteOptimizationTip({
+          technician,
+          stops: normalizedStops,
+        }),
         stops: normalizedStops.map((stop, index) => ({
           ...stop,
-          routePosition: index + 1
-        }))
+          routePosition: index + 1,
+        })),
       };
     });
 
     return {
       generatedAt: new Date().toISOString(),
-      routes
+      routes,
     };
   },
 
   async getWorkOrderTimeline(session: RequestSession, workOrderId: string) {
     const workOrder = await db.fieldServiceWorkOrder.findFirst({
-      where: { id: workOrderId, tenantId: session.tenant.id }
+      where: { id: workOrderId, tenantId: session.tenant.id },
     });
 
     if (!workOrder) {
@@ -947,13 +1071,16 @@ export const fieldServiceService = {
 
     const linkedTicket = workOrder.linkedTicketId
       ? await db.deskTicket.findFirst({
-          where: { id: workOrder.linkedTicketId, tenantId: session.tenant.id }
+          where: { id: workOrder.linkedTicketId, tenantId: session.tenant.id },
         })
       : null;
 
     const linkedConversation = linkedTicket?.linkedConversationId
       ? await db.liveChatConversation.findFirst({
-          where: { id: linkedTicket.linkedConversationId, tenantId: session.tenant.id }
+          where: {
+            id: linkedTicket.linkedConversationId,
+            tenantId: session.tenant.id,
+          },
         })
       : null;
 
@@ -962,13 +1089,20 @@ export const fieldServiceService = {
         tenantId: session.tenant.id,
         OR: [
           { entityType: "field_service_work_order", entityId: workOrder.id },
-          ...(linkedTicket ? [{ entityType: "desk_ticket", entityId: linkedTicket.id }] : []),
+          ...(linkedTicket
+            ? [{ entityType: "desk_ticket", entityId: linkedTicket.id }]
+            : []),
           ...(linkedConversation
-            ? [{ entityType: "live_chat_conversation", entityId: linkedConversation.id }]
-            : [])
-        ]
+            ? [
+                {
+                  entityType: "live_chat_conversation",
+                  entityId: linkedConversation.id,
+                },
+              ]
+            : []),
+        ],
       },
-      orderBy: [{ createdAt: "asc" }]
+      orderBy: [{ createdAt: "asc" }],
     });
 
     return {
@@ -978,7 +1112,7 @@ export const fieldServiceService = {
         ? {
             id: linkedTicket.id,
             title: linkedTicket.title,
-            status: linkedTicket.status
+            status: linkedTicket.status,
           }
         : null,
       linkedConversation: linkedConversation
@@ -986,7 +1120,7 @@ export const fieldServiceService = {
             id: linkedConversation.id,
             visitorName: linkedConversation.visitorName,
             visitorEmail: linkedConversation.visitorEmail,
-            status: linkedConversation.status
+            status: linkedConversation.status,
           }
         : null,
       timeline: auditLogs.map((entry) => ({
@@ -995,8 +1129,8 @@ export const fieldServiceService = {
         source: entry.entityType,
         createdAt: entry.createdAt,
         title: entry.action,
-        description: entry.payload ?? `${entry.entityType}:${entry.entityId}`
-      }))
+        description: entry.payload ?? `${entry.entityType}:${entry.entityId}`,
+      })),
     };
-  }
+  },
 };
