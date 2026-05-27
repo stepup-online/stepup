@@ -388,24 +388,35 @@ export const hrService = {
       orderBy: [{ updatedAt: "desc" }]
     });
 
-    const employmentMix = employees.reduce((accumulator: Record<string, number>, employee: any) => {
-      accumulator[employee.employmentType] = (accumulator[employee.employmentType] ?? 0) + 1;
-      return accumulator;
-    }, {});
+    const employmentMix: Record<string, number> = {};
+    const statusMix: Record<string, number> = {};
+    let activeCount = 0;
+    let onboardingCount = 0;
+    let onLeaveCount = 0;
+    let exitedCount = 0;
+    let documentReadyCount = 0;
 
-    const statusMix = employees.reduce((accumulator: Record<string, number>, employee: any) => {
-      accumulator[employee.status] = (accumulator[employee.status] ?? 0) + 1;
-      return accumulator;
-    }, {});
+    // Single-pass calculation to avoid multiple O(N) traversals
+    for (const employee of employees) {
+      employmentMix[employee.employmentType] = (employmentMix[employee.employmentType] ?? 0) + 1;
+      statusMix[employee.status] = (statusMix[employee.status] ?? 0) + 1;
+
+      if (employee.status === "ACTIVE") activeCount++;
+      else if (employee.status === "ONBOARDING") onboardingCount++;
+      else if (employee.status === "ON_LEAVE") onLeaveCount++;
+      else if (employee.status === "EXITED") exitedCount++;
+
+      if (normalizeStringArray(employee.documents).length > 0) documentReadyCount++;
+    }
 
     return {
       totals: {
         employees: employees.length,
-        active: employees.filter((item: any) => item.status === "ACTIVE").length,
-        onboarding: employees.filter((item: any) => item.status === "ONBOARDING").length,
-        onLeave: employees.filter((item: any) => item.status === "ON_LEAVE").length,
-        exited: employees.filter((item: any) => item.status === "EXITED").length,
-        documentReady: employees.filter((item: any) => normalizeStringArray(item.documents).length > 0).length
+        active: activeCount,
+        onboarding: onboardingCount,
+        onLeave: onLeaveCount,
+        exited: exitedCount,
+        documentReady: documentReadyCount
       },
       employmentMix,
       statusMix,
