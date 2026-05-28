@@ -217,6 +217,31 @@ function computeFormulaValue(field: any, rowData: Record<string, unknown>) {
       .reduce((sum: number, part: number) => sum + part, 0);
   }
 
+  if (mode === "number_subtract") {
+    const match = rendered.match(/-?\d+(\.\d+)?/g);
+    const parts = match ? match.map(Number).filter(Number.isFinite) : [];
+    return parts.length > 0 ? parts.reduce((acc: number, part: number, i: number) => i === 0 ? part : acc - part, parts[0] as number) : 0;
+  }
+
+  if (mode === "number_multiply") {
+    const parts = rendered
+      .split("*")
+      .map((part: string) => Number(part.trim()))
+      .filter((part: number) => Number.isFinite(part));
+    return parts.length > 0 ? parts.reduce((acc: number, part: number) => acc * part, 1) : 0;
+  }
+
+  if (mode === "number_divide") {
+    const parts = rendered
+      .split("/")
+      .map((part: string) => Number(part.trim()))
+      .filter((part: number) => Number.isFinite(part));
+    return parts.length > 0 ? parts.reduce((acc: number, part: number, i: number) => {
+      if (i === 0) return part;
+      return part === 0 ? 0 : acc / part;
+    }, parts[0] as number) : 0;
+  }
+
   return rendered.trim();
 }
 
