@@ -1,0 +1,4 @@
+## 2025-02-27 - Refactored cryptographic comparisons to prevent timing attacks
+**Vulnerability:** Found multiple instances of strict string equality (`===`) being used to verify HMAC signatures and TOTP codes across checkout, payment webhooks, invoicing, advertisers, and vault modules. This could have exposed the application to timing attacks, allowing an attacker to deduce the expected signature by measuring the time it takes the server to reject incorrect inputs.
+**Learning:** Node.js `crypto.timingSafeEqual` expects input buffers to have exactly the same length. Simply using `timingSafeEqual(Buffer.from(a), Buffer.from(b))` without first checking `.length` can cause the server to throw a `RangeError` exception and crash if the user input is shorter or longer than expected.
+**Prevention:** Always cast string tokens/signatures to Buffers and verify `inputBuffer.length === expectedBuffer.length` *before* invoking `timingSafeEqual()`.
