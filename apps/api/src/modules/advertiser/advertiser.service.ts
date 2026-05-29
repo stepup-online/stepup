@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { createHmac, randomUUID } from "node:crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { SignJWT, jwtVerify } from "jose";
 import nodemailer from "nodemailer";
 import Razorpay from "razorpay";
@@ -13,7 +13,7 @@ import type {
   CreateAdInput,
   TrackAdEventInput,
   UpdateAdInput,
-  VerifyAdPaymentInput
+  VerifyAdPaymentInput,
 } from "./advertiser.schema";
 
 const db = prisma as any;
@@ -22,8 +22,16 @@ const ADVERTISER_SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 30;
 
 export const AD_PLANS = {
   BASIC: { price: 50000, label: "\u20b9500/month", position: "sidebar" },
-  STANDARD: { price: 200000, label: "\u20b92000/month", position: "bottom-banner" },
-  PREMIUM: { price: 500000, label: "\u20b95000/month", position: "top-featured" }
+  STANDARD: {
+    price: 200000,
+    label: "\u20b92000/month",
+    position: "bottom-banner",
+  },
+  PREMIUM: {
+    price: 500000,
+    label: "\u20b95000/month",
+    position: "top-featured",
+  },
 } as const;
 
 const planPriority = ["PREMIUM", "STANDARD", "BASIC"] as const;
@@ -31,10 +39,12 @@ const planPriority = ["PREMIUM", "STANDARD", "BASIC"] as const;
 const houseAd = {
   adId: "house-stepup",
   title: "Advertise on StepUp",
-  description: "Reach operators, founders, and finance teams across the StepUp workspace.",
-  imageUrl: "/assets/generated/Premium_media_and_launch_announcement_visual_for_a_756cd1184a.jpeg",
+  description:
+    "Reach operators, founders, and finance teams across the StepUp workspace.",
+  imageUrl:
+    "/assets/generated/Premium_media_and_launch_announcement_visual_for_a_756cd1184a.jpeg",
   linkUrl: "/advertiser/create-ad",
-  plan: "HOUSE"
+  plan: "HOUSE",
 };
 
 type AdvertiserTokenClaims = {
@@ -50,12 +60,16 @@ function getRazorpayClient() {
 
   return new Razorpay({
     key_id: env.RAZORPAY_KEY_ID,
-    key_secret: env.RAZORPAY_KEY_SECRET
+    key_secret: env.RAZORPAY_KEY_SECRET,
   });
 }
 
 function buildAdvertiserStorageKey(advertiserId: string, name: string) {
-  const safeName = name.toLowerCase().replace(/[^a-z0-9.-]+/g, "-").replace(/^-+|-+$/g, "") || "banner";
+  const safeName =
+    name
+      .toLowerCase()
+      .replace(/[^a-z0-9.-]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "banner";
   const extension = safeName.includes(".") ? "" : ".png";
   return `ads/${advertiserId}/${Date.now()}-${safeName}${extension}`;
 }
@@ -77,7 +91,7 @@ async function issueAdvertiserToken(claims: AdvertiserTokenClaims) {
 
   return {
     token,
-    expiresAt: expiresAt.toISOString()
+    expiresAt: expiresAt.toISOString(),
   };
 }
 
@@ -89,7 +103,7 @@ async function getAdvertiserFromToken(token: string) {
   }
 
   const advertiser = await db.advertiser.findUnique({
-    where: { id: payload.advertiserId }
+    where: { id: payload.advertiserId },
   });
 
   if (!advertiser) {
@@ -99,7 +113,10 @@ async function getAdvertiserFromToken(token: string) {
   return advertiser;
 }
 
-async function uploadBannerAsset(advertiserId: string, input: CreateAdInput | UpdateAdInput) {
+async function uploadBannerAsset(
+  advertiserId: string,
+  input: CreateAdInput | UpdateAdInput,
+) {
   if (!input.imageBase64 || !input.imageName || !input.imageContentType) {
     return null;
   }
@@ -109,12 +126,12 @@ async function uploadBannerAsset(advertiserId: string, input: CreateAdInput | Up
   const stored = await storeStorageObject({
     storageKey,
     body,
-    contentType: input.imageContentType
+    contentType: input.imageContentType,
   });
 
   return {
     imageUrl: stored.publicUrl ?? (await resolveAssetUrl(storageKey)),
-    imageAssetId: storageKey
+    imageAssetId: storageKey,
   };
 }
 
@@ -131,9 +148,9 @@ async function sendAdvertiserConfirmationEmail(advertiser: any, ad: any) {
       env.SMTP_USER.trim() && env.SMTP_PASS.trim()
         ? {
             user: env.SMTP_USER,
-            pass: env.SMTP_PASS
+            pass: env.SMTP_PASS,
           }
-        : undefined
+        : undefined,
   });
 
   await transporter.sendMail({
@@ -146,8 +163,8 @@ async function sendAdvertiserConfirmationEmail(advertiser: any, ad: any) {
       `Your ad "${ad.title}" is now active on StepUp.`,
       `Plan: ${ad.plan}`,
       `Budget: \u20b9${ad.monthlyBudget}/month`,
-      `Runs until: ${ad.endDate ? new Date(ad.endDate).toLocaleDateString("en-IN") : "N/A"}`
-    ].join("\n")
+      `Runs until: ${ad.endDate ? new Date(ad.endDate).toLocaleDateString("en-IN") : "N/A"}`,
+    ].join("\n"),
   });
 
   return { sent: true };
@@ -174,13 +191,15 @@ function computeCtr(clicks: number, impressions: number) {
 function mapAd(ad: any) {
   const daysRemaining =
     ad.endDate && new Date(ad.endDate) > new Date()
-      ? Math.ceil((new Date(ad.endDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24))
+      ? Math.ceil(
+          (new Date(ad.endDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24),
+        )
       : 0;
 
   return {
     ...ad,
     ctr: computeCtr(ad.clicks, ad.impressions),
-    daysRemaining
+    daysRemaining,
   };
 }
 
@@ -208,7 +227,10 @@ function getAdReadiness(ad: any) {
     warnings.push("Payment is still pending.");
   }
 
-  if (ad.status === "ACTIVE" && (!ad.endDate || new Date(ad.endDate) <= new Date())) {
+  if (
+    ad.status === "ACTIVE" &&
+    (!ad.endDate || new Date(ad.endDate) <= new Date())
+  ) {
     blockers.push("Active ads need a valid future end date.");
   }
 
@@ -236,8 +258,8 @@ function getAdReadiness(ad: any) {
       hasImage: Boolean(ad.imageUrl?.trim()),
       hasLink: Boolean(ad.linkUrl?.trim()),
       hasBudget: Boolean(ad.monthlyBudget && ad.monthlyBudget > 0),
-      hasSchedule: Boolean(ad.startDate && ad.endDate)
-    }
+      hasSchedule: Boolean(ad.startDate && ad.endDate),
+    },
   };
 }
 
@@ -254,13 +276,30 @@ export const advertiserService = {
 
     const ads = await db.ad.findMany({
       where: { createdAt: { gte: startDate } },
-      include: { payments: true }
+      include: { payments: true },
     });
 
-    const totalImpressions = ads.reduce((sum: number, ad: any) => sum + ad.impressions, 0);
-    const totalClicks = ads.reduce((sum: number, ad: any) => sum + ad.clicks, 0);
-    const totalRevenue = ads.reduce((sum: number, ad: any) => sum + ad.payments.reduce((pSum: number, p: any) => pSum + (p.status === "PAID" ? p.amount : 0), 0), 0);
-    const avgCtr = totalImpressions > 0 ? Number(((totalClicks / totalImpressions) * 100).toFixed(2)) : 0;
+    const totalImpressions = ads.reduce(
+      (sum: number, ad: any) => sum + ad.impressions,
+      0,
+    );
+    const totalClicks = ads.reduce(
+      (sum: number, ad: any) => sum + ad.clicks,
+      0,
+    );
+    const totalRevenue = ads.reduce(
+      (sum: number, ad: any) =>
+        sum +
+        ad.payments.reduce(
+          (pSum: number, p: any) => pSum + (p.status === "PAID" ? p.amount : 0),
+          0,
+        ),
+      0,
+    );
+    const avgCtr =
+      totalImpressions > 0
+        ? Number(((totalClicks / totalImpressions) * 100).toFixed(2))
+        : 0;
 
     return {
       period,
@@ -275,12 +314,18 @@ export const advertiserService = {
         impressions: ad.impressions,
         clicks: ad.clicks,
         ctr: computeCtr(ad.clicks, ad.impressions),
-        revenue: ad.payments.reduce((sum: number, p: any) => sum + (p.status === "PAID" ? p.amount : 0), 0)
-      }))
+        revenue: ad.payments.reduce(
+          (sum: number, p: any) => sum + (p.status === "PAID" ? p.amount : 0),
+          0,
+        ),
+      })),
     };
   },
 
-  async getSettlements(advertiser: any, query: { status?: string; page: number; pageSize: number }) {
+  async getSettlements(
+    advertiser: any,
+    query: { status?: string; page: number; pageSize: number },
+  ) {
     const where: any = { advertiserId: advertiser.id };
     if (query.status) where.status = query.status;
 
@@ -289,9 +334,9 @@ export const advertiserService = {
         where,
         orderBy: { createdAt: "desc" },
         skip: (query.page - 1) * query.pageSize,
-        take: query.pageSize
+        take: query.pageSize,
       }),
-      db.adPayment.count({ where })
+      db.adPayment.count({ where }),
     ]);
 
     return {
@@ -301,47 +346,57 @@ export const advertiserService = {
         status: p.status,
         razorpayOrderId: p.razorpayOrderId,
         razorpayPaymentId: p.razorpayPaymentId,
-        createdAt: p.createdAt
+        createdAt: p.createdAt,
       })),
       meta: {
         total,
         page: query.page,
         pageSize: query.pageSize,
-        pageCount: Math.max(1, Math.ceil(total / query.pageSize))
-      }
+        pageCount: Math.max(1, Math.ceil(total / query.pageSize)),
+      },
     };
   },
 
   async approveAd(advertiser: any, adId: string) {
     const ad = await db.ad.findFirst({
-      where: { id: adId, advertiserId: advertiser.id }
+      where: { id: adId, advertiserId: advertiser.id },
     });
     if (!ad) throw new Error("Ad not found.");
-    if (ad.status !== "PENDING_PAYMENT") throw new Error("Only pending ads can be approved.");
+    if (ad.status !== "PENDING_PAYMENT")
+      throw new Error("Only pending ads can be approved.");
 
     const updated = await db.ad.update({
       where: { id: ad.id },
-      data: { status: "ACTIVE", startDate: new Date(), endDate: addDays(new Date(), 30) }
+      data: {
+        status: "ACTIVE",
+        startDate: new Date(),
+        endDate: addDays(new Date(), 30),
+      },
     });
     return mapAd(updated);
   },
 
   async rejectAd(advertiser: any, adId: string, reason?: string) {
     const ad = await db.ad.findFirst({
-      where: { id: adId, advertiserId: advertiser.id }
+      where: { id: adId, advertiserId: advertiser.id },
     });
     if (!ad) throw new Error("Ad not found.");
 
     const updated = await db.ad.update({
       where: { id: ad.id },
-      data: { status: "PAUSED", description: reason ? `${ad.description}\n\nRejected: ${reason}` : ad.description }
+      data: {
+        status: "PAUSED",
+        description: reason
+          ? `${ad.description}\n\nRejected: ${reason}`
+          : ad.description,
+      },
     });
     return mapAd(updated);
   },
 
   async register(input: AdvertiserRegisterInput) {
     const existing = await db.advertiser.findUnique({
-      where: { email: input.email.toLowerCase() }
+      where: { email: input.email.toLowerCase() },
     });
 
     if (existing) {
@@ -354,14 +409,14 @@ export const advertiserService = {
         email: input.email.toLowerCase(),
         phone: input.phone,
         gstin: input.gstin,
-        passwordHash: await bcrypt.hash(input.password, 12)
-      }
+        passwordHash: await bcrypt.hash(input.password, 12),
+      },
     });
 
     const session = await issueAdvertiserToken({
       advertiserId: advertiser.id,
       email: advertiser.email,
-      businessName: advertiser.businessName
+      businessName: advertiser.businessName,
     });
 
     return {
@@ -371,21 +426,24 @@ export const advertiserService = {
         businessName: advertiser.businessName,
         email: advertiser.email,
         phone: advertiser.phone,
-        gstin: advertiser.gstin
-      }
+        gstin: advertiser.gstin,
+      },
     };
   },
 
   async login(input: AdvertiserLoginInput) {
     const advertiser = await db.advertiser.findUnique({
-      where: { email: input.email.toLowerCase() }
+      where: { email: input.email.toLowerCase() },
     });
 
     if (!advertiser) {
       throw new Error("Invalid advertiser credentials.");
     }
 
-    const validPassword = await bcrypt.compare(input.password, advertiser.passwordHash);
+    const validPassword = await bcrypt.compare(
+      input.password,
+      advertiser.passwordHash,
+    );
 
     if (!validPassword) {
       throw new Error("Invalid advertiser credentials.");
@@ -394,7 +452,7 @@ export const advertiserService = {
     const session = await issueAdvertiserToken({
       advertiserId: advertiser.id,
       email: advertiser.email,
-      businessName: advertiser.businessName
+      businessName: advertiser.businessName,
     });
 
     return {
@@ -404,8 +462,8 @@ export const advertiserService = {
         businessName: advertiser.businessName,
         email: advertiser.email,
         phone: advertiser.phone,
-        gstin: advertiser.gstin
-      }
+        gstin: advertiser.gstin,
+      },
     };
   },
 
@@ -426,9 +484,9 @@ export const advertiserService = {
         email: advertiser.email,
         phone: advertiser.phone,
         gstin: advertiser.gstin,
-        createdAt: advertiser.createdAt
+        createdAt: advertiser.createdAt,
       },
-      plans: AD_PLANS
+      plans: AD_PLANS,
     };
   },
 
@@ -451,8 +509,8 @@ export const advertiserService = {
         linkUrl: sanitizeLink(input.linkUrl),
         plan: input.plan,
         monthlyBudget: planConfig.price / 100,
-        status: "PENDING_PAYMENT"
-      }
+        status: "PENDING_PAYMENT",
+      },
     });
 
     return mapAd(ad);
@@ -464,15 +522,15 @@ export const advertiserService = {
       include: {
         payments: {
           orderBy: { createdAt: "desc" },
-          take: 3
-        }
+          take: 3,
+        },
       },
-      orderBy: { createdAt: "desc" }
+      orderBy: { createdAt: "desc" },
     });
 
     return {
       items: ads.map(mapAd),
-      plans: AD_PLANS
+      plans: AD_PLANS,
     };
   },
 
@@ -482,10 +540,10 @@ export const advertiserService = {
       include: {
         payments: {
           orderBy: { createdAt: "desc" },
-          take: 3
-        }
+          take: 3,
+        },
       },
-      orderBy: { createdAt: "desc" }
+      orderBy: { createdAt: "desc" },
     });
 
     const items = ads
@@ -502,12 +560,13 @@ export const advertiserService = {
           priority:
             readiness.blockers.length > 0
               ? "critical"
-              : ad.status === "PENDING_PAYMENT" || readiness.ad.daysRemaining <= 3
+              : ad.status === "PENDING_PAYMENT" ||
+                  readiness.ad.daysRemaining <= 3
                 ? "high"
                 : "medium",
           reasons,
           recommendedAction: readiness.recommendedAction,
-          updatedAt: ad.updatedAt
+          updatedAt: ad.updatedAt,
         };
       })
       .filter(Boolean);
@@ -515,11 +574,12 @@ export const advertiserService = {
     return {
       summary: {
         total: items.length,
-        critical: items.filter((item: any) => item.priority === "critical").length,
+        critical: items.filter((item: any) => item.priority === "critical")
+          .length,
         high: items.filter((item: any) => item.priority === "high").length,
-        medium: items.filter((item: any) => item.priority === "medium").length
+        medium: items.filter((item: any) => item.priority === "medium").length,
       },
-      items
+      items,
     };
   },
 
@@ -527,8 +587,8 @@ export const advertiserService = {
     const ad = await db.ad.findFirst({
       where: {
         id: adId,
-        advertiserId: advertiser.id
-      }
+        advertiserId: advertiser.id,
+      },
     });
 
     if (!ad) {
@@ -542,8 +602,8 @@ export const advertiserService = {
     const existing = await db.ad.findFirst({
       where: {
         id: adId,
-        advertiserId: advertiser.id
-      }
+        advertiserId: advertiser.id,
+      },
     });
 
     if (!existing) {
@@ -563,8 +623,8 @@ export const advertiserService = {
         monthlyBudget: planConfig.price / 100,
         status: input.status ?? existing.status,
         imageUrl: uploaded?.imageUrl ?? input.imageUrl ?? existing.imageUrl,
-        imageAssetId: uploaded?.imageAssetId ?? existing.imageAssetId
-      }
+        imageAssetId: uploaded?.imageAssetId ?? existing.imageAssetId,
+      },
     });
 
     const readiness = getAdReadiness(mapAd(ad));
@@ -579,8 +639,8 @@ export const advertiserService = {
     const existing = await db.ad.findFirst({
       where: {
         id: adId,
-        advertiserId: advertiser.id
-      }
+        advertiserId: advertiser.id,
+      },
     });
 
     if (!existing) {
@@ -588,11 +648,11 @@ export const advertiserService = {
     }
 
     await db.adPayment.deleteMany({
-      where: { adId: existing.id }
+      where: { adId: existing.id },
     });
 
     await db.ad.delete({
-      where: { id: existing.id }
+      where: { id: existing.id },
     });
 
     return { deleted: true };
@@ -602,8 +662,8 @@ export const advertiserService = {
     const ad = await db.ad.findFirst({
       where: {
         id: adId,
-        advertiserId: advertiser.id
-      }
+        advertiserId: advertiser.id,
+      },
     });
 
     if (!ad) {
@@ -624,8 +684,8 @@ export const advertiserService = {
         notes: {
           adId: ad.id,
           advertiserId: advertiser.id,
-          plan: ad.plan
-        }
+          plan: ad.plan,
+        },
       });
       razorpayOrderId = order.id;
       provider = "RAZORPAY";
@@ -637,8 +697,8 @@ export const advertiserService = {
         adId: ad.id,
         amount: planConfig.price / 100,
         razorpayOrderId,
-        status: "CREATED"
-      }
+        status: "CREATED",
+      },
     });
 
     return {
@@ -653,17 +713,21 @@ export const advertiserService = {
         position: planConfig.position,
         businessName: advertiser.businessName,
         email: advertiser.email,
-        phone: advertiser.phone
-      }
+        phone: advertiser.phone,
+      },
     };
   },
 
-  async verifyPayment(advertiser: any, adId: string, input: VerifyAdPaymentInput) {
+  async verifyPayment(
+    advertiser: any,
+    adId: string,
+    input: VerifyAdPaymentInput,
+  ) {
     const ad = await db.ad.findFirst({
       where: {
         id: adId,
-        advertiserId: advertiser.id
-      }
+        advertiserId: advertiser.id,
+      },
     });
 
     if (!ad) {
@@ -674,9 +738,9 @@ export const advertiserService = {
       where: {
         adId: ad.id,
         advertiserId: advertiser.id,
-        razorpayOrderId: input.razorpayOrderId
+        razorpayOrderId: input.razorpayOrderId,
       },
-      orderBy: { createdAt: "desc" }
+      orderBy: { createdAt: "desc" },
     });
 
     if (!payment) {
@@ -690,13 +754,20 @@ export const advertiserService = {
         .update(`${input.razorpayOrderId}|${input.razorpayPaymentId}`)
         .digest("hex");
 
-      if (!input.razorpaySignature || input.razorpaySignature !== expectedSignature) {
+      const providedBuffer = Buffer.from(input.razorpaySignature ?? "");
+      const expectedBuffer = Buffer.from(expectedSignature);
+
+      if (
+        !input.razorpaySignature ||
+        providedBuffer.length !== expectedBuffer.length ||
+        !timingSafeEqual(providedBuffer, expectedBuffer)
+      ) {
         await db.adPayment.update({
           where: { id: payment.id },
           data: {
             razorpayPaymentId: input.razorpayPaymentId,
-            status: "FAILED"
-          }
+            status: "FAILED",
+          },
         });
 
         throw new Error("Invalid Razorpay signature.");
@@ -711,28 +782,34 @@ export const advertiserService = {
         where: { id: payment.id },
         data: {
           razorpayPaymentId: input.razorpayPaymentId,
-          status: "PAID"
-        }
+          status: "PAID",
+        },
       }),
       db.ad.update({
         where: { id: ad.id },
         data: {
           status: "ACTIVE",
           startDate,
-          endDate
-        }
-      })
+          endDate,
+        },
+      }),
     ]);
 
-    const emailResult = await sendAdvertiserConfirmationEmail(advertiser, updatedAd).catch((error) => ({
+    const emailResult = await sendAdvertiserConfirmationEmail(
+      advertiser,
+      updatedAd,
+    ).catch((error) => ({
       sent: false,
-      reason: error instanceof Error ? error.message : "Unable to send confirmation email."
+      reason:
+        error instanceof Error
+          ? error.message
+          : "Unable to send confirmation email.",
     }));
 
     return {
       payment: updatedPayment,
       ad: mapAd(updatedAd),
-      email: emailResult
+      email: emailResult,
     };
   },
 
@@ -740,10 +817,10 @@ export const advertiserService = {
     const ads = await db.ad.findMany({
       where: {
         status: "ACTIVE",
-        endDate: { gt: new Date() }
+        endDate: { gt: new Date() },
       },
       orderBy: { updatedAt: "desc" },
-      take: 20
+      take: 20,
     });
 
     const ad =
@@ -758,8 +835,8 @@ export const advertiserService = {
     await db.ad.update({
       where: { id: ad.id },
       data: {
-        impressions: { increment: 1 }
-      }
+        impressions: { increment: 1 },
+      },
     });
 
     return {
@@ -768,7 +845,7 @@ export const advertiserService = {
       description: ad.description,
       imageUrl: ad.imageUrl,
       linkUrl: ad.linkUrl,
-      plan: ad.plan
+      plan: ad.plan,
     };
   },
 
@@ -776,8 +853,8 @@ export const advertiserService = {
     await db.ad.update({
       where: { id: adId },
       data: {
-        impressions: { increment: 1 }
-      }
+        impressions: { increment: 1 },
+      },
     });
 
     return { tracked: true };
@@ -785,7 +862,7 @@ export const advertiserService = {
 
   async trackClick(adId: string, _input: TrackAdEventInput) {
     const ad = await db.ad.findUnique({
-      where: { id: adId }
+      where: { id: adId },
     });
 
     if (!ad) {
@@ -795,13 +872,13 @@ export const advertiserService = {
     await db.ad.update({
       where: { id: ad.id },
       data: {
-        clicks: { increment: 1 }
-      }
+        clicks: { increment: 1 },
+      },
     });
 
     return {
       tracked: true,
-      redirectUrl: ad.linkUrl
+      redirectUrl: ad.linkUrl,
     };
   },
 
@@ -811,29 +888,29 @@ export const advertiserService = {
         include: {
           ads: {
             orderBy: { createdAt: "desc" },
-            take: 3
-          }
+            take: 3,
+          },
         },
-        orderBy: { createdAt: "desc" }
+        orderBy: { createdAt: "desc" },
       }),
       db.ad.findMany({
         where: {
           status: "ACTIVE",
-          endDate: { gt: new Date() }
+          endDate: { gt: new Date() },
         },
         include: {
-          advertiser: true
+          advertiser: true,
         },
-        orderBy: { updatedAt: "desc" }
+        orderBy: { updatedAt: "desc" },
       }),
       db.adPayment.findMany({
         where: {
           status: "PAID",
           createdAt: {
-            gte: new Date(new Date().getFullYear(), new Date().getMonth(), 1)
-          }
-        }
-      })
+            gte: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
+          },
+        },
+      }),
     ]);
 
     return {
@@ -844,23 +921,26 @@ export const advertiserService = {
         phone: advertiser.phone,
         gstin: advertiser.gstin,
         createdAt: advertiser.createdAt,
-        ads: advertiser.ads.map(mapAd)
+        ads: advertiser.ads.map(mapAd),
       })),
       activeAds: activeAds.map((ad: any) => ({
         ...mapAd(ad),
         advertiser: {
           id: ad.advertiser.id,
           businessName: ad.advertiser.businessName,
-          email: ad.advertiser.email
-        }
+          email: ad.advertiser.email,
+        },
       })),
-      revenueThisMonth: paidPayments.reduce((sum: number, payment: any) => sum + payment.amount, 0)
+      revenueThisMonth: paidPayments.reduce(
+        (sum: number, payment: any) => sum + payment.amount,
+        0,
+      ),
     };
   },
 
   async adminUpdateAd(adId: string, input: AdminUpdateAdInput) {
     const ad = await db.ad.findUnique({
-      where: { id: adId }
+      where: { id: adId },
     });
 
     if (!ad) {
@@ -873,11 +953,14 @@ export const advertiserService = {
         status: input.status,
         endDate:
           input.extendDays > 0
-            ? addDays(ad.endDate ? new Date(ad.endDate) : new Date(), input.extendDays)
-            : ad.endDate
-      }
+            ? addDays(
+                ad.endDate ? new Date(ad.endDate) : new Date(),
+                input.extendDays,
+              )
+            : ad.endDate,
+      },
     });
 
     return mapAd(updated);
-  }
+  },
 };

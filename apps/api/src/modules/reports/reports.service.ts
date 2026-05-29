@@ -1,18 +1,42 @@
 import { prisma } from "../../lib/prisma";
-import { createHash, randomInt, randomUUID } from "node:crypto";
+import {
+  createHash,
+  randomInt,
+  randomUUID,
+  timingSafeEqual,
+} from "node:crypto";
 import { env } from "../../config/env";
 import { atmaIngestService } from "../atma/atma-ingest.service";
-import { enqueueRequiredJob, isQueueEnabled, queueNames } from "../../lib/queue";
+import {
+  enqueueRequiredJob,
+  isQueueEnabled,
+  queueNames,
+} from "../../lib/queue";
 import { getSignedDownloadUrl, storeStorageObject } from "../../lib/storage";
 import type { RequestSession } from "../../types/fastify";
-import type { CreateReportDefinitionInput, DeliverReportRunInput, ListReportRunsQueryInput, RunReportInput, ShareReportRunInput, UpdateReportDefinitionInput } from "./reports.schema";
+import type {
+  CreateReportDefinitionInput,
+  DeliverReportRunInput,
+  ListReportRunsQueryInput,
+  RunReportInput,
+  ShareReportRunInput,
+  UpdateReportDefinitionInput,
+} from "./reports.schema";
 import { generateReportArtifact } from "./report-generation";
 import { sendTransactionalEmailNow } from "../mail/mail.transport";
 
 const db = prisma as any;
 const DEFAULT_REPORT_TIMEZONE = "Asia/Calcutta";
 const REPORT_SHARE_MAX_VERIFICATION_ATTEMPTS = 5;
-const WEEKDAY_LABELS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
+const WEEKDAY_LABELS = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+] as const;
 type ReportScheduleCadence = "MANUAL" | "DAILY" | "WEEKLY" | "MONTHLY";
 type NormalizedReportSchedule = {
   enabled: boolean;
@@ -37,12 +61,16 @@ type NormalizedReportGovernance = {
   publicShareAllowedViewerEmails: string[];
 };
 
-function normalizeDateOnly(value: Date | string | null | undefined, mode: "start" | "end") {
+function normalizeDateOnly(
+  value: Date | string | null | undefined,
+  mode: "start" | "end",
+) {
   if (!value) {
     return null;
   }
 
-  const parsed = value instanceof Date ? new Date(value) : new Date(String(value));
+  const parsed =
+    value instanceof Date ? new Date(value) : new Date(String(value));
   if (Number.isNaN(parsed.getTime())) {
     return null;
   }
@@ -61,7 +89,9 @@ function formatScheduleBoundary(value: Date | null) {
 }
 
 function getRecipientDomain(email: string | null | undefined) {
-  const normalized = String(email ?? "").trim().toLowerCase();
+  const normalized = String(email ?? "")
+    .trim()
+    .toLowerCase();
   const atIndex = normalized.lastIndexOf("@");
   if (atIndex <= 0 || atIndex === normalized.length - 1) {
     return null;
@@ -74,20 +104,28 @@ function normalizeRecipientDomains(domains: Array<string | null | undefined>) {
   return Array.from(
     new Set(
       domains
-        .map((domain) => String(domain ?? "").trim().toLowerCase().replace(/^@+/, ""))
-        .filter((domain) => Boolean(domain))
-    )
+        .map((domain) =>
+          String(domain ?? "")
+            .trim()
+            .toLowerCase()
+            .replace(/^@+/, ""),
+        )
+        .filter((domain) => Boolean(domain)),
+    ),
   );
 }
 
-export function assertRecipientDomainsAllowed(recipients: Array<string | null | undefined>, allowlist: Array<string | null | undefined>) {
+export function assertRecipientDomainsAllowed(
+  recipients: Array<string | null | undefined>,
+  allowlist: Array<string | null | undefined>,
+) {
   const normalizedRecipients = normalizeRecipientEmails(recipients);
   const normalizedAllowlist = normalizeRecipientDomains(allowlist);
 
   if (!normalizedRecipients.length || !normalizedAllowlist.length) {
     return {
       allowed: normalizedRecipients,
-      allowlist: normalizedAllowlist
+      allowlist: normalizedAllowlist,
     };
   }
 
@@ -98,26 +136,29 @@ export function assertRecipientDomainsAllowed(recipients: Array<string | null | 
 
   if (invalidRecipients.length) {
     throw new Error(
-      `Recipient domain policy blocked ${invalidRecipients.join(", ")}. Allowed domains: ${normalizedAllowlist.join(", ")}.`
+      `Recipient domain policy blocked ${invalidRecipients.join(", ")}. Allowed domains: ${normalizedAllowlist.join(", ")}.`,
     );
   }
 
   return {
     allowed: normalizedRecipients,
-    allowlist: normalizedAllowlist
+    allowlist: normalizedAllowlist,
   };
 }
 
-function summarizeScheduleWindow(input: {
-  scheduleEnabled?: boolean | null;
-  scheduleStartDate?: Date | string | null;
-  scheduleEndDate?: Date | string | null;
-}, now: Date) {
+function summarizeScheduleWindow(
+  input: {
+    scheduleEnabled?: boolean | null;
+    scheduleStartDate?: Date | string | null;
+    scheduleEndDate?: Date | string | null;
+  },
+  now: Date,
+) {
   if (!input.scheduleEnabled) {
     return {
       status: "MANUAL" as const,
       startDate: normalizeDateOnly(input.scheduleStartDate, "start"),
-      endDate: normalizeDateOnly(input.scheduleEndDate, "end")
+      endDate: normalizeDateOnly(input.scheduleEndDate, "end"),
     };
   }
 
@@ -128,7 +169,7 @@ function summarizeScheduleWindow(input: {
     return {
       status: "BEFORE_START" as const,
       startDate,
-      endDate
+      endDate,
     };
   }
 
@@ -136,14 +177,14 @@ function summarizeScheduleWindow(input: {
     return {
       status: "ENDED" as const,
       startDate,
-      endDate
+      endDate,
     };
   }
 
   return {
     status: "ACTIVE" as const,
     startDate,
-    endDate
+    endDate,
   };
 }
 
@@ -168,19 +209,25 @@ function buildScheduleLabel(schedule: {
   }
 
   if (schedule.cadence === "WEEKLY") {
-    const weekday = WEEKDAY_LABELS[Math.max(0, Math.min(6, schedule.dayOfWeek ?? 1))] ?? "Monday";
+    const weekday =
+      WEEKDAY_LABELS[Math.max(0, Math.min(6, schedule.dayOfWeek ?? 1))] ??
+      "Monday";
     return `Every ${weekday} ${time}`;
   }
 
   if (schedule.cadence === "MONTHLY") {
     const dayOfMonth = Math.max(1, Math.min(31, schedule.dayOfMonth ?? 1));
-    return dayOfMonth === 31 ? `Monthly month-end ${time}` : `Monthly day ${dayOfMonth} ${time}`;
+    return dayOfMonth === 31
+      ? `Monthly month-end ${time}`
+      : `Monthly day ${dayOfMonth} ${time}`;
   }
 
   return "Manual";
 }
 
-function inferLegacyScheduleConfig(schedule: string | null | undefined): NormalizedReportSchedule {
+function inferLegacyScheduleConfig(
+  schedule: string | null | undefined,
+): NormalizedReportSchedule {
   const value = String(schedule ?? "").trim();
   const lower = value.toLowerCase();
   const timeMatch = lower.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/);
@@ -209,7 +256,7 @@ function inferLegacyScheduleConfig(schedule: string | null | undefined): Normali
       minute,
       timezone: DEFAULT_REPORT_TIMEZONE,
       label: "Manual",
-      usesLegacyFallback: true
+      usesLegacyFallback: true,
     };
   }
 
@@ -223,11 +270,13 @@ function inferLegacyScheduleConfig(schedule: string | null | undefined): Normali
       minute,
       timezone: DEFAULT_REPORT_TIMEZONE,
       label: value,
-      usesLegacyFallback: true
+      usesLegacyFallback: true,
     };
   }
 
-  const weekdayIndex = WEEKDAY_LABELS.findIndex((weekday) => lower.includes(weekday.toLowerCase()));
+  const weekdayIndex = WEEKDAY_LABELS.findIndex((weekday) =>
+    lower.includes(weekday.toLowerCase()),
+  );
   if (weekdayIndex >= 0 || lower.includes("week")) {
     return {
       enabled: true,
@@ -238,7 +287,7 @@ function inferLegacyScheduleConfig(schedule: string | null | undefined): Normali
       minute,
       timezone: DEFAULT_REPORT_TIMEZONE,
       label: value,
-      usesLegacyFallback: true
+      usesLegacyFallback: true,
     };
   }
 
@@ -252,7 +301,7 @@ function inferLegacyScheduleConfig(schedule: string | null | undefined): Normali
       minute,
       timezone: DEFAULT_REPORT_TIMEZONE,
       label: value,
-      usesLegacyFallback: true
+      usesLegacyFallback: true,
     };
   }
 
@@ -265,7 +314,7 @@ function inferLegacyScheduleConfig(schedule: string | null | undefined): Normali
     minute,
     timezone: DEFAULT_REPORT_TIMEZONE,
     label: value,
-    usesLegacyFallback: true
+    usesLegacyFallback: true,
   };
 }
 
@@ -297,13 +346,21 @@ function normalizeReportSchedule(source: {
   const normalized: NormalizedReportSchedule = {
     enabled,
     cadence: enabled ? cadence : "MANUAL",
-    dayOfWeek: cadence === "WEEKLY" ? Math.max(0, Math.min(6, source.scheduleDayOfWeek ?? 1)) : null,
-    dayOfMonth: cadence === "MONTHLY" ? Math.max(1, Math.min(31, source.scheduleDayOfMonth ?? 1)) : null,
+    dayOfWeek:
+      cadence === "WEEKLY"
+        ? Math.max(0, Math.min(6, source.scheduleDayOfWeek ?? 1))
+        : null,
+    dayOfMonth:
+      cadence === "MONTHLY"
+        ? Math.max(1, Math.min(31, source.scheduleDayOfMonth ?? 1))
+        : null,
     hour: Math.max(0, Math.min(23, source.scheduleHour ?? 9)),
     minute: Math.max(0, Math.min(59, source.scheduleMinute ?? 0)),
-    timezone: String(source.scheduleTimezone ?? DEFAULT_REPORT_TIMEZONE).trim() || DEFAULT_REPORT_TIMEZONE,
+    timezone:
+      String(source.scheduleTimezone ?? DEFAULT_REPORT_TIMEZONE).trim() ||
+      DEFAULT_REPORT_TIMEZONE,
     label: "",
-    usesLegacyFallback: false
+    usesLegacyFallback: false,
   };
   normalized.label = buildScheduleLabel(normalized);
   return normalized;
@@ -327,8 +384,8 @@ const reportTemplates = [
       source: "books",
       metricSet: "cash-position",
       filters: ["asset-accounts", "bank-balances", "receivables"],
-      sections: ["summary", "bank-balances", "open-receivables"]
-    }
+      sections: ["summary", "bank-balances", "open-receivables"],
+    },
   },
   {
     id: "finance-payroll-control",
@@ -347,8 +404,8 @@ const reportTemplates = [
       source: "payroll",
       metricSet: "payroll-control",
       filters: ["processed", "paid", "pending"],
-      sections: ["summary", "runs", "exceptions"]
-    }
+      sections: ["summary", "runs", "exceptions"],
+    },
   },
   {
     id: "compliance-gst-review",
@@ -367,8 +424,8 @@ const reportTemplates = [
       source: "gst",
       metricSet: "gstr-review",
       filters: ["draft-returns", "net-liability", "outward-vs-inward"],
-      sections: ["summary", "returns", "liability"]
-    }
+      sections: ["summary", "returns", "liability"],
+    },
   },
   {
     id: "ops-exec-health",
@@ -387,26 +444,42 @@ const reportTemplates = [
       source: "stepup",
       metricSet: "ops-summary",
       filters: ["inventory", "purchase", "reports", "billing"],
-      sections: ["summary", "risks", "activity"]
-    }
-  }
+      sections: ["summary", "risks", "activity"],
+    },
+  },
 ] as const;
 
 export function inferScheduleCadence(schedule: string | null | undefined) {
   return {
     cadence: normalizeReportSchedule({ schedule }).cadence,
-    intervalMs: null
+    intervalMs: null,
   };
 }
 
-function getMonthlyOccurrence(base: Date, dayOfMonth: number, hour: number, minute: number) {
+function getMonthlyOccurrence(
+  base: Date,
+  dayOfMonth: number,
+  hour: number,
+  minute: number,
+) {
   const year = base.getFullYear();
   const month = base.getMonth();
   const lastDay = new Date(year, month + 1, 0).getDate();
-  return new Date(year, month, Math.min(dayOfMonth, lastDay), hour, minute, 0, 0);
+  return new Date(
+    year,
+    month,
+    Math.min(dayOfMonth, lastDay),
+    hour,
+    minute,
+    0,
+    0,
+  );
 }
 
-function getLatestScheduledOccurrence(schedule: NormalizedReportSchedule, now: Date) {
+function getLatestScheduledOccurrence(
+  schedule: NormalizedReportSchedule,
+  now: Date,
+) {
   if (!schedule.enabled || schedule.cadence === "MANUAL") {
     return null;
   }
@@ -432,15 +505,36 @@ function getLatestScheduledOccurrence(schedule: NormalizedReportSchedule, now: D
     return occurrence;
   }
 
-  const occurrence = getMonthlyOccurrence(now, schedule.dayOfMonth ?? 1, schedule.hour, schedule.minute);
+  const occurrence = getMonthlyOccurrence(
+    now,
+    schedule.dayOfMonth ?? 1,
+    schedule.hour,
+    schedule.minute,
+  );
   if (occurrence > now) {
-    const previousMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1, schedule.hour, schedule.minute, 0, 0);
-    return getMonthlyOccurrence(previousMonth, schedule.dayOfMonth ?? 1, schedule.hour, schedule.minute);
+    const previousMonth = new Date(
+      now.getFullYear(),
+      now.getMonth() - 1,
+      1,
+      schedule.hour,
+      schedule.minute,
+      0,
+      0,
+    );
+    return getMonthlyOccurrence(
+      previousMonth,
+      schedule.dayOfMonth ?? 1,
+      schedule.hour,
+      schedule.minute,
+    );
   }
   return occurrence;
 }
 
-function getNextScheduledOccurrence(schedule: NormalizedReportSchedule, now: Date) {
+function getNextScheduledOccurrence(
+  schedule: NormalizedReportSchedule,
+  now: Date,
+) {
   if (!schedule.enabled || schedule.cadence === "MANUAL") {
     return null;
   }
@@ -466,10 +560,28 @@ function getNextScheduledOccurrence(schedule: NormalizedReportSchedule, now: Dat
     return occurrence;
   }
 
-  const occurrence = getMonthlyOccurrence(now, schedule.dayOfMonth ?? 1, schedule.hour, schedule.minute);
+  const occurrence = getMonthlyOccurrence(
+    now,
+    schedule.dayOfMonth ?? 1,
+    schedule.hour,
+    schedule.minute,
+  );
   if (occurrence <= now) {
-    const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1, schedule.hour, schedule.minute, 0, 0);
-    return getMonthlyOccurrence(nextMonth, schedule.dayOfMonth ?? 1, schedule.hour, schedule.minute);
+    const nextMonth = new Date(
+      now.getFullYear(),
+      now.getMonth() + 1,
+      1,
+      schedule.hour,
+      schedule.minute,
+      0,
+      0,
+    );
+    return getMonthlyOccurrence(
+      nextMonth,
+      schedule.dayOfMonth ?? 1,
+      schedule.hour,
+      schedule.minute,
+    );
   }
   return occurrence;
 }
@@ -498,20 +610,34 @@ export function buildScheduleSummary(report: {
       dueReason: "Manual run only.",
       autoDeliver: false,
       windowStatus: "MANUAL" as ScheduleWindowStatus,
-      windowStartDate: formatScheduleBoundary(normalizeDateOnly(report.scheduleStartDate, "start")),
-      windowEndDate: formatScheduleBoundary(normalizeDateOnly(report.scheduleEndDate, "end")),
+      windowStartDate: formatScheduleBoundary(
+        normalizeDateOnly(report.scheduleStartDate, "start"),
+      ),
+      windowEndDate: formatScheduleBoundary(
+        normalizeDateOnly(report.scheduleEndDate, "end"),
+      ),
       nextRunAt: null,
-      lastScheduledAt: null
+      lastScheduledAt: null,
     };
   }
 
   const now = new Date();
   const window = summarizeScheduleWindow(report, now);
-  const anchorForSchedule = window.status === "BEFORE_START" && window.startDate ? window.startDate : now;
-  const latestOccurrence = getLatestScheduledOccurrence(schedule, anchorForSchedule);
+  const anchorForSchedule =
+    window.status === "BEFORE_START" && window.startDate
+      ? window.startDate
+      : now;
+  const latestOccurrence = getLatestScheduledOccurrence(
+    schedule,
+    anchorForSchedule,
+  );
   let nextOccurrence = getNextScheduledOccurrence(schedule, anchorForSchedule);
 
-  if (window.endDate && nextOccurrence && nextOccurrence.getTime() > window.endDate.getTime()) {
+  if (
+    window.endDate &&
+    nextOccurrence &&
+    nextOccurrence.getTime() > window.endDate.getTime()
+  ) {
     nextOccurrence = null;
   }
 
@@ -527,7 +653,7 @@ export function buildScheduleSummary(report: {
       windowStartDate: formatScheduleBoundary(window.startDate),
       windowEndDate: formatScheduleBoundary(window.endDate),
       nextRunAt: nextOccurrence,
-      lastScheduledAt: null
+      lastScheduledAt: null,
     };
   }
 
@@ -543,7 +669,7 @@ export function buildScheduleSummary(report: {
       windowStartDate: formatScheduleBoundary(window.startDate),
       windowEndDate: formatScheduleBoundary(window.endDate),
       nextRunAt: null,
-      lastScheduledAt: latestOccurrence
+      lastScheduledAt: latestOccurrence,
     };
   }
 
@@ -559,24 +685,28 @@ export function buildScheduleSummary(report: {
       windowStartDate: formatScheduleBoundary(window.startDate),
       windowEndDate: formatScheduleBoundary(window.endDate),
       nextRunAt: nextOccurrence,
-      lastScheduledAt: latestOccurrence
+      lastScheduledAt: latestOccurrence,
     };
   }
 
-  const isDue = latestOccurrence ? new Date(report.lastGeneratedAt).getTime() < latestOccurrence.getTime() : false;
+  const isDue = latestOccurrence
+    ? new Date(report.lastGeneratedAt).getTime() < latestOccurrence.getTime()
+    : false;
 
   return {
     enabled: true,
     cadence: schedule.cadence,
     label: schedule.label,
     isDue,
-    dueReason: isDue ? `Due for ${schedule.label.toLowerCase()}.` : `Next run follows ${schedule.label.toLowerCase()}.`,
+    dueReason: isDue
+      ? `Due for ${schedule.label.toLowerCase()}.`
+      : `Next run follows ${schedule.label.toLowerCase()}.`,
     autoDeliver: Boolean(report.scheduleAutoDeliver),
     windowStatus: window.status,
     windowStartDate: formatScheduleBoundary(window.startDate),
     windowEndDate: formatScheduleBoundary(window.endDate),
     nextRunAt: nextOccurrence,
-    lastScheduledAt: latestOccurrence
+    lastScheduledAt: latestOccurrence,
   };
 }
 
@@ -638,29 +768,38 @@ async function queueRunForTenant(input: {
       status: "QUEUED",
       outputFormat: input.outputFormat,
       generatedSummary: input.reason,
-      deliveryApprovalStatus: getRequiredApprovalStatus(Boolean(input.approvalRequiredForDelivery)),
-      shareApprovalStatus: getRequiredApprovalStatus(Boolean(input.approvalRequiredForPublicShare))
-    }
+      deliveryApprovalStatus: getRequiredApprovalStatus(
+        Boolean(input.approvalRequiredForDelivery),
+      ),
+      shareApprovalStatus: getRequiredApprovalStatus(
+        Boolean(input.approvalRequiredForPublicShare),
+      ),
+    },
   });
 
-  const queued = await enqueueRequiredJob(queueNames.reports, "reports.run", {
-    runId: created.id,
-    reportId: input.reportId,
-    tenantId: input.tenantId,
-    outputFormat: input.outputFormat,
-    initiatedBy: input.actorId,
-    autoDeliver: Boolean(input.autoDeliver)
-  }, {
-    attempts: 3,
-    backoffMs: 15_000
-  });
+  const queued = await enqueueRequiredJob(
+    queueNames.reports,
+    "reports.run",
+    {
+      runId: created.id,
+      reportId: input.reportId,
+      tenantId: input.tenantId,
+      outputFormat: input.outputFormat,
+      initiatedBy: input.actorId,
+      autoDeliver: Boolean(input.autoDeliver),
+    },
+    {
+      attempts: 3,
+      backoffMs: 15_000,
+    },
+  );
 
   const updated = await db.reportRun.update({
     where: { id: created.id },
     data: {
       jobId: queued.jobId ? String(queued.jobId) : null,
-      generatedSummary: `${input.reason} Queued on ${queued.queueName} for ${input.outputFormat} generation.`
-    }
+      generatedSummary: `${input.reason} Queued on ${queued.queueName} for ${input.outputFormat} generation.`,
+    },
   });
 
   await prisma.auditLog.create({
@@ -675,9 +814,9 @@ async function queueRunForTenant(input: {
         outputFormat: updated.outputFormat,
         queueName: queued.queueName,
         jobId: queued.jobId,
-        autoDeliver: Boolean(input.autoDeliver)
-      })
-    }
+        autoDeliver: Boolean(input.autoDeliver),
+      }),
+    },
   });
 
   return updated;
@@ -692,8 +831,10 @@ async function ensureSharedRun(run: any) {
         publicShareEnabled: true,
         publicShareToken: shareToken,
         sharedAt: run.sharedAt ?? new Date(),
-        publicShareExpiresAt: run.publicShareExpiresAt ?? new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
-      }
+        publicShareExpiresAt:
+          run.publicShareExpiresAt ??
+          new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      },
     });
   }
 
@@ -706,7 +847,7 @@ function readScopedRecipients(value: unknown) {
   }
 
   return normalizeRecipientEmails(
-    value.map((entry) => (typeof entry === "string" ? entry : null))
+    value.map((entry) => (typeof entry === "string" ? entry : null)),
   );
 }
 
@@ -719,10 +860,18 @@ export function normalizeReportGovernance(source: {
 }) {
   return {
     approvalRequiredForDelivery: Boolean(source.approvalRequiredForDelivery),
-    approvalRequiredForPublicShare: Boolean(source.approvalRequiredForPublicShare),
-    approvalEscalationEmails: readScopedRecipients(source.approvalEscalationEmails),
-    publicShareRequireRecipientMatch: Boolean(source.publicShareRequireRecipientMatch),
-    publicShareAllowedViewerEmails: readScopedRecipients(source.publicShareAllowedViewerEmails)
+    approvalRequiredForPublicShare: Boolean(
+      source.approvalRequiredForPublicShare,
+    ),
+    approvalEscalationEmails: readScopedRecipients(
+      source.approvalEscalationEmails,
+    ),
+    publicShareRequireRecipientMatch: Boolean(
+      source.publicShareRequireRecipientMatch,
+    ),
+    publicShareAllowedViewerEmails: readScopedRecipients(
+      source.publicShareAllowedViewerEmails,
+    ),
   } satisfies NormalizedReportGovernance;
 }
 
@@ -737,39 +886,54 @@ export function validatePublicShareViewer(input: {
   configuredRecipients?: Array<string | null | undefined>;
   allowedViewerEmails?: Array<string | null | undefined>;
 }) {
-  const normalizedRecipientEmail = String(input.recipientEmail ?? "").trim().toLowerCase();
-  const configuredRecipients = normalizeRecipientEmails(input.configuredRecipients ?? []);
-  const allowedViewerEmails = normalizeRecipientEmails(input.allowedViewerEmails ?? []);
-  const allowedRecipientDomains = normalizeRecipientDomains(input.allowedRecipientDomains ?? []);
+  const normalizedRecipientEmail = String(input.recipientEmail ?? "")
+    .trim()
+    .toLowerCase();
+  const configuredRecipients = normalizeRecipientEmails(
+    input.configuredRecipients ?? [],
+  );
+  const allowedViewerEmails = normalizeRecipientEmails(
+    input.allowedViewerEmails ?? [],
+  );
+  const allowedRecipientDomains = normalizeRecipientDomains(
+    input.allowedRecipientDomains ?? [],
+  );
 
   if (input.requireRecipientMatch) {
     if (!normalizedRecipientEmail) {
       throw new Error("Shared report recipient email required.");
     }
 
-    const exactAllowlist = allowedViewerEmails.length ? allowedViewerEmails : configuredRecipients;
-    if (exactAllowlist.length && !exactAllowlist.includes(normalizedRecipientEmail)) {
+    const exactAllowlist = allowedViewerEmails.length
+      ? allowedViewerEmails
+      : configuredRecipients;
+    if (
+      exactAllowlist.length &&
+      !exactAllowlist.includes(normalizedRecipientEmail)
+    ) {
       throw new Error("Shared report recipient email does not match.");
     }
   }
 
   if (normalizedRecipientEmail && allowedRecipientDomains.length) {
     const recipientDomain = getRecipientDomain(normalizedRecipientEmail);
-    if (!recipientDomain || !allowedRecipientDomains.includes(recipientDomain)) {
+    if (
+      !recipientDomain ||
+      !allowedRecipientDomains.includes(recipientDomain)
+    ) {
       throw new Error("Shared report recipient domain is not allowed.");
     }
   }
 
   return {
     recipientEmail: normalizedRecipientEmail || null,
-    matchedAgainst:
-      allowedViewerEmails.length
-        ? "VIEWER_ALLOWLIST"
-        : configuredRecipients.length
-          ? "RECIPIENTS"
-          : allowedRecipientDomains.length
-            ? "DOMAIN_ALLOWLIST"
-            : "OPEN"
+    matchedAgainst: allowedViewerEmails.length
+      ? "VIEWER_ALLOWLIST"
+      : configuredRecipients.length
+        ? "RECIPIENTS"
+        : allowedRecipientDomains.length
+          ? "DOMAIN_ALLOWLIST"
+          : "OPEN",
   };
 }
 
@@ -808,7 +972,7 @@ async function issueRecipientDeliveryShare(input: {
       `Report: ${input.run.report.name}`,
       `Format: ${input.run.outputFormat}`,
       `Shared link: ${shareUrl}`,
-      `Access code: ${shareAccessCode}`
+      `Access code: ${shareAccessCode}`,
     ].join("\n"),
     html: `
         <p>Your StepUp report export is ready.</p>
@@ -816,7 +980,7 @@ async function issueRecipientDeliveryShare(input: {
         <p><strong>Format:</strong> ${input.run.outputFormat}</p>
         <p><a href="${shareUrl}">Open shared report</a></p>
         <p><strong>Access code:</strong> ${shareAccessCode}</p>
-      `
+      `,
   });
 
   const result = await prisma.$transaction(async (tx) => {
@@ -835,9 +999,11 @@ async function issueRecipientDeliveryShare(input: {
           shareUrl,
           shareExpiresAt,
           shareRevokedAt: null,
-          error: transportResult.sent ? null : transportResult.reason ?? "Report delivery failed.",
-          sentAt: transportResult.sent ? new Date() : null
-        }
+          error: transportResult.sent
+            ? null
+            : (transportResult.reason ?? "Report delivery failed."),
+          sentAt: transportResult.sent ? new Date() : null,
+        },
       });
     }
 
@@ -853,16 +1019,18 @@ async function issueRecipientDeliveryShare(input: {
         shareAccessCodeHash: hashShareAccessCode(shareAccessCode),
         shareUrl,
         shareExpiresAt,
-        error: transportResult.sent ? null : transportResult.reason ?? "Report delivery failed.",
-        sentAt: transportResult.sent ? new Date() : null
-      }
+        error: transportResult.sent
+          ? null
+          : (transportResult.reason ?? "Report delivery failed."),
+        sentAt: transportResult.sent ? new Date() : null,
+      },
     });
   });
 
   return {
     delivery: result,
     transportResult,
-    shareUrl
+    shareUrl,
   };
 }
 
@@ -873,16 +1041,21 @@ async function queueReportDeliveryJob(input: {
   recipients: string[];
   deliveryMode: string;
 }) {
-  const queued = await enqueueRequiredJob(queueNames.reports, "reports.deliver", {
-    tenantId: input.tenantId,
-    runId: input.runId,
-    recipients: input.recipients,
-    actorId: input.actorId,
-    deliveryMode: input.deliveryMode
-  }, {
-    attempts: 4,
-    backoffMs: 30_000
-  });
+  const queued = await enqueueRequiredJob(
+    queueNames.reports,
+    "reports.deliver",
+    {
+      tenantId: input.tenantId,
+      runId: input.runId,
+      recipients: input.recipients,
+      actorId: input.actorId,
+      deliveryMode: input.deliveryMode,
+    },
+    {
+      attempts: 4,
+      backoffMs: 30_000,
+    },
+  );
 
   await prisma.auditLog.create({
     data: {
@@ -895,15 +1068,15 @@ async function queueReportDeliveryJob(input: {
         recipients: input.recipients,
         deliveryMode: input.deliveryMode,
         queueName: queued.queueName,
-        jobId: queued.jobId
-      })
-    }
+        jobId: queued.jobId,
+      }),
+    },
   });
 
   return {
     queued: input.recipients.length,
     queueName: queued.queueName,
-    jobId: queued.jobId
+    jobId: queued.jobId,
   };
 }
 
@@ -911,9 +1084,13 @@ function normalizeRecipientEmails(emails: Array<string | null | undefined>) {
   return Array.from(
     new Set(
       emails
-        .map((email) => String(email ?? "").trim().toLowerCase())
-        .filter((email) => Boolean(email))
-    )
+        .map((email) =>
+          String(email ?? "")
+            .trim()
+            .toLowerCase(),
+        )
+        .filter((email) => Boolean(email)),
+    ),
   );
 }
 
@@ -924,14 +1101,14 @@ function getRunApprovalFieldNames(action: ReportApprovalAction) {
         requestedAt: "deliveryApprovalRequestedAt",
         approvedAt: "deliveryApprovedAt",
         approvedBy: "deliveryApprovedBy",
-        escalatedAt: "deliveryApprovalEscalatedAt"
+        escalatedAt: "deliveryApprovalEscalatedAt",
       }
     : {
         status: "shareApprovalStatus",
         requestedAt: "shareApprovalRequestedAt",
         approvedAt: "shareApprovedAt",
         approvedBy: "shareApprovedBy",
-        escalatedAt: "shareApprovalEscalatedAt"
+        escalatedAt: "shareApprovalEscalatedAt",
       };
 }
 
@@ -942,17 +1119,31 @@ function getRunApprovalRequirement(report: any, action: ReportApprovalAction) {
     : governance.approvalRequiredForPublicShare;
 }
 
-function getNormalizedRunApprovalStatus(run: any, report: any, action: ReportApprovalAction): ReportApprovalStatus {
+function getNormalizedRunApprovalStatus(
+  run: any,
+  report: any,
+  action: ReportApprovalAction,
+): ReportApprovalStatus {
   const fields = getRunApprovalFieldNames(action);
-  const current = String(run?.[fields.status] ?? "").trim().toUpperCase();
-  if (current === "APPROVED" || current === "PENDING" || current === "NOT_REQUIRED") {
+  const current = String(run?.[fields.status] ?? "")
+    .trim()
+    .toUpperCase();
+  if (
+    current === "APPROVED" ||
+    current === "PENDING" ||
+    current === "NOT_REQUIRED"
+  ) {
     return current as ReportApprovalStatus;
   }
 
   return getRequiredApprovalStatus(getRunApprovalRequirement(report, action));
 }
 
-async function ensureRunActionApproved(session: RequestSession, run: any, action: ReportApprovalAction) {
+async function ensureRunActionApproved(
+  session: RequestSession,
+  run: any,
+  action: ReportApprovalAction,
+) {
   const requiresApproval = getRunApprovalRequirement(run.report, action);
   const fields = getRunApprovalFieldNames(action);
   const currentStatus = getNormalizedRunApprovalStatus(run, run.report, action);
@@ -960,7 +1151,7 @@ async function ensureRunActionApproved(session: RequestSession, run: any, action
   if (!requiresApproval || currentStatus === "APPROVED") {
     return {
       required: requiresApproval,
-      status: currentStatus
+      status: currentStatus,
     };
   }
 
@@ -969,34 +1160,43 @@ async function ensureRunActionApproved(session: RequestSession, run: any, action
       where: { id: run.id },
       data: {
         [fields.status]: "PENDING",
-        [fields.requestedAt]: run?.[fields.requestedAt] ?? new Date()
-      }
+        [fields.requestedAt]: run?.[fields.requestedAt] ?? new Date(),
+      },
     });
 
     await prisma.auditLog.create({
       data: {
         tenantId: session.tenant.id,
         actorId: session.user.id,
-        action: action === "DELIVERY" ? "reports.run.delivery_approval_requested" : "reports.run.share_approval_requested",
+        action:
+          action === "DELIVERY"
+            ? "reports.run.delivery_approval_requested"
+            : "reports.run.share_approval_requested",
         entityType: "report_run",
         entityId: run.id,
         payload: JSON.stringify({
           reportId: run.reportId,
-          escalationRecipients: normalizeReportGovernance(run.report).approvalEscalationEmails
-        })
-      }
+          escalationRecipients: normalizeReportGovernance(run.report)
+            .approvalEscalationEmails,
+        }),
+      },
     });
   }
 
   throw new Error(
-    action === "DELIVERY" ? "Report run delivery approval required." : "Report run sharing approval required."
+    action === "DELIVERY"
+      ? "Report run delivery approval required."
+      : "Report run sharing approval required.",
   );
 }
 
-function createSystemSession(tenantId: string, actorId: string): RequestSession {
+function createSystemSession(
+  tenantId: string,
+  actorId: string,
+): RequestSession {
   return {
     tenant: { id: tenantId },
-    user: { id: actorId }
+    user: { id: actorId },
   } as RequestSession;
 }
 
@@ -1019,15 +1219,31 @@ function buildSchedulePersistence(source: {
     schedule: normalized.label === "Manual" ? null : normalized.label,
     scheduleEnabled: normalized.enabled,
     scheduleCadence: normalized.enabled ? normalized.cadence : "MANUAL",
-    scheduleDayOfWeek: normalized.enabled && normalized.cadence === "WEEKLY" ? normalized.dayOfWeek : null,
-    scheduleDayOfMonth: normalized.enabled && normalized.cadence === "MONTHLY" ? normalized.dayOfMonth : null,
+    scheduleDayOfWeek:
+      normalized.enabled && normalized.cadence === "WEEKLY"
+        ? normalized.dayOfWeek
+        : null,
+    scheduleDayOfMonth:
+      normalized.enabled && normalized.cadence === "MONTHLY"
+        ? normalized.dayOfMonth
+        : null,
     scheduleHour: normalized.enabled ? normalized.hour : null,
     scheduleMinute: normalized.enabled ? normalized.minute : null,
-    scheduleTimezone: normalized.enabled ? normalized.timezone : DEFAULT_REPORT_TIMEZONE,
-    scheduleAutoDeliver: normalized.enabled ? Boolean(source.scheduleAutoDeliver) : false,
-    scheduleStartDate: normalized.enabled ? normalizeDateOnly(source.scheduleStartDate, "start") : null,
-    scheduleEndDate: normalized.enabled ? normalizeDateOnly(source.scheduleEndDate, "end") : null,
-    allowedRecipientDomains: normalizeRecipientDomains(source.allowedRecipientDomains ?? [])
+    scheduleTimezone: normalized.enabled
+      ? normalized.timezone
+      : DEFAULT_REPORT_TIMEZONE,
+    scheduleAutoDeliver: normalized.enabled
+      ? Boolean(source.scheduleAutoDeliver)
+      : false,
+    scheduleStartDate: normalized.enabled
+      ? normalizeDateOnly(source.scheduleStartDate, "start")
+      : null,
+    scheduleEndDate: normalized.enabled
+      ? normalizeDateOnly(source.scheduleEndDate, "end")
+      : null,
+    allowedRecipientDomains: normalizeRecipientDomains(
+      source.allowedRecipientDomains ?? [],
+    ),
   };
 }
 
@@ -1036,7 +1252,7 @@ async function finalizeReportRun(
   run: any,
   report: any,
   initiatedBy: string,
-  auditAction: string
+  auditAction: string,
 ) {
   if (run.status === "SUCCEEDED" && run.storageUrl) {
     return run;
@@ -1047,19 +1263,22 @@ async function finalizeReportRun(
       where: { id: run.id },
       data: {
         status: "RUNNING",
-        generatedSummary: "Generating report export now."
-      }
+        generatedSummary: "Generating report export now.",
+      },
     });
   }
 
   try {
-    const artifact = await generateReportArtifact(report, run.outputFormat as "PDF" | "CSV" | "XLSX");
+    const artifact = await generateReportArtifact(
+      report,
+      run.outputFormat as "PDF" | "CSV" | "XLSX",
+    );
     const storageKey = `reports/${session.tenant.id}/${report.id}/${run.id}-${artifact.fileName}`;
     const stored = await storeStorageObject({
       tenantId: session.tenant.id,
       storageKey,
       body: artifact.buffer,
-      contentType: artifact.contentType
+      contentType: artifact.contentType,
     });
 
     const updated = await db.reportRun.update({
@@ -1070,13 +1289,13 @@ async function finalizeReportRun(
         storageKey,
         contentType: artifact.contentType,
         generatedSummary: artifact.summary,
-        completedAt: new Date()
-      }
+        completedAt: new Date(),
+      },
     });
 
     await db.reportDefinition.update({
       where: { id: report.id },
-      data: { lastGeneratedAt: new Date() }
+      data: { lastGeneratedAt: new Date() },
     });
 
     await prisma.auditLog.create({
@@ -1089,29 +1308,32 @@ async function finalizeReportRun(
         payload: JSON.stringify({
           reportId: report.id,
           outputFormat: updated.outputFormat,
-          storageUrl: updated.storageUrl
-        })
-      }
+          storageUrl: updated.storageUrl,
+        }),
+      },
     });
 
     await atmaIngestService.addPersonalMemory(session, {
       source: "DOC",
       title: `Report generated: ${report.name}`,
       content: `Generated ${updated.outputFormat} report ${report.name} and stored it at ${updated.storageUrl}.`,
-      tags: ["reports", "export", updated.outputFormat.toLowerCase()]
+      tags: ["reports", "export", updated.outputFormat.toLowerCase()],
     });
 
     return updated;
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Unable to generate report export.";
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Unable to generate report export.";
     return db.reportRun.update({
       where: { id: run.id },
       data: {
         status: "FAILED",
         error: message,
         generatedSummary: message,
-        completedAt: new Date()
-      }
+        completedAt: new Date(),
+      },
     });
   }
 }
@@ -1125,7 +1347,7 @@ export const reportsService = {
       approvalRequiredForDelivery?: boolean | null;
       approvalRequiredForPublicShare?: boolean | null;
     },
-    outputFormat: string
+    outputFormat: string,
   ) {
     const updated = await queueRunForTenant({
       tenantId: session.tenant.id,
@@ -1135,14 +1357,16 @@ export const reportsService = {
       outputFormat,
       reason: "Queued for async report generation.",
       approvalRequiredForDelivery: Boolean(report.approvalRequiredForDelivery),
-      approvalRequiredForPublicShare: Boolean(report.approvalRequiredForPublicShare)
+      approvalRequiredForPublicShare: Boolean(
+        report.approvalRequiredForPublicShare,
+      ),
     });
 
     await atmaIngestService.addPersonalMemory(session, {
       source: "DOC",
       title: `Report queued: ${report.name}`,
       content: `Queued ${updated.outputFormat} generation for report ${report.name}.`,
-      tags: ["reports", "queued", updated.outputFormat.toLowerCase()]
+      tags: ["reports", "queued", updated.outputFormat.toLowerCase()],
     });
 
     return updated;
@@ -1153,12 +1377,13 @@ export const reportsService = {
       return {
         ...template,
         schedule: schedule.label,
-        scheduleSummary: buildScheduleSummary(template)
+        scheduleSummary: buildScheduleSummary(template),
       };
     });
   },
   getSchedulerStatus() {
-    const automaticSchedulingEnabled = env.REPORTS_SCHEDULER_ENABLED && isQueueEnabled();
+    const automaticSchedulingEnabled =
+      env.REPORTS_SCHEDULER_ENABLED && isQueueEnabled();
     return {
       enabled: automaticSchedulingEnabled,
       queueEnabled: isQueueEnabled(),
@@ -1169,7 +1394,7 @@ export const reportsService = {
         ? "BullMQ recurring sweep is active for due reports."
         : env.REPORTS_SCHEDULER_ENABLED
           ? "Configure REDIS_URL to enable automatic scheduled report sweeps."
-          : "Automatic scheduling is disabled by configuration."
+          : "Automatic scheduling is disabled by configuration.",
     };
   },
   async listReports(session: RequestSession) {
@@ -1182,23 +1407,29 @@ export const reportsService = {
           include: {
             deliveries: {
               orderBy: { createdAt: "desc" },
-              take: 5
+              take: 5,
             },
             shareAccesses: {
               orderBy: { accessedAt: "desc" },
-              take: 3
-            }
-          }
-        }
+              take: 3,
+            },
+          },
+        },
       },
-      orderBy: { updatedAt: "desc" }
+      orderBy: { updatedAt: "desc" },
     });
 
     return reports.map((report: any) => {
       const latestRun = report.runs[0] ?? null;
-      const succeededRuns = report.runs.filter((run: any) => run.status === "SUCCEEDED").length;
-      const failedRuns = report.runs.filter((run: any) => run.status === "FAILED").length;
-      const queuedRuns = report.runs.filter((run: any) => run.status === "QUEUED" || run.status === "RUNNING").length;
+      const succeededRuns = report.runs.filter(
+        (run: any) => run.status === "SUCCEEDED",
+      ).length;
+      const failedRuns = report.runs.filter(
+        (run: any) => run.status === "FAILED",
+      ).length;
+      const queuedRuns = report.runs.filter(
+        (run: any) => run.status === "QUEUED" || run.status === "RUNNING",
+      ).length;
 
       return {
         ...report,
@@ -1211,10 +1442,15 @@ export const reportsService = {
           latestRunStatus: latestRun?.status ?? null,
           latestRunAt: latestRun?.createdAt ?? null,
           latestStorageUrl: latestRun?.storageUrl ?? null,
-          storageHealthyRuns: report.runs.filter((run: any) => run.status === "SUCCEEDED" && Boolean(run.storageUrl)).length
+          storageHealthyRuns: report.runs.filter(
+            (run: any) => run.status === "SUCCEEDED" && Boolean(run.storageUrl),
+          ).length,
         },
-        schedule: normalizeReportSchedule(report).label === "Manual" ? null : normalizeReportSchedule(report).label,
-        scheduleSummary: buildScheduleSummary(report)
+        schedule:
+          normalizeReportSchedule(report).label === "Manual"
+            ? null
+            : normalizeReportSchedule(report).label,
+        scheduleSummary: buildScheduleSummary(report),
       };
     });
   },
@@ -1228,12 +1464,12 @@ export const reportsService = {
           include: {
             deliveries: {
               orderBy: { createdAt: "desc" },
-              take: 5
-            }
-          }
-        }
+              take: 5,
+            },
+          },
+        },
       },
-      orderBy: { updatedAt: "desc" }
+      orderBy: { updatedAt: "desc" },
     });
 
     const items = reports
@@ -1241,11 +1477,19 @@ export const reportsService = {
         const scheduleSummary = buildScheduleSummary(report);
         const latestRun = report.runs[0] ?? null;
         const reasons: string[] = [];
-        const allowedRecipientDomains = normalizeRecipientDomains(readScopedRecipients(report.allowedRecipientDomains));
-        const configuredRecipients = normalizeRecipientEmails(readScopedRecipients(report.recipients));
+        const allowedRecipientDomains = normalizeRecipientDomains(
+          readScopedRecipients(report.allowedRecipientDomains),
+        );
+        const configuredRecipients = normalizeRecipientEmails(
+          readScopedRecipients(report.recipients),
+        );
         const governance = normalizeReportGovernance(report);
 
-        if (scheduleSummary.enabled && scheduleSummary.autoDeliver && !configuredRecipients.length) {
+        if (
+          scheduleSummary.enabled &&
+          scheduleSummary.autoDeliver &&
+          !configuredRecipients.length
+        ) {
           reasons.push("Scheduled report has no recipients configured.");
         }
 
@@ -1253,15 +1497,23 @@ export const reportsService = {
           reasons.push(scheduleSummary.dueReason);
         }
 
-        if (scheduleSummary.windowStatus === "BEFORE_START" || scheduleSummary.windowStatus === "ENDED") {
+        if (
+          scheduleSummary.windowStatus === "BEFORE_START" ||
+          scheduleSummary.windowStatus === "ENDED"
+        ) {
           reasons.push(scheduleSummary.dueReason);
         }
 
-        if (allowedRecipientDomains.length && configuredRecipients.some((recipient) => {
-          const domain = getRecipientDomain(recipient);
-          return !domain || !allowedRecipientDomains.includes(domain);
-        })) {
-          reasons.push("Recipient domain policy no longer matches all configured recipients.");
+        if (
+          allowedRecipientDomains.length &&
+          configuredRecipients.some((recipient) => {
+            const domain = getRecipientDomain(recipient);
+            return !domain || !allowedRecipientDomains.includes(domain);
+          })
+        ) {
+          reasons.push(
+            "Recipient domain policy no longer matches all configured recipients.",
+          );
         }
 
         if (latestRun?.status === "FAILED") {
@@ -1273,17 +1525,25 @@ export const reportsService = {
         }
 
         const failedDeliveries = (latestRun?.deliveries ?? []).filter(
-          (delivery: any) => delivery.status === "FAILED"
+          (delivery: any) => delivery.status === "FAILED",
         ).length;
         if (failedDeliveries > 0) {
           reasons.push(`Latest run has ${failedDeliveries} failed deliveries.`);
         }
 
-        if (latestRun && getNormalizedRunApprovalStatus(latestRun, report, "DELIVERY") === "PENDING") {
+        if (
+          latestRun &&
+          getNormalizedRunApprovalStatus(latestRun, report, "DELIVERY") ===
+            "PENDING"
+        ) {
           reasons.push("Latest run is waiting for delivery approval.");
         }
 
-        if (latestRun && getNormalizedRunApprovalStatus(latestRun, report, "SHARE") === "PENDING") {
+        if (
+          latestRun &&
+          getNormalizedRunApprovalStatus(latestRun, report, "SHARE") ===
+            "PENDING"
+        ) {
           reasons.push("Latest run is waiting for public-share approval.");
         }
 
@@ -1291,10 +1551,12 @@ export const reportsService = {
           governance.publicShareRequireRecipientMatch &&
           !normalizeRecipientEmails([
             ...configuredRecipients,
-            ...governance.publicShareAllowedViewerEmails
+            ...governance.publicShareAllowedViewerEmails,
           ]).length
         ) {
-          reasons.push("Public share verification requires recipient matching, but no viewer emails are configured.");
+          reasons.push(
+            "Public share verification requires recipient matching, but no viewer emails are configured.",
+          );
         }
 
         const staleSuccess =
@@ -1302,9 +1564,13 @@ export const reportsService = {
           latestRun.completedAt &&
           scheduleSummary.enabled &&
           scheduleSummary.nextRunAt &&
-          new Date(latestRun.completedAt).getTime() < new Date(scheduleSummary.nextRunAt).getTime() - 7 * 24 * 60 * 60 * 1000;
+          new Date(latestRun.completedAt).getTime() <
+            new Date(scheduleSummary.nextRunAt).getTime() -
+              7 * 24 * 60 * 60 * 1000;
         if (staleSuccess) {
-          reasons.push("Latest successful export is stale relative to the current schedule.");
+          reasons.push(
+            "Latest successful export is stale relative to the current schedule.",
+          );
         }
 
         if (!reasons.length) {
@@ -1316,18 +1582,25 @@ export const reportsService = {
           name: report.name,
           category: report.category,
           priority:
-            latestRun?.status === "FAILED" || reasons.some((reason) => reason.includes("no recipients") || reason.includes("domain policy"))
+            latestRun?.status === "FAILED" ||
+            reasons.some(
+              (reason) =>
+                reason.includes("no recipients") ||
+                reason.includes("domain policy"),
+            )
               ? "CRITICAL"
-            : scheduleSummary.isDue || failedDeliveries > 0
+              : scheduleSummary.isDue || failedDeliveries > 0
                 ? "HIGH"
                 : "MEDIUM",
           reasons,
           latestRunStatus: latestRun?.status ?? null,
           latestRunAt: latestRun?.createdAt ?? null,
-          nextRunAt: scheduleSummary.nextRunAt ?? null
+          nextRunAt: scheduleSummary.nextRunAt ?? null,
         } satisfies ReportOpsItem;
       })
-      .filter((item: ReportOpsItem | null): item is ReportOpsItem => Boolean(item))
+      .filter((item: ReportOpsItem | null): item is ReportOpsItem =>
+        Boolean(item),
+      )
       .sort((left: ReportOpsItem, right: ReportOpsItem) => {
         const rank = { CRITICAL: 0, HIGH: 1, MEDIUM: 2 };
         return rank[left.priority] - rank[right.priority];
@@ -1336,9 +1609,13 @@ export const reportsService = {
     return {
       items,
       total: items.length,
-      critical: items.filter((item: ReportOpsItem) => item.priority === "CRITICAL").length,
-      high: items.filter((item: ReportOpsItem) => item.priority === "HIGH").length,
-      medium: items.filter((item: ReportOpsItem) => item.priority === "MEDIUM").length
+      critical: items.filter(
+        (item: ReportOpsItem) => item.priority === "CRITICAL",
+      ).length,
+      high: items.filter((item: ReportOpsItem) => item.priority === "HIGH")
+        .length,
+      medium: items.filter((item: ReportOpsItem) => item.priority === "MEDIUM")
+        .length,
     };
   },
   async getReportDrilldown(session: RequestSession, reportId: string) {
@@ -1351,15 +1628,15 @@ export const reportsService = {
           include: {
             deliveries: {
               orderBy: { createdAt: "desc" },
-              take: 50
+              take: 50,
             },
             shareAccesses: {
               orderBy: { accessedAt: "desc" },
-              take: 50
-            }
-          }
-        }
-      }
+              take: 50,
+            },
+          },
+        },
+      },
     });
 
     if (!report) {
@@ -1367,53 +1644,79 @@ export const reportsService = {
     }
 
     const runs = Array.isArray(report.runs) ? report.runs : [];
-    const deliveries = runs.flatMap((run: any) => (Array.isArray(run.deliveries) ? run.deliveries : []));
-    const shareAccesses = runs.flatMap((run: any) => (Array.isArray(run.shareAccesses) ? run.shareAccesses : []));
-    const runStatusCounts: Record<string, number> = runs.reduce((acc: Record<string, number>, run: any) => {
-      const key = String(run.status ?? "UNKNOWN");
-      acc[key] = (acc[key] ?? 0) + 1;
-      return acc;
-    }, {});
-    const deliveryStatusCounts: Record<string, number> = deliveries.reduce((acc: Record<string, number>, delivery: any) => {
-      const key = String(delivery.status ?? "UNKNOWN");
-      acc[key] = (acc[key] ?? 0) + 1;
-      return acc;
-    }, {});
-    const deliveryModeCounts: Record<string, number> = deliveries.reduce((acc: Record<string, number>, delivery: any) => {
-      const key = String(delivery.deliveryMode ?? "UNKNOWN");
-      acc[key] = (acc[key] ?? 0) + 1;
-      return acc;
-    }, {});
+    const deliveries = runs.flatMap((run: any) =>
+      Array.isArray(run.deliveries) ? run.deliveries : [],
+    );
+    const shareAccesses = runs.flatMap((run: any) =>
+      Array.isArray(run.shareAccesses) ? run.shareAccesses : [],
+    );
+    const runStatusCounts: Record<string, number> = runs.reduce(
+      (acc: Record<string, number>, run: any) => {
+        const key = String(run.status ?? "UNKNOWN");
+        acc[key] = (acc[key] ?? 0) + 1;
+        return acc;
+      },
+      {},
+    );
+    const deliveryStatusCounts: Record<string, number> = deliveries.reduce(
+      (acc: Record<string, number>, delivery: any) => {
+        const key = String(delivery.status ?? "UNKNOWN");
+        acc[key] = (acc[key] ?? 0) + 1;
+        return acc;
+      },
+      {},
+    );
+    const deliveryModeCounts: Record<string, number> = deliveries.reduce(
+      (acc: Record<string, number>, delivery: any) => {
+        const key = String(delivery.deliveryMode ?? "UNKNOWN");
+        acc[key] = (acc[key] ?? 0) + 1;
+        return acc;
+      },
+      {},
+    );
     const recentFailureRecipients = deliveries
       .filter((delivery: any) => delivery.status === "FAILED")
       .slice(0, 5)
       .map((delivery: any) => ({
         recipientEmail: delivery.recipientEmail,
         error: delivery.error ?? null,
-        createdAt: delivery.createdAt
+        createdAt: delivery.createdAt,
       }));
 
     return {
       reportId: report.id,
       governance: normalizeReportGovernance(report),
       approvals: {
-        pendingDeliveryRuns: runs.filter((run: any) => getNormalizedRunApprovalStatus(run, report, "DELIVERY") === "PENDING").length,
-        pendingShareRuns: runs.filter((run: any) => getNormalizedRunApprovalStatus(run, report, "SHARE") === "PENDING").length,
-        latestDeliveryApprovalStatus: runs[0] ? getNormalizedRunApprovalStatus(runs[0], report, "DELIVERY") : "NOT_REQUIRED",
-        latestShareApprovalStatus: runs[0] ? getNormalizedRunApprovalStatus(runs[0], report, "SHARE") : "NOT_REQUIRED"
+        pendingDeliveryRuns: runs.filter(
+          (run: any) =>
+            getNormalizedRunApprovalStatus(run, report, "DELIVERY") ===
+            "PENDING",
+        ).length,
+        pendingShareRuns: runs.filter(
+          (run: any) =>
+            getNormalizedRunApprovalStatus(run, report, "SHARE") === "PENDING",
+        ).length,
+        latestDeliveryApprovalStatus: runs[0]
+          ? getNormalizedRunApprovalStatus(runs[0], report, "DELIVERY")
+          : "NOT_REQUIRED",
+        latestShareApprovalStatus: runs[0]
+          ? getNormalizedRunApprovalStatus(runs[0], report, "SHARE")
+          : "NOT_REQUIRED",
       },
       runs: {
         total: runs.length,
         byStatus: runStatusCounts,
         latestCreatedAt: runs[0]?.createdAt ?? null,
-        latestCompletedAt: runs.find((run: any) => run.completedAt)?.completedAt ?? null
+        latestCompletedAt:
+          runs.find((run: any) => run.completedAt)?.completedAt ?? null,
       },
       deliveries: {
         total: deliveries.length,
         byStatus: deliveryStatusCounts,
         byMode: deliveryModeCounts,
-        lastSentAt: deliveries.find((delivery: any) => delivery.sentAt)?.sentAt ?? null,
-        recentFailureRecipients
+        lastSentAt:
+          deliveries.find((delivery: any) => delivery.sentAt)?.sentAt ?? null,
+        recentFailureRecipients,
       },
       sharing: {
         totalAccesses: shareAccesses.length,
@@ -1421,17 +1724,21 @@ export const reportsService = {
         uniqueRecipients: Array.from(
           new Set(
             shareAccesses
-              .map((entry: any) => String(entry.recipientEmail ?? "").trim().toLowerCase())
-              .filter((entry: string) => Boolean(entry))
-          )
-        ).length
-      }
+              .map((entry: any) =>
+                String(entry.recipientEmail ?? "")
+                  .trim()
+                  .toLowerCase(),
+              )
+              .filter((entry: string) => Boolean(entry)),
+          ),
+        ).length,
+      },
     };
   },
   async sweepDueReports(session: RequestSession) {
     const result = await this.queueDueReportsForTenant({
       tenantId: session.tenant.id,
-      actorId: session.user.id
+      actorId: session.user.id,
     });
 
     await prisma.auditLog.create({
@@ -1443,14 +1750,18 @@ export const reportsService = {
         entityId: result.items[0]?.reportId ?? "schedule-sweep",
         payload: JSON.stringify({
           queuedCount: result.queued,
-          reportIds: result.reportIds
-        })
-      }
+          reportIds: result.reportIds,
+        }),
+      },
     });
 
     return result;
   },
-  async queueDueReportsForTenant(input: { tenantId: string; actorId: string; autoDeliver?: boolean }) {
+  async queueDueReportsForTenant(input: {
+    tenantId: string;
+    actorId: string;
+    autoDeliver?: boolean;
+  }) {
     const reports = await db.reportDefinition.findMany({
       where: { tenantId: input.tenantId },
       select: {
@@ -1472,11 +1783,13 @@ export const reportsService = {
         approvalRequiredForDelivery: true,
         approvalRequiredForPublicShare: true,
         lastGeneratedAt: true,
-        createdBy: true
-      }
+        createdBy: true,
+      },
     });
 
-    const dueReports = reports.filter((report: any) => buildScheduleSummary(report).isDue);
+    const dueReports = reports.filter(
+      (report: any) => buildScheduleSummary(report).isDue,
+    );
     const queued = [];
     const queuedReportIds: string[] = [];
 
@@ -1485,9 +1798,9 @@ export const reportsService = {
         where: {
           tenantId: input.tenantId,
           reportId: report.id,
-          status: { in: ["QUEUED", "RUNNING"] }
+          status: { in: ["QUEUED", "RUNNING"] },
         },
-        select: { id: true }
+        select: { id: true },
       });
 
       if (existingActiveRun) {
@@ -1501,9 +1814,16 @@ export const reportsService = {
         reportName: report.name,
         outputFormat: report.format,
         reason: "Queued from scheduled report sweep.",
-        autoDeliver: typeof input.autoDeliver === "boolean" ? input.autoDeliver : Boolean(report.scheduleAutoDeliver),
-        approvalRequiredForDelivery: Boolean(report.approvalRequiredForDelivery),
-        approvalRequiredForPublicShare: Boolean(report.approvalRequiredForPublicShare)
+        autoDeliver:
+          typeof input.autoDeliver === "boolean"
+            ? input.autoDeliver
+            : Boolean(report.scheduleAutoDeliver),
+        approvalRequiredForDelivery: Boolean(
+          report.approvalRequiredForDelivery,
+        ),
+        approvalRequiredForPublicShare: Boolean(
+          report.approvalRequiredForPublicShare,
+        ),
       });
       queued.push(run);
       queuedReportIds.push(report.id);
@@ -1513,7 +1833,7 @@ export const reportsService = {
       checked: reports.length,
       queued: queued.length,
       items: queued,
-      reportIds: queuedReportIds
+      reportIds: queuedReportIds,
     };
   },
   async sweepAllDueReports() {
@@ -1535,8 +1855,8 @@ export const reportsService = {
         scheduleStartDate: true,
         scheduleEndDate: true,
         lastGeneratedAt: true,
-        createdBy: true
-      }
+        createdBy: true,
+      },
     });
 
     const grouped = new Map<string, Array<any>>();
@@ -1559,9 +1879,9 @@ export const reportsService = {
           where: {
             tenantId,
             reportId: report.id,
-            status: { in: ["QUEUED", "RUNNING"] }
+            status: { in: ["QUEUED", "RUNNING"] },
           },
-          select: { id: true }
+          select: { id: true },
         });
 
         if (existingActiveRun) {
@@ -1576,8 +1896,12 @@ export const reportsService = {
           outputFormat: report.format,
           reason: "Queued automatically from recurring report scheduler.",
           autoDeliver: Boolean(report.scheduleAutoDeliver),
-          approvalRequiredForDelivery: Boolean(report.approvalRequiredForDelivery),
-          approvalRequiredForPublicShare: Boolean(report.approvalRequiredForPublicShare)
+          approvalRequiredForDelivery: Boolean(
+            report.approvalRequiredForDelivery,
+          ),
+          approvalRequiredForPublicShare: Boolean(
+            report.approvalRequiredForPublicShare,
+          ),
         });
         items.push(run);
         queued += 1;
@@ -1587,17 +1911,29 @@ export const reportsService = {
     return {
       checked,
       queued,
-      items
+      items,
     };
   },
 
-  async createReportDefinition(session: RequestSession, input: CreateReportDefinitionInput) {
+  async createReportDefinition(
+    session: RequestSession,
+    input: CreateReportDefinitionInput,
+  ) {
     const recipients = normalizeRecipientEmails(input.recipients ?? []);
-    const allowedRecipientDomains = normalizeRecipientDomains(input.allowedRecipientDomains ?? []);
-    const approvalEscalationEmails = normalizeRecipientEmails(input.approvalEscalationEmails ?? []);
-    const publicShareAllowedViewerEmails = normalizeRecipientEmails(input.publicShareAllowedViewerEmails ?? []);
+    const allowedRecipientDomains = normalizeRecipientDomains(
+      input.allowedRecipientDomains ?? [],
+    );
+    const approvalEscalationEmails = normalizeRecipientEmails(
+      input.approvalEscalationEmails ?? [],
+    );
+    const publicShareAllowedViewerEmails = normalizeRecipientEmails(
+      input.publicShareAllowedViewerEmails ?? [],
+    );
     assertRecipientDomainsAllowed(recipients, allowedRecipientDomains);
-    assertRecipientDomainsAllowed(publicShareAllowedViewerEmails, allowedRecipientDomains);
+    assertRecipientDomainsAllowed(
+      publicShareAllowedViewerEmails,
+      allowedRecipientDomains,
+    );
     const scheduleData = buildSchedulePersistence(input);
     const created = await db.reportDefinition.create({
       data: {
@@ -1607,14 +1943,18 @@ export const reportsService = {
         format: input.format,
         ...scheduleData,
         approvalRequiredForDelivery: Boolean(input.approvalRequiredForDelivery),
-        approvalRequiredForPublicShare: Boolean(input.approvalRequiredForPublicShare),
+        approvalRequiredForPublicShare: Boolean(
+          input.approvalRequiredForPublicShare,
+        ),
         approvalEscalationEmails,
-        publicShareRequireRecipientMatch: Boolean(input.publicShareRequireRecipientMatch),
+        publicShareRequireRecipientMatch: Boolean(
+          input.publicShareRequireRecipientMatch,
+        ),
         publicShareAllowedViewerEmails,
         recipients,
         definition: input.definition,
-        createdBy: session.user.id
-      }
+        createdBy: session.user.id,
+      },
     });
 
     await prisma.auditLog.create({
@@ -1627,9 +1967,9 @@ export const reportsService = {
         payload: JSON.stringify({
           category: created.category,
           format: created.format,
-          governance: normalizeReportGovernance(created)
-        })
-      }
+          governance: normalizeReportGovernance(created),
+        }),
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -1637,14 +1977,21 @@ export const reportsService = {
       sourceRef: created.id,
       title: `Report definition created: ${created.name}`,
       content: `Report ${created.name} in category ${created.category} is scheduled as ${scheduleData.schedule ?? "manual"} and defaults to ${created.format}.${scheduleData.scheduleAutoDeliver ? " Scheduled runs auto-deliver to recipients." : ""}${created.approvalRequiredForDelivery || created.approvalRequiredForPublicShare ? " Approval controls are enabled." : ""}`,
-      tags: ["reports", created.category.toLowerCase(), created.format.toLowerCase()]
+      tags: [
+        "reports",
+        created.category.toLowerCase(),
+        created.format.toLowerCase(),
+      ],
     });
 
     return created;
   },
-  async listRecentRuns(session: RequestSession, input: ListReportRunsQueryInput) {
+  async listRecentRuns(
+    session: RequestSession,
+    input: ListReportRunsQueryInput,
+  ) {
     const where: Record<string, unknown> = {
-      tenantId: session.tenant.id
+      tenantId: session.tenant.id,
     };
 
     if (input.status) {
@@ -1662,30 +2009,38 @@ export const reportsService = {
           select: {
             id: true,
             name: true,
-            category: true
-          }
+            category: true,
+          },
         },
         deliveries: {
           orderBy: { createdAt: "desc" },
-          take: 5
-        }
+          take: 5,
+        },
       },
       orderBy: { createdAt: "desc" },
-      take: input.limit
+      take: input.limit,
     });
 
     return {
       items: runs,
       summary: {
         total: runs.length,
-        queued: runs.filter((run: any) => run.status === "QUEUED" || run.status === "RUNNING").length,
+        queued: runs.filter(
+          (run: any) => run.status === "QUEUED" || run.status === "RUNNING",
+        ).length,
         failed: runs.filter((run: any) => run.status === "FAILED").length,
         succeeded: runs.filter((run: any) => run.status === "SUCCEEDED").length,
-        missingStorage: runs.filter((run: any) => run.status === "SUCCEEDED" && !run.storageUrl).length
-      }
+        missingStorage: runs.filter(
+          (run: any) => run.status === "SUCCEEDED" && !run.storageUrl,
+        ).length,
+      },
     };
   },
-  async updateRunSharing(session: RequestSession, runId: string, input: ShareReportRunInput) {
+  async updateRunSharing(
+    session: RequestSession,
+    runId: string,
+    input: ShareReportRunInput,
+  ) {
     const run = await db.reportRun.findFirst({
       where: { id: runId, tenantId: session.tenant.id },
       include: {
@@ -1698,10 +2053,10 @@ export const reportsService = {
             approvalRequiredForPublicShare: true,
             approvalEscalationEmails: true,
             publicShareRequireRecipientMatch: true,
-            publicShareAllowedViewerEmails: true
-          }
-        }
-      }
+            publicShareAllowedViewerEmails: true,
+          },
+        },
+      },
     });
 
     if (!run) {
@@ -1716,27 +2071,33 @@ export const reportsService = {
 
     const scopedRecipients = input.enabled
       ? assertRecipientDomainsAllowed(
-        [
-          ...(Array.isArray(input.recipients) ? input.recipients : []),
-          ...readScopedRecipients(run.report?.recipients)
-        ],
-        readScopedRecipients(run.report?.allowedRecipientDomains)
-      ).allowed
+          [
+            ...(Array.isArray(input.recipients) ? input.recipients : []),
+            ...readScopedRecipients(run.report?.recipients),
+          ],
+          readScopedRecipients(run.report?.allowedRecipientDomains),
+        ).allowed
       : [];
 
     const updated = await db.reportRun.update({
       where: { id: run.id },
       data: {
         publicShareEnabled: input.enabled,
-        publicShareToken: input.enabled ? run.publicShareToken ?? randomUUID() : null,
+        publicShareToken: input.enabled
+          ? (run.publicShareToken ?? randomUUID())
+          : null,
         sharedAt: input.enabled ? new Date() : null,
         publicShareExpiresAt: input.enabled
           ? new Date(Date.now() + input.expiryHours * 60 * 60 * 1000)
           : null,
-        shareApprovalStatus: getRunApprovalRequirement(run.report, "SHARE") && input.enabled ? "APPROVED" : run.shareApprovalStatus,
-        generatedSummary: input.enabled && scopedRecipients.length
-          ? `Public share restricted to ${scopedRecipients.length} configured recipient${scopedRecipients.length === 1 ? "" : "s"}.`
-          : run.generatedSummary
+        shareApprovalStatus:
+          getRunApprovalRequirement(run.report, "SHARE") && input.enabled
+            ? "APPROVED"
+            : run.shareApprovalStatus,
+        generatedSummary:
+          input.enabled && scopedRecipients.length
+            ? `Public share restricted to ${scopedRecipients.length} configured recipient${scopedRecipients.length === 1 ? "" : "s"}.`
+            : run.generatedSummary,
       },
       include: {
         report: {
@@ -1744,40 +2105,46 @@ export const reportsService = {
             id: true,
             name: true,
             approvalRequiredForDelivery: true,
-            approvalRequiredForPublicShare: true
-          }
-        }
-      }
+            approvalRequiredForPublicShare: true,
+          },
+        },
+      },
     });
 
     await prisma.auditLog.create({
       data: {
         tenantId: session.tenant.id,
         actorId: session.user.id,
-        action: input.enabled ? "reports.run.share_enable" : "reports.run.share_disable",
+        action: input.enabled
+          ? "reports.run.share_enable"
+          : "reports.run.share_disable",
         entityType: "report_run",
         entityId: updated.id,
         payload: JSON.stringify({
           reportId: updated.reportId,
           publicShareEnabled: updated.publicShareEnabled,
           publicShareExpiresAt: updated.publicShareExpiresAt,
-          scopedRecipients
-        })
-      }
+          scopedRecipients,
+        }),
+      },
     });
 
     return updated;
   },
-  async deliverRun(session: RequestSession, runId: string, input: DeliverReportRunInput) {
+  async deliverRun(
+    session: RequestSession,
+    runId: string,
+    input: DeliverReportRunInput,
+  ) {
     const run = await db.reportRun.findFirst({
       where: { id: runId, tenantId: session.tenant.id },
       include: {
         report: true,
         deliveries: {
           orderBy: { createdAt: "desc" },
-          take: 20
-        }
-      }
+          take: 20,
+        },
+      },
     });
 
     if (!run) {
@@ -1794,10 +2161,10 @@ export const reportsService = {
       assertRecipientDomainsAllowed(
         [
           ...readScopedRecipients(run.report.recipients),
-          ...(input.recipients ?? [])
+          ...(input.recipients ?? []),
         ],
-        readScopedRecipients(run.report.allowedRecipientDomains)
-      ).allowed
+        readScopedRecipients(run.report.allowedRecipientDomains),
+      ).allowed,
     );
 
     if (!recipientSet.size) {
@@ -1809,7 +2176,7 @@ export const reportsService = {
       actorId: session.user.id,
       runId: run.id,
       recipients: Array.from(recipientSet),
-      deliveryMode: "DIRECT"
+      deliveryMode: "DIRECT",
     });
   },
   async retryFailedDeliveries(session: RequestSession, runId: string) {
@@ -1819,9 +2186,9 @@ export const reportsService = {
         report: true,
         deliveries: {
           where: { status: "FAILED" },
-          orderBy: { createdAt: "desc" }
-        }
-      }
+          orderBy: { createdAt: "desc" },
+        },
+      },
     });
 
     if (!run) {
@@ -1837,7 +2204,7 @@ export const reportsService = {
     }
 
     const failedRecipients = normalizeRecipientEmails(
-      (run.deliveries as any[]).map((delivery) => delivery.recipientEmail)
+      (run.deliveries as any[]).map((delivery) => delivery.recipientEmail),
     );
 
     if (!failedRecipients.length) {
@@ -1849,7 +2216,7 @@ export const reportsService = {
       actorId: session.user.id,
       runId: run.id,
       recipients: failedRecipients,
-      deliveryMode: "DIRECT_RETRY"
+      deliveryMode: "DIRECT_RETRY",
     });
   },
   async retryDelivery(session: RequestSession, deliveryId: string) {
@@ -1858,10 +2225,10 @@ export const reportsService = {
       include: {
         reportRun: {
           include: {
-            report: true
-          }
-        }
-      }
+            report: true,
+          },
+        },
+      },
     });
 
     if (!delivery) {
@@ -1869,10 +2236,15 @@ export const reportsService = {
     }
 
     if (delivery.status !== "FAILED") {
-      throw new Error("Only failed report deliveries can be retried individually.");
+      throw new Error(
+        "Only failed report deliveries can be retried individually.",
+      );
     }
 
-    if (delivery.reportRun?.status !== "SUCCEEDED" || !delivery.reportRun?.storageUrl) {
+    if (
+      delivery.reportRun?.status !== "SUCCEEDED" ||
+      !delivery.reportRun?.storageUrl
+    ) {
       throw new Error("Only completed stored report runs can retry delivery.");
     }
 
@@ -1886,7 +2258,7 @@ export const reportsService = {
       actorId: session.user.id,
       runId: delivery.reportRunId,
       recipients,
-      deliveryMode: "DIRECT_RETRY_SINGLE"
+      deliveryMode: "DIRECT_RETRY_SINGLE",
     });
   },
   async retryRun(session: RequestSession, runId: string) {
@@ -1896,10 +2268,10 @@ export const reportsService = {
         report: {
           select: {
             id: true,
-            name: true
-          }
-        }
-      }
+            name: true,
+          },
+        },
+      },
     });
 
     if (!run) {
@@ -1912,17 +2284,22 @@ export const reportsService = {
         id: run.report.id,
         name: run.report.name,
         approvalRequiredForDelivery: run.report.approvalRequiredForDelivery,
-        approvalRequiredForPublicShare: run.report.approvalRequiredForPublicShare
+        approvalRequiredForPublicShare:
+          run.report.approvalRequiredForPublicShare,
       },
-      run.outputFormat
+      run.outputFormat,
     );
   },
-  async approveRunAction(session: RequestSession, runId: string, action: ReportApprovalAction) {
+  async approveRunAction(
+    session: RequestSession,
+    runId: string,
+    action: ReportApprovalAction,
+  ) {
     const run = await db.reportRun.findFirst({
       where: { id: runId, tenantId: session.tenant.id },
       include: {
-        report: true
-      }
+        report: true,
+      },
     });
 
     if (!run) {
@@ -1940,29 +2317,36 @@ export const reportsService = {
         [fields.status]: "APPROVED",
         [fields.requestedAt]: run[fields.requestedAt] ?? new Date(),
         [fields.approvedAt]: new Date(),
-        [fields.approvedBy]: session.user.id
-      }
+        [fields.approvedBy]: session.user.id,
+      },
     });
 
     await prisma.auditLog.create({
       data: {
         tenantId: session.tenant.id,
         actorId: session.user.id,
-        action: action === "DELIVERY" ? "reports.run.delivery_approval_approved" : "reports.run.share_approval_approved",
+        action:
+          action === "DELIVERY"
+            ? "reports.run.delivery_approval_approved"
+            : "reports.run.share_approval_approved",
         entityType: "report_run",
         entityId: updated.id,
-        payload: JSON.stringify({ reportId: updated.reportId })
-      }
+        payload: JSON.stringify({ reportId: updated.reportId }),
+      },
     });
 
     return updated;
   },
-  async escalateRunActionApproval(session: RequestSession, runId: string, action: ReportApprovalAction) {
+  async escalateRunActionApproval(
+    session: RequestSession,
+    runId: string,
+    action: ReportApprovalAction,
+  ) {
     const run = await db.reportRun.findFirst({
       where: { id: runId, tenantId: session.tenant.id },
       include: {
-        report: true
-      }
+        report: true,
+      },
     });
 
     if (!run) {
@@ -1974,33 +2358,38 @@ export const reportsService = {
     }
 
     const fields = getRunApprovalFieldNames(action);
-    const escalationRecipients = normalizeReportGovernance(run.report).approvalEscalationEmails;
+    const escalationRecipients = normalizeReportGovernance(
+      run.report,
+    ).approvalEscalationEmails;
     const updated = await db.reportRun.update({
       where: { id: run.id },
       data: {
         [fields.status]: "PENDING",
         [fields.requestedAt]: run[fields.requestedAt] ?? new Date(),
-        [fields.escalatedAt]: new Date()
-      }
+        [fields.escalatedAt]: new Date(),
+      },
     });
 
     await prisma.auditLog.create({
       data: {
         tenantId: session.tenant.id,
         actorId: session.user.id,
-        action: action === "DELIVERY" ? "reports.run.delivery_approval_escalated" : "reports.run.share_approval_escalated",
+        action:
+          action === "DELIVERY"
+            ? "reports.run.delivery_approval_escalated"
+            : "reports.run.share_approval_escalated",
         entityType: "report_run",
         entityId: updated.id,
         payload: JSON.stringify({
           reportId: updated.reportId,
-          escalationRecipients
-        })
-      }
+          escalationRecipients,
+        }),
+      },
     });
 
     return {
       ...updated,
-      escalationRecipients
+      escalationRecipients,
     };
   },
   async revokeDeliveryShare(session: RequestSession, deliveryId: string) {
@@ -2010,10 +2399,10 @@ export const reportsService = {
         reportRun: {
           select: {
             id: true,
-            reportId: true
-          }
-        }
-      }
+            reportId: true,
+          },
+        },
+      },
     });
 
     if (!delivery) {
@@ -2031,8 +2420,8 @@ export const reportsService = {
     const updated = await db.reportRunDelivery.update({
       where: { id: delivery.id },
       data: {
-        shareRevokedAt: new Date()
-      }
+        shareRevokedAt: new Date(),
+      },
     });
 
     await prisma.auditLog.create({
@@ -2045,9 +2434,9 @@ export const reportsService = {
         payload: JSON.stringify({
           reportRunId: delivery.reportRunId,
           reportId: delivery.reportRun?.reportId ?? null,
-          recipientEmail: delivery.recipientEmail
-        })
-      }
+          recipientEmail: delivery.recipientEmail,
+        }),
+      },
     });
 
     return updated;
@@ -2059,10 +2448,10 @@ export const reportsService = {
         reportRun: {
           select: {
             id: true,
-            reportId: true
-          }
-        }
-      }
+            reportId: true,
+          },
+        },
+      },
     });
 
     if (!delivery) {
@@ -2077,8 +2466,8 @@ export const reportsService = {
       where: { id: delivery.id },
       data: {
         shareVerificationAttempts: 0,
-        shareVerificationLockedAt: null
-      }
+        shareVerificationLockedAt: null,
+      },
     });
 
     await prisma.auditLog.create({
@@ -2091,9 +2480,9 @@ export const reportsService = {
         payload: JSON.stringify({
           reportRunId: delivery.reportRunId,
           reportId: delivery.reportRun?.reportId ?? null,
-          recipientEmail: delivery.recipientEmail
-        })
-      }
+          recipientEmail: delivery.recipientEmail,
+        }),
+      },
     });
 
     return updated;
@@ -2104,18 +2493,24 @@ export const reportsService = {
       include: {
         reportRun: {
           include: {
-            report: true
-          }
-        }
-      }
+            report: true,
+          },
+        },
+      },
     });
 
     if (!delivery) {
       throw new Error("Report delivery not found.");
     }
 
-    if (!delivery.reportRun?.report || delivery.reportRun.status !== "SUCCEEDED" || !delivery.reportRun.storageUrl) {
-      throw new Error("Only completed stored report runs can resend recipient access.");
+    if (
+      !delivery.reportRun?.report ||
+      delivery.reportRun.status !== "SUCCEEDED" ||
+      !delivery.reportRun.storageUrl
+    ) {
+      throw new Error(
+        "Only completed stored report runs can resend recipient access.",
+      );
     }
 
     const recipients = normalizeRecipientEmails([delivery.recipientEmail]);
@@ -2128,7 +2523,7 @@ export const reportsService = {
       run: delivery.reportRun,
       recipientEmail: recipients[0]!,
       deliveryMode: "DIRECT_RECOVERY",
-      existingDeliveryId: delivery.id
+      existingDeliveryId: delivery.id,
     });
 
     await prisma.auditLog.create({
@@ -2142,16 +2537,16 @@ export const reportsService = {
           reportRunId: delivery.reportRunId,
           recipientEmail: delivery.recipientEmail,
           deliveryMode: "DIRECT_RECOVERY",
-          sent: resend.transportResult.sent
-        })
-      }
+          sent: resend.transportResult.sent,
+        }),
+      },
     });
 
     return {
       sent: resend.transportResult.sent ? 1 : 0,
       failed: resend.transportResult.sent ? 0 : 1,
       queued: 0,
-      shareUrl: resend.shareUrl
+      shareUrl: resend.shareUrl,
     };
   },
   async getPublicSharedRun(
@@ -2161,12 +2556,12 @@ export const reportsService = {
     accessMeta?: {
       ipAddress?: string | null;
       userAgent?: string | null;
-    }
+    },
   ) {
     const delivery = await db.reportRunDelivery.findFirst({
       where: {
         shareToken,
-        status: "SENT"
+        status: "SENT",
       },
       include: {
         reportRun: {
@@ -2179,23 +2574,29 @@ export const reportsService = {
                 allowedRecipientDomains: true,
                 publicShareRequireRecipientMatch: true,
                 publicShareAllowedViewerEmails: true,
-                recipients: true
-              }
-            }
-          }
+                recipients: true,
+              },
+            },
+          },
         },
         shareAccesses: {
           orderBy: { accessedAt: "desc" },
-          take: 5
-        }
-      }
+          take: 5,
+        },
+      },
     });
 
     if (delivery?.reportRun?.storageUrl) {
       let verifiedViewer = {
-        recipientEmail: String(recipientEmail ?? "").trim().toLowerCase() || null
+        recipientEmail:
+          String(recipientEmail ?? "")
+            .trim()
+            .toLowerCase() || null,
       };
-      if (delivery.shareExpiresAt && new Date(delivery.shareExpiresAt).getTime() < Date.now()) {
+      if (
+        delivery.shareExpiresAt &&
+        new Date(delivery.shareExpiresAt).getTime() < Date.now()
+      ) {
         throw new Error("Shared report link has expired.");
       }
       if (delivery.shareRevokedAt) {
@@ -2210,19 +2611,32 @@ export const reportsService = {
         }
         verifiedViewer = validatePublicShareViewer({
           recipientEmail,
-          allowedRecipientDomains: readScopedRecipients(delivery.reportRun.report?.allowedRecipientDomains),
+          allowedRecipientDomains: readScopedRecipients(
+            delivery.reportRun.report?.allowedRecipientDomains,
+          ),
           requireRecipientMatch: true,
           configuredRecipients: [delivery.recipientEmail],
-          allowedViewerEmails: [delivery.recipientEmail]
+          allowedViewerEmails: [delivery.recipientEmail],
         });
-        if (hashShareAccessCode(accessCode) !== delivery.shareAccessCodeHash) {
-          const nextAttempts = Number(delivery.shareVerificationAttempts ?? 0) + 1;
+        const providedHash = Buffer.from(hashShareAccessCode(accessCode));
+        const expectedHash = Buffer.from(
+          String(delivery.shareAccessCodeHash ?? ""),
+        );
+        if (
+          providedHash.length !== expectedHash.length ||
+          !timingSafeEqual(providedHash, expectedHash)
+        ) {
+          const nextAttempts =
+            Number(delivery.shareVerificationAttempts ?? 0) + 1;
           await db.reportRunDelivery.update({
             where: { id: delivery.id },
             data: {
               shareVerificationAttempts: nextAttempts,
-              shareVerificationLockedAt: nextAttempts >= REPORT_SHARE_MAX_VERIFICATION_ATTEMPTS ? new Date() : null
-            }
+              shareVerificationLockedAt:
+                nextAttempts >= REPORT_SHARE_MAX_VERIFICATION_ATTEMPTS
+                  ? new Date()
+                  : null,
+            },
           });
           throw new Error("Invalid shared report verification code.");
         }
@@ -2232,21 +2646,26 @@ export const reportsService = {
             where: { id: delivery.id },
             data: {
               shareVerificationAttempts: 0,
-              shareVerificationLockedAt: null
-            }
+              shareVerificationLockedAt: null,
+            },
           });
         }
       }
 
       await db.reportRunShareAccess.create({
-      data: {
-        tenantId: delivery.tenantId,
-        reportRunId: delivery.reportRunId,
-        reportRunDeliveryId: delivery.id,
-        recipientEmail: verifiedViewer.recipientEmail ?? delivery.recipientEmail,
-        ipAddress: accessMeta?.ipAddress ? String(accessMeta.ipAddress).slice(0, 128) : null,
-        userAgent: accessMeta?.userAgent ? String(accessMeta.userAgent).slice(0, 512) : null
-      }
+        data: {
+          tenantId: delivery.tenantId,
+          reportRunId: delivery.reportRunId,
+          reportRunDeliveryId: delivery.id,
+          recipientEmail:
+            verifiedViewer.recipientEmail ?? delivery.recipientEmail,
+          ipAddress: accessMeta?.ipAddress
+            ? String(accessMeta.ipAddress).slice(0, 128)
+            : null,
+          userAgent: accessMeta?.userAgent
+            ? String(accessMeta.userAgent).slice(0, 512)
+            : null,
+        },
       });
 
       await prisma.auditLog.create({
@@ -2258,21 +2677,29 @@ export const reportsService = {
           entityId: delivery.id,
           payload: JSON.stringify({
             reportRunId: delivery.reportRunId,
-            recipientEmail: verifiedViewer.recipientEmail ?? delivery.recipientEmail,
+            recipientEmail:
+              verifiedViewer.recipientEmail ?? delivery.recipientEmail,
             ipAddress: accessMeta?.ipAddress ?? null,
-            userAgent: accessMeta?.userAgent ?? null
-          })
-        }
+            userAgent: accessMeta?.userAgent ?? null,
+          }),
+        },
       });
 
       const accessEntries = [
         {
           accessedAt: new Date(),
-          recipientEmail: verifiedViewer.recipientEmail ?? delivery.recipientEmail,
-          ipAddress: accessMeta?.ipAddress ? String(accessMeta.ipAddress).slice(0, 128) : null,
-          userAgent: accessMeta?.userAgent ? String(accessMeta.userAgent).slice(0, 512) : null
+          recipientEmail:
+            verifiedViewer.recipientEmail ?? delivery.recipientEmail,
+          ipAddress: accessMeta?.ipAddress
+            ? String(accessMeta.ipAddress).slice(0, 128)
+            : null,
+          userAgent: accessMeta?.userAgent
+            ? String(accessMeta.userAgent).slice(0, 512)
+            : null,
         },
-        ...(Array.isArray(delivery.shareAccesses) ? delivery.shareAccesses : [])
+        ...(Array.isArray(delivery.shareAccesses)
+          ? delivery.shareAccesses
+          : []),
       ];
 
       return {
@@ -2292,7 +2719,7 @@ export const reportsService = {
         latestShareAccessAt: accessEntries[0]?.accessedAt ?? null,
         recentShareAccesses: accessEntries.slice(0, 5),
         accessScope: "RECIPIENT",
-        report: delivery.reportRun.report
+        report: delivery.reportRun.report,
       };
     }
 
@@ -2300,7 +2727,7 @@ export const reportsService = {
       where: {
         publicShareToken: shareToken,
         publicShareEnabled: true,
-        status: "SUCCEEDED"
+        status: "SUCCEEDED",
       },
       include: {
         report: {
@@ -2311,30 +2738,39 @@ export const reportsService = {
             recipients: true,
             allowedRecipientDomains: true,
             publicShareRequireRecipientMatch: true,
-            publicShareAllowedViewerEmails: true
-          }
+            publicShareAllowedViewerEmails: true,
+          },
         },
         shareAccesses: {
           orderBy: { accessedAt: "desc" },
-          take: 5
-        }
-      }
+          take: 5,
+        },
+      },
     });
 
     if (!run || !run.storageUrl) {
       throw new Error("Shared report not found.");
     }
 
-    if (run.publicShareExpiresAt && new Date(run.publicShareExpiresAt).getTime() < Date.now()) {
+    if (
+      run.publicShareExpiresAt &&
+      new Date(run.publicShareExpiresAt).getTime() < Date.now()
+    ) {
       throw new Error("Shared report link has expired.");
     }
 
     const verifiedViewer = validatePublicShareViewer({
       recipientEmail,
-      allowedRecipientDomains: readScopedRecipients(run.report?.allowedRecipientDomains),
-      requireRecipientMatch: Boolean(run.report?.publicShareRequireRecipientMatch),
+      allowedRecipientDomains: readScopedRecipients(
+        run.report?.allowedRecipientDomains,
+      ),
+      requireRecipientMatch: Boolean(
+        run.report?.publicShareRequireRecipientMatch,
+      ),
       configuredRecipients: readScopedRecipients(run.report?.recipients),
-      allowedViewerEmails: readScopedRecipients(run.report?.publicShareAllowedViewerEmails)
+      allowedViewerEmails: readScopedRecipients(
+        run.report?.publicShareAllowedViewerEmails,
+      ),
     });
 
     await db.reportRunShareAccess.create({
@@ -2342,9 +2778,13 @@ export const reportsService = {
         tenantId: run.tenantId,
         reportRunId: run.id,
         recipientEmail: verifiedViewer.recipientEmail,
-        ipAddress: accessMeta?.ipAddress ? String(accessMeta.ipAddress).slice(0, 128) : null,
-        userAgent: accessMeta?.userAgent ? String(accessMeta.userAgent).slice(0, 512) : null
-      }
+        ipAddress: accessMeta?.ipAddress
+          ? String(accessMeta.ipAddress).slice(0, 128)
+          : null,
+        userAgent: accessMeta?.userAgent
+          ? String(accessMeta.userAgent).slice(0, 512)
+          : null,
+      },
     });
 
     await prisma.auditLog.create({
@@ -2357,19 +2797,23 @@ export const reportsService = {
         payload: JSON.stringify({
           recipientEmail: verifiedViewer.recipientEmail,
           ipAddress: accessMeta?.ipAddress ?? null,
-          userAgent: accessMeta?.userAgent ?? null
-        })
-      }
+          userAgent: accessMeta?.userAgent ?? null,
+        }),
+      },
     });
 
     const accessEntries = [
       {
         accessedAt: new Date(),
         recipientEmail: verifiedViewer.recipientEmail,
-        ipAddress: accessMeta?.ipAddress ? String(accessMeta.ipAddress).slice(0, 128) : null,
-        userAgent: accessMeta?.userAgent ? String(accessMeta.userAgent).slice(0, 512) : null
+        ipAddress: accessMeta?.ipAddress
+          ? String(accessMeta.ipAddress).slice(0, 128)
+          : null,
+        userAgent: accessMeta?.userAgent
+          ? String(accessMeta.userAgent).slice(0, 512)
+          : null,
       },
-      ...(Array.isArray(run.shareAccesses) ? run.shareAccesses : [])
+      ...(Array.isArray(run.shareAccesses) ? run.shareAccesses : []),
     ];
 
     return {
@@ -2389,26 +2833,42 @@ export const reportsService = {
       latestShareAccessAt: accessEntries[0]?.accessedAt ?? null,
       recentShareAccesses: accessEntries.slice(0, 5),
       accessScope: "RUN",
-      report: run.report
+      report: run.report,
     };
   },
-  async createPublicSharedDownload(shareToken: string, accessCode?: string | null, recipientEmail?: string | null) {
-    const shared = await this.getPublicSharedRun(shareToken, accessCode, recipientEmail);
+  async createPublicSharedDownload(
+    shareToken: string,
+    accessCode?: string | null,
+    recipientEmail?: string | null,
+  ) {
+    const shared = await this.getPublicSharedRun(
+      shareToken,
+      accessCode,
+      recipientEmail,
+    );
 
     if (!shared.storageKey) {
       return {
-        downloadUrl: shared.storageUrl
+        downloadUrl: shared.storageUrl,
       };
     }
 
-    const signed = await getSignedDownloadUrl(shared.tenantId, shared.storageKey, 300);
+    const signed = await getSignedDownloadUrl(
+      shared.tenantId,
+      shared.storageKey,
+      300,
+    );
     return {
-      downloadUrl: signed.downloadUrl
+      downloadUrl: signed.downloadUrl,
     };
   },
-  async updateReportDefinition(session: RequestSession, reportId: string, input: UpdateReportDefinitionInput) {
+  async updateReportDefinition(
+    session: RequestSession,
+    reportId: string,
+    input: UpdateReportDefinitionInput,
+  ) {
     const existing = await db.reportDefinition.findFirst({
-      where: { id: reportId, tenantId: session.tenant.id }
+      where: { id: reportId, tenantId: session.tenant.id },
     });
 
     if (!existing) {
@@ -2436,18 +2896,27 @@ export const reportsService = {
     const allowedRecipientDomains =
       input.allowedRecipientDomains !== undefined
         ? normalizeRecipientDomains(input.allowedRecipientDomains)
-        : normalizeRecipientDomains(readScopedRecipients(existing.allowedRecipientDomains));
+        : normalizeRecipientDomains(
+            readScopedRecipients(existing.allowedRecipientDomains),
+          );
     const approvalEscalationEmails =
       input.approvalEscalationEmails !== undefined
         ? normalizeRecipientEmails(input.approvalEscalationEmails)
-        : normalizeRecipientEmails(readScopedRecipients(existing.approvalEscalationEmails));
+        : normalizeRecipientEmails(
+            readScopedRecipients(existing.approvalEscalationEmails),
+          );
     const publicShareAllowedViewerEmails =
       input.publicShareAllowedViewerEmails !== undefined
         ? normalizeRecipientEmails(input.publicShareAllowedViewerEmails)
-        : normalizeRecipientEmails(readScopedRecipients(existing.publicShareAllowedViewerEmails));
+        : normalizeRecipientEmails(
+            readScopedRecipients(existing.publicShareAllowedViewerEmails),
+          );
 
     assertRecipientDomainsAllowed(recipients, allowedRecipientDomains);
-    assertRecipientDomainsAllowed(publicShareAllowedViewerEmails, allowedRecipientDomains);
+    assertRecipientDomainsAllowed(
+      publicShareAllowedViewerEmails,
+      allowedRecipientDomains,
+    );
 
     const updated = await db.reportDefinition.update({
       where: { id: existing.id },
@@ -2458,28 +2927,37 @@ export const reportsService = {
         approvalRequiredForDelivery: input.approvalRequiredForDelivery,
         approvalRequiredForPublicShare: input.approvalRequiredForPublicShare,
         approvalEscalationEmails,
-        publicShareRequireRecipientMatch: input.publicShareRequireRecipientMatch,
+        publicShareRequireRecipientMatch:
+          input.publicShareRequireRecipientMatch,
         publicShareAllowedViewerEmails,
         ...(hasScheduleInput
           ? buildSchedulePersistence({
               schedule: input.schedule ?? existing.schedule,
-              scheduleEnabled: input.scheduleEnabled ?? existing.scheduleEnabled,
-              scheduleCadence: input.scheduleCadence ?? existing.scheduleCadence,
-              scheduleDayOfWeek: input.scheduleDayOfWeek ?? existing.scheduleDayOfWeek,
-              scheduleDayOfMonth: input.scheduleDayOfMonth ?? existing.scheduleDayOfMonth,
+              scheduleEnabled:
+                input.scheduleEnabled ?? existing.scheduleEnabled,
+              scheduleCadence:
+                input.scheduleCadence ?? existing.scheduleCadence,
+              scheduleDayOfWeek:
+                input.scheduleDayOfWeek ?? existing.scheduleDayOfWeek,
+              scheduleDayOfMonth:
+                input.scheduleDayOfMonth ?? existing.scheduleDayOfMonth,
               scheduleHour: input.scheduleHour ?? existing.scheduleHour,
               scheduleMinute: input.scheduleMinute ?? existing.scheduleMinute,
-              scheduleTimezone: input.scheduleTimezone ?? existing.scheduleTimezone,
-              scheduleAutoDeliver: input.scheduleAutoDeliver ?? existing.scheduleAutoDeliver,
-              scheduleStartDate: input.scheduleStartDate ?? existing.scheduleStartDate,
-              scheduleEndDate: input.scheduleEndDate ?? existing.scheduleEndDate,
-              allowedRecipientDomains
+              scheduleTimezone:
+                input.scheduleTimezone ?? existing.scheduleTimezone,
+              scheduleAutoDeliver:
+                input.scheduleAutoDeliver ?? existing.scheduleAutoDeliver,
+              scheduleStartDate:
+                input.scheduleStartDate ?? existing.scheduleStartDate,
+              scheduleEndDate:
+                input.scheduleEndDate ?? existing.scheduleEndDate,
+              allowedRecipientDomains,
             })
           : {}),
         ...(hasScheduleInput ? {} : { allowedRecipientDomains }),
         recipients,
-        definition: input.definition
-      }
+        definition: input.definition,
+      },
     });
 
     await prisma.auditLog.create({
@@ -2489,16 +2967,20 @@ export const reportsService = {
         action: "reports.definition.update",
         entityType: "report_definition",
         entityId: updated.id,
-        payload: JSON.stringify({ updatedFields: Object.keys(input) })
-      }
+        payload: JSON.stringify({ updatedFields: Object.keys(input) }),
+      },
     });
 
     return updated;
   },
 
-  async runReport(session: RequestSession, reportId: string, input: RunReportInput) {
+  async runReport(
+    session: RequestSession,
+    reportId: string,
+    input: RunReportInput,
+  ) {
     const report = await db.reportDefinition.findFirst({
-      where: { id: reportId, tenantId: session.tenant.id }
+      where: { id: reportId, tenantId: session.tenant.id },
     });
 
     if (!report) {
@@ -2510,15 +2992,19 @@ export const reportsService = {
         id: report.id,
         name: report.name,
         approvalRequiredForDelivery: report.approvalRequiredForDelivery,
-        approvalRequiredForPublicShare: report.approvalRequiredForPublicShare
+        approvalRequiredForPublicShare: report.approvalRequiredForPublicShare,
       },
-      input.outputFormat
+      input.outputFormat,
     );
   },
 
-  async exportReportNow(session: RequestSession, reportId: string, input: RunReportInput) {
+  async exportReportNow(
+    session: RequestSession,
+    reportId: string,
+    input: RunReportInput,
+  ) {
     const report = await db.reportDefinition.findFirst({
-      where: { id: reportId, tenantId: session.tenant.id }
+      where: { id: reportId, tenantId: session.tenant.id },
     });
 
     if (!report) {
@@ -2533,15 +3019,24 @@ export const reportsService = {
         reportName: report.name,
         outputFormat: input.outputFormat,
         reason: "Queued for immediate export generation.",
-        approvalRequiredForDelivery: Boolean(report.approvalRequiredForDelivery),
-        approvalRequiredForPublicShare: Boolean(report.approvalRequiredForPublicShare)
+        approvalRequiredForDelivery: Boolean(
+          report.approvalRequiredForDelivery,
+        ),
+        approvalRequiredForPublicShare: Boolean(
+          report.approvalRequiredForPublicShare,
+        ),
       });
 
       await atmaIngestService.addPersonalMemory(session, {
         source: "DOC",
         title: `Report export queued: ${report.name}`,
         content: `Queued immediate ${queued.outputFormat} export generation for report ${report.name}.`,
-        tags: ["reports", "queued", "export", queued.outputFormat.toLowerCase()]
+        tags: [
+          "reports",
+          "queued",
+          "export",
+          queued.outputFormat.toLowerCase(),
+        ],
       });
 
       return queued;
@@ -2554,12 +3049,22 @@ export const reportsService = {
         status: "RUNNING",
         outputFormat: input.outputFormat,
         generatedSummary: "Generating report export now.",
-        deliveryApprovalStatus: getRequiredApprovalStatus(Boolean(report.approvalRequiredForDelivery)),
-        shareApprovalStatus: getRequiredApprovalStatus(Boolean(report.approvalRequiredForPublicShare))
-      }
+        deliveryApprovalStatus: getRequiredApprovalStatus(
+          Boolean(report.approvalRequiredForDelivery),
+        ),
+        shareApprovalStatus: getRequiredApprovalStatus(
+          Boolean(report.approvalRequiredForPublicShare),
+        ),
+      },
     });
 
-    return finalizeReportRun(session, created, report, session.user.id, "reports.run.export_now");
+    return finalizeReportRun(
+      session,
+      created,
+      report,
+      session.user.id,
+      "reports.run.export_now",
+    );
   },
 
   async processQueuedRun(tenantId: string, runId: string, initiatedBy: string) {
@@ -2567,15 +3072,21 @@ export const reportsService = {
     const run = await db.reportRun.findFirst({
       where: { id: runId, tenantId },
       include: {
-        report: true
-      }
+        report: true,
+      },
     });
 
     if (!run || !run.report) {
       throw new Error("Report run not found.");
     }
 
-    return finalizeReportRun(session, run, run.report, initiatedBy, "reports.run.complete");
+    return finalizeReportRun(
+      session,
+      run,
+      run.report,
+      initiatedBy,
+      "reports.run.complete",
+    );
   },
 
   async processQueuedDelivery(input: {
@@ -2588,8 +3099,8 @@ export const reportsService = {
     const run = await db.reportRun.findFirst({
       where: { id: input.runId, tenantId: input.tenantId },
       include: {
-        report: true
-      }
+        report: true,
+      },
     });
 
     if (!run || !run.report) {
@@ -2603,7 +3114,7 @@ export const reportsService = {
     const deliveries = [];
     const recipients = assertRecipientDomainsAllowed(
       input.recipients,
-      readScopedRecipients(run.report.allowedRecipientDomains)
+      readScopedRecipients(run.report.allowedRecipientDomains),
     ).allowed;
 
     for (const recipientEmail of recipients) {
@@ -2611,7 +3122,7 @@ export const reportsService = {
         tenantId: input.tenantId,
         run,
         recipientEmail,
-        deliveryMode: input.deliveryMode
+        deliveryMode: input.deliveryMode,
       });
 
       deliveries.push(result.delivery);
@@ -2621,22 +3132,26 @@ export const reportsService = {
       data: {
         tenantId: input.tenantId,
         actorId: input.actorId,
-        action: input.deliveryMode === "AUTOMATIC" ? "reports.run.auto_deliver" : "reports.run.deliver",
+        action:
+          input.deliveryMode === "AUTOMATIC"
+            ? "reports.run.auto_deliver"
+            : "reports.run.deliver",
         entityType: "report_run",
         entityId: run.id,
         payload: JSON.stringify({
           recipients: deliveries.map((item: any) => item.recipientEmail),
           sent: deliveries.filter((item: any) => item.status === "SENT").length,
-          failed: deliveries.filter((item: any) => item.status === "FAILED").length,
-          deliveryMode: input.deliveryMode
-        })
-      }
+          failed: deliveries.filter((item: any) => item.status === "FAILED")
+            .length,
+          deliveryMode: input.deliveryMode,
+        }),
+      },
     });
 
     return {
       sent: deliveries.filter((item: any) => item.status === "SENT").length,
       failed: deliveries.filter((item: any) => item.status === "FAILED").length,
-      items: deliveries
+      items: deliveries,
     };
-  }
+  },
 };
