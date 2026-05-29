@@ -1,0 +1,4 @@
+## 2025-02-28 - Fix Cryptographic Timing Attacks in Signatures and TOTP Code
+**Vulnerability:** Weak, timing-vulnerable equality checks (`===` and `!==`) were being used for sensitive verification logic, such as comparing HMAC signatures (Razorpay webhooks, checkout links, invoice payment verification), Vault TOTP codes, and report delivery access hashes.
+**Learning:** Checking string equality for sensitive tokens with standard operators returns early on the first mismatched character. This allows attackers to sequentially brute-force the expected value character by character by measuring the response time, discovering valid signatures or TOTP codes.
+**Prevention:** Always convert the provided and expected strings into `Buffer` objects, ensure their lengths match, and verify them using `crypto.timingSafeEqual` for constant-time comparisons.
