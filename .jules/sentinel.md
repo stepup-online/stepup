@@ -1,0 +1,4 @@
+## 2024-05-24 - Timing attack vulnerability in webhook signature verification
+**Vulnerability:** Razorpay webhook signature verification in `apps/api/src/modules/payments/razorpay-webhook.ts` used a simple string equality check (`===`) to compare the expected and actual HMAC signatures.
+**Learning:** Using `===` for cryptographic signatures like HMACs introduces a timing attack vulnerability. String equality operators short-circuit and return `false` on the first non-matching character, which means the execution time of the comparison reveals how many characters matched. Attackers can exploit this to guess the signature byte-by-byte by observing the response time.
+**Prevention:** Always use `crypto.timingSafeEqual` (or an equivalent constant-time comparison function) when comparing sensitive tokens, signatures, hashes, or passwords to prevent timing attacks. Convert the strings to buffers and ensure they are the same length before comparison to avoid errors.
