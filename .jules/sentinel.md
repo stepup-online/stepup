@@ -1,0 +1,4 @@
+## 2024-05-30 - Prevent XSS in dynamically generated inner HTML
+**Vulnerability:** User-provided raw HTML via content variables was passed into the `dangerouslySetInnerHTML` React prop without any sanitization in pages like `workspace/show` and the `RichTextEditor` component.
+**Learning:** Using `dangerouslySetInnerHTML` directly exposes the application to Cross-Site Scripting (XSS) risks. If malicious HTML with script tags or malicious JS is passed, it executes directly on the client and potentially steals session cookies and data.
+**Prevention:** To avoid this next time, always use `isomorphic-dompurify` and wrap dynamically rendered external contents through `DOMPurify.sanitize()` prior to setting it via `dangerouslySetInnerHTML`, ensuring that it drops invalid nodes securely across client-side and server-side contexts.
