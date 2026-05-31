@@ -1,0 +1,3 @@
+## 2024-05-31 - Memoizing O(N) Object Lookups in Renders
+**Learning:** React renders that perform repeated inline `.find()` searches within an array (like finding a selected request or active checkout page item) trigger O(N) scans for every check. In files with numerous sequential lookups (`apps/web/app/workspace/spend/page.tsx` had 7 identical inline `.find` calls), this creates substantial overhead when arrays get large, directly correlating to noticeable frame drops.
+**Action:** Always pre-calculate the result of a targeted `.find()` operation using `useMemo()` at the top of the component and use the memoized value inline. This reduces lookup time to O(1) during the subsequent DOM evaluations.
