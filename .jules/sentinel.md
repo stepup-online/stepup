@@ -1,0 +1,4 @@
+## 2024-05-31 - Secure TOTP Verification
+**Vulnerability:** The TOTP verification logic in `vault.service.ts` was using standard strict string equality (`===`) to compare the generated code against user input.
+**Learning:** Using standard string equality on sensitive cryptographic tokens (like HMACs or TOTP codes) can expose the system to timing attacks. An attacker can analyze the time it takes the comparison to fail to deduce the correct token character by character. Additionally, `timingSafeEqual` throws an error if strings are of different lengths.
+**Prevention:** Always use constant-time comparison methods, such as `node:crypto`'s `timingSafeEqual`, when verifying passwords, hashes, HMACs, or authentication tokens. Make sure to handle input lengths safely before applying `timingSafeEqual`.
