@@ -1,0 +1,4 @@
+## 2024-03-08 - Prevent XSS via dangerouslySetInnerHTML in React
+**Vulnerability:** React components were rendering user-controlled strings (e.g., slide bodies and document content) via `dangerouslySetInnerHTML={{ __html: value }}` without any sanitization, leaving the application open to severe Cross-Site Scripting (XSS) vulnerabilities.
+**Learning:** `dangerouslySetInnerHTML` bypasses React's built-in escaping. When used with user-provided content in a full-stack Next.js environment, it must be combined with an isomorphic sanitization library to avoid breaking Server-Side Rendering (SSR) while preventing script injection.
+**Prevention:** Always wrap variables passed to `dangerouslySetInnerHTML` with `DOMPurify.sanitize()`. Ensure the `isomorphic-dompurify` package is used in Next.js (or any SSR framework) rather than the standard `dompurify` package, which relies on browser-only DOM APIs and will crash the server.
