@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import DOMPurify from "isomorphic-dompurify";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SiteFrame } from "../../../components/site-frame";
@@ -29,12 +30,18 @@ export default function PublicWriterDocumentPage() {
 
     void (async () => {
       try {
-        const result = await apiRequest<PublicWriterDocument>(`/api/v1/writer/public/${shareToken}`);
+        const result = await apiRequest<PublicWriterDocument>(
+          `/api/v1/writer/public/${shareToken}`,
+        );
         setDocument(result);
         setMessage("");
       } catch (error) {
         setDocument(null);
-        setMessage(error instanceof Error ? error.message : "Unable to load shared document.");
+        setMessage(
+          error instanceof Error
+            ? error.message
+            : "Unable to load shared document.",
+        );
       }
     })();
   }, [shareToken]);
@@ -78,7 +85,11 @@ export default function PublicWriterDocumentPage() {
               </div>
               <div className="stack-item">
                 <strong>Content</strong>
-                <div dangerouslySetInnerHTML={{ __html: document.contentText }} />
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: DOMPurify.sanitize(document.contentText),
+                  }}
+                />
               </div>
             </div>
           ) : (
