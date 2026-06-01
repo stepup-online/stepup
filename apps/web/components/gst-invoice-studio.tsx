@@ -44,20 +44,20 @@ const initialSeller: Party = {
   name: "StepUp Business Services Pvt. Ltd.",
   gstin: "29ABCDE1234F1Z5",
   address: "402 Orbit Tower, MG Road, Bengaluru",
-  state: "Karnataka"
+  state: "Karnataka",
 };
 
 const initialBuyer: Party = {
   name: "",
   gstin: "",
   address: "",
-  state: ""
+  state: "",
 };
 
 const initialInvoice: InvoiceMeta = {
   invoiceNumber: "GST-2026-001",
   invoiceDate: new Date().toISOString().slice(0, 10),
-  dueDate: ""
+  dueDate: "",
 };
 
 function createLineItem(): LineItem {
@@ -68,7 +68,7 @@ function createLineItem(): LineItem {
     quantity: 1,
     rate: 0,
     discount: 0,
-    gstRate: 18
+    gstRate: 18,
   };
 }
 
@@ -76,7 +76,7 @@ function currency(value: number) {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
-    maximumFractionDigits: 2
+    maximumFractionDigits: 2,
   }).format(value);
 }
 
@@ -116,20 +116,29 @@ export function GstInvoiceStudio() {
         discountValue,
         taxable,
         tax,
-        total: taxable + tax
+        total: taxable + tax,
       };
     });
 
-    const taxableAmount = lineTotals.reduce((sum, item) => sum + item.taxable, 0);
+    const taxableAmount = lineTotals.reduce(
+      (sum, item) => sum + item.taxable,
+      0,
+    );
     const taxAmount = lineTotals.reduce((sum, item) => sum + item.tax, 0);
+
+    const lineTotalMap = new Map<string, number>();
+    lineTotals.forEach((item) => {
+      lineTotalMap.set(item.id, item.total);
+    });
 
     return {
       lineTotals,
+      lineTotalMap,
       taxableAmount,
       cgst: sameState ? taxAmount / 2 : 0,
       sgst: sameState ? taxAmount / 2 : 0,
       igst: sameState ? 0 : taxAmount,
-      grandTotal: taxableAmount + taxAmount
+      grandTotal: taxableAmount + taxAmount,
     };
   }, [items, sameState]);
 
@@ -146,7 +155,7 @@ export function GstInvoiceStudio() {
           }
         }
         return next;
-      })
+      }),
     );
   }
 
@@ -155,7 +164,9 @@ export function GstInvoiceStudio() {
   }
 
   function removeItem(id: string) {
-    setItems((current) => (current.length > 1 ? current.filter((item) => item.id !== id) : current));
+    setItems((current) =>
+      current.length > 1 ? current.filter((item) => item.id !== id) : current,
+    );
   }
 
   function saveInvoice() {
@@ -165,7 +176,7 @@ export function GstInvoiceStudio() {
       seller,
       buyer,
       invoice,
-      items
+      items,
     };
 
     const nextSaved = [entry, ...savedInvoices].slice(0, 10);
@@ -195,12 +206,18 @@ export function GstInvoiceStudio() {
     y += 18;
 
     pdf.setFontSize(10);
-    [seller.name || "-", `GSTIN: ${seller.gstin || "-"}`, seller.address || "-", seller.state || "-"].forEach(
-      (line, index) => pdf.text(line, 40, y + index * 14)
-    );
-    [buyer.name || "-", `GSTIN: ${buyer.gstin || "-"}`, buyer.address || "-", buyer.state || "-"].forEach(
-      (line, index) => pdf.text(line, 320, y + index * 14)
-    );
+    [
+      seller.name || "-",
+      `GSTIN: ${seller.gstin || "-"}`,
+      seller.address || "-",
+      seller.state || "-",
+    ].forEach((line, index) => pdf.text(line, 40, y + index * 14));
+    [
+      buyer.name || "-",
+      `GSTIN: ${buyer.gstin || "-"}`,
+      buyer.address || "-",
+      buyer.state || "-",
+    ].forEach((line, index) => pdf.text(line, 320, y + index * 14));
     y += 74;
 
     pdf.setFillColor(244, 232, 220);
@@ -251,60 +268,231 @@ export function GstInvoiceStudio() {
           <div className="section-copy">
             <div className="eyebrow">GST Invoice Generator</div>
             <h1>Build a GST invoice and watch the PDF preview update live.</h1>
-            <p>Create India-ready invoices, split CGST or IGST automatically, and export clean PDFs instantly.</p>
+            <p>
+              Create India-ready invoices, split CGST or IGST automatically, and
+              export clean PDFs instantly.
+            </p>
           </div>
 
           <div className="invoice-form-section">
             <h2>Seller details</h2>
             <div className="invoice-fields two-col">
-              <label className="field"><span>Business name</span><input value={seller.name} onChange={(event) => setSeller({ ...seller, name: event.target.value })} /></label>
-              <label className="field"><span>GSTIN</span><input value={seller.gstin} onChange={(event) => setSeller({ ...seller, gstin: event.target.value.toUpperCase() })} /></label>
-              <label className="field field-full"><span>Address</span><textarea rows={3} value={seller.address} onChange={(event) => setSeller({ ...seller, address: event.target.value })} /></label>
-              <label className="field"><span>State</span><input value={seller.state} onChange={(event) => setSeller({ ...seller, state: event.target.value })} /></label>
+              <label className="field">
+                <span>Business name</span>
+                <input
+                  value={seller.name}
+                  onChange={(event) =>
+                    setSeller({ ...seller, name: event.target.value })
+                  }
+                />
+              </label>
+              <label className="field">
+                <span>GSTIN</span>
+                <input
+                  value={seller.gstin}
+                  onChange={(event) =>
+                    setSeller({
+                      ...seller,
+                      gstin: event.target.value.toUpperCase(),
+                    })
+                  }
+                />
+              </label>
+              <label className="field field-full">
+                <span>Address</span>
+                <textarea
+                  rows={3}
+                  value={seller.address}
+                  onChange={(event) =>
+                    setSeller({ ...seller, address: event.target.value })
+                  }
+                />
+              </label>
+              <label className="field">
+                <span>State</span>
+                <input
+                  value={seller.state}
+                  onChange={(event) =>
+                    setSeller({ ...seller, state: event.target.value })
+                  }
+                />
+              </label>
             </div>
           </div>
 
           <div className="invoice-form-section">
             <h2>Buyer details</h2>
             <div className="invoice-fields two-col">
-              <label className="field"><span>Name</span><input value={buyer.name} onChange={(event) => setBuyer({ ...buyer, name: event.target.value })} /></label>
-              <label className="field"><span>GSTIN (optional)</span><input value={buyer.gstin} onChange={(event) => setBuyer({ ...buyer, gstin: event.target.value.toUpperCase() })} /></label>
-              <label className="field field-full"><span>Address</span><textarea rows={3} value={buyer.address} onChange={(event) => setBuyer({ ...buyer, address: event.target.value })} /></label>
-              <label className="field"><span>State</span><input value={buyer.state} onChange={(event) => setBuyer({ ...buyer, state: event.target.value })} /></label>
+              <label className="field">
+                <span>Name</span>
+                <input
+                  value={buyer.name}
+                  onChange={(event) =>
+                    setBuyer({ ...buyer, name: event.target.value })
+                  }
+                />
+              </label>
+              <label className="field">
+                <span>GSTIN (optional)</span>
+                <input
+                  value={buyer.gstin}
+                  onChange={(event) =>
+                    setBuyer({
+                      ...buyer,
+                      gstin: event.target.value.toUpperCase(),
+                    })
+                  }
+                />
+              </label>
+              <label className="field field-full">
+                <span>Address</span>
+                <textarea
+                  rows={3}
+                  value={buyer.address}
+                  onChange={(event) =>
+                    setBuyer({ ...buyer, address: event.target.value })
+                  }
+                />
+              </label>
+              <label className="field">
+                <span>State</span>
+                <input
+                  value={buyer.state}
+                  onChange={(event) =>
+                    setBuyer({ ...buyer, state: event.target.value })
+                  }
+                />
+              </label>
             </div>
           </div>
 
           <div className="invoice-form-section">
             <h2>Invoice details</h2>
             <div className="invoice-fields three-col">
-              <label className="field"><span>Invoice no</span><input value={invoice.invoiceNumber} onChange={(event) => setInvoice({ ...invoice, invoiceNumber: event.target.value })} /></label>
-              <label className="field"><span>Date</span><input type="date" value={invoice.invoiceDate} onChange={(event) => setInvoice({ ...invoice, invoiceDate: event.target.value })} /></label>
-              <label className="field"><span>Due date</span><input type="date" value={invoice.dueDate} onChange={(event) => setInvoice({ ...invoice, dueDate: event.target.value })} /></label>
+              <label className="field">
+                <span>Invoice no</span>
+                <input
+                  value={invoice.invoiceNumber}
+                  onChange={(event) =>
+                    setInvoice({
+                      ...invoice,
+                      invoiceNumber: event.target.value,
+                    })
+                  }
+                />
+              </label>
+              <label className="field">
+                <span>Date</span>
+                <input
+                  type="date"
+                  value={invoice.invoiceDate}
+                  onChange={(event) =>
+                    setInvoice({ ...invoice, invoiceDate: event.target.value })
+                  }
+                />
+              </label>
+              <label className="field">
+                <span>Due date</span>
+                <input
+                  type="date"
+                  value={invoice.dueDate}
+                  onChange={(event) =>
+                    setInvoice({ ...invoice, dueDate: event.target.value })
+                  }
+                />
+              </label>
             </div>
           </div>
 
           <div className="invoice-form-section">
             <div className="invoice-section-head">
               <h2>Line items</h2>
-              <button className="button button-secondary" type="button" onClick={addItem}>+ Add item</button>
+              <button
+                className="button button-secondary"
+                type="button"
+                onClick={addItem}
+              >
+                + Add item
+              </button>
             </div>
             <div className="invoice-items">
               {items.map((item) => {
-                const currentTotal = computed.lineTotals.find((entry) => entry.id === item.id)?.total ?? 0;
+                const currentTotal = computed.lineTotalMap.get(item.id) ?? 0;
                 return (
                   <div className="invoice-item-row" key={item.id}>
-                    <input aria-label="Description" placeholder="Description" value={item.description} onChange={(event) => updateItem(item.id, { description: event.target.value })} />
-                    <input aria-label="HSN search" list="hsn-code-list" placeholder="HSN search" value={item.hsn} onChange={(event) => updateItem(item.id, { hsn: event.target.value })} />
-                    <input aria-label="Quantity" min={1} type="number" value={item.quantity} onChange={(event) => updateItem(item.id, { quantity: Number(event.target.value || 0) })} />
-                    <input aria-label="Rate" min={0} type="number" value={item.rate} onChange={(event) => updateItem(item.id, { rate: Number(event.target.value || 0) })} />
-                    <input aria-label="Discount" min={0} type="number" value={item.discount} onChange={(event) => updateItem(item.id, { discount: Number(event.target.value || 0) })} />
-                    <select aria-label="GST rate" value={item.gstRate} onChange={(event) => updateItem(item.id, { gstRate: Number(event.target.value) })}>
+                    <input
+                      aria-label="Description"
+                      placeholder="Description"
+                      value={item.description}
+                      onChange={(event) =>
+                        updateItem(item.id, { description: event.target.value })
+                      }
+                    />
+                    <input
+                      aria-label="HSN search"
+                      list="hsn-code-list"
+                      placeholder="HSN search"
+                      value={item.hsn}
+                      onChange={(event) =>
+                        updateItem(item.id, { hsn: event.target.value })
+                      }
+                    />
+                    <input
+                      aria-label="Quantity"
+                      min={1}
+                      type="number"
+                      value={item.quantity}
+                      onChange={(event) =>
+                        updateItem(item.id, {
+                          quantity: Number(event.target.value || 0),
+                        })
+                      }
+                    />
+                    <input
+                      aria-label="Rate"
+                      min={0}
+                      type="number"
+                      value={item.rate}
+                      onChange={(event) =>
+                        updateItem(item.id, {
+                          rate: Number(event.target.value || 0),
+                        })
+                      }
+                    />
+                    <input
+                      aria-label="Discount"
+                      min={0}
+                      type="number"
+                      value={item.discount}
+                      onChange={(event) =>
+                        updateItem(item.id, {
+                          discount: Number(event.target.value || 0),
+                        })
+                      }
+                    />
+                    <select
+                      aria-label="GST rate"
+                      value={item.gstRate}
+                      onChange={(event) =>
+                        updateItem(item.id, {
+                          gstRate: Number(event.target.value),
+                        })
+                      }
+                    >
                       {[0, 5, 12, 18, 28].map((rate) => (
-                        <option key={rate} value={rate}>{rate}% GST</option>
+                        <option key={rate} value={rate}>
+                          {rate}% GST
+                        </option>
                       ))}
                     </select>
                     <output>{currency(currentTotal)}</output>
-                    <button className="invoice-delete" type="button" onClick={() => removeItem(item.id)}>Remove</button>
+                    <button
+                      className="invoice-delete"
+                      type="button"
+                      onClick={() => removeItem(item.id)}
+                    >
+                      Remove
+                    </button>
                   </div>
                 );
               })}
@@ -319,8 +507,20 @@ export function GstInvoiceStudio() {
           {message ? <p className="muted">{message}</p> : null}
 
           <div className="invoice-actions">
-            <button className="button button-primary" type="button" onClick={downloadPdf}>Generate PDF</button>
-            <button className="button button-secondary" type="button" onClick={saveInvoice}>Save Invoice</button>
+            <button
+              className="button button-primary"
+              type="button"
+              onClick={downloadPdf}
+            >
+              Generate PDF
+            </button>
+            <button
+              className="button button-secondary"
+              type="button"
+              onClick={saveInvoice}
+            >
+              Save Invoice
+            </button>
           </div>
         </div>
 
@@ -335,8 +535,20 @@ export function GstInvoiceStudio() {
               <h2>Invoice PDF preview</h2>
             </div>
             <div className="preview-button-row">
-              <button className="button button-primary" type="button" onClick={downloadPdf}>Download PDF</button>
-              <button className="button button-secondary" type="button" onClick={saveInvoice}>Save Invoice</button>
+              <button
+                className="button button-primary"
+                type="button"
+                onClick={downloadPdf}
+              >
+                Download PDF
+              </button>
+              <button
+                className="button button-secondary"
+                type="button"
+                onClick={saveInvoice}
+              >
+                Save Invoice
+              </button>
             </div>
           </div>
 
@@ -401,16 +613,31 @@ export function GstInvoiceStudio() {
             </table>
 
             <div className="invoice-summary-grid">
-              <div><span>Taxable value</span><strong>{currency(computed.taxableAmount)}</strong></div>
+              <div>
+                <span>Taxable value</span>
+                <strong>{currency(computed.taxableAmount)}</strong>
+              </div>
               {sameState ? (
                 <>
-                  <div><span>CGST</span><strong>{currency(computed.cgst)}</strong></div>
-                  <div><span>SGST</span><strong>{currency(computed.sgst)}</strong></div>
+                  <div>
+                    <span>CGST</span>
+                    <strong>{currency(computed.cgst)}</strong>
+                  </div>
+                  <div>
+                    <span>SGST</span>
+                    <strong>{currency(computed.sgst)}</strong>
+                  </div>
                 </>
               ) : (
-                <div><span>IGST</span><strong>{currency(computed.igst)}</strong></div>
+                <div>
+                  <span>IGST</span>
+                  <strong>{currency(computed.igst)}</strong>
+                </div>
               )}
-              <div className="invoice-grand-total"><span>Grand total</span><strong>{currency(computed.grandTotal)}</strong></div>
+              <div className="invoice-grand-total">
+                <span>Grand total</span>
+                <strong>{currency(computed.grandTotal)}</strong>
+              </div>
             </div>
           </div>
 
@@ -421,7 +648,9 @@ export function GstInvoiceStudio() {
                 {savedInvoices.map((entry) => (
                   <li key={entry.id}>
                     <strong>{entry.invoice.invoiceNumber}</strong>
-                    <span>{new Date(entry.savedAt).toLocaleString("en-IN")}</span>
+                    <span>
+                      {new Date(entry.savedAt).toLocaleString("en-IN")}
+                    </span>
                   </li>
                 ))}
               </ul>
