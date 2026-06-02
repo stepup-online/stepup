@@ -1,3 +1,14 @@
+import { hrCoreRouter } from "./modules/hr-core/hr-core.router";
+import { websiteBuilderRouter } from "./modules/website-builder/website-builder.router";
+import { storeRouter } from "./modules/store/store.router";
+import { bookingRouter } from "./modules/booking/booking.router";
+import { hospitalRouter } from "./modules/hospital/hospital.router";
+import { mcpServerRouter } from "./modules/mcp-server/mcp-server.router";
+import { contractsRouter } from "./modules/contracts/contracts.router";
+import { pocketRouter } from "./modules/pocket/pocket.router";
+import { connectRouter } from "./modules/connect/connect.router";
+import { lensRouter } from "./modules/lens/lens.router";
+import { browserRouter } from "./modules/browser/browser.router";
 import Fastify from "fastify";
 import { env } from "./config/env";
 import { atmaRouter } from "./modules/atma/atma.router";
