@@ -1,0 +1,4 @@
+## 2024-06-03 - [CRITICAL] Prevent Timing Attacks in Cryptographic Comparisons
+**Vulnerability:** Vault TOTP code verification used standard equality (`===`), making it vulnerable to timing attacks.
+**Learning:** Comparing cryptographic values like TOTP codes, HMACs, or hashes with simple equality allows attackers to potentially guess the correct value character-by-character based on the time the comparison takes to fail. The `node:crypto.timingSafeEqual` method throws when comparing buffers of different lengths, so input sizes must be checked prior to calling.
+**Prevention:** Always use `timingSafeEqual` to perform constant-time comparisons for sensitive verification mechanisms. Ensure both values are converted to Buffer objects and their lengths are explicitly validated to match before performing the safe equality check.
