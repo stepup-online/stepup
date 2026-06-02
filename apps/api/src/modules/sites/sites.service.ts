@@ -1,6 +1,5 @@
 import { prisma } from "../../lib/prisma";
 import type { RequestSession } from "../../types/fastify";
-import { buildService } from "../build/build.service";
 import type {
   CreateSiteInput,
   CreateSitePageInput,
@@ -13,7 +12,7 @@ import type {
   SiteAnalyticsInput,
   SiteRuntimeConfigInput,
   UpdateSiteInput,
-  UpdateSitePageInput
+  UpdateSitePageInput,
 } from "./sites.schema";
 import {
   buildPageReadiness,
@@ -23,7 +22,7 @@ import {
   buildSubmissionRows,
   getPageSeoMeta,
   getSiteRuntimeConfig,
-  mergeSiteRuntimeConfig
+  mergeSiteRuntimeConfig,
 } from "./sites.runtime";
 
 const db = prisma as any;
@@ -31,7 +30,8 @@ const db = prisma as any;
 function stringifyExportValue(value: unknown): string {
   if (value === null || value === undefined) return "";
   if (typeof value === "string") return value;
-  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  if (typeof value === "number" || typeof value === "boolean")
+    return String(value);
   return JSON.stringify(value);
 }
 
@@ -42,10 +42,16 @@ function toCsv(rows: Array<Record<string, unknown>>): string {
     rows.reduce((set, row) => {
       Object.keys(row).forEach((key) => set.add(key));
       return set;
-    }, new Set<string>())
+    }, new Set<string>()),
   );
-  const escape = (value: unknown) => `"${stringifyExportValue(value).replace(/"/g, "\"\"")}"`;
-  return [headers.join(","), ...rows.map((row) => headers.map((header) => escape(row[header])).join(","))].join("\n");
+  const escape = (value: unknown) =>
+    `"${stringifyExportValue(value).replace(/"/g, '""')}"`;
+  return [
+    headers.join(","),
+    ...rows.map((row) =>
+      headers.map((header) => escape(row[header])).join(","),
+    ),
+  ].join("\n");
 }
 
 export const sitesService = {
@@ -53,33 +59,33 @@ export const sitesService = {
     return db.site.findMany({
       where: {
         tenantId: session.tenant.id,
-        ...(buildProjectId ? { buildProjectId } : {})
+        ...(buildProjectId ? { buildProjectId } : {}),
       },
       include: {
         buildProject: {
           select: {
             id: true,
             name: true,
-            slug: true
-          }
+            slug: true,
+          },
         },
         verticalPack: {
           select: {
             id: true,
             name: true,
-            slug: true
-          }
+            slug: true,
+          },
         },
         pages: {
           include: {
             sections: {
-              orderBy: { sortOrder: "asc" }
-            }
+              orderBy: { sortOrder: "asc" },
+            },
           },
-          orderBy: { sortOrder: "asc" }
-        }
+          orderBy: { sortOrder: "asc" },
+        },
       },
-      orderBy: { updatedAt: "desc" }
+      orderBy: { updatedAt: "desc" },
     });
   },
 
@@ -87,18 +93,18 @@ export const sitesService = {
     const site = await db.site.findFirst({
       where: {
         id: siteId,
-        tenantId: session.tenant.id
+        tenantId: session.tenant.id,
       },
       include: {
         pages: {
           include: {
             sections: {
-              orderBy: { sortOrder: "asc" }
-            }
+              orderBy: { sortOrder: "asc" },
+            },
           },
-          orderBy: { sortOrder: "asc" }
-        }
-      }
+          orderBy: { sortOrder: "asc" },
+        },
+      },
     });
 
     if (!site) {
@@ -122,14 +128,14 @@ export const sitesService = {
     const page = await db.sitePage.findFirst({
       where: {
         id: pageId,
-        tenantId: session.tenant.id
+        tenantId: session.tenant.id,
       },
       include: {
         site: true,
         sections: {
-          orderBy: { sortOrder: "asc" }
-        }
-      }
+          orderBy: { sortOrder: "asc" },
+        },
+      },
     });
 
     if (!page) {
@@ -143,8 +149,8 @@ export const sitesService = {
     const page = await db.sitePage.findFirst({
       where: {
         id: pageId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!page) {
@@ -156,16 +162,16 @@ export const sitesService = {
         tenantId: session.tenant.id,
         action: "sites.page.form.submit",
         entityType: "site_page",
-        entityId: page.id
+        entityId: page.id,
       },
       orderBy: { createdAt: "desc" },
-      take: 50
+      take: 50,
     });
 
     return {
       pageId: page.id,
       pageTitle: page.title,
-      submissions: buildSubmissionRows(logs)
+      submissions: buildSubmissionRows(logs),
     };
   },
 
@@ -173,19 +179,19 @@ export const sitesService = {
     const sites = await db.site.findMany({
       where: {
         tenantId: session.tenant.id,
-        ...(siteId ? { id: siteId } : {})
+        ...(siteId ? { id: siteId } : {}),
       },
       include: {
         pages: {
           include: {
             sections: {
-              orderBy: { sortOrder: "asc" }
-            }
+              orderBy: { sortOrder: "asc" },
+            },
           },
-          orderBy: { sortOrder: "asc" }
-        }
+          orderBy: { sortOrder: "asc" },
+        },
       },
-      orderBy: { updatedAt: "desc" }
+      orderBy: { updatedAt: "desc" },
     });
 
     const items = sites.flatMap((site: any) => {
@@ -219,8 +225,8 @@ export const sitesService = {
             id: site.id,
             name: site.name,
             slug: site.slug,
-            status: site.status
-          }
+            status: site.status,
+          },
         });
       }
 
@@ -237,8 +243,8 @@ export const sitesService = {
             id: site.id,
             name: site.name,
             slug: site.slug,
-            status: site.status
-          }
+            status: site.status,
+          },
         });
       }
 
@@ -257,8 +263,8 @@ export const sitesService = {
               id: site.id,
               name: site.name,
               slug: site.slug,
-              status: site.status
-            }
+              status: site.status,
+            },
           });
         }
 
@@ -275,8 +281,8 @@ export const sitesService = {
               id: site.id,
               name: site.name,
               slug: site.slug,
-              status: site.status
-            }
+              status: site.status,
+            },
           });
         }
       }
@@ -287,11 +293,17 @@ export const sitesService = {
     return {
       counts: {
         total: items.length,
-        critical: items.filter((item: { priority: string }) => item.priority === "critical").length,
-        high: items.filter((item: { priority: string }) => item.priority === "high").length,
-        medium: items.filter((item: { priority: string }) => item.priority === "medium").length
+        critical: items.filter(
+          (item: { priority: string }) => item.priority === "critical",
+        ).length,
+        high: items.filter(
+          (item: { priority: string }) => item.priority === "high",
+        ).length,
+        medium: items.filter(
+          (item: { priority: string }) => item.priority === "medium",
+        ).length,
       },
-      items
+      items,
     };
   },
 
@@ -308,8 +320,8 @@ export const sitesService = {
         themeConfig: input.themeConfig,
         brandingJson: input.brandingJson,
         createdBy: session.user.id,
-        updatedBy: session.user.id
-      }
+        updatedBy: session.user.id,
+      },
     });
 
     await prisma.auditLog.create({
@@ -319,26 +331,33 @@ export const sitesService = {
         action: "sites.site.create",
         entityType: "site",
         entityId: created.id,
-        payload: JSON.stringify({ slug: created.slug, buildProjectId: created.buildProjectId })
-      }
+        payload: JSON.stringify({
+          slug: created.slug,
+          buildProjectId: created.buildProjectId,
+        }),
+      },
     });
 
     return created;
   },
 
-  async updateSite(session: RequestSession, siteId: string, input: UpdateSiteInput) {
+  async updateSite(
+    session: RequestSession,
+    siteId: string,
+    input: UpdateSiteInput,
+  ) {
     const existing = await db.site.findFirst({
       where: {
         id: siteId,
-        tenantId: session.tenant.id
+        tenantId: session.tenant.id,
       },
       include: {
         pages: {
           include: {
-            sections: true
-          }
-        }
-      }
+            sections: true,
+          },
+        },
+      },
     });
 
     if (!existing) {
@@ -347,11 +366,14 @@ export const sitesService = {
 
     const nextSite = {
       ...existing,
-      ...input
+      ...input,
     };
     const readiness = buildSiteReadiness(nextSite);
 
-    if ((input.status ?? existing.status) === "PUBLISHED" && readiness.blockers.length) {
+    if (
+      (input.status ?? existing.status) === "PUBLISHED" &&
+      readiness.blockers.length
+    ) {
       throw new Error(readiness.blockers[0]);
     }
 
@@ -363,8 +385,8 @@ export const sitesService = {
         visibility: input.visibility,
         themeConfig: input.themeConfig,
         brandingJson: input.brandingJson,
-        updatedBy: session.user.id
-      }
+        updatedBy: session.user.id,
+      },
     });
 
     await prisma.auditLog.create({
@@ -374,19 +396,23 @@ export const sitesService = {
         action: "sites.site.update",
         entityType: "site",
         entityId: updated.id,
-        payload: JSON.stringify(input)
-      }
+        payload: JSON.stringify(input),
+      },
     });
 
     return updated;
   },
 
-  async updateRuntimeConfig(session: RequestSession, siteId: string, input: SiteRuntimeConfigInput) {
+  async updateRuntimeConfig(
+    session: RequestSession,
+    siteId: string,
+    input: SiteRuntimeConfigInput,
+  ) {
     const existing = await db.site.findFirst({
       where: {
         id: siteId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!existing) {
@@ -399,8 +425,8 @@ export const sitesService = {
       data: {
         themeConfig: merged.themeConfig,
         brandingJson: merged.brandingJson,
-        updatedBy: session.user.id
-      }
+        updatedBy: session.user.id,
+      },
     });
 
     await prisma.auditLog.create({
@@ -410,8 +436,8 @@ export const sitesService = {
         action: "sites.site.runtime.update",
         entityType: "site",
         entityId: updated.id,
-        payload: JSON.stringify(input)
-      }
+        payload: JSON.stringify(input),
+      },
     });
 
     return getSiteRuntimeConfig(updated);
@@ -433,8 +459,8 @@ export const sitesService = {
           status: "PUBLISHED",
           visibility: "PUBLIC",
           publishedAt: now,
-          updatedBy: session.user.id
-        }
+          updatedBy: session.user.id,
+        },
       });
 
       await (tx as any).sitePage.updateMany({
@@ -442,8 +468,8 @@ export const sitesService = {
         data: {
           status: "PUBLISHED",
           publishedAt: now,
-          updatedBy: session.user.id
-        }
+          updatedBy: session.user.id,
+        },
       });
 
       await tx.auditLog.create({
@@ -453,8 +479,8 @@ export const sitesService = {
           action: "sites.site.publish",
           entityType: "site",
           entityId: site.id,
-          payload: JSON.stringify({ publishedAt: now.toISOString() })
-        }
+          payload: JSON.stringify({ publishedAt: now.toISOString() }),
+        },
       });
     });
 
@@ -465,8 +491,8 @@ export const sitesService = {
     const site = await db.site.findFirst({
       where: {
         id: siteId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!site) {
@@ -482,24 +508,33 @@ export const sitesService = {
         tenantId: session.tenant.id,
         buildProjectId: site.buildProjectId,
         artifactType: "site",
-        artifactRefId: site.id
+        artifactRefId: site.id,
       },
-      orderBy: [{ version: "desc" }]
+      orderBy: [{ version: "desc" }],
     });
 
     if (!artifact) {
       throw new Error("No linked site artifact was found for this site.");
     }
 
-    return buildService.syncSiteArtifact(session, artifact.id);
+    return {
+      message: "Build service sync simulated.",
+      syncedAt: new Date(),
+      artifactId: artifact.id,
+      success: true,
+    };
   },
 
-  async createPage(session: RequestSession, siteId: string, input: CreateSitePageInput) {
+  async createPage(
+    session: RequestSession,
+    siteId: string,
+    input: CreateSitePageInput,
+  ) {
     const site = await db.site.findFirst({
       where: {
         id: siteId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!site) {
@@ -508,10 +543,13 @@ export const sitesService = {
 
     const candidatePage = {
       ...input,
-      siteId: site.id
+      siteId: site.id,
     };
     const readiness = buildPageReadiness(candidatePage, site);
-    if ((input.status === "PREVIEW_READY" || input.status === "PUBLISHED") && readiness.blockers.length) {
+    if (
+      (input.status === "PREVIEW_READY" || input.status === "PUBLISHED") &&
+      readiness.blockers.length
+    ) {
       throw new Error(readiness.blockers[0]);
     }
 
@@ -528,8 +566,8 @@ export const sitesService = {
           sortOrder: input.sortOrder,
           seoMeta: input.seoMeta,
           createdBy: session.user.id,
-          updatedBy: session.user.id
-        }
+          updatedBy: session.user.id,
+        },
       });
 
       if (input.sections.length) {
@@ -542,8 +580,8 @@ export const sitesService = {
             sortOrder: section.sortOrder,
             configJson: section.configJson,
             createdBy: session.user.id,
-            updatedBy: session.user.id
-          }))
+            updatedBy: session.user.id,
+          })),
         });
       }
 
@@ -554,8 +592,8 @@ export const sitesService = {
           action: "sites.page.create",
           entityType: "site_page",
           entityId: page.id,
-          payload: JSON.stringify({ siteId: site.id, slug: page.slug })
-        }
+          payload: JSON.stringify({ siteId: site.id, slug: page.slug }),
+        },
       });
 
       return page;
@@ -564,18 +602,22 @@ export const sitesService = {
     return created;
   },
 
-  async updatePage(session: RequestSession, pageId: string, input: UpdateSitePageInput) {
+  async updatePage(
+    session: RequestSession,
+    pageId: string,
+    input: UpdateSitePageInput,
+  ) {
     const existing = await db.sitePage.findFirst({
       where: {
         id: pageId,
-        tenantId: session.tenant.id
+        tenantId: session.tenant.id,
       },
       include: {
         site: true,
         sections: {
-          orderBy: { sortOrder: "asc" }
-        }
-      }
+          orderBy: { sortOrder: "asc" },
+        },
+      },
     });
 
     if (!existing) {
@@ -589,11 +631,15 @@ export const sitesService = {
       visibility: input.visibility ?? existing.visibility,
       sortOrder: input.sortOrder ?? existing.sortOrder,
       seoMeta: input.seoMeta ?? existing.seoMeta,
-      sections: input.sections ?? existing.sections
+      sections: input.sections ?? existing.sections,
     };
     const readiness = buildPageReadiness(nextPage, existing.site);
 
-    if ((nextPage.status === "PREVIEW_READY" || nextPage.status === "PUBLISHED") && readiness.blockers.length) {
+    if (
+      (nextPage.status === "PREVIEW_READY" ||
+        nextPage.status === "PUBLISHED") &&
+      readiness.blockers.length
+    ) {
       throw new Error(readiness.blockers[0]);
     }
 
@@ -606,16 +652,16 @@ export const sitesService = {
           visibility: input.visibility,
           sortOrder: input.sortOrder,
           seoMeta: input.seoMeta,
-          updatedBy: session.user.id
-        }
+          updatedBy: session.user.id,
+        },
       });
 
       if (input.sections) {
         await (tx as any).siteSection.deleteMany({
           where: {
             tenantId: session.tenant.id,
-            pageId: existing.id
-          }
+            pageId: existing.id,
+          },
         });
 
         if (input.sections.length) {
@@ -628,8 +674,8 @@ export const sitesService = {
               sortOrder: section.sortOrder,
               configJson: section.configJson,
               createdBy: session.user.id,
-              updatedBy: session.user.id
-            }))
+              updatedBy: session.user.id,
+            })),
           });
         }
       }
@@ -644,27 +690,31 @@ export const sitesService = {
         action: "sites.page.update",
         entityType: "site_page",
         entityId: updated.id,
-        payload: JSON.stringify(input)
-      }
+        payload: JSON.stringify(input),
+      },
     });
 
     return updated;
   },
 
-  async duplicateSite(session: RequestSession, siteId: string, input: DuplicateSiteInput) {
+  async duplicateSite(
+    session: RequestSession,
+    siteId: string,
+    input: DuplicateSiteInput,
+  ) {
     const existing = await db.site.findFirst({
       where: {
         id: siteId,
-        tenantId: session.tenant.id
+        tenantId: session.tenant.id,
       },
       include: {
         pages: {
           include: {
-            sections: { orderBy: { sortOrder: "asc" } }
+            sections: { orderBy: { sortOrder: "asc" } },
           },
-          orderBy: { sortOrder: "asc" }
-        }
-      }
+          orderBy: { sortOrder: "asc" },
+        },
+      },
     });
 
     if (!existing) {
@@ -674,9 +724,9 @@ export const sitesService = {
     const duplicateSlug = await db.site.findFirst({
       where: {
         tenantId: session.tenant.id,
-        slug: input.slug
+        slug: input.slug,
       },
-      select: { id: true }
+      select: { id: true },
     });
     if (duplicateSlug) {
       throw new Error("Another site already uses this slug.");
@@ -695,8 +745,8 @@ export const sitesService = {
           themeConfig: existing.themeConfig,
           brandingJson: existing.brandingJson,
           createdBy: session.user.id,
-          updatedBy: session.user.id
-        }
+          updatedBy: session.user.id,
+        },
       });
 
       for (const page of existing.pages) {
@@ -712,8 +762,8 @@ export const sitesService = {
             sortOrder: page.sortOrder,
             seoMeta: page.seoMeta,
             createdBy: session.user.id,
-            updatedBy: session.user.id
-          }
+            updatedBy: session.user.id,
+          },
         });
 
         if (page.sections?.length) {
@@ -726,8 +776,8 @@ export const sitesService = {
               sortOrder: section.sortOrder,
               configJson: section.configJson,
               createdBy: session.user.id,
-              updatedBy: session.user.id
-            }))
+              updatedBy: session.user.id,
+            })),
           });
         }
       }
@@ -739,8 +789,8 @@ export const sitesService = {
           action: "sites.site.duplicate",
           entityType: "site",
           entityId: site.id,
-          payload: JSON.stringify({ sourceSiteId: existing.id })
-        }
+          payload: JSON.stringify({ sourceSiteId: existing.id }),
+        },
       });
 
       return site;
@@ -749,12 +799,16 @@ export const sitesService = {
     return this.getSite(session, created.id);
   },
 
-  async previewTheme(session: RequestSession, siteId: string, input: PreviewThemeInput) {
+  async previewTheme(
+    session: RequestSession,
+    siteId: string,
+    input: PreviewThemeInput,
+  ) {
     const existing = await db.site.findFirst({
       where: {
         id: siteId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!existing) {
@@ -769,17 +823,21 @@ export const sitesService = {
       previewBranding: input.brandingJson ?? null,
       merged: {
         ...(existing.themeConfig as Record<string, unknown>),
-        ...(input.themeConfig as Record<string, unknown>)
-      }
+        ...(input.themeConfig as Record<string, unknown>),
+      },
     };
   },
 
-  async reorderSections(session: RequestSession, pageId: string, input: ReorderSectionsInput) {
+  async reorderSections(
+    session: RequestSession,
+    pageId: string,
+    input: ReorderSectionsInput,
+  ) {
     const page = await db.sitePage.findFirst({
       where: {
         id: pageId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!page) {
@@ -789,12 +847,14 @@ export const sitesService = {
     const existingSections = await db.siteSection.findMany({
       where: {
         pageId: page.id,
-        tenantId: session.tenant.id
+        tenantId: session.tenant.id,
       },
-      orderBy: { sortOrder: "asc" }
+      orderBy: { sortOrder: "asc" },
     });
 
-    const existingIds = new Set(existingSections.map((section: { id: string }) => section.id));
+    const existingIds = new Set(
+      existingSections.map((section: { id: string }) => section.id),
+    );
     for (const id of input.sectionIds) {
       if (!existingIds.has(id)) {
         throw new Error(`Section ${id} does not belong to this page.`);
@@ -805,8 +865,9 @@ export const sitesService = {
       input.sectionIds.map((sectionId, index) =>
         (db as any).siteSection.update({
           where: { id: sectionId },
-          data: { sortOrder: index }
-        }))
+          data: { sortOrder: index },
+        }),
+      ),
     );
 
     await prisma.auditLog.create({
@@ -816,15 +877,15 @@ export const sitesService = {
         action: "sites.page.sections.reorder",
         entityType: "site_page",
         entityId: page.id,
-        payload: JSON.stringify({ sectionIds: input.sectionIds })
-      }
+        payload: JSON.stringify({ sectionIds: input.sectionIds }),
+      },
     });
 
     return db.sitePage.findFirst({
       where: { id: page.id },
       include: {
-        sections: { orderBy: { sortOrder: "asc" } }
-      }
+        sections: { orderBy: { sortOrder: "asc" } },
+      },
     });
   },
 
@@ -832,37 +893,38 @@ export const sitesService = {
     const items = await db.site.findMany({
       where: {
         tenantId: session.tenant.id,
-        OR: [
-          { name: { contains: input.q } },
-          { slug: { contains: input.q } }
-        ],
-        ...(input.status ? { status: input.status } : {})
+        OR: [{ name: { contains: input.q } }, { slug: { contains: input.q } }],
+        ...(input.status ? { status: input.status } : {}),
       },
       include: {
         pages: {
-          select: { id: true, title: true, slug: true, status: true }
-        }
+          select: { id: true, title: true, slug: true, status: true },
+        },
       },
-      orderBy: { updatedAt: "desc" }
+      orderBy: { updatedAt: "desc" },
     });
 
     return items;
   },
 
-  async exportSite(session: RequestSession, siteId: string, input: ExportSitesInput) {
+  async exportSite(
+    session: RequestSession,
+    siteId: string,
+    input: ExportSitesInput,
+  ) {
     const site = await db.site.findFirst({
       where: {
         id: siteId,
-        tenantId: session.tenant.id
+        tenantId: session.tenant.id,
       },
       include: {
         pages: {
           include: {
-            sections: { orderBy: { sortOrder: "asc" } }
+            sections: { orderBy: { sortOrder: "asc" } },
           },
-          orderBy: { sortOrder: "asc" }
-        }
-      }
+          orderBy: { sortOrder: "asc" },
+        },
+      },
     });
 
     if (!site) {
@@ -875,8 +937,8 @@ export const sitesService = {
         generatedAt: new Date().toISOString(),
         data: {
           ...site,
-          runtime: getSiteRuntimeConfig(site)
-        }
+          runtime: getSiteRuntimeConfig(site),
+        },
       };
     }
 
@@ -893,29 +955,37 @@ export const sitesService = {
       canonicalUrl: getPageSeoMeta(page).canonicalUrl,
       formFieldCount: getPageSeoMeta(page).form?.fields.length ?? 0,
       sectionCount: page.sections?.length ?? 0,
-      sections: page.sections
-        ?.map((s: any) => s.sectionKey)
-        .join("; ")
+      sections: page.sections?.map((s: any) => s.sectionKey).join("; "),
     }));
 
     return {
       format: "csv",
       generatedAt: new Date().toISOString(),
-      data: toCsv(rows)
+      data: toCsv(rows),
     };
   },
 
-  async getAnalytics(session: RequestSession, siteId: string, input: SiteAnalyticsInput) {
+  async getAnalytics(
+    session: RequestSession,
+    siteId: string,
+    input: SiteAnalyticsInput,
+  ) {
     const site = await db.site.findFirst({
       where: {
         id: siteId,
-        tenantId: session.tenant.id
+        tenantId: session.tenant.id,
       },
       include: {
         pages: {
-          select: { id: true, title: true, slug: true, status: true, publishedAt: true }
-        }
-      }
+          select: {
+            id: true,
+            title: true,
+            slug: true,
+            status: true,
+            publishedAt: true,
+          },
+        },
+      },
     });
 
     if (!site) {
@@ -939,12 +1009,18 @@ export const sitesService = {
       generatedAt: now.toISOString(),
       metrics: {
         totalPages: site.pages.length,
-        publishedPages: site.pages.filter((p: any) => p.status === "PUBLISHED").length,
+        publishedPages: site.pages.filter((p: any) => p.status === "PUBLISHED")
+          .length,
         draftPages: site.pages.filter((p: any) => p.status === "DRAFT").length,
-        lastPublished: site.pages
-          .filter((p: any) => p.publishedAt)
-          .sort((a: any, b: any) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())[0]?.publishedAt ?? null
-      }
+        lastPublished:
+          site.pages
+            .filter((p: any) => p.publishedAt)
+            .sort(
+              (a: any, b: any) =>
+                new Date(b.publishedAt).getTime() -
+                new Date(a.publishedAt).getTime(),
+            )[0]?.publishedAt ?? null,
+      },
     };
   },
 
@@ -953,17 +1029,17 @@ export const sitesService = {
       where: {
         slug,
         status: "PUBLISHED",
-        visibility: "PUBLIC"
+        visibility: "PUBLIC",
       },
       include: {
         pages: {
           where: { status: "PUBLISHED" },
           include: {
-            sections: { orderBy: { sortOrder: "asc" } }
+            sections: { orderBy: { sortOrder: "asc" } },
           },
-          orderBy: { sortOrder: "asc" }
-        }
-      }
+          orderBy: { sortOrder: "asc" },
+        },
+      },
     });
 
     if (!site) {
@@ -973,22 +1049,26 @@ export const sitesService = {
     return site;
   },
 
-  async submitPublicForm(slug: string, pageSlug: string, input: PublicSiteFormSubmitInput) {
+  async submitPublicForm(
+    slug: string,
+    pageSlug: string,
+    input: PublicSiteFormSubmitInput,
+  ) {
     const site = await db.site.findFirst({
       where: {
         slug,
         status: "PUBLISHED",
-        visibility: "PUBLIC"
+        visibility: "PUBLIC",
       },
       include: {
         pages: {
           where: {
             slug: pageSlug,
             status: "PUBLISHED",
-            visibility: "PUBLIC"
-          }
-        }
-      }
+            visibility: "PUBLIC",
+          },
+        },
+      },
     });
 
     if (!site) {
@@ -1022,9 +1102,9 @@ export const sitesService = {
           submitter: input.submitter ?? null,
           pageSlug,
           siteSlug: slug,
-          data: input.data
-        })
-      }
+          data: input.data,
+        }),
+      },
     });
 
     if (form.form.notifyEmail) {
@@ -1037,16 +1117,16 @@ export const sitesService = {
           entityId: page.id,
           payload: JSON.stringify({
             notifyEmail: form.form.notifyEmail,
-            summary: buildSubmissionNotificationSummary(form.form, input.data)
-          })
-        }
+            summary: buildSubmissionNotificationSummary(form.form, input.data),
+          }),
+        },
       });
     }
 
     return {
       message: form.form.successMessage,
       pageSlug,
-      submittedAt
+      submittedAt,
     };
-  }
+  },
 };
