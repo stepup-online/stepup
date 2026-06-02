@@ -4,7 +4,10 @@ import { env } from "../config/env";
 
 export async function registerValidation(server: FastifyInstance) {
   server.addHook("preHandler", async (request, reply) => {
-    const config = (request.routeOptions?.config ?? {}) as Record<string, unknown>;
+    const config = (request.routeOptions?.config ?? {}) as unknown as Record<
+      string,
+      unknown
+    >;
     const schema = config.zodSchema as ZodSchema | undefined;
 
     if (!schema) {
@@ -13,7 +16,7 @@ export async function registerValidation(server: FastifyInstance) {
 
     if (request.body === undefined || request.body === null) {
       return reply.code(400).send({
-        message: "Request body is required."
+        message: "Request body is required.",
       });
     }
 
@@ -21,7 +24,7 @@ export async function registerValidation(server: FastifyInstance) {
     if (!parsed.success) {
       return reply.code(400).send({
         message: "Validation failed.",
-        errors: parsed.error.flatten().fieldErrors
+        errors: parsed.error.flatten().fieldErrors,
       });
     }
 
@@ -33,16 +36,21 @@ export async function registerValidation(server: FastifyInstance) {
       ? routeOptions.method
       : [routeOptions.method];
 
-    const isMutating = methods.some((m) => ["POST", "PUT", "PATCH"].includes(m));
+    const isMutating = methods.some((m) =>
+      ["POST", "PUT", "PATCH"].includes(m),
+    );
     if (!isMutating) {
       return;
     }
 
-    const config = (routeOptions.config ?? {}) as Record<string, unknown>;
+    const config = (routeOptions.config ?? {}) as unknown as Record<
+      string,
+      unknown
+    >;
     if (!config.zodSchema && !config.skipBodyValidation) {
       if (env.NODE_ENV === "production") {
         server.log.warn(
-          `Production hardening: mutating route ${String(routeOptions.url)} lacks a Zod body validation schema.`
+          `Production hardening: mutating route ${String(routeOptions.url)} lacks a Zod body validation schema.`,
         );
       }
     }

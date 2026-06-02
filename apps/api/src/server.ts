@@ -13,7 +13,6 @@ import { bankReconRouter } from "./modules/bank-recon/bank-recon.router";
 import { billingRouter } from "./modules/billing/billing.router";
 import { budgetRouter } from "./modules/budget/budget.router";
 import { campaignsRouter } from "./modules/campaigns/campaigns.router";
-import { buildRouter } from "./modules/build/build.router";
 import { caFirmRouter } from "./modules/ca-firm/ca-firm.router";
 import { booksRouter } from "./modules/books/books.router";
 import { calendarRouter } from "./modules/calendar/calendar.router";
@@ -97,7 +96,7 @@ import { corsOrigins } from "./config/env";
 const server = Fastify({
   logger: true,
   trustProxy: true,
-  requestIdHeader: "x-request-id"
+  requestIdHeader: "x-request-id",
 });
 
 async function startServer() {
@@ -115,7 +114,7 @@ async function startServer() {
       } catch (error) {
         done(error as Error, undefined);
       }
-    }
+    },
   );
 
   await registerSecurity(server);
@@ -127,9 +126,9 @@ async function startServer() {
         requestId: request.id,
         method: request.method,
         url: request.url,
-        error
+        error,
       },
-      "Unhandled API error"
+      "Unhandled API error",
     );
 
     if (reply.sent) {
@@ -142,23 +141,24 @@ async function startServer() {
         : 500;
 
     if (statusCode >= 400 && statusCode < 500) {
-      const safeMessage = error instanceof Error ? error.message : "Request failed.";
+      const safeMessage =
+        error instanceof Error ? error.message : "Request failed.";
       return reply.code(statusCode).send({
         message: safeMessage,
-        requestId: request.id
+        requestId: request.id,
       });
     }
 
     return reply.code(500).send({
       message: "Internal server error.",
-      requestId: request.id
+      requestId: request.id,
     });
   });
   server.setNotFoundHandler((request, reply) =>
     reply.code(404).send({
       message: `Route not found: ${request.method} ${request.url}`,
-      requestId: request.id
-    })
+      requestId: request.id,
+    }),
   );
   server.addHook("onClose", async () => {
     await closeQueueResources();
@@ -180,7 +180,6 @@ async function startServer() {
   await server.register(billingRouter);
   await server.register(budgetRouter);
   await server.register(campaignsRouter);
-  await server.register(buildRouter);
   await server.register(caFirmRouter);
   await server.register(booksRouter);
   await server.register(calendarRouter);
