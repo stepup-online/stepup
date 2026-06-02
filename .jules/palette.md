@@ -1,0 +1,3 @@
+## 2024-06-02 - Accessible Custom Editor Surfaces
+**Learning:** Making custom `contentEditable` surfaces (like rich text editors) accessible requires explicit ARIA roles. You must apply `role="textbox"`, `aria-multiline="true"`, and an appropriate `aria-label` to the editable element. Additionally, wrap any associated formatting controls in a parent container with `role="toolbar"` and an `aria-label`.
+**Action:** When creating or modifying rich text editors or other custom text input surfaces using `contentEditable`, always ensure these roles and labels are applied to make them usable by screen readers.
