@@ -1,0 +1,3 @@
+## 2026-06-02 - Memoizing inline array finds in JSX render loop
+**Learning:** Found an anti-pattern where a Next.js React component was performing `array.find(item => item.id === active.id)` repeatedly inside the return statement (specifically the `apps/web/app/workspace/checkout/page.tsx` file for the `reconciliation.items` list). This causes multiple O(N) linear scans on every single render cycle.
+**Action:** Always extract duplicate inline array `.find()` calls in JSX to a variable, and memoize it using `useMemo` if the array and search parameters are stable, reducing lookup time from repeated O(N) to O(1) on subsequent renders.
