@@ -17,7 +17,12 @@ export function SiteFrame({ children }: SiteFrameProps) {
       <div className="shell">
         <header className="site-header">
           <div className="brand">
-            <Image src="/assets/stepup-logo-mark.svg" alt="StepUp logo" width={56} height={56} />
+            <Image
+              src="/assets/stepup-logo-mark.svg"
+              alt="StepUp logo"
+              width={56}
+              height={56}
+            />
             <div className="brand-copy">
               <strong>{t("platform.brand")}</strong>
               <span>{t("platform.tagline")}</span>
@@ -29,6 +34,8 @@ export function SiteFrame({ children }: SiteFrameProps) {
             <Link href="/hsn-codes">HSN Codes</Link>
             <Link href="/build">{t("nav.build")}</Link>
             <Link href="/docs">{t("nav.docs")}</Link>
+            <Link href="/blog">Blog</Link>
+            <Link href="/tutorials">Tutorials</Link>
             <Link href="/pricing">{t("nav.pricing")}</Link>
             <Link href="/referrals">{t("nav.referrals")}</Link>
             <Link href="/about">{t("nav.about")}</Link>
@@ -53,7 +60,12 @@ export function SiteFrame({ children }: SiteFrameProps) {
 
         <footer className="site-footer">
           <div className="footer-brand">
-            <Image src="/assets/stepup-logo-lockup.svg" alt="StepUp" width={320} height={90} />
+            <Image
+              src="/assets/stepup-logo-lockup.svg"
+              alt="StepUp"
+              width={320}
+              height={90}
+            />
             <p>{t("footer.platform_copy")}</p>
           </div>
           <div className="footer-links">
@@ -71,6 +83,8 @@ export function SiteFrame({ children }: SiteFrameProps) {
               <strong>{t("footer.explore")}</strong>
               <Link href="/#explorer">App Explorer</Link>
               <Link href="/build">StepUp Build</Link>
+              <Link href="/blog">Blog</Link>
+              <Link href="/tutorials">Tutorials</Link>
               <Link href="/about">{t("nav.about")}</Link>
               <Link href="/contact">{t("nav.contact")}</Link>
             </div>
