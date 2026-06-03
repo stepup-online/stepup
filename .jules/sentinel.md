@@ -1,0 +1,4 @@
+## 2025-03-01 - Fix timing attack vulnerabilities in cryptographic signature comparisons
+**Vulnerability:** Comparing cryptographic signatures (HMACs, hashes, TOTP codes) using standard equality operators (`===` or `!==`) exposes the application to timing attacks. Attackers can guess signatures byte-by-byte by observing the time taken to evaluate the comparison.
+**Learning:** Standard string or buffer comparisons terminate early upon finding the first mismatch, causing a measurable time difference depending on how many characters matched correctly.
+**Prevention:** Always use `crypto.timingSafeEqual(a, b)` for comparing secrets, signatures, or hashes. Note that `timingSafeEqual` requires both inputs to be `Buffer` objects of the exact same length. If lengths differ, it throws an error. Thus, a secure comparison function must first check length equality before calling `timingSafeEqual`.
