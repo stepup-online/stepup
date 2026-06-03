@@ -1,5 +1,5 @@
 import { prisma } from "../../lib/prisma";
-import { createHash, randomInt, randomUUID } from "node:crypto";
+import { createHash, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
 import { env } from "../../config/env";
 import { atmaIngestService } from "../atma/atma-ingest.service";
 import { enqueueRequiredJob, isQueueEnabled, queueNames } from "../../lib/queue";
@@ -2215,7 +2215,10 @@ export const reportsService = {
           configuredRecipients: [delivery.recipientEmail],
           allowedViewerEmails: [delivery.recipientEmail]
         });
-        if (hashShareAccessCode(accessCode) !== delivery.shareAccessCodeHash) {
+
+        const accessHashBuf = Buffer.from(hashShareAccessCode(accessCode));
+        const expectedHashBuf = Buffer.from(delivery.shareAccessCodeHash);
+        if (accessHashBuf.length !== expectedHashBuf.length || !timingSafeEqual(accessHashBuf, expectedHashBuf)) {
           const nextAttempts = Number(delivery.shareVerificationAttempts ?? 0) + 1;
           await db.reportRunDelivery.update({
             where: { id: delivery.id },
