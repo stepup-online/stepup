@@ -1,0 +1,3 @@
+## 2024-05-15 - Optimize O(N^2) array lookup bottlenecks
+**Learning:** Sequential `.find()` operations inside mapping loops (`.map()`) or JSX render loops cause redundant `O(N^2)` scans, which block the main thread and impact rendering performance for large lists.
+**Action:** When performing item lookups inside loops, pre-calculate an index using a `Map` (e.g., `new Map(items.map(item => [item.id, item]))`) before the loop. This transforms sequential lookups into `O(1)` Map retrievals (`.get()`), significantly reducing CPU execution time.
