@@ -493,10 +493,11 @@ export const pulseService = {
         ? `Top themes from open-text responses: ${Array.from(new Set(allTextHighlights)).slice(0, 6).join("; ")}.`
         : null;
 
+    const userMapById = new Map(users.map((u) => [u.id, u]));
     const managerMap = new Map<string, { managerId: string; managerName: string; directReports: number; scores: number[] }>();
     for (const user of users) {
       if (user.managerId) {
-        const manager = users.find((u) => u.id === user.managerId);
+        const manager = userMapById.get(user.managerId);
         if (manager) {
           const key = manager.id;
           if (!managerMap.has(key)) {
@@ -515,7 +516,7 @@ export const pulseService = {
 
     for (const response of responses) {
       if (response.userId) {
-        const user = users.find((u) => u.id === response.userId);
+        const user = userMapById.get(response.userId);
         if (user?.managerId && typeof response.score === "number") {
           const entry = managerMap.get(user.managerId);
           if (entry) {
