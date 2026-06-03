@@ -1,0 +1,3 @@
+## 2024-05-18 - Nested Array.find() Performance Bottleneck
+**Learning:** Found sequential `.find()` calls on arrays inside loops (O(N^2) complexity) in analytical aggregations, which blocks the main thread in Node.js when processing large data sets.
+**Action:** Always pre-calculate an O(1) Map lookup index (e.g. `new Map(items.map(i => [i.id, i]))`) before iterating through arrays that require referencing elements from other arrays.

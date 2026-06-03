@@ -4,7 +4,7 @@ import type {
   CreateSurveyInput,
   ExportPulseQueryInput,
   PulseOpsQueryInput,
-  SubmitResponseInput
+  SubmitResponseInput,
 } from "./pulse.schema";
 
 const db = prisma;
@@ -13,7 +13,9 @@ function normalizeStringList(value: unknown) {
   if (!Array.isArray(value)) {
     return [] as string[];
   }
-  return value.map((item) => (typeof item === "string" ? item.trim() : "")).filter(Boolean);
+  return value
+    .map((item) => (typeof item === "string" ? item.trim() : ""))
+    .filter(Boolean);
 }
 
 function computeAverageScore(answers: unknown[]) {
@@ -62,21 +64,31 @@ function buildSurveyTemplates() {
       isAnonymous: true,
       questions: [
         { prompt: "How are you feeling this week?", type: "MOOD" as const },
-        { prompt: "How manageable was your workload?", type: "RATING" as const },
-        { prompt: "What should we improve next week?", type: "TEXT" as const }
-      ]
+        {
+          prompt: "How manageable was your workload?",
+          type: "RATING" as const,
+        },
+        { prompt: "What should we improve next week?", type: "TEXT" as const },
+      ],
     },
     {
       key: "monthly-enps",
       title: "Monthly eNPS",
-      description: "Net Promoter-style engagement signal across the organization.",
+      description:
+        "Net Promoter-style engagement signal across the organization.",
       cadenceLabel: "Monthly",
       recommendedType: "ENPS",
       isAnonymous: true,
       questions: [
-        { prompt: "How likely are you to recommend this organization?", type: "NPS" as const },
-        { prompt: "What is the primary reason for your score?", type: "TEXT" as const }
-      ]
+        {
+          prompt: "How likely are you to recommend this organization?",
+          type: "NPS" as const,
+        },
+        {
+          prompt: "What is the primary reason for your score?",
+          type: "TEXT" as const,
+        },
+      ],
     },
     {
       key: "quarterly-engagement",
@@ -86,10 +98,16 @@ function buildSurveyTemplates() {
       recommendedType: "ENGAGEMENT",
       isAnonymous: true,
       questions: [
-        { prompt: "I feel aligned with company goals.", type: "RATING" as const },
+        {
+          prompt: "I feel aligned with company goals.",
+          type: "RATING" as const,
+        },
         { prompt: "My manager supports my growth.", type: "RATING" as const },
-        { prompt: "What would improve your day-to-day experience?", type: "TEXT" as const }
-      ]
+        {
+          prompt: "What would improve your day-to-day experience?",
+          type: "TEXT" as const,
+        },
+      ],
     },
     {
       key: "onboarding-30",
@@ -99,9 +117,15 @@ function buildSurveyTemplates() {
       recommendedType: "ONBOARDING",
       isAnonymous: false,
       questions: [
-        { prompt: "How supported do you feel so far?", type: "RATING" as const },
-        { prompt: "What could improve your onboarding experience?", type: "TEXT" as const }
-      ]
+        {
+          prompt: "How supported do you feel so far?",
+          type: "RATING" as const,
+        },
+        {
+          prompt: "What could improve your onboarding experience?",
+          type: "TEXT" as const,
+        },
+      ],
     },
     {
       key: "exit-interview",
@@ -111,10 +135,16 @@ function buildSurveyTemplates() {
       recommendedType: "EXIT",
       isAnonymous: false,
       questions: [
-        { prompt: "What contributed most to your decision to leave?", type: "TEXT" as const },
-        { prompt: "How likely are you to recommend us as an employer?", type: "NPS" as const }
-      ]
-    }
+        {
+          prompt: "What contributed most to your decision to leave?",
+          type: "TEXT" as const,
+        },
+        {
+          prompt: "How likely are you to recommend us as an employer?",
+          type: "NPS" as const,
+        },
+      ],
+    },
   ];
 }
 
@@ -124,9 +154,9 @@ export const pulseService = {
       where: { tenantId: session.tenant.id },
       include: {
         questions: { orderBy: { orderIndex: "asc" } },
-        _count: { select: { responses: true } }
+        _count: { select: { responses: true } },
       },
-      orderBy: [{ updatedAt: "desc" }, { createdAt: "desc" }]
+      orderBy: [{ updatedAt: "desc" }, { createdAt: "desc" }],
     });
     return surveys;
   },
@@ -151,11 +181,11 @@ export const pulseService = {
             prompt: question.prompt,
             type: question.type,
             options: (question.options ?? null) as any,
-            orderIndex: question.orderIndex ?? index
-          }))
-        }
+            orderIndex: question.orderIndex ?? index,
+          })),
+        },
       },
-      include: { questions: true }
+      include: { questions: true },
     });
     return created;
   },
@@ -165,8 +195,8 @@ export const pulseService = {
       where: { id: surveyId, tenantId: session.tenant.id },
       include: {
         questions: { orderBy: { orderIndex: "asc" } },
-        _count: { select: { responses: true } }
-      }
+        _count: { select: { responses: true } },
+      },
     });
     if (!survey) {
       throw new Error("Survey not found.");
@@ -174,10 +204,14 @@ export const pulseService = {
     return survey;
   },
 
-  async submitResponse(session: RequestSession, surveyId: string, input: SubmitResponseInput) {
+  async submitResponse(
+    session: RequestSession,
+    surveyId: string,
+    input: SubmitResponseInput,
+  ) {
     const survey = await db.pulseSurvey.findFirst({
       where: { id: surveyId, tenantId: session.tenant.id },
-      include: { questions: true }
+      include: { questions: true },
     });
     if (!survey) {
       throw new Error("Survey not found.");
@@ -190,8 +224,8 @@ export const pulseService = {
         surveyId: survey.id,
         userId: survey.isAnonymous ? null : session.user.id,
         answers: input.answers as any,
-        score
-      }
+        score,
+      },
     });
     return created;
   },
@@ -202,22 +236,26 @@ export const pulseService = {
       include: {
         questions: { orderBy: { orderIndex: "asc" } },
         responses: {
-          orderBy: { createdAt: "desc" }
-        }
-      }
+          orderBy: { createdAt: "desc" },
+        },
+      },
     });
     if (!survey) {
       throw new Error("Survey not found.");
     }
 
     const responses = survey.responses;
-    const scoredResponses = responses.filter((response: any) => typeof response.score === "number");
+    const scoredResponses = responses.filter(
+      (response: any) => typeof response.score === "number",
+    );
     const averageScore = scoredResponses.length
       ? Number(
           (
-            scoredResponses.reduce((sum: number, response: any) => sum + Number(response.score ?? 0), 0) /
-            scoredResponses.length
-          ).toFixed(2)
+            scoredResponses.reduce(
+              (sum: number, response: any) => sum + Number(response.score ?? 0),
+              0,
+            ) / scoredResponses.length
+          ).toFixed(2),
         )
       : null;
 
@@ -228,17 +266,25 @@ export const pulseService = {
 
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-    const recentResponses = responses.filter((response: any) => new Date(response.createdAt) >= sevenDaysAgo);
+    const recentResponses = responses.filter(
+      (response: any) => new Date(response.createdAt) >= sevenDaysAgo,
+    );
 
     const questionInsights = survey.questions.map((question: any) => {
       const questionResponses = responses
         .map((response: any) => {
-          const answers = Array.isArray(response.answers) ? response.answers : [];
-          return answers.find((answer: any) => answer?.questionId === question.id);
+          const answers = Array.isArray(response.answers)
+            ? response.answers
+            : [];
+          return answers.find(
+            (answer: any) => answer?.questionId === question.id,
+          );
         })
         .filter(Boolean);
 
-      const numericAnswers = questionResponses.filter((answer: any) => typeof answer?.value === "number");
+      const numericAnswers = questionResponses.filter(
+        (answer: any) => typeof answer?.value === "number",
+      );
       const textAnswers = questionResponses
         .filter((answer: any) => typeof answer?.value === "string")
         .map((answer: any) => String(answer.value).trim())
@@ -247,9 +293,11 @@ export const pulseService = {
       const questionAverageScore = numericAnswers.length
         ? Number(
             (
-              numericAnswers.reduce((sum: number, answer: any) => sum + Number(answer.value ?? 0), 0) /
-              numericAnswers.length
-            ).toFixed(2)
+              numericAnswers.reduce(
+                (sum: number, answer: any) => sum + Number(answer.value ?? 0),
+                0,
+              ) / numericAnswers.length
+            ).toFixed(2),
           )
         : null;
 
@@ -261,7 +309,7 @@ export const pulseService = {
         type: question.type,
         responseCount: questionResponses.length,
         averageScore: questionAverageScore,
-        topAnswers
+        topAnswers,
       };
     });
 
@@ -269,7 +317,11 @@ export const pulseService = {
       id: response.id,
       createdAt: response.createdAt,
       score: typeof response.score === "number" ? response.score : null,
-      preview: extractTextPreviews(Array.isArray(response.answers) ? response.answers : [], 1)[0] ?? ""
+      preview:
+        extractTextPreviews(
+          Array.isArray(response.answers) ? response.answers : [],
+          1,
+        )[0] ?? "",
     }));
 
     return {
@@ -280,17 +332,17 @@ export const pulseService = {
         isAnonymous: survey.isAnonymous,
         isActive: survey.isActive,
         scheduledFor: survey.scheduledFor,
-        questionCount: survey.questions.length
+        questionCount: survey.questions.length,
       },
       totals: {
         responses: responses.length,
         scoredResponses: scoredResponses.length,
         averageScore,
         textResponses: textResponses.length,
-        recentResponses: recentResponses.length
+        recentResponses: recentResponses.length,
       },
       questionInsights,
-      responseHighlights
+      responseHighlights,
     };
   },
 
@@ -299,20 +351,27 @@ export const pulseService = {
       where: { id: surveyId, tenantId: session.tenant.id },
       include: {
         questions: true,
-        responses: { orderBy: { createdAt: "desc" } }
-      }
+        responses: { orderBy: { createdAt: "desc" } },
+      },
     });
     if (!survey) {
       throw new Error("Survey not found.");
     }
 
     const responses = survey.responses;
-    const scoredResponses = responses.filter((response: any) => typeof response.score === "number");
-    const lowScoreCount = scoredResponses.filter((response: any) => isLowScore(response.score)).length;
+    const scoredResponses = responses.filter(
+      (response: any) => typeof response.score === "number",
+    );
+    const lowScoreCount = scoredResponses.filter((response: any) =>
+      isLowScore(response.score),
+    ).length;
 
     const lastResponse = responses[0] ?? null;
     const lastResponseDays = lastResponse
-      ? Math.floor((Date.now() - new Date(lastResponse.createdAt).getTime()) / (1000 * 60 * 60 * 24))
+      ? Math.floor(
+          (Date.now() - new Date(lastResponse.createdAt).getTime()) /
+            (1000 * 60 * 60 * 24),
+        )
       : null;
 
     const blockers: string[] = [];
@@ -340,7 +399,7 @@ export const pulseService = {
         title: survey.title,
         type: survey.type,
         isActive: survey.isActive,
-        scheduledFor: survey.scheduledFor
+        scheduledFor: survey.scheduledFor,
       },
       blockers,
       warnings,
@@ -351,13 +410,16 @@ export const pulseService = {
         averageScore: scoredResponses.length
           ? Number(
               (
-                scoredResponses.reduce((sum: number, response: any) => sum + Number(response.score ?? 0), 0) /
-                scoredResponses.length
-              ).toFixed(2)
+                scoredResponses.reduce(
+                  (sum: number, response: any) =>
+                    sum + Number(response.score ?? 0),
+                  0,
+                ) / scoredResponses.length
+              ).toFixed(2),
             )
           : null,
-        lastResponseDays
-      }
+        lastResponseDays,
+      },
     };
   },
 
@@ -367,51 +429,73 @@ export const pulseService = {
         where: { tenantId: session.tenant.id },
         include: {
           questions: true,
-          responses: { orderBy: { createdAt: "desc" } }
+          responses: { orderBy: { createdAt: "desc" } },
         },
-        orderBy: [{ updatedAt: "desc" }]
+        orderBy: [{ updatedAt: "desc" }],
       }),
       db.pulseResponse.findMany({
         where: { tenantId: session.tenant.id },
-        orderBy: { createdAt: "desc" }
+        orderBy: { createdAt: "desc" },
       }),
       db.user.findMany({
         where: { tenantId: session.tenant.id },
         select: {
           id: true,
           fullName: true,
-          managerId: true
-        }
-      })
+          managerId: true,
+        },
+      }),
     ]);
 
     const totalSurveys = surveys.length;
     const totalResponses = responses.length;
 
-    const scoredResponses = responses.filter((response: any) => typeof response.score === "number");
+    const scoredResponses = responses.filter(
+      (response: any) => typeof response.score === "number",
+    );
     const averageEngagement = scoredResponses.length
       ? Number(
-          (scoredResponses.reduce((sum: number, response: any) => sum + Number(response.score ?? 0), 0) / scoredResponses.length).toFixed(
-            2
-          )
+          (
+            scoredResponses.reduce(
+              (sum: number, response: any) => sum + Number(response.score ?? 0),
+              0,
+            ) / scoredResponses.length
+          ).toFixed(2),
         )
       : null;
 
     const npsResponses = responses.filter((response: any) => {
       const answers = Array.isArray(response.answers) ? response.answers : [];
-      return answers.some((answer: any) => typeof answer?.value === "number" && answer.value >= 0 && answer.value <= 10);
+      return answers.some(
+        (answer: any) =>
+          typeof answer?.value === "number" &&
+          answer.value >= 0 &&
+          answer.value <= 10,
+      );
     });
     const enpsEstimate = npsResponses.length
       ? (() => {
           const promoters = npsResponses.filter((response: any) => {
-            const answers = Array.isArray(response.answers) ? response.answers : [];
-            return answers.some((answer: any) => typeof answer?.value === "number" && answer.value >= 9);
+            const answers = Array.isArray(response.answers)
+              ? response.answers
+              : [];
+            return answers.some(
+              (answer: any) =>
+                typeof answer?.value === "number" && answer.value >= 9,
+            );
           }).length;
           const detractors = npsResponses.filter((response: any) => {
-            const answers = Array.isArray(response.answers) ? response.answers : [];
-            return answers.some((answer: any) => typeof answer?.value === "number" && answer.value <= 6);
+            const answers = Array.isArray(response.answers)
+              ? response.answers
+              : [];
+            return answers.some(
+              (answer: any) =>
+                typeof answer?.value === "number" && answer.value <= 6,
+            );
           }).length;
-          return Number((((promoters - detractors) / npsResponses.length) * 100).toFixed(1));
+          return Number(
+            (((promoters - detractors) / npsResponses.length) * 100).toFixed(1),
+          );
         })()
       : null;
 
@@ -422,34 +506,65 @@ export const pulseService = {
     sevenDaysFromNow.setDate(sevenDaysFromNow.getDate() + 7);
 
     const scheduled = surveys.filter((survey: any) => {
-      const scheduledFor = survey.scheduledFor ? new Date(survey.scheduledFor) : null;
-      return survey.isActive && scheduledFor && scheduledFor <= thirtyDaysFromNow && scheduledFor >= now;
+      const scheduledFor = survey.scheduledFor
+        ? new Date(survey.scheduledFor)
+        : null;
+      return (
+        survey.isActive &&
+        scheduledFor &&
+        scheduledFor <= thirtyDaysFromNow &&
+        scheduledFor >= now
+      );
     }).length;
 
     const overdue = surveys.filter((survey: any) => {
-      const scheduledFor = survey.scheduledFor ? new Date(survey.scheduledFor) : null;
+      const scheduledFor = survey.scheduledFor
+        ? new Date(survey.scheduledFor)
+        : null;
       return !survey.isActive && scheduledFor && scheduledFor < now;
     }).length;
 
     const launchingSoon = surveys.filter((survey: any) => {
-      const scheduledFor = survey.scheduledFor ? new Date(survey.scheduledFor) : null;
-      return survey.isActive && scheduledFor && scheduledFor <= sevenDaysFromNow && scheduledFor >= now;
+      const scheduledFor = survey.scheduledFor
+        ? new Date(survey.scheduledFor)
+        : null;
+      return (
+        survey.isActive &&
+        scheduledFor &&
+        scheduledFor <= sevenDaysFromNow &&
+        scheduledFor >= now
+      );
     }).length;
 
     const surveySummaries = surveys.map((survey: any) => {
       const surveyResponses = survey.responses ?? [];
-      const scored = surveyResponses.filter((response: any) => typeof response.score === "number");
+      const scored = surveyResponses.filter(
+        (response: any) => typeof response.score === "number",
+      );
       const avgScore = scored.length
-        ? Number((scored.reduce((sum: number, response: any) => sum + Number(response.score ?? 0), 0) / scored.length).toFixed(2))
+        ? Number(
+            (
+              scored.reduce(
+                (sum: number, response: any) =>
+                  sum + Number(response.score ?? 0),
+                0,
+              ) / scored.length
+            ).toFixed(2),
+          )
         : null;
 
       const textPreviews: string[] = [];
       for (const response of surveyResponses) {
-        const previews = extractTextPreviews(Array.isArray(response.answers) ? response.answers : [], 2);
+        const previews = extractTextPreviews(
+          Array.isArray(response.answers) ? response.answers : [],
+          2,
+        );
         textPreviews.push(...previews);
       }
 
-      const scheduledFor = survey.scheduledFor ? new Date(survey.scheduledFor) : null;
+      const scheduledFor = survey.scheduledFor
+        ? new Date(survey.scheduledFor)
+        : null;
       let scheduleState = "Not scheduled";
       if (scheduledFor) {
         scheduleState = scheduledFor < now ? "Overdue" : "Scheduled";
@@ -465,13 +580,15 @@ export const pulseService = {
         averageScore: avgScore,
         questionCount: survey.questions.length,
         keyThemes: Array.from(new Set(textPreviews)).slice(0, 4),
-        scheduleState
+        scheduleState,
       };
     });
 
     const upcomingSurveys = surveys
       .filter((survey: any) => {
-        const scheduledFor = survey.scheduledFor ? new Date(survey.scheduledFor) : null;
+        const scheduledFor = survey.scheduledFor
+          ? new Date(survey.scheduledFor)
+          : null;
         return survey.isActive && scheduledFor && scheduledFor >= now;
       })
       .slice(0, 6)
@@ -479,12 +596,15 @@ export const pulseService = {
         id: survey.id,
         title: survey.title,
         scheduledFor: survey.scheduledFor,
-        type: survey.type
+        type: survey.type,
       }));
 
     const allTextHighlights: string[] = [];
     for (const response of responses) {
-      const previews = extractTextPreviews(Array.isArray(response.answers) ? response.answers : [], 1);
+      const previews = extractTextPreviews(
+        Array.isArray(response.answers) ? response.answers : [],
+        1,
+      );
       allTextHighlights.push(...previews);
     }
 
@@ -493,10 +613,23 @@ export const pulseService = {
         ? `Top themes from open-text responses: ${Array.from(new Set(allTextHighlights)).slice(0, 6).join("; ")}.`
         : null;
 
-    const managerMap = new Map<string, { managerId: string; managerName: string; directReports: number; scores: number[] }>();
+    // ⚡ Bolt Optimization: Pre-calculate O(1) user lookups.
+    // Replaces O(N^2) users.find() inside loops with O(N) map construction and O(1) retrieval,
+    // significantly reducing main thread blocking and improving analytics processing time.
+    const usersMap = new Map(users.map((u) => [u.id, u]));
+
+    const managerMap = new Map<
+      string,
+      {
+        managerId: string;
+        managerName: string;
+        directReports: number;
+        scores: number[];
+      }
+    >();
     for (const user of users) {
       if (user.managerId) {
-        const manager = users.find((u) => u.id === user.managerId);
+        const manager = usersMap.get(user.managerId);
         if (manager) {
           const key = manager.id;
           if (!managerMap.has(key)) {
@@ -504,7 +637,7 @@ export const pulseService = {
               managerId: manager.id,
               managerName: manager.fullName,
               directReports: 0,
-              scores: []
+              scores: [],
             });
           }
           const entry = managerMap.get(key)!;
@@ -515,7 +648,7 @@ export const pulseService = {
 
     for (const response of responses) {
       if (response.userId) {
-        const user = users.find((u) => u.id === response.userId);
+        const user = usersMap.get(response.userId);
         if (user?.managerId && typeof response.score === "number") {
           const entry = managerMap.get(user.managerId);
           if (entry) {
@@ -527,14 +660,22 @@ export const pulseService = {
 
     const managerBenchmarks = Array.from(managerMap.values()).map((entry) => {
       const averageScore = entry.scores.length
-        ? Number((entry.scores.reduce((sum, score) => sum + score, 0) / entry.scores.length).toFixed(2))
+        ? Number(
+            (
+              entry.scores.reduce((sum, score) => sum + score, 0) /
+              entry.scores.length
+            ).toFixed(2),
+          )
         : null;
       return {
         managerId: entry.managerId,
         managerName: entry.managerName,
         averageScore,
         directReports: entry.directReports,
-        varianceFromOrg: averageScore !== null && averageEngagement !== null ? Number((averageScore - averageEngagement).toFixed(2)) : null
+        varianceFromOrg:
+          averageScore !== null && averageEngagement !== null
+            ? Number((averageScore - averageEngagement).toFixed(2))
+            : null,
       };
     });
 
@@ -546,12 +687,18 @@ export const pulseService = {
         questions: survey.questions.map((question: any) => {
           const questionResponses = surveyResponses
             .map((response: any) => {
-              const answers = Array.isArray(response.answers) ? response.answers : [];
-              return answers.find((answer: any) => answer?.questionId === question.id);
+              const answers = Array.isArray(response.answers)
+                ? response.answers
+                : [];
+              return answers.find(
+                (answer: any) => answer?.questionId === question.id,
+              );
             })
             .filter(Boolean);
 
-          const numericAnswers = questionResponses.filter((answer: any) => typeof answer?.value === "number");
+          const numericAnswers = questionResponses.filter(
+            (answer: any) => typeof answer?.value === "number",
+          );
           const textAnswers = questionResponses
             .filter((answer: any) => typeof answer?.value === "string")
             .map((answer: any) => String(answer.value).trim())
@@ -559,9 +706,13 @@ export const pulseService = {
 
           const avgScore = numericAnswers.length
             ? Number(
-                (numericAnswers.reduce((sum: number, answer: any) => sum + Number(answer.value ?? 0), 0) / numericAnswers.length).toFixed(
-                  2
-                )
+                (
+                  numericAnswers.reduce(
+                    (sum: number, answer: any) =>
+                      sum + Number(answer.value ?? 0),
+                    0,
+                  ) / numericAnswers.length
+                ).toFixed(2),
               )
             : null;
 
@@ -571,9 +722,9 @@ export const pulseService = {
             type: question.type,
             responseCount: questionResponses.length,
             averageScore: avgScore,
-            highlights: Array.from(new Set(textAnswers)).slice(0, 3)
+            highlights: Array.from(new Set(textAnswers)).slice(0, 3),
           };
-        })
+        }),
       };
     });
 
@@ -587,20 +738,25 @@ export const pulseService = {
     }> = [];
 
     for (const benchmark of managerBenchmarks) {
-      if (benchmark.varianceFromOrg !== null && benchmark.varianceFromOrg < -1) {
+      if (
+        benchmark.varianceFromOrg !== null &&
+        benchmark.varianceFromOrg < -1
+      ) {
         actionRecommendations.push({
           managerId: benchmark.managerId,
           managerName: benchmark.managerName,
           severity: "high",
           recommendedOwner: "People Ops",
           summary: `${benchmark.managerName}'s team sentiment is significantly below org average.`,
-          actions: ["Schedule 1:1s", "Review blockers", "Check workload"]
+          actions: ["Schedule 1:1s", "Review blockers", "Check workload"],
         });
       }
     }
 
     const recommendedTemplates = buildSurveyTemplates().filter((template) => {
-      const hasMatchingSurvey = surveys.some((survey: any) => survey.type === template.recommendedType);
+      const hasMatchingSurvey = surveys.some(
+        (survey: any) => survey.type === template.recommendedType,
+      );
       return !hasMatchingSurvey;
     });
 
@@ -613,7 +769,7 @@ export const pulseService = {
       scheduleHealth: {
         scheduled,
         overdue,
-        launchingSoon
+        launchingSoon,
       },
       surveySummaries,
       upcomingSurveys,
@@ -622,7 +778,7 @@ export const pulseService = {
       managerBenchmarks,
       questionInsights,
       actionRecommendations,
-      recommendedTemplates
+      recommendedTemplates,
     };
   },
 
@@ -630,12 +786,12 @@ export const pulseService = {
     const surveys = await db.pulseSurvey.findMany({
       where: {
         tenantId: session.tenant.id,
-        ...(surveyId ? { id: surveyId } : {})
+        ...(surveyId ? { id: surveyId } : {}),
       },
       include: {
         questions: true,
-        responses: { orderBy: { createdAt: "desc" } }
-      }
+        responses: { orderBy: { createdAt: "desc" } },
+      },
     });
 
     const items: Array<{
@@ -651,10 +807,18 @@ export const pulseService = {
 
     for (const survey of surveys) {
       const responses = survey.responses ?? [];
-      const scored = responses.filter((response: any) => typeof response.score === "number");
-      const lowScores = scored.filter((response: any) => isLowScore(response.score));
+      const scored = responses.filter(
+        (response: any) => typeof response.score === "number",
+      );
+      const lowScores = scored.filter((response: any) =>
+        isLowScore(response.score),
+      );
 
-      if (!survey.isActive && survey.scheduledFor && new Date(survey.scheduledFor) < new Date()) {
+      if (
+        !survey.isActive &&
+        survey.scheduledFor &&
+        new Date(survey.scheduledFor) < new Date()
+      ) {
         items.push({
           id: `ops-schedule-${survey.id}`,
           type: "SCHEDULE",
@@ -663,7 +827,12 @@ export const pulseService = {
           summary: "Survey schedule has passed but it remains inactive.",
           reasons: ["Scheduled time passed", "Survey is inactive"],
           actionLabel: "Activate survey",
-          survey: { id: survey.id, title: survey.title, type: survey.type, isActive: survey.isActive }
+          survey: {
+            id: survey.id,
+            title: survey.title,
+            type: survey.type,
+            isActive: survey.isActive,
+          },
         });
       }
 
@@ -676,14 +845,23 @@ export const pulseService = {
           summary: `${lowScores.length} low-score responses detected.`,
           reasons: ["Average score below threshold"],
           actionLabel: "Review responses",
-          survey: { id: survey.id, title: survey.title, type: survey.type, isActive: survey.isActive }
+          survey: {
+            id: survey.id,
+            title: survey.title,
+            type: survey.type,
+            isActive: survey.isActive,
+          },
         });
       }
 
       if (responses.length === 0 && survey.isActive) {
-        const scheduledFor = survey.scheduledFor ? new Date(survey.scheduledFor) : null;
+        const scheduledFor = survey.scheduledFor
+          ? new Date(survey.scheduledFor)
+          : null;
         const daysSinceLaunch = scheduledFor
-          ? Math.floor((Date.now() - scheduledFor.getTime()) / (1000 * 60 * 60 * 24))
+          ? Math.floor(
+              (Date.now() - scheduledFor.getTime()) / (1000 * 60 * 60 * 24),
+            )
           : null;
         if (daysSinceLaunch !== null && daysSinceLaunch > 7) {
           items.push({
@@ -694,19 +872,26 @@ export const pulseService = {
             summary: "No responses recorded despite active status.",
             reasons: ["Zero responses after 7 days"],
             actionLabel: "Nudge participants",
-            survey: { id: survey.id, title: survey.title, type: survey.type, isActive: survey.isActive }
+            survey: {
+              id: survey.id,
+              title: survey.title,
+              type: survey.type,
+              isActive: survey.isActive,
+            },
           });
         }
       }
     }
 
-    const critical = items.filter((item) => item.priority === "critical").length;
+    const critical = items.filter(
+      (item) => item.priority === "critical",
+    ).length;
     const high = items.filter((item) => item.priority === "high").length;
     const medium = items.filter((item) => item.priority === "medium").length;
 
     return {
       counts: { total: items.length, critical, high, medium },
-      items
+      items,
     };
   },
 
@@ -715,23 +900,32 @@ export const pulseService = {
       where: { tenantId: session.tenant.id },
       include: {
         questions: true,
-        responses: { orderBy: { createdAt: "desc" } }
-      }
+        responses: { orderBy: { createdAt: "desc" } },
+      },
     });
 
     if (input.format === "csv") {
       const rows = [
         "surveyId,surveyTitle,type,responseId,createdAt,score",
-        ...(surveys.flatMap((survey: any) =>
+        ...surveys.flatMap((survey: any) =>
           survey.responses.map((response: any) =>
-            [survey.id, survey.title, survey.type, response.id, new Date(response.createdAt).toISOString(), response.score ?? ""].map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")
-          )
-        ))
+            [
+              survey.id,
+              survey.title,
+              survey.type,
+              response.id,
+              new Date(response.createdAt).toISOString(),
+              response.score ?? "",
+            ]
+              .map((cell) => `"${String(cell).replace(/"/g, '""')}"`)
+              .join(","),
+          ),
+        ),
       ];
       return {
         format: "csv",
         generatedAt: new Date().toISOString(),
-        data: rows.join("\n")
+        data: rows.join("\n"),
       };
     }
 
@@ -743,8 +937,8 @@ export const pulseService = {
         title: survey.title,
         type: survey.type,
         responseCount: survey.responses.length,
-        questionCount: survey.questions.length
-      }))
+        questionCount: survey.questions.length,
+      })),
     };
-  }
+  },
 };
