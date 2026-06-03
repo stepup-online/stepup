@@ -1,0 +1,4 @@
+## 2025-06-03 - Fix timing attack vulnerability in secret validation
+**Vulnerability:** String comparison operators (`===`, `!==`) were used to compare user-provided strings against sensitive values (TOTP codes, passwords).
+**Learning:** Standard string comparisons stop comparing character-by-character as soon as a mismatch is found. This makes the comparison time depend on how many leading characters match, opening the door to timing attacks where attackers can guess the secret character by character by measuring the server response time.
+**Prevention:** Always use `crypto.timingSafeEqual` to compare secrets, hashes, tokens, or passwords. Ensure the inputs to `timingSafeEqual` are converted to buffers and their lengths are explicitly checked beforehand since `timingSafeEqual` throws an error if lengths differ.
