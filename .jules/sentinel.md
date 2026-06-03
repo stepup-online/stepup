@@ -1,0 +1,4 @@
+## 2024-05-31 - [Timing Attacks Vulnerability in Cryptographic Comparisons]
+**Vulnerability:** Found multiple instances where cryptographic signatures (HMACs, Razorpay signatures, etc.) are being compared using standard string equality operators (`===` or `!==`). This is a security vulnerability as it allows for timing attacks, where an attacker can determine the correct signature byte-by-byte by measuring the time it takes for the comparison to fail.
+**Learning:** Cryptographic comparisons must always be done in constant time to prevent timing attacks. Node's `crypto.timingSafeEqual` is the appropriate function for this, but it requires that both inputs are Buffers of the exact same length.
+**Prevention:** Whenever comparing hashes, HMACs, or signatures, use a helper function that securely wraps `crypto.timingSafeEqual` and handles length mismatches without throwing errors or leaking timing information.
