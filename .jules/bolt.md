@@ -1,0 +1,3 @@
+## 2024-05-14 - Replace O(N^2) Array.find() in Pulse Analytics loops with O(1) Map lookups
+**Learning:** In `getAnalytics`, sequential `.find()` calls inside `for` loops across large datasets (users, responses) creates an O(N^2) performance bottleneck, as `.find()` executes an O(N) array scan on every iteration. This severely degrades backend scaling as user and response counts grow.
+**Action:** Always pre-calculate an index using a `Map` (e.g., `new Map(users.map(u => [u.id, u]))`) before entering iterative operations to achieve O(1) lookups inside the loop, transforming O(N^2) operations into O(N).
