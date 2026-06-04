@@ -1,0 +1,4 @@
+## 2025-02-24 - [CRITICAL] Prevent timing attacks on signature and TOTP verification
+**Vulnerability:** Insecure string comparisons (`===` or `!==`) were used for validating cryptographic HMAC signatures (Razorpay webhooks) and TOTP codes.
+**Learning:** Node.js native `crypto.timingSafeEqual` should be used instead of standard string equality for comparing secure hashes or tokens, as string equality evaluates characters sequentially and terminates early upon a mismatch, leaking timing information that an attacker can use to brute-force the expected value. `crypto.timingSafeEqual` prevents this by always taking the same amount of time regardless of how many characters match.
+**Prevention:** Establish a global secure compare utility (`secureCompare`) that properly converts inputs to Buffers, checks length equality, and wraps `timingSafeEqual`. Enforce the use of this utility for all security-sensitive comparisons.

@@ -2,14 +2,19 @@ import { createHmac, randomBytes } from "node:crypto";
 import Razorpay from "razorpay";
 import { env } from "../../config/env";
 import { prisma } from "../../lib/prisma";
+import { secureCompare } from "../../lib/secrets";
 import { getSignedDownloadUrl, storeStorageObject } from "../../lib/storage";
-import { enqueueRequiredJob, isQueueEnabled, queueNames } from "../../lib/queue";
+import {
+  enqueueRequiredJob,
+  isQueueEnabled,
+  queueNames,
+} from "../../lib/queue";
 import { atmaIngestService } from "../atma/atma-ingest.service";
 import { sendTransactionalEmailNow } from "../mail/mail.transport";
 import {
   buildRazorpayIdempotencyKey,
   extractRazorpaySettlementContext,
-  verifyRazorpayWebhookSignature
+  verifyRazorpayWebhookSignature,
 } from "../payments/razorpay-webhook";
 import type { RequestSession } from "../../types/fastify";
 import type {
@@ -20,7 +25,7 @@ import type {
   InvoicePaymentLinkInput,
   InvoicePaymentVerifyInput,
   InvoiceReminderInput,
-  UpdateInvoiceStatusInput
+  UpdateInvoiceStatusInput,
 } from "./invoicing.schema";
 import { generateInvoicePdf } from "./invoice.pdf";
 
@@ -127,7 +132,10 @@ type InvoiceCollectionSweepResult = {
 };
 
 function getCreditedAmount(invoice: any) {
-  return (invoice.creditNotes ?? []).reduce((sum: number, note: any) => sum + Number(note.totalAmount ?? 0), 0);
+  return (invoice.creditNotes ?? []).reduce(
+    (sum: number, note: any) => sum + Number(note.totalAmount ?? 0),
+    0,
+  );
 }
 
 export function buildInvoiceCollectionControl(input: {
@@ -142,8 +150,12 @@ export function buildInvoiceCollectionControl(input: {
 }) {
   const now = input.now ?? new Date();
   const dueDate = input.dueDate ? new Date(input.dueDate) : null;
-  const paymentLinkExpiresAt = input.paymentLinkExpiresAt ? new Date(input.paymentLinkExpiresAt) : null;
-  const lastReminderAt = input.lastReminderAt ? new Date(input.lastReminderAt) : null;
+  const paymentLinkExpiresAt = input.paymentLinkExpiresAt
+    ? new Date(input.paymentLinkExpiresAt)
+    : null;
+  const lastReminderAt = input.lastReminderAt
+    ? new Date(input.lastReminderAt)
+    : null;
   const reminderCadenceDays = input.reminderCadenceDays ?? 3;
   const overdueDays = input.overdueDays ?? 7;
   const reasons: string[] = [];
@@ -154,7 +166,7 @@ export function buildInvoiceCollectionControl(input: {
       shouldMarkOverdue: false,
       shouldScheduleReminder: false,
       nextReminderAt: null,
-      reasons
+      reasons,
     };
   }
 
@@ -165,7 +177,9 @@ export function buildInvoiceCollectionControl(input: {
 
   if (paymentLinkExpiresAt && paymentLinkExpiresAt <= now) {
     stage = "LINK_EXPIRED";
-    reasons.push("Payment link has expired while the invoice is still outstanding.");
+    reasons.push(
+      "Payment link has expired while the invoice is still outstanding.",
+    );
   }
 
   if (dueDate && differenceInDays(dueDate, now) >= overdueDays) {
@@ -175,8 +189,10 @@ export function buildInvoiceCollectionControl(input: {
   }
 
   nextReminderAt = lastReminderAt
-    ? new Date(lastReminderAt.getTime() + reminderCadenceDays * 24 * 60 * 60 * 1000)
-    : dueDate ?? now;
+    ? new Date(
+        lastReminderAt.getTime() + reminderCadenceDays * 24 * 60 * 60 * 1000,
+      )
+    : (dueDate ?? now);
 
   if (nextReminderAt <= now && ["SENT", "OVERDUE"].includes(input.status)) {
     shouldScheduleReminder = true;
@@ -188,17 +204,21 @@ export function buildInvoiceCollectionControl(input: {
     shouldMarkOverdue,
     shouldScheduleReminder,
     nextReminderAt,
-    reasons
+    reasons,
   };
 }
 
-function computeLineTotal(quantity: number, unitPrice: number, taxRate: number) {
+function computeLineTotal(
+  quantity: number,
+  unitPrice: number,
+  taxRate: number,
+) {
   const subtotal = quantity * unitPrice;
   const tax = subtotal * (taxRate / 100);
   return {
     subtotal,
     tax,
-    total: subtotal + tax
+    total: subtotal + tax,
   };
 }
 
@@ -227,20 +247,32 @@ function buildInvoiceReadiness(invoice: any): InvoiceReadiness {
   }
 
   if (["SENT", "OVERDUE"].includes(invoice.status) && !invoice.customerEmail) {
-    warnings.push("Invoice is missing a customer email for reminder automation.");
+    warnings.push(
+      "Invoice is missing a customer email for reminder automation.",
+    );
   }
 
   if (invoice.status === "SENT" && !invoice.paymentLinkUrl) {
     warnings.push("Invoice has no payment link yet.");
-    recommendedActions.push("Create a payment link to shorten collection time.");
+    recommendedActions.push(
+      "Create a payment link to shorten collection time.",
+    );
   }
 
-  if (invoice.paymentLinkExpiresAt && new Date(invoice.paymentLinkExpiresAt) <= now && invoice.status !== "PAID") {
+  if (
+    invoice.paymentLinkExpiresAt &&
+    new Date(invoice.paymentLinkExpiresAt) <= now &&
+    invoice.status !== "PAID"
+  ) {
     warnings.push("Invoice payment link has expired.");
     recommendedActions.push("Generate a fresh payment link.");
   }
 
-  if (invoice.status === "OVERDUE" && dueDate && differenceInDays(dueDate, now) >= 7) {
+  if (
+    invoice.status === "OVERDUE" &&
+    dueDate &&
+    differenceInDays(dueDate, now) >= 7
+  ) {
     warnings.push("Invoice has been overdue for more than 7 days.");
   }
 
@@ -250,7 +282,8 @@ function buildInvoiceReadiness(invoice: any): InvoiceReadiness {
     warnings,
     recommendedActions: Array.from(new Set(recommendedActions)),
     canSend: blockers.length === 0 && invoice.status === "DRAFT",
-    canCollect: blockers.length === 0 && ["SENT", "OVERDUE"].includes(invoice.status)
+    canCollect:
+      blockers.length === 0 && ["SENT", "OVERDUE"].includes(invoice.status),
   };
 }
 
@@ -260,9 +293,9 @@ async function getTenantRazorpayConfig(tenantId: string) {
       tenantId,
       provider: "RAZORPAY",
       integrationType: "PAYMENTS",
-      status: "ACTIVE"
+      status: "ACTIVE",
     },
-    orderBy: { updatedAt: "desc" }
+    orderBy: { updatedAt: "desc" },
   });
 
   const credentials = (integration?.credentialsJson ?? {}) as {
@@ -271,7 +304,9 @@ async function getTenantRazorpayConfig(tenantId: string) {
   };
 
   const keyId = String(credentials.keyId ?? env.RAZORPAY_KEY_ID ?? "").trim();
-  const keySecret = String(credentials.keySecret ?? env.RAZORPAY_KEY_SECRET ?? "").trim();
+  const keySecret = String(
+    credentials.keySecret ?? env.RAZORPAY_KEY_SECRET ?? "",
+  ).trim();
 
   if (!keyId || !keySecret) {
     return {
@@ -279,7 +314,7 @@ async function getTenantRazorpayConfig(tenantId: string) {
       integrationId: integration?.id ?? null,
       keyId: "",
       keySecret: "",
-      client: null
+      client: null,
     };
   }
 
@@ -290,8 +325,8 @@ async function getTenantRazorpayConfig(tenantId: string) {
     keySecret,
     client: new Razorpay({
       key_id: keyId,
-      key_secret: keySecret
-    })
+      key_secret: keySecret,
+    }),
   };
 }
 
@@ -300,12 +335,18 @@ function buildMockPaymentLink(appOrigin: string, invoiceId: string) {
   return `${baseUrl}/checkout/invoice/${encodeURIComponent(invoiceId)}?payment=mock`;
 }
 
-function buildInvoiceCallbackUrl(appOrigin: string, publicPaymentToken: string) {
+function buildInvoiceCallbackUrl(
+  appOrigin: string,
+  publicPaymentToken: string,
+) {
   const baseUrl = appOrigin.endsWith("/") ? appOrigin.slice(0, -1) : appOrigin;
   return `${baseUrl}/checkout/invoice/${encodeURIComponent(publicPaymentToken)}?verify=1`;
 }
 
-function buildPublicInvoiceMockLink(appOrigin: string, publicPaymentToken: string) {
+function buildPublicInvoiceMockLink(
+  appOrigin: string,
+  publicPaymentToken: string,
+) {
   const baseUrl = appOrigin.endsWith("/") ? appOrigin.slice(0, -1) : appOrigin;
   return `${baseUrl}/checkout/invoice/${encodeURIComponent(publicPaymentToken)}?payment=mock`;
 }
@@ -313,7 +354,7 @@ function buildPublicInvoiceMockLink(appOrigin: string, publicPaymentToken: strin
 async function ensurePublicPaymentToken(invoiceId: string) {
   const existing = await db.invoice.findFirst({
     where: { id: invoiceId },
-    select: { publicPaymentToken: true }
+    select: { publicPaymentToken: true },
   });
 
   if (existing?.publicPaymentToken) {
@@ -324,11 +365,11 @@ async function ensurePublicPaymentToken(invoiceId: string) {
   const updated = await db.invoice.update({
     where: { id: invoiceId },
     data: {
-      publicPaymentToken: token
+      publicPaymentToken: token,
     },
     select: {
-      publicPaymentToken: true
-    }
+      publicPaymentToken: true,
+    },
   });
 
   return updated.publicPaymentToken as string;
@@ -338,13 +379,13 @@ async function ensureBookAccount(
   tx: any,
   tenantId: string,
   createdBy: string,
-  input: { code: string; name: string; type: string; category: string }
+  input: { code: string; name: string; type: string; category: string },
 ) {
   const existing = await tx.bookAccount.findFirst({
     where: {
       tenantId,
-      code: input.code
-    }
+      code: input.code,
+    },
   });
 
   if (existing) {
@@ -358,24 +399,28 @@ async function ensureBookAccount(
       name: input.name,
       type: input.type,
       category: input.category,
-      createdBy
-    }
+      createdBy,
+    },
   });
 }
 
-async function getTenantLedgerAccounts(tenantId: string): Promise<TenantLedgerAccounts> {
+async function getTenantLedgerAccounts(
+  tenantId: string,
+): Promise<TenantLedgerAccounts> {
   const integration = await db.tenantIntegration.findFirst({
     where: {
       tenantId,
       provider: "STEPUP_BOOKS",
       integrationType: "ACCOUNTING",
-      status: "ACTIVE"
+      status: "ACTIVE",
     },
-    orderBy: { updatedAt: "desc" }
+    orderBy: { updatedAt: "desc" },
   });
 
   const settings = (integration?.settingsJson ?? {}) as {
-    accountMappings?: Partial<Record<keyof TenantLedgerAccounts, Partial<AccountMappingInput>>>;
+    accountMappings?: Partial<
+      Record<keyof TenantLedgerAccounts, Partial<AccountMappingInput>>
+    >;
   };
 
   const defaults: TenantLedgerAccounts = {
@@ -383,33 +428,42 @@ async function getTenantLedgerAccounts(tenantId: string): Promise<TenantLedgerAc
       code: "1100",
       name: "Accounts Receivable",
       type: "CURRENT_ASSET",
-      category: "ASSET"
+      category: "ASSET",
     },
     bank: {
       code: "1000",
       name: "Bank Account",
       type: "CURRENT_ASSET",
-      category: "ASSET"
+      category: "ASSET",
     },
     revenue: {
       code: "4000",
       name: "Sales Revenue",
       type: "OPERATING_REVENUE",
-      category: "REVENUE"
+      category: "REVENUE",
     },
     gstPayable: {
       code: "2100",
       name: "Output GST Payable",
       type: "CURRENT_LIABILITY",
-      category: "LIABILITY"
-    }
+      category: "LIABILITY",
+    },
   };
 
   return {
-    receivable: { ...defaults.receivable, ...(settings.accountMappings?.receivable ?? {}) },
+    receivable: {
+      ...defaults.receivable,
+      ...(settings.accountMappings?.receivable ?? {}),
+    },
     bank: { ...defaults.bank, ...(settings.accountMappings?.bank ?? {}) },
-    revenue: { ...defaults.revenue, ...(settings.accountMappings?.revenue ?? {}) },
-    gstPayable: { ...defaults.gstPayable, ...(settings.accountMappings?.gstPayable ?? {}) }
+    revenue: {
+      ...defaults.revenue,
+      ...(settings.accountMappings?.revenue ?? {}),
+    },
+    gstPayable: {
+      ...defaults.gstPayable,
+      ...(settings.accountMappings?.gstPayable ?? {}),
+    },
   };
 }
 
@@ -420,7 +474,7 @@ async function postLedgerEntry(
   description: string,
   reference: string,
   debit: number,
-  credit: number
+  credit: number,
 ) {
   await tx.ledgerEntry.create({
     data: {
@@ -429,17 +483,17 @@ async function postLedgerEntry(
       description,
       reference,
       debit,
-      credit
-    }
+      credit,
+    },
   });
 
   await tx.bookAccount.update({
     where: { id: accountId },
     data: {
       balance: {
-        increment: debit - credit
-      }
-    }
+        increment: debit - credit,
+      },
+    },
   });
 }
 
@@ -452,7 +506,7 @@ async function settleInvoicePayment(
     paymentTransactionId: string;
     paymentLinkStatus: string;
     paymentCapturedAt: Date;
-  }
+  },
 ) {
   if (invoice.status === "PAID") {
     return invoice;
@@ -460,8 +514,13 @@ async function settleInvoicePayment(
 
   const accounts = await getTenantLedgerAccounts(session.tenant.id);
   const [receivableAccount, bankAccount] = await Promise.all([
-    ensureBookAccount(tx, session.tenant.id, session.user.id, accounts.receivable),
-    ensureBookAccount(tx, session.tenant.id, session.user.id, accounts.bank)
+    ensureBookAccount(
+      tx,
+      session.tenant.id,
+      session.user.id,
+      accounts.receivable,
+    ),
+    ensureBookAccount(tx, session.tenant.id, session.user.id, accounts.bank),
   ]);
 
   const description = `Invoice ${invoice.invoiceNumber} payment received from ${invoice.customerName}`;
@@ -472,7 +531,7 @@ async function settleInvoicePayment(
     description,
     invoice.invoiceNumber,
     invoice.totalAmount,
-    0
+    0,
   );
   await postLedgerEntry(
     tx,
@@ -481,7 +540,7 @@ async function settleInvoicePayment(
     description,
     invoice.invoiceNumber,
     0,
-    invoice.totalAmount
+    invoice.totalAmount,
   );
 
   return tx.invoice.update({
@@ -491,8 +550,8 @@ async function settleInvoicePayment(
       paymentProvider: paymentDetails.provider,
       paymentTransactionId: paymentDetails.paymentTransactionId,
       paymentLinkStatus: paymentDetails.paymentLinkStatus,
-      paymentCapturedAt: paymentDetails.paymentCapturedAt
-    }
+      paymentCapturedAt: paymentDetails.paymentCapturedAt,
+    },
   });
 }
 
@@ -505,7 +564,7 @@ async function verifyInvoicePaymentCore(
     settlementEventKey?: string | null;
     settlementPayload?: unknown;
     skipSignatureCheck?: boolean;
-  } = {}
+  } = {},
 ) {
   if (!invoice.paymentReference || !invoice.paymentProvider) {
     throw new Error("Invoice does not have a payment link yet.");
@@ -516,12 +575,15 @@ async function verifyInvoicePaymentCore(
       invoice,
       verified: true,
       provider: invoice.paymentProvider,
-      paymentTransactionId: invoice.paymentTransactionId
+      paymentTransactionId: invoice.paymentTransactionId,
     };
   }
 
-  let paymentTransactionId = input.razorpayPaymentId?.trim() || `mock_pay_${invoice.id}`;
-  let paymentLinkStatus = (input.razorpayPaymentLinkStatus?.trim() || "paid").toUpperCase();
+  let paymentTransactionId =
+    input.razorpayPaymentId?.trim() || `mock_pay_${invoice.id}`;
+  let paymentLinkStatus = (
+    input.razorpayPaymentLinkStatus?.trim() || "paid"
+  ).toUpperCase();
   let settledProvider = invoice.paymentProvider;
 
   if (invoice.paymentProvider === "RAZORPAY") {
@@ -531,14 +593,24 @@ async function verifyInvoicePaymentCore(
       throw new Error("Razorpay is not configured for this tenant.");
     }
 
-    const paymentLinkId = input.razorpayPaymentLinkId?.trim() || invoice.paymentReference;
+    const paymentLinkId =
+      input.razorpayPaymentLinkId?.trim() || invoice.paymentReference;
     const paymentLinkReferenceId =
-      input.razorpayPaymentLinkReferenceId?.trim() || invoice.publicPaymentToken || invoice.invoiceNumber;
-    const normalizedStatus = (input.razorpayPaymentLinkStatus?.trim() || "paid").toLowerCase();
+      input.razorpayPaymentLinkReferenceId?.trim() ||
+      invoice.publicPaymentToken ||
+      invoice.invoiceNumber;
+    const normalizedStatus = (
+      input.razorpayPaymentLinkStatus?.trim() || "paid"
+    ).toLowerCase();
     const signature = input.razorpaySignature?.trim();
 
-    if (!options.skipSignatureCheck && (!signature || !input.razorpayPaymentId?.trim())) {
-      throw new Error("Razorpay payment verification requires payment id and signature.");
+    if (
+      !options.skipSignatureCheck &&
+      (!signature || !input.razorpayPaymentId?.trim())
+    ) {
+      throw new Error(
+        "Razorpay payment verification requires payment id and signature.",
+      );
     }
 
     if (!options.skipSignatureCheck) {
@@ -546,14 +618,14 @@ async function verifyInvoicePaymentCore(
         paymentLinkId,
         paymentLinkReferenceId,
         normalizedStatus,
-        String(input.razorpayPaymentId ?? "").trim()
+        String(input.razorpayPaymentId ?? "").trim(),
       ].join("|");
 
       const expectedSignature = createHmac("sha256", providerConfig.keySecret)
         .update(payload)
         .digest("hex");
 
-      if (signature !== expectedSignature) {
+      if (!secureCompare(signature, expectedSignature)) {
         throw new Error("Invalid Razorpay payment signature.");
       }
     }
@@ -571,19 +643,21 @@ async function verifyInvoicePaymentCore(
         await transaction.paymentWebhookEvent.create({
           data: {
             tenantId: session.tenant.id,
-            provider: String(settledProvider ?? invoice.paymentProvider ?? "INVOICING").toUpperCase(),
+            provider: String(
+              settledProvider ?? invoice.paymentProvider ?? "INVOICING",
+            ).toUpperCase(),
             eventKey: options.settlementEventKey ?? null,
             idempotencyKey: options.settlementKey,
             payload: (options.settlementPayload as any) ?? {},
             status: "PROCESSED",
-            processedAt: new Date()
-          }
+            processedAt: new Date(),
+          },
         });
       } catch (error) {
         const maybeDuplicate = error as { code?: string };
         if (maybeDuplicate?.code === "P2002") {
           const existingInvoice = await transaction.invoice.findFirst({
-            where: { id: invoice.id }
+            where: { id: invoice.id },
           });
 
           if (existingInvoice) {
@@ -598,7 +672,7 @@ async function verifyInvoicePaymentCore(
       provider: settledProvider,
       paymentTransactionId,
       paymentLinkStatus,
-      paymentCapturedAt: new Date()
+      paymentCapturedAt: new Date(),
     });
   });
 
@@ -607,7 +681,7 @@ async function verifyInvoicePaymentCore(
     verified: true,
     provider: updated.paymentProvider,
     paymentTransactionId: updated.paymentTransactionId,
-    paymentLinkStatus
+    paymentLinkStatus,
   };
 }
 
@@ -617,31 +691,40 @@ export const invoicingService = {
       where: { tenantId: session.tenant.id },
       include: {
         items: {
-          orderBy: { createdAt: "asc" }
+          orderBy: { createdAt: "asc" },
         },
         creditNotes: {
-          orderBy: { createdAt: "desc" }
-        }
+          orderBy: { createdAt: "desc" },
+        },
       },
-      orderBy: { issuedAt: "desc" }
+      orderBy: { issuedAt: "desc" },
     });
   },
 
   async getSummary(session: RequestSession) {
     const invoices = await db.invoice.findMany({
       where: { tenantId: session.tenant.id },
-      include: { creditNotes: true }
+      include: { creditNotes: true },
     });
 
     return {
       totalInvoices: invoices.length,
-      draft: invoices.filter((invoice: any) => invoice.status === "DRAFT").length,
+      draft: invoices.filter((invoice: any) => invoice.status === "DRAFT")
+        .length,
       sent: invoices.filter((invoice: any) => invoice.status === "SENT").length,
       paid: invoices.filter((invoice: any) => invoice.status === "PAID").length,
-      overdue: invoices.filter((invoice: any) => invoice.status === "OVERDUE").length,
+      overdue: invoices.filter((invoice: any) => invoice.status === "OVERDUE")
+        .length,
       outstandingAmount: invoices
-        .filter((invoice: any) => invoice.status !== "PAID" && invoice.status !== "VOID")
-        .reduce((sum: number, invoice: any) => sum + Math.max(0, invoice.totalAmount - getCreditedAmount(invoice)), 0)
+        .filter(
+          (invoice: any) =>
+            invoice.status !== "PAID" && invoice.status !== "VOID",
+        )
+        .reduce(
+          (sum: number, invoice: any) =>
+            sum + Math.max(0, invoice.totalAmount - getCreditedAmount(invoice)),
+          0,
+        ),
     };
   },
 
@@ -649,11 +732,11 @@ export const invoicingService = {
     const invoices = await db.invoice.findMany({
       where: {
         tenantId: session.tenant.id,
-        ...(query.status ? { status: query.status } : {})
+        ...(query.status ? { status: query.status } : {}),
       },
       include: { items: true, creditNotes: true },
       orderBy: { issuedAt: "desc" },
-      take: 100
+      take: 100,
     });
 
     const items = invoices
@@ -675,10 +758,12 @@ export const invoicingService = {
               ? "HIGH"
               : "MEDIUM",
           reasons,
-          totalAmount: invoice.totalAmount
+          totalAmount: invoice.totalAmount,
         } satisfies InvoiceOpsItem;
       })
-      .filter((item: InvoiceOpsItem | null): item is InvoiceOpsItem => Boolean(item))
+      .filter((item: InvoiceOpsItem | null): item is InvoiceOpsItem =>
+        Boolean(item),
+      )
       .sort((left: InvoiceOpsItem, right: InvoiceOpsItem) => {
         const rank = { CRITICAL: 0, HIGH: 1, MEDIUM: 2 };
         return rank[left.priority] - rank[right.priority];
@@ -687,16 +772,20 @@ export const invoicingService = {
     return {
       items,
       total: items.length,
-      critical: items.filter((item: InvoiceOpsItem) => item.priority === "CRITICAL").length,
-      high: items.filter((item: InvoiceOpsItem) => item.priority === "HIGH").length,
-      medium: items.filter((item: InvoiceOpsItem) => item.priority === "MEDIUM").length
+      critical: items.filter(
+        (item: InvoiceOpsItem) => item.priority === "CRITICAL",
+      ).length,
+      high: items.filter((item: InvoiceOpsItem) => item.priority === "HIGH")
+        .length,
+      medium: items.filter((item: InvoiceOpsItem) => item.priority === "MEDIUM")
+        .length,
     };
   },
 
   async getInvoiceReadiness(session: RequestSession, invoiceId: string) {
     const invoice = await db.invoice.findFirst({
       where: { id: invoiceId, tenantId: session.tenant.id },
-      include: { items: true }
+      include: { items: true },
     });
 
     if (!invoice) {
@@ -706,15 +795,18 @@ export const invoicingService = {
     return buildInvoiceReadiness(invoice);
   },
 
-  async getInvoiceAccountingSummary(session: RequestSession, invoiceId: string) {
+  async getInvoiceAccountingSummary(
+    session: RequestSession,
+    invoiceId: string,
+  ) {
     const invoice = await db.invoice.findFirst({
       where: { id: invoiceId, tenantId: session.tenant.id },
       select: {
         id: true,
         invoiceNumber: true,
         status: true,
-        totalAmount: true
-      }
+        totalAmount: true,
+      },
     });
 
     if (!invoice) {
@@ -724,26 +816,32 @@ export const invoicingService = {
     const entries = await db.ledgerEntry.findMany({
       where: {
         tenantId: session.tenant.id,
-        reference: invoice.invoiceNumber
+        reference: invoice.invoiceNumber,
       },
       include: {
-        account: true
+        account: true,
       },
-      orderBy: [{ entryDate: "desc" }, { createdAt: "desc" }]
+      orderBy: [{ entryDate: "desc" }, { createdAt: "desc" }],
     });
 
     const journalGroups = new Map<string, InvoiceAccountingJournal>();
     const accountGroups = new Map<string, InvoiceAccountingLine>();
 
     for (const entry of entries as any[]) {
-      const journalKey = [entry.reference ?? invoice.invoiceNumber, entry.description, new Date(entry.entryDate).toISOString()].join("|");
-      const existingJournal: InvoiceAccountingJournal = journalGroups.get(journalKey) ?? {
+      const journalKey = [
+        entry.reference ?? invoice.invoiceNumber,
+        entry.description,
+        new Date(entry.entryDate).toISOString(),
+      ].join("|");
+      const existingJournal: InvoiceAccountingJournal = journalGroups.get(
+        journalKey,
+      ) ?? {
         reference: entry.reference ?? invoice.invoiceNumber,
         description: entry.description,
         entryDate: new Date(entry.entryDate).toISOString(),
         debit: 0,
         credit: 0,
-        lines: []
+        lines: [],
       };
 
       const line: InvoiceAccountingLine = {
@@ -753,7 +851,7 @@ export const invoicingService = {
         category: entry.account.category,
         debit: entry.debit,
         credit: entry.credit,
-        balance: entry.account.balance
+        balance: entry.account.balance,
       };
 
       existingJournal.debit += entry.debit;
@@ -761,14 +859,16 @@ export const invoicingService = {
       existingJournal.lines.push(line);
       journalGroups.set(journalKey, existingJournal);
 
-      const existingAccount: InvoiceAccountingLine = accountGroups.get(entry.account.id) ?? {
+      const existingAccount: InvoiceAccountingLine = accountGroups.get(
+        entry.account.id,
+      ) ?? {
         accountId: entry.account.id,
         code: entry.account.code,
         name: entry.account.name,
         category: entry.account.category,
         debit: 0,
         credit: 0,
-        balance: entry.account.balance
+        balance: entry.account.balance,
       };
       existingAccount.debit += entry.debit;
       existingAccount.credit += entry.credit;
@@ -782,10 +882,18 @@ export const invoicingService = {
       status: invoice.status,
       totalAmount: invoice.totalAmount,
       journalCount: journalGroups.size,
-      totalDebit: entries.reduce((sum: number, entry: any) => sum + entry.debit, 0),
-      totalCredit: entries.reduce((sum: number, entry: any) => sum + entry.credit, 0),
-      accountLines: Array.from(accountGroups.values()).sort((left, right) => left.code.localeCompare(right.code)),
-      journals: Array.from(journalGroups.values())
+      totalDebit: entries.reduce(
+        (sum: number, entry: any) => sum + entry.debit,
+        0,
+      ),
+      totalCredit: entries.reduce(
+        (sum: number, entry: any) => sum + entry.credit,
+        0,
+      ),
+      accountLines: Array.from(accountGroups.values()).sort((left, right) =>
+        left.code.localeCompare(right.code),
+      ),
+      journals: Array.from(journalGroups.values()),
     } satisfies InvoiceAccountingSummary;
   },
 
@@ -794,19 +902,24 @@ export const invoicingService = {
       where: { tenantId: session.tenant.id },
       include: { creditNotes: true },
       orderBy: { issuedAt: "desc" },
-      take: 100
+      take: 100,
     });
 
     const items = invoices
       .map((invoice: any) => {
         const creditedAmount = getCreditedAmount(invoice);
-        const outstandingAmount = Math.max(0, invoice.totalAmount - creditedAmount - (invoice.status === "PAID" ? invoice.totalAmount : 0));
+        const outstandingAmount = Math.max(
+          0,
+          invoice.totalAmount -
+            creditedAmount -
+            (invoice.status === "PAID" ? invoice.totalAmount : 0),
+        );
         const control = buildInvoiceCollectionControl({
           status: invoice.status,
           dueDate: invoice.dueDate,
           paymentLinkExpiresAt: invoice.paymentLinkExpiresAt,
           lastReminderAt: invoice.lastReminderAt,
-          outstandingAmount
+          outstandingAmount,
         });
 
         return {
@@ -818,19 +931,34 @@ export const invoicingService = {
           creditedAmount,
           outstandingAmount,
           collectionStage: invoice.collectionStage ?? control.stage,
-          nextReminderAt: control.nextReminderAt ? control.nextReminderAt.toISOString() : null,
-          reasons: control.reasons
+          nextReminderAt: control.nextReminderAt
+            ? control.nextReminderAt.toISOString()
+            : null,
+          reasons: control.reasons,
         } satisfies InvoiceCollectionItem;
       })
-      .filter((item: InvoiceCollectionItem) => item.outstandingAmount > 0 || item.creditedAmount > 0);
+      .filter(
+        (item: InvoiceCollectionItem) =>
+          item.outstandingAmount > 0 || item.creditedAmount > 0,
+      );
 
     return {
       total: items.length,
-      overdue: items.filter((item: InvoiceCollectionItem) => item.collectionStage === "OVERDUE").length,
-      reminderDue: items.filter((item: InvoiceCollectionItem) => item.nextReminderAt && new Date(item.nextReminderAt) <= new Date()).length,
-      expiredLinks: items.filter((item: InvoiceCollectionItem) => item.collectionStage === "LINK_EXPIRED").length,
-      creditAdjusted: items.filter((item: InvoiceCollectionItem) => item.creditedAmount > 0).length,
-      items
+      overdue: items.filter(
+        (item: InvoiceCollectionItem) => item.collectionStage === "OVERDUE",
+      ).length,
+      reminderDue: items.filter(
+        (item: InvoiceCollectionItem) =>
+          item.nextReminderAt && new Date(item.nextReminderAt) <= new Date(),
+      ).length,
+      expiredLinks: items.filter(
+        (item: InvoiceCollectionItem) =>
+          item.collectionStage === "LINK_EXPIRED",
+      ).length,
+      creditAdjusted: items.filter(
+        (item: InvoiceCollectionItem) => item.creditedAmount > 0,
+      ).length,
+      items,
     } satisfies InvoiceCollectionsDrilldown;
   },
 
@@ -838,9 +966,9 @@ export const invoicingService = {
     const existingInvoice = await db.invoice.findFirst({
       where: {
         tenantId: session.tenant.id,
-        invoiceNumber: input.invoiceNumber
+        invoiceNumber: input.invoiceNumber,
       },
-      select: { id: true }
+      select: { id: true },
     });
 
     if (existingInvoice) {
@@ -848,18 +976,28 @@ export const invoicingService = {
     }
 
     const computedItems = input.items.map((item) => {
-      const totals = computeLineTotal(item.quantity, item.unitPrice, item.taxRate);
+      const totals = computeLineTotal(
+        item.quantity,
+        item.unitPrice,
+        item.taxRate,
+      );
       return {
         ...item,
         lineTotal: totals.total,
         subtotal: totals.subtotal,
-        tax: totals.tax
+        tax: totals.tax,
       };
     });
 
-    const subtotal = computedItems.reduce((sum, item) => sum + item.subtotal, 0);
+    const subtotal = computedItems.reduce(
+      (sum, item) => sum + item.subtotal,
+      0,
+    );
     const taxAmount = computedItems.reduce((sum, item) => sum + item.tax, 0);
-    const totalAmount = computedItems.reduce((sum, item) => sum + item.lineTotal, 0);
+    const totalAmount = computedItems.reduce(
+      (sum, item) => sum + item.lineTotal,
+      0,
+    );
     const accounts = await getTenantLedgerAccounts(session.tenant.id);
 
     const created = await prisma.$transaction(async (tx) => {
@@ -876,8 +1014,8 @@ export const invoicingService = {
           totalAmount,
           dueDate: input.dueDate ? new Date(input.dueDate) : undefined,
           notes: input.notes,
-          createdBy: session.user.id
-        }
+          createdBy: session.user.id,
+        },
       });
 
       await Promise.all(
@@ -891,10 +1029,10 @@ export const invoicingService = {
               quantity: item.quantity,
               unitPrice: item.unitPrice,
               taxRate: item.taxRate,
-              lineTotal: item.lineTotal
-            }
-          })
-        )
+              lineTotal: item.lineTotal,
+            },
+          }),
+        ),
       );
 
       await work.auditLog.create({
@@ -904,15 +1042,34 @@ export const invoicingService = {
           action: "invoicing.invoice.create",
           entityType: "invoice",
           entityId: invoice.id,
-          payload: JSON.stringify({ invoiceNumber: invoice.invoiceNumber, totalAmount: invoice.totalAmount })
-        }
+          payload: JSON.stringify({
+            invoiceNumber: invoice.invoiceNumber,
+            totalAmount: invoice.totalAmount,
+          }),
+        },
       });
 
-      const [receivableAccount, revenueAccount, gstPayableAccount] = await Promise.all([
-        ensureBookAccount(work, session.tenant.id, session.user.id, accounts.receivable),
-        ensureBookAccount(work, session.tenant.id, session.user.id, accounts.revenue),
-        ensureBookAccount(work, session.tenant.id, session.user.id, accounts.gstPayable)
-      ]);
+      const [receivableAccount, revenueAccount, gstPayableAccount] =
+        await Promise.all([
+          ensureBookAccount(
+            work,
+            session.tenant.id,
+            session.user.id,
+            accounts.receivable,
+          ),
+          ensureBookAccount(
+            work,
+            session.tenant.id,
+            session.user.id,
+            accounts.revenue,
+          ),
+          ensureBookAccount(
+            work,
+            session.tenant.id,
+            session.user.id,
+            accounts.gstPayable,
+          ),
+        ]);
 
       const description = `Invoice ${invoice.invoiceNumber} posted for ${invoice.customerName}`;
       await postLedgerEntry(
@@ -922,7 +1079,7 @@ export const invoicingService = {
         description,
         invoice.invoiceNumber,
         totalAmount,
-        0
+        0,
       );
       await postLedgerEntry(
         work,
@@ -931,7 +1088,7 @@ export const invoicingService = {
         description,
         invoice.invoiceNumber,
         0,
-        subtotal
+        subtotal,
       );
 
       if (taxAmount > 0) {
@@ -942,7 +1099,7 @@ export const invoicingService = {
           description,
           invoice.invoiceNumber,
           0,
-          taxAmount
+          taxAmount,
         );
       }
 
@@ -954,7 +1111,7 @@ export const invoicingService = {
       sourceRef: created.id,
       title: `Invoice created: ${created.invoiceNumber}`,
       content: `Invoice ${created.invoiceNumber} was issued to ${created.customerName} for ${created.totalAmount} ${created.currency}.`,
-      tags: ["invoicing", created.status.toLowerCase()]
+      tags: ["invoicing", created.status.toLowerCase()],
     });
 
     return created;
@@ -964,13 +1121,13 @@ export const invoicingService = {
     const invoice = await db.invoice.findFirst({
       where: {
         id: invoiceId,
-        tenantId: session.tenant.id
+        tenantId: session.tenant.id,
       },
       include: {
         items: {
-          orderBy: { createdAt: "asc" }
-        }
-      }
+          orderBy: { createdAt: "asc" },
+        },
+      },
     });
 
     if (!invoice) {
@@ -980,21 +1137,23 @@ export const invoicingService = {
     const pdfBuffer = await generateInvoicePdf({
       invoiceNumber: invoice.invoiceNumber,
       issuedAt: new Date(invoice.issuedAt).toISOString().slice(0, 10),
-      dueDate: invoice.dueDate ? new Date(invoice.dueDate).toISOString().slice(0, 10) : null,
+      dueDate: invoice.dueDate
+        ? new Date(invoice.dueDate).toISOString().slice(0, 10)
+        : null,
       seller: {
         name: session.tenant.name,
-        email: `${session.tenant.slug}@stepup-online.net`
+        email: `${session.tenant.slug}@stepup-online.net`,
       },
       buyer: {
         name: invoice.customerName,
-        email: invoice.customerEmail
+        email: invoice.customerEmail,
       },
       currency: invoice.currency,
       subtotal: invoice.subtotal,
       taxAmount: invoice.taxAmount,
       totalAmount: invoice.totalAmount,
       notes: invoice.notes,
-      items: invoice.items
+      items: invoice.items,
     });
 
     const storageKey = `invoicing/${session.tenant.slug}/${invoice.invoiceNumber}-${invoice.id}.pdf`;
@@ -1002,7 +1161,7 @@ export const invoicingService = {
       tenantId: session.tenant.id,
       storageKey,
       body: pdfBuffer,
-      contentType: "application/pdf"
+      contentType: "application/pdf",
     });
 
     const asset = await db.fileAsset.create({
@@ -1019,17 +1178,17 @@ export const invoicingService = {
         entityId: invoice.id,
         publicUrl: stored.publicUrl,
         metadataJson: {
-          invoiceNumber: invoice.invoiceNumber
+          invoiceNumber: invoice.invoiceNumber,
         },
-        createdBy: session.user.id
-      }
+        createdBy: session.user.id,
+      },
     });
 
     await db.invoice.update({
       where: { id: invoice.id },
       data: {
-        pdfUrl: stored.publicUrl
-      }
+        pdfUrl: stored.publicUrl,
+      },
     });
 
     await prisma.auditLog.create({
@@ -1041,25 +1200,29 @@ export const invoicingService = {
         entityId: invoice.id,
         payload: JSON.stringify({
           storageKey,
-          publicUrl: stored.publicUrl
-        })
-      }
+          publicUrl: stored.publicUrl,
+        }),
+      },
     });
 
     return {
       invoiceId: invoice.id,
       fileAssetId: asset.id,
       pdfUrl: stored.publicUrl,
-      ...(await getSignedDownloadUrl(session.tenant.id, storageKey))
+      ...(await getSignedDownloadUrl(session.tenant.id, storageKey)),
     };
   },
 
-  async sendReminder(session: RequestSession, invoiceId: string, input: InvoiceReminderInput) {
+  async sendReminder(
+    session: RequestSession,
+    invoiceId: string,
+    input: InvoiceReminderInput,
+  ) {
     const invoice = await db.invoice.findFirst({
       where: {
         id: invoiceId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!invoice) {
@@ -1081,17 +1244,21 @@ export const invoicingService = {
         `<p>${input.message}</p>`,
         `<p>Invoice: <strong>${invoice.invoiceNumber}</strong></p>`,
         `<p>Amount: <strong>${invoice.currency} ${invoice.totalAmount.toFixed(2)}</strong></p>`,
-        `<p>Status: <strong>${invoice.status}</strong></p>`
-      ].join("")
+        `<p>Status: <strong>${invoice.status}</strong></p>`,
+      ].join(""),
     };
 
     const queued = isQueueEnabled()
-      ? await enqueueRequiredJob(queueNames.email, "invoicing.reminder", emailJob)
+      ? await enqueueRequiredJob(
+          queueNames.email,
+          "invoicing.reminder",
+          emailJob,
+        )
       : {
           queued: false,
           queueName: queueNames.email,
           jobId: null,
-          reason: "Delivered immediately because Redis is not configured."
+          reason: "Delivered immediately because Redis is not configured.",
         };
 
     let deliveryMode: "QUEUED" | "DIRECT" = queued.queued ? "QUEUED" : "DIRECT";
@@ -1102,11 +1269,13 @@ export const invoicingService = {
         to: emailJob.to,
         subject: emailJob.subject,
         text: emailJob.text,
-        html: emailJob.html
+        html: emailJob.html,
       });
 
       if (!sent.sent) {
-        throw new Error(sent.reason ?? "Reminder email delivery is unavailable.");
+        throw new Error(
+          sent.reason ?? "Reminder email delivery is unavailable.",
+        );
       }
 
       deliveryReason = "Delivered immediately because Redis is not configured.";
@@ -1124,9 +1293,9 @@ export const invoicingService = {
           deliveryReason,
           queueName: queued.queueName,
           jobId: queued.jobId,
-          to: invoice.customerEmail
-        })
-      }
+          to: invoice.customerEmail,
+        }),
+      },
     });
 
     const now = new Date();
@@ -1135,8 +1304,9 @@ export const invoicingService = {
       data: {
         lastReminderAt: now,
         nextReminderAt: new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000),
-        collectionStage: invoice.status === "OVERDUE" ? "OVERDUE" : "COLLECTING"
-      }
+        collectionStage:
+          invoice.status === "OVERDUE" ? "OVERDUE" : "COLLECTING",
+      },
     });
 
     return {
@@ -1146,16 +1316,20 @@ export const invoicingService = {
       queueName: queued.queueName,
       jobId: queued.jobId,
       invoiceId: invoice.id,
-      to: invoice.customerEmail
+      to: invoice.customerEmail,
     };
   },
 
-  async createPaymentLink(session: RequestSession, invoiceId: string, input: InvoicePaymentLinkInput) {
+  async createPaymentLink(
+    session: RequestSession,
+    invoiceId: string,
+    input: InvoicePaymentLinkInput,
+  ) {
     const invoice = await db.invoice.findFirst({
       where: {
         id: invoiceId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!invoice) {
@@ -1171,25 +1345,38 @@ export const invoicingService = {
     }
 
     if (!["SENT", "OVERDUE"].includes(invoice.status)) {
-      throw new Error("Only sent or overdue invoices can receive payment links.");
+      throw new Error(
+        "Only sent or overdue invoices can receive payment links.",
+      );
     }
 
     const publicPaymentToken = await ensurePublicPaymentToken(invoice.id);
     const providerConfig = await getTenantRazorpayConfig(session.tenant.id);
-    const expiresAt = new Date(Date.now() + input.expiresInDays * 24 * 60 * 60 * 1000);
+    const expiresAt = new Date(
+      Date.now() + input.expiresInDays * 24 * 60 * 60 * 1000,
+    );
 
     let paymentReference = `mock_invoice_${invoice.id}_${Date.now()}`;
-    let paymentLinkUrl = buildPublicInvoiceMockLink(env.APP_ORIGIN, publicPaymentToken);
+    let paymentLinkUrl = buildPublicInvoiceMockLink(
+      env.APP_ORIGIN,
+      publicPaymentToken,
+    );
     let paymentLinkStatus = "CREATED";
 
     if (providerConfig.client) {
       const paymentLinkApi = ((providerConfig.client as any).paymentLink ??
         (providerConfig.client as any).paymentLinks) as
-        | { create: (input: Record<string, unknown>) => Promise<Record<string, unknown>> }
+        | {
+            create: (
+              input: Record<string, unknown>,
+            ) => Promise<Record<string, unknown>>;
+          }
         | undefined;
 
       if (!paymentLinkApi?.create) {
-        throw new Error("Configured Razorpay client does not support payment links.");
+        throw new Error(
+          "Configured Razorpay client does not support payment links.",
+        );
       }
 
       const response = await paymentLinkApi.create({
@@ -1199,27 +1386,37 @@ export const invoicingService = {
         description: `Invoice ${invoice.invoiceNumber} for ${invoice.customerName}`,
         reference_id: publicPaymentToken,
         expire_by: Math.floor(expiresAt.getTime() / 1000),
-        callback_url: buildInvoiceCallbackUrl(env.APP_ORIGIN, publicPaymentToken),
+        callback_url: buildInvoiceCallbackUrl(
+          env.APP_ORIGIN,
+          publicPaymentToken,
+        ),
         callback_method: "get",
         customer: {
           name: invoice.customerName,
-          email: invoice.customerEmail ?? undefined
+          email: invoice.customerEmail ?? undefined,
         },
         notify: {
           email: input.notifyCustomer && Boolean(invoice.customerEmail),
-          sms: false
+          sms: false,
         },
         reminder_enable: true,
         notes: {
           tenantId: session.tenant.id,
           invoiceId: invoice.id,
-          invoiceNumber: invoice.invoiceNumber
-        }
+          invoiceNumber: invoice.invoiceNumber,
+        },
       });
 
       paymentReference = String(response.id ?? paymentReference);
-      paymentLinkUrl = String(response.short_url ?? response.shortUrl ?? response.url ?? paymentLinkUrl);
-      paymentLinkStatus = String(response.status ?? paymentLinkStatus).toUpperCase();
+      paymentLinkUrl = String(
+        response.short_url ??
+          response.shortUrl ??
+          response.url ??
+          paymentLinkUrl,
+      );
+      paymentLinkStatus = String(
+        response.status ?? paymentLinkStatus,
+      ).toUpperCase();
     }
 
     const updated = await db.invoice.update({
@@ -1231,8 +1428,8 @@ export const invoicingService = {
         paymentLinkUrl,
         paymentLinkStatus,
         paymentLinkExpiresAt: expiresAt,
-        collectionStage: "COLLECTING"
-      }
+        collectionStage: "COLLECTING",
+      },
     });
 
     await prisma.auditLog.create({
@@ -1248,9 +1445,9 @@ export const invoicingService = {
           paymentReference,
           paymentLinkUrl,
           paymentLinkStatus,
-          expiresAt: expiresAt.toISOString()
-        })
-      }
+          expiresAt: expiresAt.toISOString(),
+        }),
+      },
     });
 
     return {
@@ -1261,16 +1458,20 @@ export const invoicingService = {
       paymentReference: updated.paymentReference,
       paymentLinkUrl: updated.paymentLinkUrl,
       paymentLinkStatus: updated.paymentLinkStatus,
-      paymentLinkExpiresAt: updated.paymentLinkExpiresAt
+      paymentLinkExpiresAt: updated.paymentLinkExpiresAt,
     };
   },
 
-  async verifyPayment(session: RequestSession, invoiceId: string, input: InvoicePaymentVerifyInput) {
+  async verifyPayment(
+    session: RequestSession,
+    invoiceId: string,
+    input: InvoicePaymentVerifyInput,
+  ) {
     const invoice = await db.invoice.findFirst({
       where: {
         id: invoiceId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!invoice) {
@@ -1290,9 +1491,9 @@ export const invoicingService = {
           provider: invoice.paymentProvider,
           paymentReference: invoice.paymentReference,
           paymentTransactionId: result.paymentTransactionId,
-          paymentLinkStatus: result.paymentLinkStatus
-        })
-      }
+          paymentLinkStatus: result.paymentLinkStatus,
+        }),
+      },
     });
 
     return result;
@@ -1300,7 +1501,7 @@ export const invoicingService = {
 
   async getPublicPaymentPage(publicPaymentToken: string) {
     const invoice = await db.invoice.findFirst({
-      where: { publicPaymentToken }
+      where: { publicPaymentToken },
     });
 
     if (!invoice) {
@@ -1323,13 +1524,16 @@ export const invoicingService = {
       paymentReference: invoice.paymentReference,
       paymentLinkUrl: invoice.paymentLinkUrl,
       paymentLinkStatus: invoice.paymentLinkStatus,
-      paymentLinkExpiresAt: invoice.paymentLinkExpiresAt
+      paymentLinkExpiresAt: invoice.paymentLinkExpiresAt,
     };
   },
 
-  async verifyPublicPayment(publicPaymentToken: string, input: InvoicePaymentVerifyInput) {
+  async verifyPublicPayment(
+    publicPaymentToken: string,
+    input: InvoicePaymentVerifyInput,
+  ) {
     const invoice = await db.invoice.findFirst({
-      where: { publicPaymentToken }
+      where: { publicPaymentToken },
     });
 
     if (!invoice) {
@@ -1338,19 +1542,19 @@ export const invoicingService = {
 
     const session = {
       tenant: { id: invoice.tenantId },
-      user: { id: invoice.createdBy }
+      user: { id: invoice.createdBy },
     } as RequestSession;
 
     const result = await verifyInvoicePaymentCore(invoice, input, session);
     return {
       ...result,
-      publicPaymentToken
+      publicPaymentToken,
     };
   },
 
   async listCreditNotes(session: RequestSession, invoiceId: string) {
     const invoice = await db.invoice.findFirst({
-      where: { id: invoiceId, tenantId: session.tenant.id }
+      where: { id: invoiceId, tenantId: session.tenant.id },
     });
 
     if (!invoice) {
@@ -1360,16 +1564,20 @@ export const invoicingService = {
     return db.invoiceCreditNote.findMany({
       where: {
         tenantId: session.tenant.id,
-        invoiceId
+        invoiceId,
       },
-      orderBy: { createdAt: "desc" }
+      orderBy: { createdAt: "desc" },
     });
   },
 
-  async createCreditNote(session: RequestSession, invoiceId: string, input: CreateInvoiceCreditNoteInput) {
+  async createCreditNote(
+    session: RequestSession,
+    invoiceId: string,
+    input: CreateInvoiceCreditNoteInput,
+  ) {
     const invoice = await db.invoice.findFirst({
       where: { id: invoiceId, tenantId: session.tenant.id },
-      include: { creditNotes: true }
+      include: { creditNotes: true },
     });
 
     if (!invoice) {
@@ -1379,9 +1587,9 @@ export const invoicingService = {
     const existing = await db.invoiceCreditNote.findFirst({
       where: {
         tenantId: session.tenant.id,
-        creditNoteNumber: input.creditNoteNumber
+        creditNoteNumber: input.creditNoteNumber,
       },
-      select: { id: true }
+      select: { id: true },
     });
 
     if (existing) {
@@ -1408,56 +1616,105 @@ export const invoicingService = {
           taxAmount: input.taxAmount,
           totalAmount,
           notes: input.notes,
-          createdBy: session.user.id
-        }
+          createdBy: session.user.id,
+        },
       });
 
-      const [receivableAccount, revenueAccount, gstPayableAccount] = await Promise.all([
-        ensureBookAccount(work, session.tenant.id, session.user.id, accounts.receivable),
-        ensureBookAccount(work, session.tenant.id, session.user.id, accounts.revenue),
-        ensureBookAccount(work, session.tenant.id, session.user.id, accounts.gstPayable)
-      ]);
+      const [receivableAccount, revenueAccount, gstPayableAccount] =
+        await Promise.all([
+          ensureBookAccount(
+            work,
+            session.tenant.id,
+            session.user.id,
+            accounts.receivable,
+          ),
+          ensureBookAccount(
+            work,
+            session.tenant.id,
+            session.user.id,
+            accounts.revenue,
+          ),
+          ensureBookAccount(
+            work,
+            session.tenant.id,
+            session.user.id,
+            accounts.gstPayable,
+          ),
+        ]);
 
       const description = `Credit note ${creditNote.creditNoteNumber} issued for invoice ${invoice.invoiceNumber}`;
-      await postLedgerEntry(work, session.tenant.id, revenueAccount.id, description, creditNote.creditNoteNumber, input.amount, 0);
+      await postLedgerEntry(
+        work,
+        session.tenant.id,
+        revenueAccount.id,
+        description,
+        creditNote.creditNoteNumber,
+        input.amount,
+        0,
+      );
       if (input.taxAmount > 0) {
-        await postLedgerEntry(work, session.tenant.id, gstPayableAccount.id, description, creditNote.creditNoteNumber, input.taxAmount, 0);
+        await postLedgerEntry(
+          work,
+          session.tenant.id,
+          gstPayableAccount.id,
+          description,
+          creditNote.creditNoteNumber,
+          input.taxAmount,
+          0,
+        );
       }
-      await postLedgerEntry(work, session.tenant.id, receivableAccount.id, description, creditNote.creditNoteNumber, 0, totalAmount);
+      await postLedgerEntry(
+        work,
+        session.tenant.id,
+        receivableAccount.id,
+        description,
+        creditNote.creditNoteNumber,
+        0,
+        totalAmount,
+      );
 
-      const remaining = Math.max(0, invoice.totalAmount - alreadyCredited - totalAmount);
+      const remaining = Math.max(
+        0,
+        invoice.totalAmount - alreadyCredited - totalAmount,
+      );
       await work.invoice.update({
         where: { id: invoice.id },
         data: {
           collectionStage: remaining > 0 ? "COLLECTING" : "SETTLED",
-          nextReminderAt: remaining > 0 ? invoice.nextReminderAt : null
-        }
+          nextReminderAt: remaining > 0 ? invoice.nextReminderAt : null,
+        },
       });
 
       return creditNote;
     });
   },
 
-  async runCollectionSweep(session: RequestSession, input: InvoiceCollectionSweepInput) {
+  async runCollectionSweep(
+    session: RequestSession,
+    input: InvoiceCollectionSweepInput,
+  ) {
     const invoices = await db.invoice.findMany({
       where: {
         tenantId: session.tenant.id,
-        status: { in: ["SENT", "OVERDUE"] }
+        status: { in: ["SENT", "OVERDUE"] },
       },
       include: { creditNotes: true },
-      orderBy: { issuedAt: "desc" }
+      orderBy: { issuedAt: "desc" },
     });
 
     const result: InvoiceCollectionSweepResult = {
       processed: 0,
       markedOverdue: 0,
       remindersScheduled: 0,
-      items: []
+      items: [],
     };
 
     for (const invoice of invoices as any[]) {
       const creditedAmount = getCreditedAmount(invoice);
-      const outstandingAmount = Math.max(0, invoice.totalAmount - creditedAmount);
+      const outstandingAmount = Math.max(
+        0,
+        invoice.totalAmount - creditedAmount,
+      );
       const control = buildInvoiceCollectionControl({
         status: invoice.status,
         dueDate: invoice.dueDate,
@@ -1465,7 +1722,7 @@ export const invoicingService = {
         lastReminderAt: invoice.lastReminderAt,
         outstandingAmount,
         reminderCadenceDays: input.reminderCadenceDays,
-        overdueDays: input.overdueDays
+        overdueDays: input.overdueDays,
       });
 
       result.processed += 1;
@@ -1475,8 +1732,8 @@ export const invoicingService = {
         data: {
           status: control.shouldMarkOverdue ? "OVERDUE" : invoice.status,
           collectionStage: control.stage,
-          nextReminderAt: control.nextReminderAt
-        }
+          nextReminderAt: control.nextReminderAt,
+        },
       });
 
       if (control.shouldMarkOverdue) {
@@ -1488,21 +1745,28 @@ export const invoicingService = {
 
       result.items.push({
         invoiceId: invoice.id,
-        action: control.shouldMarkOverdue ? "MARK_OVERDUE" : control.shouldScheduleReminder ? "QUEUE_REMINDER" : "NONE",
-        stage: control.stage
+        action: control.shouldMarkOverdue
+          ? "MARK_OVERDUE"
+          : control.shouldScheduleReminder
+            ? "QUEUE_REMINDER"
+            : "NONE",
+        stage: control.stage,
       });
     }
 
     return result;
   },
 
-  async handleRazorpayWebhook(payload: unknown, input: { rawBody?: string; signature?: string } = {}) {
+  async handleRazorpayWebhook(
+    payload: unknown,
+    input: { rawBody?: string; signature?: string } = {},
+  ) {
     const details = extractRazorpaySettlementContext(payload as any);
 
     if (!details.paymentLinkId) {
       return {
         processed: false,
-        reason: "Webhook payload does not include a Razorpay payment link id."
+        reason: "Webhook payload does not include a Razorpay payment link id.",
       };
     }
 
@@ -1511,15 +1775,17 @@ export const invoicingService = {
         paymentProvider: "RAZORPAY",
         OR: [
           { paymentReference: details.paymentLinkId },
-          ...(details.paymentLinkReferenceId ? [{ publicPaymentToken: details.paymentLinkReferenceId }] : [])
-        ]
-      }
+          ...(details.paymentLinkReferenceId
+            ? [{ publicPaymentToken: details.paymentLinkReferenceId }]
+            : []),
+        ],
+      },
     });
 
     if (!invoice) {
       return {
         processed: false,
-        reason: "No invoice matched the Razorpay payment link."
+        reason: "No invoice matched the Razorpay payment link.",
       };
     }
 
@@ -1528,7 +1794,7 @@ export const invoicingService = {
       const isValid = verifyRazorpayWebhookSignature(
         input.rawBody,
         input.signature,
-        providerConfig.keySecret
+        providerConfig.keySecret,
       );
       if (!isValid) {
         throw new Error("Invalid Razorpay webhook signature.");
@@ -1537,7 +1803,7 @@ export const invoicingService = {
 
     const session = {
       tenant: { id: invoice.tenantId },
-      user: { id: invoice.createdBy }
+      user: { id: invoice.createdBy },
     } as RequestSession;
 
     const result = await verifyInvoicePaymentCore(
@@ -1545,16 +1811,19 @@ export const invoicingService = {
       {
         razorpayPaymentId: details.paymentId,
         razorpayPaymentLinkId: details.paymentLinkId,
-        razorpayPaymentLinkReferenceId: details.paymentLinkReferenceId || invoice.publicPaymentToken || undefined,
-        razorpayPaymentLinkStatus: details.paymentLinkStatus || "PAID"
+        razorpayPaymentLinkReferenceId:
+          details.paymentLinkReferenceId ||
+          invoice.publicPaymentToken ||
+          undefined,
+        razorpayPaymentLinkStatus: details.paymentLinkStatus || "PAID",
       },
       session,
       {
         settlementKey: buildRazorpayIdempotencyKey(payload),
         settlementEventKey: details.event || null,
         settlementPayload: payload,
-        skipSignatureCheck: true
-      }
+        skipSignatureCheck: true,
+      },
     );
 
     return {
@@ -1562,14 +1831,18 @@ export const invoicingService = {
       invoiceId: invoice.id,
       paymentLinkId: details.paymentLinkId,
       paymentId: result.paymentTransactionId,
-      paymentLinkStatus: result.paymentLinkStatus ?? details.paymentLinkStatus
+      paymentLinkStatus: result.paymentLinkStatus ?? details.paymentLinkStatus,
     };
   },
 
-  async updateInvoiceStatus(session: RequestSession, invoiceId: string, input: UpdateInvoiceStatusInput) {
+  async updateInvoiceStatus(
+    session: RequestSession,
+    invoiceId: string,
+    input: UpdateInvoiceStatusInput,
+  ) {
     const existing = await db.invoice.findFirst({
       where: { id: invoiceId, tenantId: session.tenant.id },
-      include: { items: true }
+      include: { items: true },
     });
 
     if (!existing) {
@@ -1586,16 +1859,17 @@ export const invoicingService = {
         ? await prisma.$transaction(async (tx) =>
             settleInvoicePayment(tx as any, session, existing, {
               provider: existing.paymentProvider ?? "MANUAL",
-              paymentTransactionId: existing.paymentTransactionId ?? `manual_${existing.id}`,
+              paymentTransactionId:
+                existing.paymentTransactionId ?? `manual_${existing.id}`,
               paymentLinkStatus: "SETTLED",
-              paymentCapturedAt: new Date()
-            })
+              paymentCapturedAt: new Date(),
+            }),
           )
         : await db.invoice.update({
             where: { id: existing.id },
             data: {
-              status: input.status
-            }
+              status: input.status,
+            },
           });
 
     await prisma.auditLog.create({
@@ -1605,17 +1879,17 @@ export const invoicingService = {
         action: "invoicing.invoice.update",
         entityType: "invoice",
         entityId: updated.id,
-        payload: JSON.stringify(input)
-      }
+        payload: JSON.stringify(input),
+      },
     });
 
     await atmaIngestService.addPersonalMemory(session, {
       source: "DOC",
       title: `Invoice status changed: ${updated.invoiceNumber}`,
       content: `Invoice ${updated.invoiceNumber} is now ${updated.status}.`,
-      tags: ["invoicing", updated.status.toLowerCase()]
+      tags: ["invoicing", updated.status.toLowerCase()],
     });
 
     return updated;
-  }
+  },
 };
