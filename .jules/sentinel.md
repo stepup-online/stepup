@@ -1,0 +1,4 @@
+## 2025-06-04 - Fix timing attacks in cryptographic signatures
+**Vulnerability:** Simple string equality (`===` or `!==`) was used to compare cryptographic signatures and TOTP codes.
+**Learning:** Comparing cryptographic hashes, signatures, and secrets using simple equality leaks information about the expected value through the time it takes to compare them. The longer the matching prefix, the longer the comparison takes, which allows attackers to brute-force signatures via timing attacks.
+**Prevention:** Always use `crypto.timingSafeEqual` to verify cryptographic strings, hashes, and secrets. Ensure both inputs are of the same length by first checking their buffer lengths, since `timingSafeEqual` will throw if the lengths do not match.
