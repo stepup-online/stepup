@@ -150,6 +150,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ### Website and commerce
 
+*(Note: Structural scaffolding has been initialized for the iOS app and the missing web modules: Store, Booking, Website Builder. Do not mark these as complete until full functionality is implemented.)*
 - [ ] StepUp Website Builder
 - [ ] StepUp Store
 - [ ] StepUp Booking
