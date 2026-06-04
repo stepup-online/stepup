@@ -1,0 +1,1 @@
+export default function WebsiteBuilderPage() { return <div>Website Builder (Scaffold)</div>; }
