@@ -702,15 +702,15 @@ export const manufacturingService = {
     return {
       workOrderId: existing.id,
       workOrderNo: existing.workOrderNo,
-      materialsCost: roundMetric(materialsCost),
-      laborCost: roundMetric(input.laborCost),
-      overheadCost: roundMetric(input.overheadCost),
-      totalCost: roundMetric(totalCost),
-      costPerUnit: roundMetric(costPerUnit),
+      materialsCost: Math.round(materialsCost),
+      laborCost: Math.round(input.laborCost),
+      overheadCost: Math.round(input.overheadCost),
+      totalCost: Math.round(totalCost),
+      costPerUnit: Math.round(costPerUnit),
       yieldPercent: input.yieldPercent,
       materialLines: input.materials.map((m) => ({
         ...m,
-        lineCost: roundMetric(m.quantity * m.unitCost)
+        lineCost: Math.round(m.quantity * m.unitCost)
       }))
     };
   }
