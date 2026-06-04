@@ -1,0 +1,4 @@
+## 2025-06-04 - Timing Attack Vulnerabilities in Cryptographic Comparisons
+**Vulnerability:** String comparisons (`===`) were used for sensitive token validations, specifically for verifying Razorpay webhook signatures and Vault TOTP codes.
+**Learning:** Standard string equality checks abort early when a character mismatch occurs. This allows an attacker to deduce the correct token one byte at a time by measuring the time it takes for the server to respond (a timing attack).
+**Prevention:** Always use `crypto.timingSafeEqual` (or a similar constant-time comparison utility) when verifying sensitive signatures, hashes, HMACs, passwords, or tokens (like TOTP). Additionally, when converting strings to buffers to pass to `timingSafeEqual`, ensure their lengths match *before* passing them, as passing differently-sized buffers to `timingSafeEqual` throws an error.
