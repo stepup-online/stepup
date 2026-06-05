@@ -191,6 +191,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ### Unique differentiators
 
+- [ ] StepUp iOS App Scaffold (Foundation exists via SPM)
 - [ ] StepUp Pocket
 - [ ] StepUp Connect
 - [ ] StepUp Lens
