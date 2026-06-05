@@ -12,8 +12,25 @@ const zillaSlab = Zilla_Slab({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://stepup-online.net"),
-  title: "StepUp",
-  description: "StepUp Business OS foundation dashboard",
+  title: {
+    default: "StepUp | Business OS Foundation",
+    template: "%s | StepUp Business OS"
+  },
+  description: "StepUp is the ultimate Business OS platform, offering comprehensive tools for administration, workspace management, analytics, and seamless operations scaling.",
+  keywords: ["Business OS", "Workspace Management", "Analytics", "Operations", "SaaS", "Enterprise Tools"],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://stepup-online.net",
+    title: "StepUp | Comprehensive Business OS",
+    description: "Empower your organization with StepUp's integrated workspace tools and administration dashboards.",
+    siteName: "StepUp"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "StepUp | Comprehensive Business OS",
+    description: "Empower your organization with StepUp's integrated workspace tools and administration dashboards."
+  },
   alternates: {
     canonical: "/"
   }
