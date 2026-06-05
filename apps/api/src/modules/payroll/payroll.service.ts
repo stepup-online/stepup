@@ -798,50 +798,46 @@ export const payrollService = {
         }
       });
 
-      await Promise.all(
-        computedItems.map((item) =>
-          work.payrollItem.create({
-            data: {
-              tenantId: session.tenant.id,
-              payrollRunId: run.id,
-              employeeName: item.employeeName,
-              employeeEmail: item.employeeEmail,
+      await work.payrollItem.createMany({
+        data: computedItems.map((item) => ({
+          tenantId: session.tenant.id,
+          payrollRunId: run.id,
+          employeeName: item.employeeName,
+          employeeEmail: item.employeeEmail,
+          basicPay: item.basicPay,
+          hra: item.hra,
+          specialPay: item.specialPay,
+          deductions: item.statutory.totalDeductions,
+          netPay: item.statutory.netPay,
+          grossPay: item.statutory.grossPay,
+          pfEmployee: item.statutory.pfEmployee,
+          pfEmployer: item.statutory.pfEmployer,
+          esiEmployee: item.statutory.esiEmployee,
+          esiEmployer: item.statutory.esiEmployer,
+          professionalTax: item.statutory.professionalTax,
+          tds: item.statutory.tds,
+          payslipData: {
+            earnings: {
               basicPay: item.basicPay,
               hra: item.hra,
               specialPay: item.specialPay,
-              deductions: item.statutory.totalDeductions,
-              netPay: item.statutory.netPay,
-              grossPay: item.statutory.grossPay,
+              grossPay: item.statutory.grossPay
+            },
+            deductions: {
               pfEmployee: item.statutory.pfEmployee,
-              pfEmployer: item.statutory.pfEmployer,
               esiEmployee: item.statutory.esiEmployee,
-              esiEmployer: item.statutory.esiEmployer,
               professionalTax: item.statutory.professionalTax,
               tds: item.statutory.tds,
-              payslipData: {
-                earnings: {
-                  basicPay: item.basicPay,
-                  hra: item.hra,
-                  specialPay: item.specialPay,
-                  grossPay: item.statutory.grossPay
-                },
-                deductions: {
-                  pfEmployee: item.statutory.pfEmployee,
-                  esiEmployee: item.statutory.esiEmployee,
-                  professionalTax: item.statutory.professionalTax,
-                  tds: item.statutory.tds,
-                  manualDeductions: item.statutory.manualDeductions,
-                  totalDeductions: item.statutory.totalDeductions
-                },
-                employerContributions: {
-                  pfEmployer: item.statutory.pfEmployer,
-                  esiEmployer: item.statutory.esiEmployer
-                }
-              }
+              manualDeductions: item.statutory.manualDeductions,
+              totalDeductions: item.statutory.totalDeductions
+            },
+            employerContributions: {
+              pfEmployer: item.statutory.pfEmployer,
+              esiEmployer: item.statutory.esiEmployer
             }
-          })
-        )
-      );
+          }
+        }))
+      });
 
       await work.auditLog.create({
         data: {

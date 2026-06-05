@@ -1,0 +1,3 @@
+## 2025-06-05 - Batch Payroll Item Creation
+**Learning:** In the payroll generation module, processing the computed list of payroll items one by one using a `Promise.all` wrapped around a Prisma `model.create()` query inside a loop causes a severe N+1 insertion problem. This creates high overhead by doing a separate `INSERT` for each item, which can block the main thread and database connection for large companies.
+**Action:** Always refactor loops creating multiple database entries into a single `model.createMany({ data: items.map(...) })` query inside Prisma transactions to achieve optimal bulk insert performance.
