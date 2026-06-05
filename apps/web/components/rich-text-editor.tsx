@@ -1,5 +1,6 @@
 "use client";
 
+import DOMPurify from "isomorphic-dompurify";
 import { useEffect, useRef, useState } from "react";
 
 type RichTextEditorProps = {
@@ -9,21 +10,25 @@ type RichTextEditorProps = {
   minHeight?: number;
 };
 
-const toolbarActions: Array<{ label: string; command: string; value?: string }> = [
+const toolbarActions: Array<{
+  label: string;
+  command: string;
+  value?: string;
+}> = [
   { label: "B", command: "bold" },
   { label: "I", command: "italic" },
   { label: "H2", command: "formatBlock", value: "<h2>" },
   { label: "H3", command: "formatBlock", value: "<h3>" },
   { label: "• List", command: "insertUnorderedList" },
   { label: "1. List", command: "insertOrderedList" },
-  { label: "Code", command: "formatBlock", value: "<pre>" }
+  { label: "Code", command: "formatBlock", value: "<pre>" },
 ];
 
 export function RichTextEditor({
   name,
   initialValue = "",
   placeholder = "Start writing...",
-  minHeight = 220
+  minHeight = 220,
 }: RichTextEditorProps) {
   const editorRef = useRef<HTMLDivElement | null>(null);
   const [value, setValue] = useState(initialValue);
@@ -60,9 +65,11 @@ export function RichTextEditor({
         ref={editorRef}
         className="rich-editor-surface"
         contentEditable
-        dangerouslySetInnerHTML={{ __html: initialValue }}
+        dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(initialValue) }}
         data-placeholder={placeholder}
-        onInput={(event) => setValue((event.target as HTMLDivElement).innerHTML)}
+        onInput={(event) =>
+          setValue((event.target as HTMLDivElement).innerHTML)
+        }
         style={{ minHeight }}
         suppressContentEditableWarning
       />
