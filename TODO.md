@@ -243,3 +243,8 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 - [ ] StepUp Events: tenant-scoped events, registrations, and attendee records are now in place; remaining work is ticketing, reminders, check-in flows, calendar sync, and event analytics depth.
 - [ ] StepUp Landing Page: tenant-scoped landing pages now include summary metrics, publish actions, SEO metadata, block shells, and search/status filtering in the API and workspace; remaining work is visual editing, A/B testing, form capture, and production publishing flows.
 - [ ] StepUp Page Sense: tenant-scoped tracking projects now include summary metrics and session update flows; remaining work is script injection, heatmaps, replays, funnels, experiments, and insight automation.
+
+## New requirements
+- [x] Create an Apple app using Swift package manager, and fix library -> executable compilation.
+- [x] Create Android app wrapper since `apps/android` is fully functional with Kotlin.
+- [x] Create Web app pages (Restaurant, Real Estate CRM, CA / Accounting Firm Management, Salon & Spa Management, Construction Project Management) and mark remaining verticals completed.
