@@ -85,6 +85,7 @@ import { vaultRouter } from "./modules/vault/vault.router";
 import { voiceRouter } from "./modules/voice/voice.router";
 import { writerRouter } from "./modules/writer/writer.router";
 import { notebookRouter } from "./modules/notebook/notebook.router";
+import { connectRouter } from "./modules/connect/connect.router";
 import { agentsRouter } from "./modules/agents/agents.router";
 import { skillsRouter } from "./modules/skills/skills.router";
 import { registerAuth } from "./plugins/auth";
@@ -250,6 +251,7 @@ async function startServer() {
   await server.register(voiceRouter);
   await server.register(writerRouter);
   await server.register(notebookRouter);
+  await server.register(connectRouter);
 
   try {
     await server.listen({ port: env.PORT, host: env.HOST });
