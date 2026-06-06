@@ -192,7 +192,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 ### Unique differentiators
 
 - [ ] StepUp Pocket
-- [ ] StepUp Connect
+- [ ] StepUp Connect: frontend shell, API routes, and Apple app entry points now exist; remaining work is true networking protocols, device sync, external integrations, and full functional depth.
 - [ ] StepUp Lens
 - [ ] StepUp Browser
 
