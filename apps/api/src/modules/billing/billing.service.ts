@@ -721,10 +721,14 @@ export const billingService = {
         }
         return sum + Number(subscription.lastCollectedAmount ?? 0);
       }, 0),
-      revenueAtRisk: renewalQueue.reduce((sum: number, subscription: any) => {
-        const plan = plans.find((item: any) => item.id === subscription.billingPlanId);
-        return sum + ((plan?.price ?? 0) * subscription.seats);
-      }, 0)
+      revenueAtRisk: (() => {
+        // ⚡ Bolt: Pre-calculate map for O(1) lookups
+        const plansById = new Map(plans.map((item: any) => [item.id, item]));
+        return renewalQueue.reduce((sum: number, subscription: any) => {
+          const plan = plansById.get(subscription.billingPlanId);
+          return sum + ((plan?.price ?? 0) * subscription.seats);
+        }, 0);
+      })()
     };
   },
 
@@ -869,10 +873,12 @@ export const billingService = {
     ]);
 
     const now = new Date();
+    // ⚡ Bolt: Pre-calculate map for O(1) lookups
+    const plansById = new Map(plans.map((item: any) => [item.id, item]));
 
     return subscriptions
       .map((subscription: any) => {
-        const plan = plans.find((item: any) => item.id === subscription.billingPlanId);
+        const plan = plansById.get(subscription.billingPlanId);
         const insight = buildRenewalInsight(subscription, plan, now);
         const dunning = getDunningStage(subscription, plan, now);
         return {
@@ -902,8 +908,10 @@ export const billingService = {
     ]);
 
     const now = new Date();
+    // ⚡ Bolt: Pre-calculate map for O(1) lookups
+    const plansById = new Map(plans.map((item: any) => [item.id, item]));
     const items = subscriptions.map((subscription: any) => {
-      const plan = plans.find((item: any) => item.id === subscription.billingPlanId);
+      const plan = plansById.get(subscription.billingPlanId);
       const dunning = getDunningStage(subscription, plan, now);
       const recognition = buildBillingRevenueRecognition({
         interval: plan?.interval ?? "Monthly",
@@ -1295,9 +1303,11 @@ export const billingService = {
 
     const now = new Date();
     const updated: any[] = [];
+    // ⚡ Bolt: Pre-calculate map for O(1) lookups
+    const plansById = new Map(plans.map((item: any) => [item.id, item]));
 
     for (const subscription of subscriptions as any[]) {
-      const plan = plans.find((item: any) => item.id === subscription.billingPlanId);
+      const plan = plansById.get(subscription.billingPlanId);
       const dunning = getDunningStage(subscription, plan, now);
       if (!dunning.stage && !dunning.shouldCancel) {
         continue;
