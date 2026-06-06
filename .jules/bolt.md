@@ -1,0 +1,3 @@
+## 2024-05-23 - Array mapping with internal Array.prototype.find bottleneck
+**Learning:** Found several places where nested `.map` combined with `.find` operations over arrays causes O(N*M) or O(N^2) complexity instead of O(N) when iterating over relatively large arrays in hot spots. This occurs particularly frequently in `apps/web/app/workspace/field-service/page.tsx` (`technicianExecutionCards`), `apps/web/lib/team-progress.ts`, `apps/api/src/modules/advertiser/advertiser.service.ts` and `apps/api/src/modules/studio/studio.service.ts`.
+**Action:** Replace nested `.find` calls inside `.map` with a pre-calculated `Map` or hash table outside the loop to achieve O(1) lookups during array mapping and iteration.
