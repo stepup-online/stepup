@@ -187,7 +187,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ### Legal
 
-- [ ] StepUp Contracts
+- [ ] StepUp Contracts: Foundational UI shell, Apple WebView scaffold, and Android Settings Activity scaffold created.
 
 ### Unique differentiators
 
