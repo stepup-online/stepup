@@ -570,8 +570,11 @@ export const studioService = {
       }
     }
 
+    // Optimize O(N^2) array lookup by pre-computing a Map for O(1) lookups
+    const existingMap = new Map(existing.map((s: any) => [s.key, s]));
+
     const reordered = input.screenKeys
-      .map((key) => existing.find((s: any) => s.key === key))
+      .map((key) => existingMap.get(key))
       .filter(Boolean);
 
     const updated = await db.studioApp.update({
