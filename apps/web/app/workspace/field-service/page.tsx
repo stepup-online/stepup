@@ -275,9 +275,16 @@ export default function WorkspaceFieldServicePage() {
     });
   }, [payload, priorityFilter, search, statusFilter]);
 
+  // Performance optimization: Pre-calculate a Map of filtered items to avoid O(N^2) complexity
+  // when finding items by ID inside loops below (O(1) lookup vs O(N) lookup)
+  const filteredItemsMap = useMemo(
+    () => new Map(filteredItems.map((item) => [item.id, item])),
+    [filteredItems]
+  );
+
   const activeOrder = useMemo(
-    () => filteredItems.find((item) => item.id === activeId) ?? filteredItems[0] ?? null,
-    [activeId, filteredItems]
+    () => filteredItemsMap.get(activeId) ?? filteredItems[0] ?? null,
+    [activeId, filteredItemsMap, filteredItems]
   );
   const dispatchRoutes = useMemo(() => routePlan?.routes ?? [], [routePlan]);
   const technicianExecutionCards = useMemo(
@@ -294,12 +301,12 @@ export default function WorkspaceFieldServicePage() {
         ).length,
         nextStop:
           route.stops
-            .map((stop) => filteredItems.find((item) => item.id === stop.id) ?? null)
+            .map((stop) => filteredItemsMap.get(stop.id) ?? null)
             .find(Boolean) ?? null,
         recommendation: route.recommendation,
         riskScore: route.riskScore
       })),
-    [dispatchRoutes, filteredItems]
+    [dispatchRoutes, filteredItemsMap]
   );
 
   async function loadFieldService(nextActiveId?: string) {
