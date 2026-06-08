@@ -222,6 +222,24 @@ async function getCollectedAmount(pageId: string) {
   return receipts.reduce((sum: number, receipt: any) => sum + receipt.amount, 0);
 }
 
+async function getCollectedAmountsBulk(pageIds: string[]) {
+  const receipts = await db.checkoutReceipt.findMany({
+    where: { checkoutPageId: { in: pageIds } }
+  });
+
+  const collectedMap = new Map<string, number>();
+  for (const pageId of pageIds) {
+    collectedMap.set(pageId, 0);
+  }
+  for (const receipt of receipts) {
+    collectedMap.set(
+      receipt.checkoutPageId,
+      (collectedMap.get(receipt.checkoutPageId) || 0) + receipt.amount
+    );
+  }
+  return collectedMap;
+}
+
 async function buildPageMetrics(page: any) {
   const collectedAmount = await getCollectedAmount(page.id);
   const outstandingAmount = Math.max(0, page.amount - collectedAmount);
@@ -233,6 +251,27 @@ async function buildPageMetrics(page: any) {
     collectionStatus:
       outstandingAmount <= 0 ? "COLLECTED" : collectedAmount > 0 ? "PARTIAL" : "OPEN"
   };
+}
+
+// ⚡ Bolt: Implements batched fetching of page metrics to resolve N+1 receipt queries
+async function buildPageMetricsBulk(pages: any[]) {
+  if (!pages || pages.length === 0) return [];
+
+  const pageIds = pages.map((p) => p.id);
+  const collectedAmountsMap = await getCollectedAmountsBulk(pageIds);
+
+  return pages.map((page) => {
+    const collectedAmount = collectedAmountsMap.get(page.id) || 0;
+    const outstandingAmount = Math.max(0, page.amount - collectedAmount);
+
+    return {
+      ...page,
+      collectedAmount,
+      outstandingAmount,
+      collectionStatus:
+        outstandingAmount <= 0 ? "COLLECTED" : collectedAmount > 0 ? "PARTIAL" : "OPEN"
+    };
+  });
 }
 
 async function syncCheckoutControlState(
@@ -816,7 +855,7 @@ export const checkoutService = {
       db.checkoutPage.count({ where })
     ]);
 
-    const items = await Promise.all(pages.map((page: any) => buildPageMetrics(page)));
+    const items = await buildPageMetricsBulk(pages);
 
     return {
       items,
@@ -844,9 +883,7 @@ export const checkoutService = {
       })
     ]);
 
-    const openCollectionPages = await Promise.all(
-      pages.map((page: any) => buildPageMetrics(page))
-    );
+    const openCollectionPages = await buildPageMetricsBulk(pages);
 
     return {
       totalPages: pages.length,
@@ -871,7 +908,7 @@ export const checkoutService = {
       orderBy: { updatedAt: "desc" }
     });
 
-    const withMetrics = await Promise.all(pages.map((page: any) => buildPageMetrics(page)));
+    const withMetrics = await buildPageMetricsBulk(pages);
     return withMetrics.filter((page: any) => page.outstandingAmount > 0);
   },
 
@@ -885,7 +922,7 @@ export const checkoutService = {
       take: 100
     });
 
-    const items = (await Promise.all(pages.map((page: any) => buildPageMetrics(page))))
+    const items = (await buildPageMetricsBulk(pages))
       .map((page: any) => {
         const readiness = buildCheckoutReadiness(page);
         const reasons = [...readiness.blockers, ...readiness.warnings];
@@ -927,18 +964,17 @@ export const checkoutService = {
       take: 100
     });
 
-    const items = (await Promise.all(
-      pages.map(async (page: any) => {
-        const metrics = await buildPageMetrics(page);
+    const bulkMetrics = await buildPageMetricsBulk(pages);
+    const items = bulkMetrics.map((metrics: any) => {
         const reconciliation = buildCheckoutReconciliationAssessment({
           status: metrics.status,
           paymentProvider: metrics.paymentProvider,
           paymentReference: metrics.paymentReference,
           paymentLinkStatus: metrics.paymentLinkStatus,
-          providerAmountPaid: page.providerAmountPaid,
+          providerAmountPaid: metrics.providerAmountPaid,
           collectedAmount: metrics.collectedAmount,
           outstandingAmount: metrics.outstandingAmount,
-          providerLastSyncedAt: page.providerLastSyncedAt
+          providerLastSyncedAt: metrics.providerLastSyncedAt
         });
         const followUp = buildCheckoutCollectionFollowUp({
           status: metrics.status,
@@ -946,7 +982,7 @@ export const checkoutService = {
           outstandingAmount: metrics.outstandingAmount,
           createdAt: metrics.createdAt,
           paymentLinkExpiresAt: metrics.paymentLinkExpiresAt,
-          lastCollectionFollowUpAt: page.lastCollectionFollowUpAt
+          lastCollectionFollowUpAt: metrics.lastCollectionFollowUpAt
         });
 
         return {
@@ -958,16 +994,16 @@ export const checkoutService = {
           paymentLinkStatus: metrics.paymentLinkStatus ?? null,
           reconciliationStatus: reconciliation.status,
           followUpStage: followUp.stage,
-          providerAmountPaid: Number(page.providerAmountPaid ?? 0),
+          providerAmountPaid: Number(metrics.providerAmountPaid ?? 0),
           collectedAmount: metrics.collectedAmount,
           outstandingAmount: metrics.outstandingAmount,
-          lastSyncedAt: serializeDate(page.providerLastSyncedAt),
-          nextFollowUpAt: serializeDate(page.nextCollectionFollowUpAt ?? followUp.nextFollowUpAt),
+          lastSyncedAt: serializeDate(metrics.providerLastSyncedAt),
+          nextFollowUpAt: serializeDate(metrics.nextCollectionFollowUpAt ?? followUp.nextFollowUpAt),
           reasons: reconciliation.reasons,
           suggestedAction: reconciliation.suggestedAction
         } satisfies CheckoutReconciliationItem;
       })
-    )).filter((item) => item.outstandingAmount > 0 || item.reasons.length);
+      .filter((item: any) => item.outstandingAmount > 0 || item.reasons.length);
 
     return {
       total: items.length,
@@ -1176,12 +1212,23 @@ export const checkoutService = {
     ]);
 
     const receiptsByPageId = new Map<string, any[]>();
-    await Promise.all(
-      pages.items.map(async (page: any) => {
-        const receipts = await this.listReceipts(session, page.id);
-        receiptsByPageId.set(page.id, receipts);
-      })
-    );
+    const pageIds = pages.items.map((p: any) => p.id);
+    if (pageIds.length > 0) {
+      for (const id of pageIds) {
+        receiptsByPageId.set(id, []);
+      }
+
+      const allReceipts = await db.checkoutReceipt.findMany({
+        where: {
+          tenantId: session.tenant.id,
+          checkoutPageId: { in: pageIds }
+        },
+        orderBy: { createdAt: "desc" }
+      });
+      for (const receipt of allReceipts) {
+        receiptsByPageId.get(receipt.checkoutPageId)!.push(receipt);
+      }
+    }
 
     if (query.format === "json") {
       return {
