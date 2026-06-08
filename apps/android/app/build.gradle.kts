@@ -142,6 +142,7 @@ val productApps = listOf(
     ProductApp("partners", ".partners", "StepUp Partners", "/partners"),
     ProductApp("pagesense", ".pagesense", "StepUp Page Sense", "/workspace/page-sense"),
     ProductApp("payroll", ".payroll", "StepUp Payroll", "/workspace/payroll"),
+    ProductApp("platform", ".platform", "StepUp Platform", "/platform"),
     ProductApp("pocket", ".pocket", "StepUp Pocket", "/pocket"),
     ProductApp("press", ".press", "StepUp Press", "/press"),
     ProductApp("pricing", ".pricing", "StepUp Pricing", "/pricing"),
