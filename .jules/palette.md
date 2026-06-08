@@ -1,0 +1,3 @@
+## 2024-05-18 - Add confirmation dialog for destructive project deletion
+**Learning:** Destructive actions like deleting a project lacked any confirmation step, meaning a single errant click would cause irreversible data loss. Adding a native browser `window.confirm` provides an immediate, zero-dependency safety net that adheres to existing codebase boundaries while solving a critical usability issue.
+**Action:** When auditing list views with dangerous actions (delete, archive, etc.), prioritize adding confirmation dialogs. Native browser dialogs (`window.confirm`) are an effective first step if no custom modal component is explicitly mandated.
