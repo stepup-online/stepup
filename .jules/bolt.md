@@ -1,0 +1,3 @@
+## 2024-06-08 - Batching N+1 Prisma Queries
+**Learning:** In `checkout.service.ts`, mapping over pages to fetch their collected amounts sequentially caused a classic N+1 database query problem via `Promise.all(pages.map(() => getCollectedAmount(page.id)))`. In batch export operations, populating maps via `.map` loops similarly scales poorly.
+**Action:** Replace `Promise.all` `.map` database calls with a dedicated bulk fetcher function (e.g., `buildPageMetricsBulk`) using Prisma's `{ in: ids }` syntax, and initialize Maps beforehand (e.g., `for (const id of ids) map.set(id, [])`) to avoid unhandled empty states when the query naturally omits records with zero relations.
