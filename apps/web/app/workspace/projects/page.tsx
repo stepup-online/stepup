@@ -968,6 +968,10 @@ export default function WorkspaceProjectsPage() {
       return;
     }
 
+    if (!window.confirm("Are you sure you want to delete this project? This action cannot be undone.")) {
+      return;
+    }
+
     setProjectMessage(`Deleting ${activeProject.name}...`);
 
     try {
