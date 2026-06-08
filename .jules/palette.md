@@ -1,0 +1,3 @@
+## 2024-06-08 - Accessible Content Editable Surfaces
+**Learning:** Custom `contentEditable` surfaces require explicit roles and labels for screen readers to recognize them as interactive text inputs. Simply setting `contentEditable` is not enough; `role="textbox"`, `aria-multiline="true"`, and an `aria-label` are necessary. Furthermore, any associated formatting controls should be wrapped in a container with `role="toolbar"`.
+**Action:** Always verify that custom rich text editors or similar `contentEditable` elements have explicit ARIA attributes applied to both the editing surface and its toolbars to ensure keyboard navigation and screen reader accessibility.
