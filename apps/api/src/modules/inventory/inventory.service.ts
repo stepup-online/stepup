@@ -655,32 +655,50 @@ export const inventoryService = {
       items: [] as Array<{ itemId: string; executionStage: string }>
     };
 
-    for (const item of items as any[]) {
-      const snapshot = await buildAvailabilitySnapshot(session, item);
-      const execution = buildInventoryExecutionControl({
-        currentStock: item.currentStock,
-        reorderLevel: item.reorderLevel,
-        safetyStock: item.safetyStock,
-        avgDailyOutbound: snapshot.avgDailyOutbound,
-        forecastDailyDemand: item.forecastDailyDemand,
-        leadTimeDays: item.leadTimeDays,
-        lastCycleCountAt: item.lastCycleCountAt,
-        cycleCountCadenceDays: input.cycleCountCadenceDays
-      });
+    // ⚡ Bolt: Execute availability snapshots and execution sweeps in parallel chunks to avoid N+1 DB query bottleneck
+    const chunkSize = 50;
+    const sweepResults: Array<{ itemId: string; executionStage: string }> = [];
 
-      await (prisma as any).inventoryItem.update({
-        where: { id: item.id },
-        data: {
-          executionStage: execution.executionStage,
-          nextCycleCountAt: execution.nextCycleCountAt
-        }
-      });
+    for (let i = 0; i < (items as any[]).length; i += chunkSize) {
+      const chunk = (items as any[]).slice(i, i + chunkSize);
+      const chunkResults = await Promise.all(
+        chunk.map(async (item) => {
+          const snapshot = await buildAvailabilitySnapshot(session, item);
+          const execution = buildInventoryExecutionControl({
+            currentStock: item.currentStock,
+            reorderLevel: item.reorderLevel,
+            safetyStock: item.safetyStock,
+            avgDailyOutbound: snapshot.avgDailyOutbound,
+            forecastDailyDemand: item.forecastDailyDemand,
+            leadTimeDays: item.leadTimeDays,
+            lastCycleCountAt: item.lastCycleCountAt,
+            cycleCountCadenceDays: input.cycleCountCadenceDays
+          });
 
-      result.processed += 1;
-      if (execution.executionStage === "REPLENISH") result.replenish += 1;
-      if (execution.executionStage === "CYCLE_COUNT") result.cycleCount += 1;
-      if (execution.executionStage === "HEALTHY") result.healthy += 1;
-      result.items.push({ itemId: item.id, executionStage: execution.executionStage });
+          await (prisma as any).inventoryItem.update({
+            where: { id: item.id },
+            data: {
+              executionStage: execution.executionStage,
+              nextCycleCountAt: execution.nextCycleCountAt
+            }
+          });
+
+          return {
+            itemId: item.id,
+            executionStage: execution.executionStage
+          };
+        })
+      );
+      sweepResults.push(...chunkResults);
+    }
+
+    result.processed = sweepResults.length;
+    result.items = sweepResults;
+
+    for (const sweep of sweepResults) {
+      if (sweep.executionStage === "REPLENISH") result.replenish += 1;
+      if (sweep.executionStage === "CYCLE_COUNT") result.cycleCount += 1;
+      if (sweep.executionStage === "HEALTHY") result.healthy += 1;
     }
 
     return result;
