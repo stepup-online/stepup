@@ -1,0 +1,3 @@
+## 2025-06-08 - Resolve N+1 Query in Checkout Metrics
+**Learning:** The `buildPageMetrics` function in `checkout.service.ts` was originally written for single-page lookups, but was being mapped over arrays inside `Promise.all` across multiple endpoints, triggering individual DB `findMany` queries for each checkout page.
+**Action:** Replaced loop-driven queries with a `buildBatchPageMetrics` function that pre-aggregates all required checkout receipt IDs using a single database query with the `{ in: ids }` operator. This drastically reduced backend latency and DB strain. Always look for loop-based `Promise.all` queries that can be batched at the DB query level.
