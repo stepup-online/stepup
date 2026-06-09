@@ -108,7 +108,11 @@ const createApp = (
     slug === "checkout" ||
     slug === "billing" ||
     slug === "landing-page" ||
-    slug === "page-sense"
+    slug === "page-sense" ||
+    slug === "browser" ||
+    slug === "connect" ||
+    slug === "lens" ||
+    slug === "pocket"
       ? "foundation"
       : "planned",
   initialFocus
