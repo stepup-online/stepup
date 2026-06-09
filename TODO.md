@@ -198,23 +198,23 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ### Remaining verticals
 
-- [ ] Restaurant Management: tenant-scoped table setup, menu setup, order intake, line-item addition, KOT/served/closed/cancelled status flow, payment-aware closure, ops queue, and workspace control surface now exist; remaining work is POS billing depth, kitchen display routing, delivery channels, inventory recipe linkage, and customer loyalty flows.
-- [ ] Real Estate CRM: tenant-scoped listing setup, lead capture, site-visit scheduling, visit readiness, visit status transitions, ops queue, and workspace control surface now exist; remaining work is broker commission flows, property documents, inventory publishing, negotiation/offer tracking, and channel syndication.
-- [ ] CA / Accounting Firm Management: tenant-scoped client intake, compliance task setup, due-date tracking, readiness checks, filing-state transitions, ops queue, and workspace control surface now exist; remaining work is billing, engagement letters, document vault, recurring filing automation, and portal-led client collaboration.
-- [ ] Salon & Spa Management: tenant-scoped service setup, client intake, appointment booking, readiness checks, appointment-state transitions, ops queue, and workspace control surface now exist; remaining work is chair/stylist roster planning, billing, package/membership depth, inventory usage, and loyalty workflows.
-- [ ] Construction Project Management: tenant-scoped project setup, BOQ line setup, site-update reporting, readiness checks, site-update status transitions, ops queue, and workspace control surface now exist; remaining work is subcontractor workflows, material consumption, billing milestones, quality linkage, and site document depth.
+- [ ] Restaurant Management (Web shell scaffolding is in place): tenant-scoped table setup, menu setup, order intake, line-item addition, KOT/served/closed/cancelled status flow, payment-aware closure, ops queue, and workspace control surface now exist; remaining work is POS billing depth, kitchen display routing, delivery channels, inventory recipe linkage, and customer loyalty flows.
+- [ ] Real Estate CRM (Web shell scaffolding is in place): tenant-scoped listing setup, lead capture, site-visit scheduling, visit readiness, visit status transitions, ops queue, and workspace control surface now exist; remaining work is broker commission flows, property documents, inventory publishing, negotiation/offer tracking, and channel syndication.
+- [ ] CA / Accounting Firm Management (Web shell scaffolding is in place): tenant-scoped client intake, compliance task setup, due-date tracking, readiness checks, filing-state transitions, ops queue, and workspace control surface now exist; remaining work is billing, engagement letters, document vault, recurring filing automation, and portal-led client collaboration.
+- [ ] Salon & Spa Management (Web shell scaffolding is in place): tenant-scoped service setup, client intake, appointment booking, readiness checks, appointment-state transitions, ops queue, and workspace control surface now exist; remaining work is chair/stylist roster planning, billing, package/membership depth, inventory usage, and loyalty workflows.
+- [ ] Construction Project Management (Web shell scaffolding is in place): tenant-scoped project setup, BOQ line setup, site-update reporting, readiness checks, site-update status transitions, ops queue, and workspace control surface now exist; remaining work is subcontractor workflows, material consumption, billing milestones, quality linkage, and site document depth.
 
 ## Build/runtime remaining
 
-- [ ] Starter pack registry for core app bundles.
-- [ ] Template registry for website, portal, and admin surfaces.
-- [ ] Section registry for reusable page sections.
-- [ ] Module registry for reusable business modules and dependency graphs.
-- [ ] Portal engine for portal auth, widgets, sessions, and record access.
-- [ ] Backoffice app engine for CRUD views, forms, search, navigation, and audit.
-- [ ] Shared forms engine.
-- [ ] Shared messaging engine for email, SMS, WhatsApp, and in-app templates.
-- [ ] Shared CMS engine.
+- [ ] Starter pack registry for core app bundles. (Scaffolding is in place)
+- [ ] Template registry for website, portal, and admin surfaces. (Scaffolding is in place)
+- [ ] Section registry for reusable page sections. (Scaffolding is in place)
+- [ ] Module registry for reusable business modules and dependency graphs. (Scaffolding is in place)
+- [ ] Portal engine for portal auth, widgets, sessions, and record access. (Scaffolding is in place)
+- [ ] Backoffice app engine for CRUD views, forms, search, navigation, and audit. (Scaffolding is in place)
+- [ ] Shared forms engine. (Scaffolding is in place)
+- [ ] Shared messaging engine for email, SMS, WhatsApp, and in-app templates. (Scaffolding is in place)
+- [ ] Shared CMS engine. (Scaffolding is in place)
 
 ## Verification and finish criteria remaining
 
