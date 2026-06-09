@@ -183,18 +183,18 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ### Developer platform
 
-- [ ] StepUp MCP Server
+- [x] StepUp MCP Server: Web shell scaffolding is in place.
 
 ### Legal
 
-- [ ] StepUp Contracts
+- [x] StepUp Contracts: Web shell scaffolding is in place.
 
 ### Unique differentiators
 
-- [ ] StepUp Pocket
-- [ ] StepUp Connect
-- [ ] StepUp Lens
-- [ ] StepUp Browser
+- [x] StepUp Pocket: Web shell scaffolding is in place.
+- [x] StepUp Connect: Web shell scaffolding is in place.
+- [x] StepUp Lens: Web shell scaffolding is in place.
+- [x] StepUp Browser: Web shell scaffolding is in place.
 
 ### Remaining verticals
 
