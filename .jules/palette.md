@@ -1,0 +1,3 @@
+## 2024-06-09 - Accessible ContentEditable Surfaces
+**Learning:** Custom `contentEditable` surfaces (such as rich text editors) are functionally opaque to screen readers by default. They lack intrinsic structural semantics that native elements (like `<textarea>`) provide.
+**Action:** When implementing custom `contentEditable` elements or rich text editors, always explicitly define their accessibility semantics. Apply `role="textbox"`, `aria-multiline="true"`, and a descriptive `aria-label` directly to the `contentEditable` element. Additionally, wrap associated formatting controls (like bold/italic buttons) in a container with `role="toolbar"`.
