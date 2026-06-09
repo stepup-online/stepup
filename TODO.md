@@ -150,9 +150,11 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ### Website and commerce
 
-- [ ] StepUp Website Builder
-- [ ] StepUp Store
-- [ ] StepUp Booking
+- [ ] StepUp Website Builder (Web shell scaffolding is in place)
+- [ ] StepUp Store (Web shell scaffolding is in place)
+- [ ] StepUp Booking (Web shell scaffolding is in place)
+- [ ] StepUp Apple App (scaffolding is in place)
+- [ ] StepUp Android App (scaffolding is in place)
 
 ### Projects/admin
 
