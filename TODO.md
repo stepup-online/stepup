@@ -191,10 +191,10 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ### Unique differentiators
 
-- [ ] StepUp Pocket
-- [ ] StepUp Connect
-- [ ] StepUp Lens
-- [ ] StepUp Browser
+- [ ] StepUp Pocket: Web shell scaffolding is in place
+- [ ] StepUp Connect: Web shell scaffolding is in place
+- [ ] StepUp Lens: Web shell scaffolding is in place
+- [ ] StepUp Browser: Web shell scaffolding is in place
 
 ### Remaining verticals
 
