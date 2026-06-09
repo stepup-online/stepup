@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import {
   adAnalyticsQuerySchema,
@@ -30,7 +31,10 @@ async function requireAdvertiser(request: FastifyRequest, reply: FastifyReply) {
 }
 
 function requireAdminPassword(request: FastifyRequest, reply: FastifyReply) {
-  if (request.headers["x-admin-password"] !== env.AD_ADMIN_PASSWORD) {
+  const provided = Buffer.from(String(request.headers["x-admin-password"] ?? ""));
+  const expected = Buffer.from(env.AD_ADMIN_PASSWORD);
+
+  if (provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
     reply.code(401).send({ message: "Invalid admin password." });
     return false;
   }
