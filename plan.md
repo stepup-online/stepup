@@ -1,0 +1,7 @@
+1. Use `run_in_bash_session` to run `cat apps/android/app/src/main/AndroidManifest.xml` and `ls -la apps/android/app/src/main/java/net/stepup/android/` to verify Android activities updates.
+2. Use `run_in_bash_session` to run `ls -la apps/apple/StepUp/` and `cat apps/apple/Package.swift` to verify Apple app files.
+3. Use `run_in_bash_session` to run `ls -la apps/web/app/workspace/connect/ apps/web/app/workspace/pocket/ apps/web/app/workspace/lens/ apps/web/app/workspace/browser/ apps/web/app/workspace/mcp-server/ apps/web/app/workspace/contracts/` to verify Next.js scaffolds.
+4. Use `run_in_bash_session` to run `git diff TODO.md` to verify the updates.
+5. Use `run_in_bash_session` to run the test suite using `pnpm test` with dummy environment variables: `DATABASE_URL="file:./dev.db" REDIS_URL="redis://localhost:6379" AWS_REGION="us-east-1" JWT_SECRET="12345678901234567890123456789012" ADVERTISER_JWT_SECRET="12345678901234567890123456789012" VAULT_ENCRYPTION_KEY="12345678901234567890123456789012" ENCRYPTION_KEY="12345678901234567890123456789012" ADMIN_JWT_SECRET="12345678901234567890123456789012" STRIPE_SECRET_KEY="12345678901234567890123456789012" STRIPE_WEBHOOK_SECRET="12345678901234567890123456789012" OPENAI_API_KEY="12345678901234567890123456789012" AWS_ACCESS_KEY_ID="12345678901234567890123456789012" AWS_SECRET_ACCESS_KEY="12345678901234567890123456789012"`.
+6. Complete pre-commit steps to ensure proper testing, verification, review, and reflection are done.
+7. Use `submit` to submit the PR.

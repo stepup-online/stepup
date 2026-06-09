@@ -37,6 +37,12 @@
                     android:scheme="https" />
             </intent-filter>
         </activity>
-    </application>
+        <activity android:name=".ConnectActivity" android:exported="false" />
+    <activity android:name=".PocketActivity" android:exported="false" />
+    <activity android:name=".LensActivity" android:exported="false" />
+    <activity android:name=".BrowserActivity" android:exported="false" />
+    <activity android:name=".ContractsActivity" android:exported="false" />
+    <activity android:name=".MCPServerActivity" android:exported="false" />
+</application>
 
 </manifest>
