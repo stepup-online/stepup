@@ -311,6 +311,40 @@ async function summarizePeriodEntries(tenantId: string, periodKey: string) {
   };
 }
 
+async function summarizeManyPeriodEntries(tenantId: string, periodKeys: string[]) {
+  const items = await db.timesheetEntry.findMany({
+    where: {
+      tenantId,
+      periodKey: { in: periodKeys }
+    }
+  });
+
+  // Pre-initialize map to prevent missing keys
+  const map = new Map<string, any[]>();
+  for (const key of periodKeys) {
+    map.set(key, []);
+  }
+
+  for (const item of items) {
+    map.get(item.periodKey!)?.push(item);
+  }
+
+  const result = new Map<string, any>();
+  for (const [key, periodItems] of map.entries()) {
+    result.set(key, {
+      items: periodItems,
+      entryCount: periodItems.length,
+      blockedEntries: periodItems.filter((item: any) => item.status !== "APPROVED").length,
+      submittedCount: periodItems.filter((item: any) => item.status === "SUBMITTED").length,
+      approvedCount: periodItems.filter((item: any) => item.status === "APPROVED").length,
+      totalHours: periodItems.reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0),
+      billableHours: periodItems.filter((item: any) => item.billable).reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0)
+    });
+  }
+
+  return result;
+}
+
 export const timesheetsService = {
   async listEntries(session: RequestSession, filters?: ListTimesheetQueryInput) {
     const query = filters?.q?.trim();
@@ -544,20 +578,21 @@ export const timesheetsService = {
       orderBy: [{ startDate: "desc" }, { updatedAt: "desc" }]
     });
 
-    const items = await Promise.all(
-      periods.map(async (period: any) => {
-        const summary = await summarizePeriodEntries(session.tenant.id, period.key);
-        return {
-          ...period,
-          entryCount: summary.entryCount,
-          submittedCount: summary.submittedCount,
-          approvedCount: summary.approvedCount,
-          totalHours: summary.totalHours,
-          billableHours: summary.billableHours,
-          workflow: buildPeriodWorkflow(period, summary.entryCount, summary.blockedEntries)
-        };
-      })
-    );
+    const periodKeys = periods.map((p: any) => p.key);
+    const summaries = await summarizeManyPeriodEntries(session.tenant.id, periodKeys);
+
+    const items = periods.map((period: any) => {
+      const summary = summaries.get(period.key);
+      return {
+        ...period,
+        entryCount: summary.entryCount,
+        submittedCount: summary.submittedCount,
+        approvedCount: summary.approvedCount,
+        totalHours: summary.totalHours,
+        billableHours: summary.billableHours,
+        workflow: buildPeriodWorkflow(period, summary.entryCount, summary.blockedEntries)
+      };
+    });
 
     return {
       items,
