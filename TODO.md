@@ -13,7 +13,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 - [ ] Finish tenant-aware request context across every module and remove ad hoc assumptions.
 - [x] Add a real roles and permissions API beyond the current basic user-role handling.
-- [ ] Add tenant-scoped notifications and notification center.
+- [ ] Add tenant-scoped notifications and notification center. (Scaffolding is in place across web, Android, and Apple apps)
 - [ ] Add file storage integration with MinIO.
 - [ ] Add queue and worker integration with BullMQ.
 - [ ] Add search integration for keyword plus semantic retrieval.
