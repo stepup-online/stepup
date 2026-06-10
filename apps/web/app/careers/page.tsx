@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
 import { SiteFrame } from "../../components/site-frame";
 import Image from "next/image";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "Careers at StepUp",
+  description: "Join the StepUp team.",
+  alternates: { canonical: "/careers" },
+  openGraph: {
+    title: "Careers at StepUp",
+    description: "Join the StepUp team.",
+    url: "https://stepup-online.net/careers",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  }
+};
 
 const careerThemes = [
   "Product-minded engineering",

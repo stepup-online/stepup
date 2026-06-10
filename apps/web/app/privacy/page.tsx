@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
 import { SiteFrame } from "../../components/site-frame";
 import Image from "next/image";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "StepUp Privacy Policy",
+  description: "Privacy policy for StepUp Business OS.",
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: "StepUp Privacy Policy",
+    description: "Privacy policy for StepUp Business OS.",
+    url: "https://stepup-online.net/privacy",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  }
+};
 
 const privacyTopics = [
   "What data the marketing site and product may collect",

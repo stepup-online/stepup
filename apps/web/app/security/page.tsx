@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "../../components/site-frame";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "StepUp Security",
+  description: "Security information for StepUp Business OS.",
+  alternates: { canonical: "/security" },
+  openGraph: {
+    title: "StepUp Security",
+    description: "Security information for StepUp Business OS.",
+    url: "https://stepup-online.net/security",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  }
+};
 
 const securityPillars = [
   {

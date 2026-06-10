@@ -7,6 +7,7 @@ import { SiteFrame } from "../../components/site-frame";
 import { apiBase, authorizedRequest } from "../../lib/auth/api";
 import { clearAuthToken, getAuthToken } from "../../lib/auth/storage";
 
+
 type SessionPayload = {
   tenant: {
     id: string;

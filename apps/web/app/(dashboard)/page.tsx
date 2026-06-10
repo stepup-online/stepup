@@ -1,9 +1,24 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AdBanner } from "../../components/ad-banner";
 import { SiteFrame } from "../../components/site-frame";
 import { SponsorBanner } from "../../components/sponsor-banner";
 import { hsnDirectory } from "../../lib/hsn-data";
+
+export const metadata: Metadata = {
+  title: "StepUp Dashboard",
+  description: "StepUp Business OS dashboard and home page.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "StepUp Dashboard",
+    description: "StepUp Business OS dashboard and home page.",
+    url: "https://stepup-online.net/",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  }
+};
 
 const launchMetrics = [
   { label: "Apps live locally", value: "55+", note: "real workspace surfaces already wired" },

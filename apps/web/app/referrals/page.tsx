@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "../../components/site-frame";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "StepUp Referrals",
+  description: "Referral program for StepUp.",
+  alternates: { canonical: "/referrals" },
+  openGraph: {
+    title: "StepUp Referrals",
+    description: "Referral program for StepUp.",
+    url: "https://stepup-online.net/referrals",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  }
+};
 
 const policyCards = [
   {

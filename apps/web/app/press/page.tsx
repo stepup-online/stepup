@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
 import { SiteFrame } from "../../components/site-frame";
 import Image from "next/image";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "StepUp Press",
+  description: "Press releases and media resources for StepUp.",
+  alternates: { canonical: "/press" },
+  openGraph: {
+    title: "StepUp Press",
+    description: "Press releases and media resources for StepUp.",
+    url: "https://stepup-online.net/press",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  }
+};
 
 const pressAssets = [
   "Company boilerplate",

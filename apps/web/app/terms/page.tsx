@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
 import { SiteFrame } from "../../components/site-frame";
 import Image from "next/image";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "StepUp Terms of Service",
+  description: "Terms of service for StepUp Business OS.",
+  alternates: { canonical: "/terms" },
+  openGraph: {
+    title: "StepUp Terms of Service",
+    description: "Terms of service for StepUp Business OS.",
+    url: "https://stepup-online.net/terms",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  }
+};
 
 const termsTopics = [
   "Use of the StepUp website and marketing materials",

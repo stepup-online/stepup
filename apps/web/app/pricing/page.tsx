@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
 import { SiteFrame } from "../../components/site-frame";
 import Image from "next/image";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "StepUp Pricing",
+  description: "Pricing plans for StepUp Business OS.",
+  alternates: { canonical: "/pricing" },
+  openGraph: {
+    title: "StepUp Pricing",
+    description: "Pricing plans for StepUp Business OS.",
+    url: "https://stepup-online.net/pricing",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  }
+};
 
 const tiers = [
   {

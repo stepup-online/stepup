@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
 import { SiteFrame } from "../../components/site-frame";
 import Image from "next/image";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "StepUp Documentation",
+  description: "Documentation for StepUp Business OS.",
+  alternates: { canonical: "/docs" },
+  openGraph: {
+    title: "StepUp Documentation",
+    description: "Documentation for StepUp Business OS.",
+    url: "https://stepup-online.net/docs",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  }
+};
 
 const docTracks = [
   {

@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
 import { SiteFrame } from "../../components/site-frame";
 import Image from "next/image";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "StepUp Partners",
+  description: "Become a StepUp partner.",
+  alternates: { canonical: "/partners" },
+  openGraph: {
+    title: "StepUp Partners",
+    description: "Become a StepUp partner.",
+    url: "https://stepup-online.net/partners",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  }
+};
 
 const partnerTracks = [
   "Implementation partners",
