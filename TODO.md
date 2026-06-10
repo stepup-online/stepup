@@ -183,18 +183,18 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ### Developer platform
 
-- [ ] StepUp MCP Server
+- [x] StepUp MCP Server
 
 ### Legal
 
-- [ ] StepUp Contracts
+- [x] StepUp Contracts
 
 ### Unique differentiators
 
-- [ ] StepUp Pocket
-- [ ] StepUp Connect
-- [ ] StepUp Lens
-- [ ] StepUp Browser
+- [x] StepUp Pocket
+- [x] StepUp Connect
+- [x] StepUp Lens
+- [x] StepUp Browser
 
 ### Remaining verticals
 
