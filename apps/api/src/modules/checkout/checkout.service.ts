@@ -222,8 +222,8 @@ async function getCollectedAmount(pageId: string) {
   return receipts.reduce((sum: number, receipt: any) => sum + receipt.amount, 0);
 }
 
-async function buildPageMetrics(page: any) {
-  const collectedAmount = await getCollectedAmount(page.id);
+async function buildPageMetrics(page: any, receiptsByPageId?: Map<string, number>) {
+  const collectedAmount = receiptsByPageId ? (receiptsByPageId.get(page.id) || 0) : await getCollectedAmount(page.id);
   const outstandingAmount = Math.max(0, page.amount - collectedAmount);
 
   return {
@@ -816,7 +816,19 @@ export const checkoutService = {
       db.checkoutPage.count({ where })
     ]);
 
-    const items = await Promise.all(pages.map((page: any) => buildPageMetrics(page)));
+    const pageIds = pages.map((p: any) => p.id);
+    const aggReceipts = pageIds.length ? await db.checkoutReceipt.groupBy({
+      by: ['checkoutPageId'],
+      where: { checkoutPageId: { in: pageIds } },
+      _sum: { amount: true }
+    }) : [];
+    const receiptsByPageId = new Map<string, number>();
+    for (const pageId of pageIds) receiptsByPageId.set(pageId, 0);
+    for (const agg of aggReceipts) {
+      if (agg._sum.amount != null) receiptsByPageId.set(agg.checkoutPageId, agg._sum.amount);
+    }
+
+    const items = await Promise.all(pages.map((page: any) => buildPageMetrics(page, receiptsByPageId)));
 
     return {
       items,
@@ -844,8 +856,20 @@ export const checkoutService = {
       })
     ]);
 
+    const pageIds = pages.map((p: any) => p.id);
+    const aggReceipts = pageIds.length ? await db.checkoutReceipt.groupBy({
+      by: ['checkoutPageId'],
+      where: { checkoutPageId: { in: pageIds } },
+      _sum: { amount: true }
+    }) : [];
+    const receiptsByPageId = new Map<string, number>();
+    for (const pageId of pageIds) receiptsByPageId.set(pageId, 0);
+    for (const agg of aggReceipts) {
+      if (agg._sum.amount != null) receiptsByPageId.set(agg.checkoutPageId, agg._sum.amount);
+    }
+
     const openCollectionPages = await Promise.all(
-      pages.map((page: any) => buildPageMetrics(page))
+      pages.map((page: any) => buildPageMetrics(page, receiptsByPageId))
     );
 
     return {
@@ -871,7 +895,19 @@ export const checkoutService = {
       orderBy: { updatedAt: "desc" }
     });
 
-    const withMetrics = await Promise.all(pages.map((page: any) => buildPageMetrics(page)));
+    const pageIds = pages.map((p: any) => p.id);
+    const aggReceipts = pageIds.length ? await db.checkoutReceipt.groupBy({
+      by: ['checkoutPageId'],
+      where: { checkoutPageId: { in: pageIds } },
+      _sum: { amount: true }
+    }) : [];
+    const receiptsByPageId = new Map<string, number>();
+    for (const pageId of pageIds) receiptsByPageId.set(pageId, 0);
+    for (const agg of aggReceipts) {
+      if (agg._sum.amount != null) receiptsByPageId.set(agg.checkoutPageId, agg._sum.amount);
+    }
+
+    const withMetrics = await Promise.all(pages.map((page: any) => buildPageMetrics(page, receiptsByPageId)));
     return withMetrics.filter((page: any) => page.outstandingAmount > 0);
   },
 
@@ -885,7 +921,19 @@ export const checkoutService = {
       take: 100
     });
 
-    const items = (await Promise.all(pages.map((page: any) => buildPageMetrics(page))))
+    const pageIds = pages.map((p: any) => p.id);
+    const aggReceipts = pageIds.length ? await db.checkoutReceipt.groupBy({
+      by: ['checkoutPageId'],
+      where: { checkoutPageId: { in: pageIds } },
+      _sum: { amount: true }
+    }) : [];
+    const receiptsByPageId = new Map<string, number>();
+    for (const pageId of pageIds) receiptsByPageId.set(pageId, 0);
+    for (const agg of aggReceipts) {
+      if (agg._sum.amount != null) receiptsByPageId.set(agg.checkoutPageId, agg._sum.amount);
+    }
+
+    const items = (await Promise.all(pages.map((page: any) => buildPageMetrics(page, receiptsByPageId))))
       .map((page: any) => {
         const readiness = buildCheckoutReadiness(page);
         const reasons = [...readiness.blockers, ...readiness.warnings];
