@@ -16,6 +16,17 @@ export const metadata: Metadata = {
   description: "StepUp Business OS foundation dashboard",
   alternates: {
     canonical: "/"
+  },
+  openGraph: {
+    type: "website",
+    title: "StepUp Business OS",
+    description: "India's business operating system unifying communication, finance, operations, and support.",
+    url: "https://stepup-online.net"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "StepUp Business OS",
+    description: "India's business operating system unifying communication, finance, operations, and support."
   }
 };
 
