@@ -13,6 +13,12 @@
         android:roundIcon="@android:drawable/sym_def_app_icon"
         android:supportsRtl="true"
         android:theme="@style/Theme.StepUpAndroid">
+        <activity android:name=".McpServerActivity" android:exported="false" />
+        <activity android:name=".ContractsActivity" android:exported="false" />
+        <activity android:name=".PocketActivity" android:exported="false" />
+        <activity android:name=".ConnectActivity" android:exported="false" />
+        <activity android:name=".LensActivity" android:exported="false" />
+        <activity android:name=".BrowserActivity" android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|uiMode"
