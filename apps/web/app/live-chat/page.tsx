@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SiteFrame } from "../../components/site-frame";
 import { apiRequest } from "../../lib/auth/api";
 
+
 type PublicInbox = {
   id: string;
   name: string;

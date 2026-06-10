@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "../../components/site-frame";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "Contact StepUp",
+  description: "Get in touch with StepUp support and sales.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact StepUp",
+    description: "Get in touch with StepUp support and sales.",
+    url: "https://stepup-online.net/contact",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  }
+};
 
 const contactChannels = [
   {

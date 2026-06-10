@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "../../components/site-frame";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "About StepUp",
+  description: "Learn more about StepUp Business OS.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About StepUp",
+    description: "Learn more about StepUp Business OS.",
+    url: "https://stepup-online.net/about",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  }
+};
 
 const principles = [
   "One shared platform spine before feature sprawl",

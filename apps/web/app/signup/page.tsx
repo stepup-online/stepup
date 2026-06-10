@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFrame } from "../../components/site-frame";
 import { AuthForm } from "../../components/auth/auth-form";
+
+export const metadata: Metadata = {
+  title: "Sign Up for StepUp",
+  description: "Create a new StepUp account.",
+  alternates: { canonical: "/signup" },
+  openGraph: {
+    title: "Sign Up for StepUp",
+    description: "Create a new StepUp account.",
+    url: "https://stepup-online.net/signup",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  }
+};
 
 export default function SignupPage() {
   return (

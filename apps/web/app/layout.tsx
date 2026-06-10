@@ -16,6 +16,14 @@ export const metadata: Metadata = {
   description: "StepUp Business OS foundation dashboard",
   alternates: {
     canonical: "/"
+  },
+  openGraph: {
+    title: "StepUp",
+    description: "StepUp Business OS foundation dashboard",
+    url: "https://stepup-online.net",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website"
   }
 };
 
