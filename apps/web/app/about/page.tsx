@@ -1,6 +1,17 @@
+import { Metadata } from "next";
 import Image from "next/image";
 import { SiteFrame } from "../../components/site-frame";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "About | StepUp",
+  description: "StepUp is being built as India's business operating system.",
+  openGraph: {
+    title: "About | StepUp",
+    description: "StepUp is being built as India's business operating system.",
+    url: "https://stepup-online.net/about",
+  }
+};
 
 const principles = [
   "One shared platform spine before feature sprawl",

@@ -14,6 +14,18 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://stepup-online.net"),
   title: "StepUp",
   description: "StepUp Business OS foundation dashboard",
+  openGraph: {
+    title: "StepUp",
+    description: "StepUp Business OS foundation dashboard",
+    url: "https://stepup-online.net",
+    siteName: "StepUp",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "StepUp",
+    description: "StepUp Business OS foundation dashboard",
+  },
   alternates: {
     canonical: "/"
   }
