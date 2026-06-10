@@ -222,8 +222,10 @@ async function getCollectedAmount(pageId: string) {
   return receipts.reduce((sum: number, receipt: any) => sum + receipt.amount, 0);
 }
 
-async function buildPageMetrics(page: any) {
-  const collectedAmount = await getCollectedAmount(page.id);
+async function buildPageMetrics(page: any, allReceipts?: any[]) {
+  const collectedAmount = allReceipts
+    ? allReceipts.filter((r: any) => r.checkoutPageId === page.id).reduce((sum: number, r: any) => sum + r.amount, 0)
+    : await getCollectedAmount(page.id);
   const outstandingAmount = Math.max(0, page.amount - collectedAmount);
 
   return {
@@ -845,7 +847,7 @@ export const checkoutService = {
     ]);
 
     const openCollectionPages = await Promise.all(
-      pages.map((page: any) => buildPageMetrics(page))
+      pages.map((page: any) => buildPageMetrics(page, receipts))
     );
 
     return {
