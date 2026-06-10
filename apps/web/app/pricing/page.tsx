@@ -1,6 +1,17 @@
+import { Metadata } from "next";
 import { SiteFrame } from "../../components/site-frame";
 import Image from "next/image";
 import { marketingImages } from "../../lib/asset-map";
+
+export const metadata: Metadata = {
+  title: "Pricing | StepUp",
+  description: "Core Workspace Launch. No public subscription. Deployment scope set with the team.",
+  openGraph: {
+    title: "Pricing | StepUp",
+    description: "Core Workspace Launch. No public subscription. Deployment scope set with the team.",
+    url: "https://stepup-online.net/pricing",
+  }
+};
 
 const tiers = [
   {
