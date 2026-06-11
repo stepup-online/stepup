@@ -235,6 +235,31 @@ async function buildPageMetrics(page: any) {
   };
 }
 
+async function buildManyPageMetrics(pages: any[]) {
+  if (!pages.length) return [];
+  const pageIds = pages.map((p: any) => p.id);
+  const receipts = await db.checkoutReceipt.findMany({
+    where: { checkoutPageId: { in: pageIds } },
+    select: { checkoutPageId: true, amount: true }
+  });
+  const collectedByPage = new Map();
+  for (const id of pageIds) collectedByPage.set(id, 0);
+  for (const receipt of receipts) {
+    collectedByPage.set(receipt.checkoutPageId, (collectedByPage.get(receipt.checkoutPageId) || 0) + receipt.amount);
+  }
+  return pages.map((page: any) => {
+    const collectedAmount = collectedByPage.get(page.id) || 0;
+    const outstandingAmount = Math.max(0, page.amount - collectedAmount);
+    return {
+      ...page,
+      collectedAmount,
+      outstandingAmount,
+      collectionStatus:
+        outstandingAmount <= 0 ? "COLLECTED" : collectedAmount > 0 ? "PARTIAL" : "OPEN"
+    };
+  });
+}
+
 async function syncCheckoutControlState(
   page: any,
   input: { providerLastSyncedAt?: Date | null; lastCollectionFollowUpAt?: Date | null } = {}
@@ -816,7 +841,7 @@ export const checkoutService = {
       db.checkoutPage.count({ where })
     ]);
 
-    const items = await Promise.all(pages.map((page: any) => buildPageMetrics(page)));
+    const items = await buildManyPageMetrics(pages);
 
     return {
       items,
@@ -844,9 +869,7 @@ export const checkoutService = {
       })
     ]);
 
-    const openCollectionPages = await Promise.all(
-      pages.map((page: any) => buildPageMetrics(page))
-    );
+    const openCollectionPages = await buildManyPageMetrics(pages);
 
     return {
       totalPages: pages.length,
@@ -871,7 +894,7 @@ export const checkoutService = {
       orderBy: { updatedAt: "desc" }
     });
 
-    const withMetrics = await Promise.all(pages.map((page: any) => buildPageMetrics(page)));
+    const withMetrics = await buildManyPageMetrics(pages);
     return withMetrics.filter((page: any) => page.outstandingAmount > 0);
   },
 
@@ -885,7 +908,7 @@ export const checkoutService = {
       take: 100
     });
 
-    const items = (await Promise.all(pages.map((page: any) => buildPageMetrics(page))))
+    const items = (await buildManyPageMetrics(pages))
       .map((page: any) => {
         const readiness = buildCheckoutReadiness(page);
         const reasons = [...readiness.blockers, ...readiness.warnings];
@@ -927,47 +950,46 @@ export const checkoutService = {
       take: 100
     });
 
-    const items = (await Promise.all(
-      pages.map(async (page: any) => {
-        const metrics = await buildPageMetrics(page);
-        const reconciliation = buildCheckoutReconciliationAssessment({
-          status: metrics.status,
-          paymentProvider: metrics.paymentProvider,
-          paymentReference: metrics.paymentReference,
-          paymentLinkStatus: metrics.paymentLinkStatus,
-          providerAmountPaid: page.providerAmountPaid,
-          collectedAmount: metrics.collectedAmount,
-          outstandingAmount: metrics.outstandingAmount,
-          providerLastSyncedAt: page.providerLastSyncedAt
-        });
-        const followUp = buildCheckoutCollectionFollowUp({
-          status: metrics.status,
-          collectedAmount: metrics.collectedAmount,
-          outstandingAmount: metrics.outstandingAmount,
-          createdAt: metrics.createdAt,
-          paymentLinkExpiresAt: metrics.paymentLinkExpiresAt,
-          lastCollectionFollowUpAt: page.lastCollectionFollowUpAt
-        });
+    const metricsList = await buildManyPageMetrics(pages);
 
-        return {
-          id: metrics.id,
-          name: metrics.name,
-          status: metrics.status,
-          paymentProvider: metrics.paymentProvider ?? null,
-          paymentReference: metrics.paymentReference ?? null,
-          paymentLinkStatus: metrics.paymentLinkStatus ?? null,
-          reconciliationStatus: reconciliation.status,
-          followUpStage: followUp.stage,
-          providerAmountPaid: Number(page.providerAmountPaid ?? 0),
-          collectedAmount: metrics.collectedAmount,
-          outstandingAmount: metrics.outstandingAmount,
-          lastSyncedAt: serializeDate(page.providerLastSyncedAt),
-          nextFollowUpAt: serializeDate(page.nextCollectionFollowUpAt ?? followUp.nextFollowUpAt),
-          reasons: reconciliation.reasons,
-          suggestedAction: reconciliation.suggestedAction
-        } satisfies CheckoutReconciliationItem;
-      })
-    )).filter((item) => item.outstandingAmount > 0 || item.reasons.length);
+    const items = metricsList.map((metrics: any) => {
+      const reconciliation = buildCheckoutReconciliationAssessment({
+        status: metrics.status,
+        paymentProvider: metrics.paymentProvider,
+        paymentReference: metrics.paymentReference,
+        paymentLinkStatus: metrics.paymentLinkStatus,
+        providerAmountPaid: metrics.providerAmountPaid,
+        collectedAmount: metrics.collectedAmount,
+        outstandingAmount: metrics.outstandingAmount,
+        providerLastSyncedAt: metrics.providerLastSyncedAt
+      });
+      const followUp = buildCheckoutCollectionFollowUp({
+        status: metrics.status,
+        collectedAmount: metrics.collectedAmount,
+        outstandingAmount: metrics.outstandingAmount,
+        createdAt: metrics.createdAt,
+        paymentLinkExpiresAt: metrics.paymentLinkExpiresAt,
+        lastCollectionFollowUpAt: metrics.lastCollectionFollowUpAt
+      });
+
+      return {
+        id: metrics.id,
+        name: metrics.name,
+        status: metrics.status,
+        paymentProvider: metrics.paymentProvider ?? null,
+        paymentReference: metrics.paymentReference ?? null,
+        paymentLinkStatus: metrics.paymentLinkStatus ?? null,
+        reconciliationStatus: reconciliation.status,
+        followUpStage: followUp.stage,
+        providerAmountPaid: Number(metrics.providerAmountPaid ?? 0),
+        collectedAmount: metrics.collectedAmount,
+        outstandingAmount: metrics.outstandingAmount,
+        lastSyncedAt: serializeDate(metrics.providerLastSyncedAt),
+        nextFollowUpAt: serializeDate(metrics.nextCollectionFollowUpAt ?? followUp.nextFollowUpAt),
+        reasons: reconciliation.reasons,
+        suggestedAction: reconciliation.suggestedAction
+      } satisfies CheckoutReconciliationItem;
+    }).filter((item: CheckoutReconciliationItem) => item.outstandingAmount > 0 || item.reasons.length);
 
     return {
       total: items.length,
@@ -1000,8 +1022,11 @@ export const checkoutService = {
       items: []
     };
 
-    for (const page of pages as any[]) {
-      const metrics = await buildPageMetrics(page);
+    const metricsList = await buildManyPageMetrics(pages);
+
+    for (let i = 0; i < (pages as any[]).length; i++) {
+      const page = (pages as any[])[i];
+      const metrics = metricsList[i];
       const followUp = buildCheckoutCollectionFollowUp({
         status: metrics.status,
         collectedAmount: metrics.collectedAmount,
