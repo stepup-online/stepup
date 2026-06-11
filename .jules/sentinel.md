@@ -1,0 +1,4 @@
+## 2024-11-20 - Webhook Signature Verification Timing Attack
+**Vulnerability:** A timing attack vulnerability existed where razorpay webhook signatures were compared using strict equality `===`, potentially leaking information about the expected signature.
+**Learning:** Checking cryptographic signatures and tokens using `===` exposes timing information. `===` exits early upon finding the first mismatched character, meaning the time it takes to process indicates how many characters were correct.
+**Prevention:** Always use `timingSafeEqual` from `node:crypto` with `Buffer` objects, checking that `bufferA.length === bufferB.length` before calling `timingSafeEqual` to avoid throwing errors.
