@@ -47,6 +47,7 @@ export function SiteChatbot() {
         className="site-chatbot-toggle"
         type="button"
         onClick={() => setOpen((current) => !current)}
+        aria-expanded={open}
       >
         ATMA Chat
       </button>
