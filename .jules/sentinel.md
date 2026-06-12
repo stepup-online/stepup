@@ -1,0 +1,4 @@
+## 2025-02-28 - XSS in React via dangerouslySetInnerHTML
+**Vulnerability:** Found 3 places where user input was rendered unescaped via dangerouslySetInnerHTML without sanitization: `apps/web/components/rich-text-editor.tsx`, `apps/web/app/writer/[shareToken]/page.tsx`, and `apps/web/app/workspace/show/page.tsx`.
+**Learning:** `dangerouslySetInnerHTML` should never be used on unsanitized user inputs. This can lead to persistent XSS attacks, allowing the attacker to execute arbitrary JS in users' browsers.
+**Prevention:** Use an HTML sanitization library like `isomorphic-dompurify` to filter out potentially malicious HTML content before displaying it.
