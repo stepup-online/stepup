@@ -2,6 +2,7 @@ import { createHmac, randomBytes } from "node:crypto";
 import Razorpay from "razorpay";
 import { env } from "../../config/env";
 import { prisma } from "../../lib/prisma";
+import { secureCompare } from "../../lib/secrets";
 import { getSignedDownloadUrl, storeStorageObject } from "../../lib/storage";
 import { enqueueRequiredJob, isQueueEnabled, queueNames } from "../../lib/queue";
 import { atmaIngestService } from "../atma/atma-ingest.service";
@@ -553,7 +554,7 @@ async function verifyInvoicePaymentCore(
         .update(payload)
         .digest("hex");
 
-      if (signature !== expectedSignature) {
+      if (!signature || !secureCompare(signature, expectedSignature)) {
         throw new Error("Invalid Razorpay payment signature.");
       }
     }

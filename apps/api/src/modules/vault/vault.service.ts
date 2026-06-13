@@ -1,6 +1,7 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 import { env } from "../../config/env";
 import { prisma } from "../../lib/prisma";
+import { secureCompare } from "../../lib/secrets";
 import type { RequestSession } from "../../types/fastify";
 import type {
   CreateVaultItemInput,
@@ -510,7 +511,7 @@ export const vaultService = {
     });
     if (!item) throw new Error("TOTP not found.");
     const secret = decryptValue(item.encryptedSecret);
-    const valid = getTotpCode(secret) === input.code || getTotpCode(secret, Date.now() - 30000) === input.code;
+    const valid = secureCompare(getTotpCode(secret).toString(), input.code.toString()) || secureCompare(getTotpCode(secret, Date.now() - 30000).toString(), input.code.toString());
     return { valid };
   },
 

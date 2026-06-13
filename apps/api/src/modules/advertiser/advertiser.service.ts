@@ -5,6 +5,7 @@ import nodemailer from "nodemailer";
 import Razorpay from "razorpay";
 import { env } from "../../config/env";
 import { prisma } from "../../lib/prisma";
+import { secureCompare } from "../../lib/secrets";
 import { resolveAssetUrl, storeStorageObject } from "../../lib/storage";
 import type {
   AdminUpdateAdInput,
@@ -690,7 +691,7 @@ export const advertiserService = {
         .update(`${input.razorpayOrderId}|${input.razorpayPaymentId}`)
         .digest("hex");
 
-      if (!input.razorpaySignature || input.razorpaySignature !== expectedSignature) {
+      if (!input.razorpaySignature || !secureCompare(input.razorpaySignature, expectedSignature)) {
         await db.adPayment.update({
           where: { id: payment.id },
           data: {
