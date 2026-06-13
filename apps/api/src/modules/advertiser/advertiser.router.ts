@@ -13,6 +13,7 @@ import {
 } from "./advertiser.schema";
 import { advertiserService } from "./advertiser.service";
 import { env } from "../../config/env";
+import { secureCompare } from "../../lib/secrets";
 
 function invalidPayload(reply: FastifyReply, message: string, errors: Record<string, string[] | undefined>) {
   return reply.code(400).send({ message, errors });
@@ -30,7 +31,8 @@ async function requireAdvertiser(request: FastifyRequest, reply: FastifyReply) {
 }
 
 function requireAdminPassword(request: FastifyRequest, reply: FastifyReply) {
-  if (request.headers["x-admin-password"] !== env.AD_ADMIN_PASSWORD) {
+  const password = request.headers["x-admin-password"];
+  if (typeof password !== "string" || !secureCompare(password, env.AD_ADMIN_PASSWORD)) {
     reply.code(401).send({ message: "Invalid admin password." });
     return false;
   }
