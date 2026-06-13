@@ -544,20 +544,43 @@ export const timesheetsService = {
       orderBy: [{ startDate: "desc" }, { updatedAt: "desc" }]
     });
 
-    const items = await Promise.all(
-      periods.map(async (period: any) => {
-        const summary = await summarizePeriodEntries(session.tenant.id, period.key);
-        return {
-          ...period,
-          entryCount: summary.entryCount,
-          submittedCount: summary.submittedCount,
-          approvedCount: summary.approvedCount,
-          totalHours: summary.totalHours,
-          billableHours: summary.billableHours,
-          workflow: buildPeriodWorkflow(period, summary.entryCount, summary.blockedEntries)
-        };
-      })
-    );
+    const periodKeys = periods.map((p: any) => p.key);
+    const allEntries = await db.timesheetEntry.findMany({
+      where: {
+        tenantId: session.tenant.id,
+        periodKey: { in: periodKeys }
+      }
+    });
+
+    const entriesByPeriod = new Map<string, any[]>();
+    for (const key of periodKeys) entriesByPeriod.set(key, []);
+    for (const entry of allEntries) {
+      if (entry.periodKey) {
+        entriesByPeriod.get(entry.periodKey)?.push(entry);
+      }
+    }
+
+    const items = periods.map((period: any) => {
+      const periodItems = entriesByPeriod.get(period.key) || [];
+      const summary = {
+        entryCount: periodItems.length,
+        blockedEntries: periodItems.filter((item: any) => item.status !== "APPROVED").length,
+        submittedCount: periodItems.filter((item: any) => item.status === "SUBMITTED").length,
+        approvedCount: periodItems.filter((item: any) => item.status === "APPROVED").length,
+        totalHours: periodItems.reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0),
+        billableHours: periodItems.filter((item: any) => item.billable).reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0)
+      };
+
+      return {
+        ...period,
+        entryCount: summary.entryCount,
+        submittedCount: summary.submittedCount,
+        approvedCount: summary.approvedCount,
+        totalHours: summary.totalHours,
+        billableHours: summary.billableHours,
+        workflow: buildPeriodWorkflow(period, summary.entryCount, summary.blockedEntries)
+      };
+    });
 
     return {
       items,
