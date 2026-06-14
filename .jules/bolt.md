@@ -1,0 +1,3 @@
+## 2024-05-20 - Database Aggregation for Summaries
+**Learning:** When generating application summaries, fetching full data models into application memory using findMany just to calculate lengths causes unnecessary network overhead, memory usage, and CPU processing.
+**Action:** Always offload these aggregations directly to the database layer by using Prisma's count or aggregate functions with precise where filters.
