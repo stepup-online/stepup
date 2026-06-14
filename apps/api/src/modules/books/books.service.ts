@@ -159,12 +159,31 @@ export const booksService = {
   },
   async getSummary(session: RequestSession) {
     const db = prisma;
-    const accounts = await db.bookAccount.findMany({ where: { tenantId: session.tenant.id } });
+
+    // Bolt Optimization: Replaced in-memory array filtering and reducing
+    // with database-native aggregate and groupBy queries. This prevents
+    // fetching potentially thousands of bookAccount rows into Node.js memory.
+    const [aggregations, grouped] = await Promise.all([
+      db.bookAccount.aggregate({
+        where: { tenantId: session.tenant.id },
+        _count: { _all: true },
+        _sum: { balance: true }
+      }),
+      db.bookAccount.groupBy({
+        by: ['category'],
+        where: { tenantId: session.tenant.id, category: { in: ['ASSET', 'LIABILITY'] } },
+        _sum: { balance: true }
+      })
+    ]);
+
+    const assetGroup = grouped.find((g) => g.category === 'ASSET');
+    const liabilityGroup = grouped.find((g) => g.category === 'LIABILITY');
+
     return {
-      totalAccounts: accounts.length,
-      totalAssets: accounts.filter((a: any) => a.category === "ASSET").reduce((s: number, a: any) => s + a.balance, 0),
-      totalLiabilities: accounts.filter((a: any) => a.category === "LIABILITY").reduce((s: number, a: any) => s + a.balance, 0),
-      netPosition: accounts.reduce((s: number, a: any) => s + a.balance, 0)
+      totalAccounts: aggregations._count._all,
+      totalAssets: assetGroup?._sum.balance ?? 0,
+      totalLiabilities: liabilityGroup?._sum.balance ?? 0,
+      netPosition: aggregations._sum.balance ?? 0
     };
   },
   async getOpsQueue(session: RequestSession, query?: BooksOpsQueryInput) {
