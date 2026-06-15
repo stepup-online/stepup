@@ -1,0 +1,4 @@
+## YYYY-MM-DD - Prevent Timing Attacks in HMAC Verification
+**Vulnerability:** The codebase was using standard equality operators (`===` and `!==`) to compare HMAC signatures from Razorpay webhooks, which exposes the system to timing attacks where an attacker can slowly deduce the valid signature byte by byte based on response times.
+**Learning:** Timing vulnerabilities occur when cryptographic signatures or TOTP codes are checked without constant-time comparison methods, as Node.js string equality evaluates left-to-right and exits early on a mismatch.
+**Prevention:** Always use `node:crypto`'s `timingSafeEqual` with `Buffer` objects for cryptographic comparisons, and to avoid a Denial-of-Service via `TypeError` crash, explicitly verify both buffers are exactly the same length (`expected.length === actual.length`) before calling the function.
