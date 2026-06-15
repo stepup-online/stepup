@@ -1,0 +1,3 @@
+## YYYY-MM-DD - [Database Aggregations over In-Memory Array Methods]
+**Learning:** Using `findMany` followed by `.length` or `.filter().length` in JavaScript pulls potentially thousands of full database records into application memory and across the network just to get a single integer count, resulting in massive N+1 overhead and memory bottlenecks.
+**Action:** Always use Prisma's `count()`, `aggregate()`, or `groupBy()` with appropriate `where` filters to offload mathematical and aggregation tasks natively to the database engine.
