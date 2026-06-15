@@ -5466,9 +5466,13 @@ export const deskService = {
     }
     const tickets = await prisma.deskTicket.findMany({ where, select: { id: true, status: true, assignedTo: true, priority: true, csatScore: true } });
     const results: Array<{ ticketId: string; action: string; ok: boolean; detail: string }> = [];
-    for (const ticket of tickets.slice(0, 50)) {
+    const batch = tickets.slice(0, 50);
+
+    // Collect IDs for bulk updates to prevent N+1 query performance bottleneck
+    const escalateIds: string[] = [];
+    for (const ticket of batch) {
       if (input.action === "ESCALATE_SLA") {
-        await prisma.deskTicket.update({ where: { id: ticket.id }, data: { priority: "URGENT" } });
+        escalateIds.push(ticket.id);
         results.push({ ticketId: ticket.id, action: "ESCALATE_SLA", ok: true, detail: "Escalated to URGENT" });
       } else if (input.action === "SEND_CSAT" && (ticket.status === "RESOLVED" || ticket.status === "CLOSED") && ticket.csatScore === null) {
         results.push({ ticketId: ticket.id, action: "SEND_CSAT", ok: true, detail: "CSAT prompt queued" });
@@ -5480,6 +5484,14 @@ export const deskService = {
         results.push({ ticketId: ticket.id, action: input.action, ok: false, detail: "Skipped" });
       }
     }
+
+    if (escalateIds.length > 0) {
+      await prisma.deskTicket.updateMany({
+        where: { id: { in: escalateIds } },
+        data: { priority: "URGENT" }
+      });
+    }
+
     await prisma.auditLog.create({
       data: {
         tenantId: session.tenant.id,
