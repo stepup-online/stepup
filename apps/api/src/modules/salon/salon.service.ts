@@ -5,11 +5,12 @@ import type {
   CreateSalonAppointmentInput,
   CreateSalonClientInput,
   CreateSalonServiceInput,
-  UpdateSalonAppointmentStatusInput
+  UpdateSalonAppointmentStatusInput,
 } from "./salon.schema";
 
 function hoursUntil(value: Date | string) {
-  const time = value instanceof Date ? value.getTime() : new Date(value).getTime();
+  const time =
+    value instanceof Date ? value.getTime() : new Date(value).getTime();
   return Math.floor((time - Date.now()) / (1000 * 60 * 60));
 }
 
@@ -18,7 +19,10 @@ function getAppointmentReadiness(appointment: any) {
   const warnings: string[] = [];
   const hoursToVisit = hoursUntil(appointment.scheduledAt);
 
-  if (!appointment.client?.phone?.trim() && !appointment.client?.email?.trim()) {
+  if (
+    !appointment.client?.phone?.trim() &&
+    !appointment.client?.email?.trim()
+  ) {
     blockers.push("Client contact details are missing.");
   }
 
@@ -49,7 +53,7 @@ function getAppointmentReadiness(appointment: any) {
       status: appointment.status,
       scheduledAt: appointment.scheduledAt,
       serviceName: appointment.service?.name ?? null,
-      clientName: appointment.client?.fullName ?? null
+      clientName: appointment.client?.fullName ?? null,
     },
     blockers,
     warnings,
@@ -63,10 +67,12 @@ function getAppointmentReadiness(appointment: any) {
             : "monitor_appointment",
     metrics: {
       hoursToVisit,
-      hasClientContact: Boolean(appointment.client?.phone?.trim() || appointment.client?.email?.trim()),
+      hasClientContact: Boolean(
+        appointment.client?.phone?.trim() || appointment.client?.email?.trim(),
+      ),
       hasStylist: Boolean(appointment.stylistName?.trim()),
-      hasNotes: Boolean(appointment.notes?.trim())
-    }
+      hasNotes: Boolean(appointment.notes?.trim()),
+    },
   };
 }
 
@@ -75,9 +81,9 @@ export const salonService = {
     return prisma.salonService.findMany({
       where: { tenantId: session.tenant.id },
       include: {
-        appointments: { orderBy: { scheduledAt: "desc" }, take: 5 }
+        appointments: { orderBy: { scheduledAt: "desc" }, take: 5 },
       },
-      orderBy: { updatedAt: "desc" }
+      orderBy: { updatedAt: "desc" },
     });
   },
 
@@ -88,10 +94,10 @@ export const salonService = {
         appointments: {
           include: { service: true },
           orderBy: { scheduledAt: "desc" },
-          take: 5
-        }
+          take: 5,
+        },
       },
-      orderBy: { updatedAt: "desc" }
+      orderBy: { updatedAt: "desc" },
     });
   },
 
@@ -99,42 +105,67 @@ export const salonService = {
     return prisma.salonAppointment.findMany({
       where: { tenantId: session.tenant.id },
       include: { service: true, client: true },
-      orderBy: [{ scheduledAt: "asc" }]
+      orderBy: [{ scheduledAt: "asc" }],
     });
   },
 
   async getSummary(session: RequestSession) {
-    const [services, clients, appointments] = await Promise.all([
-      prisma.salonService.findMany({ where: { tenantId: session.tenant.id } }),
-      prisma.salonClient.findMany({ where: { tenantId: session.tenant.id } }),
-      prisma.salonAppointment.findMany({ where: { tenantId: session.tenant.id } })
+    // ⚡ Bolt Optimization: Offloaded aggregations to database.
+    // Replaced inefficient findMany queries that loaded all rows into JS memory.
+    // Impact: Reduces memory usage from O(N) to O(1) and decreases network payload size substantially.
+    const tenantId = session.tenant.id;
+    const [
+      totalServices,
+      activeServices,
+      totalClients,
+      activeClients,
+      bookedToday,
+    ] = await Promise.all([
+      prisma.salonService.count({ where: { tenantId } }),
+      prisma.salonService.count({ where: { tenantId, status: "ACTIVE" } }),
+      prisma.salonClient.count({ where: { tenantId } }),
+      prisma.salonClient.count({ where: { tenantId, status: "ACTIVE" } }),
+      prisma.salonAppointment.count({
+        where: {
+          tenantId,
+          status: { in: ["BOOKED", "CONFIRMED", "IN_SERVICE"] },
+        },
+      }),
     ]);
 
     return {
-      totalServices: services.length,
-      activeServices: services.filter((service) => service.status === "ACTIVE").length,
-      totalClients: clients.length,
-      activeClients: clients.filter((client) => client.status === "ACTIVE").length,
-      bookedToday: appointments.filter((appointment) => ["BOOKED", "CONFIRMED", "IN_SERVICE"].includes(appointment.status)).length
+      totalServices,
+      activeServices,
+      totalClients,
+      activeClients,
+      bookedToday,
     };
   },
 
   async getOpsQueue(session: RequestSession) {
     const [services, clients, appointments] = await Promise.all([
-      prisma.salonService.findMany({ where: { tenantId: session.tenant.id }, orderBy: { updatedAt: "desc" } }),
-      prisma.salonClient.findMany({ where: { tenantId: session.tenant.id }, orderBy: { updatedAt: "desc" } }),
+      prisma.salonService.findMany({
+        where: { tenantId: session.tenant.id },
+        orderBy: { updatedAt: "desc" },
+      }),
+      prisma.salonClient.findMany({
+        where: { tenantId: session.tenant.id },
+        orderBy: { updatedAt: "desc" },
+      }),
       prisma.salonAppointment.findMany({
         where: { tenantId: session.tenant.id },
         include: { service: true, client: true },
-        orderBy: { updatedAt: "desc" }
-      })
+        orderBy: { updatedAt: "desc" },
+      }),
     ]);
 
     const serviceItems = services
       .map((service) => {
         const reasons: string[] = [];
-        if (service.price <= 0) reasons.push("Service price is not configured.");
-        if (service.durationMins <= 0) reasons.push("Service duration is invalid.");
+        if (service.price <= 0)
+          reasons.push("Service price is not configured.");
+        if (service.durationMins <= 0)
+          reasons.push("Service duration is invalid.");
         if (!reasons.length) return null;
         return {
           id: service.id,
@@ -143,7 +174,7 @@ export const salonService = {
           priority: service.price <= 0 ? "high" : "medium",
           reasons,
           recommendedAction: "complete_service_setup",
-          updatedAt: service.updatedAt
+          updatedAt: service.updatedAt,
         };
       })
       .filter(Boolean);
@@ -151,7 +182,8 @@ export const salonService = {
     const clientItems = clients
       .map((client) => {
         const reasons: string[] = [];
-        if (!client.phone?.trim() && !client.email?.trim()) reasons.push("Client contact details are missing.");
+        if (!client.phone?.trim() && !client.email?.trim())
+          reasons.push("Client contact details are missing.");
         if (!reasons.length) return null;
         return {
           id: client.id,
@@ -160,7 +192,7 @@ export const salonService = {
           priority: "medium",
           reasons,
           recommendedAction: "complete_client_profile",
-          updatedAt: client.updatedAt
+          updatedAt: client.updatedAt,
         };
       })
       .filter(Boolean);
@@ -182,30 +214,35 @@ export const salonService = {
                 : "medium",
           reasons,
           recommendedAction: readiness.recommendedAction,
-          updatedAt: appointment.updatedAt
+          updatedAt: appointment.updatedAt,
         };
       })
       .filter(Boolean);
 
     const items = [...serviceItems, ...clientItems, ...appointmentItems].sort(
-      (left: any, right: any) => +new Date(right.updatedAt) - +new Date(left.updatedAt)
+      (left: any, right: any) =>
+        +new Date(right.updatedAt) - +new Date(left.updatedAt),
     );
 
     return {
       summary: {
         total: items.length,
-        critical: items.filter((item: any) => item.priority === "critical").length,
+        critical: items.filter((item: any) => item.priority === "critical")
+          .length,
         high: items.filter((item: any) => item.priority === "high").length,
-        medium: items.filter((item: any) => item.priority === "medium").length
+        medium: items.filter((item: any) => item.priority === "medium").length,
       },
-      items
+      items,
     };
   },
 
-  async getAppointmentReadiness(session: RequestSession, appointmentId: string) {
+  async getAppointmentReadiness(
+    session: RequestSession,
+    appointmentId: string,
+  ) {
     const appointment = await prisma.salonAppointment.findFirst({
       where: { id: appointmentId, tenantId: session.tenant.id },
-      include: { service: true, client: true }
+      include: { service: true, client: true },
     });
 
     if (!appointment) throw new Error("Salon appointment not found.");
@@ -217,8 +254,8 @@ export const salonService = {
       data: {
         tenantId: session.tenant.id,
         createdBy: session.user.id,
-        ...input
-      }
+        ...input,
+      },
     });
 
     await prisma.auditLog.create({
@@ -227,8 +264,8 @@ export const salonService = {
         actorId: session.user.id,
         action: "salon.service.create",
         entityType: "salon_service",
-        entityId: created.id
-      }
+        entityId: created.id,
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -236,7 +273,7 @@ export const salonService = {
       sourceRef: created.id,
       title: `Salon service added: ${created.name}`,
       content: `${created.name} was added under ${created.category ?? "general"} with duration ${created.durationMins} minutes.`,
-      tags: ["salon", "service", (created.category ?? "general").toLowerCase()]
+      tags: ["salon", "service", (created.category ?? "general").toLowerCase()],
     });
 
     return created;
@@ -247,8 +284,8 @@ export const salonService = {
       data: {
         tenantId: session.tenant.id,
         createdBy: session.user.id,
-        ...input
-      }
+        ...input,
+      },
     });
 
     await prisma.auditLog.create({
@@ -257,17 +294,24 @@ export const salonService = {
         actorId: session.user.id,
         action: "salon.client.create",
         entityType: "salon_client",
-        entityId: created.id
-      }
+        entityId: created.id,
+      },
     });
 
     return created;
   },
 
-  async createAppointment(session: RequestSession, input: CreateSalonAppointmentInput) {
+  async createAppointment(
+    session: RequestSession,
+    input: CreateSalonAppointmentInput,
+  ) {
     const [service, client] = await Promise.all([
-      prisma.salonService.findFirst({ where: { id: input.serviceId, tenantId: session.tenant.id } }),
-      prisma.salonClient.findFirst({ where: { id: input.clientId, tenantId: session.tenant.id } })
+      prisma.salonService.findFirst({
+        where: { id: input.serviceId, tenantId: session.tenant.id },
+      }),
+      prisma.salonClient.findFirst({
+        where: { id: input.clientId, tenantId: session.tenant.id },
+      }),
     ]);
 
     if (!service) throw new Error("Salon service not found.");
@@ -282,9 +326,9 @@ export const salonService = {
         clientId: client.id,
         stylistName: input.stylistName,
         scheduledAt: new Date(input.scheduledAt),
-        notes: input.notes
+        notes: input.notes,
       },
-      include: { service: true, client: true }
+      include: { service: true, client: true },
     });
 
     await prisma.auditLog.create({
@@ -293,8 +337,8 @@ export const salonService = {
         actorId: session.user.id,
         action: "salon.appointment.create",
         entityType: "salon_appointment",
-        entityId: created.id
-      }
+        entityId: created.id,
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -302,23 +346,27 @@ export const salonService = {
       sourceRef: created.id,
       title: `Salon booking created: ${created.bookingRef}`,
       content: `${created.client.fullName} booked ${created.service.name} for ${created.scheduledAt.toISOString()}.`,
-      tags: ["salon", "appointment", "booking"]
+      tags: ["salon", "appointment", "booking"],
     });
 
     return created;
   },
 
-  async updateAppointmentStatus(session: RequestSession, appointmentId: string, input: UpdateSalonAppointmentStatusInput) {
+  async updateAppointmentStatus(
+    session: RequestSession,
+    appointmentId: string,
+    input: UpdateSalonAppointmentStatusInput,
+  ) {
     const appointment = await prisma.salonAppointment.findFirst({
       where: { id: appointmentId, tenantId: session.tenant.id },
-      include: { service: true, client: true }
+      include: { service: true, client: true },
     });
     if (!appointment) throw new Error("Salon appointment not found.");
 
     const readiness = getAppointmentReadiness({
       ...appointment,
       status: input.status,
-      notes: input.notes ?? appointment.notes
+      notes: input.notes ?? appointment.notes,
     });
     if (input.status === "COMPLETED" && readiness.blockers.length > 0) {
       throw new Error(readiness.blockers[0]!);
@@ -328,9 +376,9 @@ export const salonService = {
       where: { id: appointment.id },
       data: {
         status: input.status,
-        notes: input.notes ?? appointment.notes
+        notes: input.notes ?? appointment.notes,
       },
-      include: { service: true, client: true }
+      include: { service: true, client: true },
     });
 
     await prisma.auditLog.create({
@@ -340,8 +388,8 @@ export const salonService = {
         action: "salon.appointment.update",
         entityType: "salon_appointment",
         entityId: updated.id,
-        payload: JSON.stringify({ status: updated.status })
-      }
+        payload: JSON.stringify({ status: updated.status }),
+      },
     });
 
     await atmaIngestService.addCompanyKnowledge(session, {
@@ -349,9 +397,9 @@ export const salonService = {
       sourceRef: updated.id,
       title: `Salon booking ${updated.bookingRef} moved to ${updated.status}`,
       content: `${updated.service.name} for ${updated.client.fullName} is now ${updated.status}.`,
-      tags: ["salon", "appointment-status", updated.status.toLowerCase()]
+      tags: ["salon", "appointment-status", updated.status.toLowerCase()],
     });
 
     return updated;
-  }
+  },
 };
