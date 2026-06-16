@@ -159,13 +159,23 @@ export const booksService = {
   },
   async getSummary(session: RequestSession) {
     const db = prisma;
-    const accounts = await db.bookAccount.findMany({ where: { tenantId: session.tenant.id } });
-    return {
-      totalAccounts: accounts.length,
-      totalAssets: accounts.filter((a: any) => a.category === "ASSET").reduce((s: number, a: any) => s + a.balance, 0),
-      totalLiabilities: accounts.filter((a: any) => a.category === "LIABILITY").reduce((s: number, a: any) => s + a.balance, 0),
-      netPosition: accounts.reduce((s: number, a: any) => s + a.balance, 0)
-    };
+    const aggregations = await db.bookAccount.groupBy({
+      by: ['category'],
+      where: { tenantId: session.tenant.id },
+      _count: { _all: true },
+      _sum: { balance: true }
+    });
+    return aggregations.reduce(
+      (acc, curr) => {
+        const balanceSum = curr._sum.balance || 0;
+        acc.totalAccounts += curr._count._all;
+        acc.netPosition += balanceSum;
+        if (curr.category === "ASSET") acc.totalAssets += balanceSum;
+        if (curr.category === "LIABILITY") acc.totalLiabilities += balanceSum;
+        return acc;
+      },
+      { totalAccounts: 0, totalAssets: 0, totalLiabilities: 0, netPosition: 0 }
+    );
   },
   async getOpsQueue(session: RequestSession, query?: BooksOpsQueryInput) {
     const accounts = await prisma.bookAccount.findMany({
