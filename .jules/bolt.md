@@ -1,0 +1,3 @@
+## YYYY-MM-DD - [Optimize memory usage by replacing findMany with aggregate]
+**Learning:** Fetching many rows into memory just to aggregate them (e.g. `reduce((sum, item) => sum + item.amount, 0)`) is an anti-pattern. Prisma's `aggregate` can offload this to the database, saving memory and CPU cycles.
+**Action:** When basic math operations are needed on a collection, use `aggregate` instead of `findMany` followed by JS operations.

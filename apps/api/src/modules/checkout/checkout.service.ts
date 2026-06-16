@@ -216,10 +216,11 @@ async function postCheckoutCollection(
 }
 
 async function getCollectedAmount(pageId: string) {
-  const receipts = await db.checkoutReceipt.findMany({
-    where: { checkoutPageId: pageId }
+  const result = await db.checkoutReceipt.aggregate({
+    where: { checkoutPageId: pageId },
+    _sum: { amount: true }
   });
-  return receipts.reduce((sum: number, receipt: any) => sum + receipt.amount, 0);
+  return result._sum.amount || 0;
 }
 
 async function buildPageMetrics(page: any) {
@@ -835,12 +836,14 @@ export const checkoutService = {
   },
 
   async getSummary(session: RequestSession) {
-    const [pages, receipts] = await Promise.all([
+    const [pages, receiptsAggregate] = await Promise.all([
       db.checkoutPage.findMany({
         where: { tenantId: session.tenant.id }
       }),
-      db.checkoutReceipt.findMany({
-        where: { tenantId: session.tenant.id }
+      db.checkoutReceipt.aggregate({
+        where: { tenantId: session.tenant.id },
+        _sum: { amount: true },
+        _count: { _all: true }
       })
     ]);
 
@@ -855,8 +858,8 @@ export const checkoutService = {
       paidPages: pages.filter((page: any) => page.status === "PAID").length,
       expiredPages: pages.filter((page: any) => page.status === "EXPIRED").length,
       grossAmount: pages.reduce((sum: number, page: any) => sum + page.amount, 0),
-      collectedAmount: receipts.reduce((sum: number, receipt: any) => sum + receipt.amount, 0),
-      receiptsIssued: receipts.length,
+      collectedAmount: receiptsAggregate._sum.amount || 0,
+      receiptsIssued: receiptsAggregate._count._all,
       openCollections: openCollectionPages.filter((page: any) => page.outstandingAmount > 0).length,
       outstandingAmount: openCollectionPages.reduce((sum: number, page: any) => sum + page.outstandingAmount, 0)
     };
