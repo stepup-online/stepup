@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { createHmac, randomUUID } from "node:crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { SignJWT, jwtVerify } from "jose";
 import nodemailer from "nodemailer";
 import Razorpay from "razorpay";
@@ -690,7 +690,14 @@ export const advertiserService = {
         .update(`${input.razorpayOrderId}|${input.razorpayPaymentId}`)
         .digest("hex");
 
-      if (!input.razorpaySignature || input.razorpaySignature !== expectedSignature) {
+      let validSignature = false;
+      if (input.razorpaySignature) {
+        const a = Buffer.from(input.razorpaySignature);
+        const b = Buffer.from(expectedSignature);
+        validSignature = a.length === b.length && timingSafeEqual(a, b);
+      }
+
+      if (!validSignature) {
         await db.adPayment.update({
           where: { id: payment.id },
           data: {
