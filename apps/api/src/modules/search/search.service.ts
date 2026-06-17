@@ -43,8 +43,8 @@ function buildSnippet(text: string, query: string) {
   return `${start > 0 ? "..." : ""}${snippet}${end < cleanText.length ? "..." : ""}`;
 }
 
-function countMatches(text: string, terms: string[]) {
-  const haystack = normalizeText(text).toLowerCase();
+function countMatches(normalizedHaystack: string, terms: string[]) {
+
   return terms.reduce((sum, term) => {
     if (!term) {
       return sum;
@@ -54,7 +54,7 @@ function countMatches(text: string, terms: string[]) {
     let count = 0;
 
     while (true) {
-      const index = haystack.indexOf(term, cursor);
+      const index = normalizedHaystack.indexOf(term, cursor);
       if (index === -1) {
         break;
       }
