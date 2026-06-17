@@ -891,7 +891,7 @@ export default function WorkspaceCalendarPage() {
               <button className="button button-secondary" type="button" onClick={() => shiftRange(1)}>Next</button>
               <button className="button button-secondary" type="button" onClick={() => void handleExport("json")}>Export JSON</button>
               <button className="button button-secondary" type="button" onClick={() => void handleExport("ics")}>Export ICS</button>
-              <select value={view} onChange={(event) => setView(event.target.value as CalendarView)}>
+              <select aria-label="Calendar view" value={view} onChange={(event) => setView(event.target.value as CalendarView)}>
                 <option value="month">Month</option>
                 <option value="week">Week</option>
                 <option value="day">Day</option>
