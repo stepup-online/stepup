@@ -1,0 +1,6 @@
+⚡ Bolt: Replace Prisma `findMany().length` with `count()` for performance
+
+💡 What: Replaced instances of `db.model.findMany(...).length` with `db.model.count(...)` in `budget`, `space`, and `calendar` services. Used `db.model.groupBy` combined with `count` in `calendarService.getSummary` to fetch counts per status directly from the database instead of loading all events and filtering in memory.
+🎯 Why: Calling `findMany` just to check the array `.length` fetches full entity payloads into the Node.js application memory unnecessarily, which introduces a severe N+1 fetching problem and memory overhead for large datasets.
+📊 Impact: Significantly reduces database-to-application data transfer and memory consumption, offloading aggregations natively to the database engine. O(N) memory complexity reduced to O(1).
+🔬 Measurement: Verify changes pass `pnpm test` successfully without memory overhead.

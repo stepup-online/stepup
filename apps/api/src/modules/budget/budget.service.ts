@@ -9,7 +9,7 @@ import type {
   ExportBudgetQueryInput,
   ListBudgetAllocationsQueryInput,
   ReviewBudgetSweepInput,
-  UpdateBudgetAllocationInput
+  UpdateBudgetAllocationInput,
 } from "./budget.schema";
 
 const db = prisma as any;
@@ -21,15 +21,17 @@ function calculateBudgetMetrics(item: {
 }) {
   const totalUsed = item.actual + item.committed;
   const variance = item.allocated - item.actual;
-  const utilizationPercent = item.allocated > 0 ? Math.round((totalUsed / item.allocated) * 100) : 0;
-  const spendPercent = item.allocated > 0 ? Math.round((item.actual / item.allocated) * 100) : 0;
+  const utilizationPercent =
+    item.allocated > 0 ? Math.round((totalUsed / item.allocated) * 100) : 0;
+  const spendPercent =
+    item.allocated > 0 ? Math.round((item.actual / item.allocated) * 100) : 0;
 
   return {
     variance,
     utilizationPercent,
     spendPercent,
     overAllocated: item.actual > item.allocated,
-    overCommitted: totalUsed > item.allocated
+    overCommitted: totalUsed > item.allocated,
   };
 }
 
@@ -40,13 +42,14 @@ export function calculateBudgetForecastMetrics(item: {
 }) {
   const forecastUsed = item.forecastCommitted + item.forecastActual;
   const forecastVariance = item.allocated - item.forecastActual;
-  const forecastUtilizationPercent = item.allocated > 0 ? Math.round((forecastUsed / item.allocated) * 100) : 0;
+  const forecastUtilizationPercent =
+    item.allocated > 0 ? Math.round((forecastUsed / item.allocated) * 100) : 0;
 
   return {
     forecastVariance,
     forecastUtilizationPercent,
     forecastOverAllocated: item.forecastActual > item.allocated,
-    forecastOverCommitted: forecastUsed > item.allocated
+    forecastOverCommitted: forecastUsed > item.allocated,
   };
 }
 
@@ -69,7 +72,10 @@ function deriveRiskLevel(item: {
   return "LOW";
 }
 
-function buildBudgetWhere(session: RequestSession, query?: ListBudgetAllocationsQueryInput) {
+function buildBudgetWhere(
+  session: RequestSession,
+  query?: ListBudgetAllocationsQueryInput,
+) {
   const search = query?.q?.trim();
   const filters: any[] = [{ tenantId: session.tenant.id }];
 
@@ -90,8 +96,8 @@ function buildBudgetWhere(session: RequestSession, query?: ListBudgetAllocations
       OR: [
         { team: { contains: search, mode: "insensitive" } },
         { owner: { contains: search, mode: "insensitive" } },
-        { reviewNote: { contains: search, mode: "insensitive" } }
-      ]
+        { reviewNote: { contains: search, mode: "insensitive" } },
+      ],
     });
   }
 
@@ -102,7 +108,7 @@ function assertValidStatusTransition(fromStatus: string, toStatus: string) {
   const allowedTransitions: Record<string, string[]> = {
     ACTIVE: ["LOCKED", "ARCHIVED"],
     LOCKED: ["ACTIVE", "ARCHIVED"],
-    ARCHIVED: []
+    ARCHIVED: [],
   };
 
   if (fromStatus === toStatus) {
@@ -110,7 +116,9 @@ function assertValidStatusTransition(fromStatus: string, toStatus: string) {
   }
 
   if (!allowedTransitions[fromStatus]?.includes(toStatus)) {
-    throw new Error(`Budget allocation cannot move from ${fromStatus} to ${toStatus}.`);
+    throw new Error(
+      `Budget allocation cannot move from ${fromStatus} to ${toStatus}.`,
+    );
   }
 }
 
@@ -121,12 +129,16 @@ function mapBudgetLine(item: any) {
     ...calculateBudgetForecastMetrics({
       allocated: item.allocated,
       forecastCommitted: item.forecastCommitted ?? item.committed ?? 0,
-      forecastActual: item.forecastActual ?? item.actual ?? 0
-    })
+      forecastActual: item.forecastActual ?? item.actual ?? 0,
+    }),
   };
 }
 
-async function createBudgetVersion(session: RequestSession, allocation: any, changeNote?: string | null) {
+async function createBudgetVersion(
+  session: RequestSession,
+  allocation: any,
+  changeNote?: string | null,
+) {
   await db.budgetAllocationVersion.create({
     data: {
       tenantId: session.tenant.id,
@@ -144,13 +156,19 @@ async function createBudgetVersion(session: RequestSession, allocation: any, cha
         status: allocation.status,
         riskLevel: allocation.riskLevel,
         reviewNote: allocation.reviewNote ?? null,
-        approvedAt: allocation.approvedAt ? new Date(allocation.approvedAt).toISOString() : null,
-        lockedAt: allocation.lockedAt ? new Date(allocation.lockedAt).toISOString() : null,
-        archivedAt: allocation.archivedAt ? new Date(allocation.archivedAt).toISOString() : null
+        approvedAt: allocation.approvedAt
+          ? new Date(allocation.approvedAt).toISOString()
+          : null,
+        lockedAt: allocation.lockedAt
+          ? new Date(allocation.lockedAt).toISOString()
+          : null,
+        archivedAt: allocation.archivedAt
+          ? new Date(allocation.archivedAt).toISOString()
+          : null,
       },
       changeNote: changeNote?.trim() || null,
-      createdBy: session.user.id
-    }
+      createdBy: session.user.id,
+    },
   });
 }
 
@@ -216,7 +234,9 @@ function buildBudgetReadiness(item: any): BudgetReadiness {
   const blockers: string[] = [];
   const warnings: string[] = [];
   const recommendedActions: string[] = [];
-  const activeLinkedSpend = (item.linkedSpend ?? []).filter((link: any) => !link.releasedAt);
+  const activeLinkedSpend = (item.linkedSpend ?? []).filter(
+    (link: any) => !link.releasedAt,
+  );
 
   if (item.allocated <= 0) {
     blockers.push("Allocated amount must be greater than zero.");
@@ -224,12 +244,18 @@ function buildBudgetReadiness(item: any): BudgetReadiness {
 
   if (item.overCommitted) {
     blockers.push("Committed plus actual spend is above the allocation.");
-    recommendedActions.push("Reforecast or release linked spend before the period is locked.");
+    recommendedActions.push(
+      "Reforecast or release linked spend before the period is locked.",
+    );
   }
 
   if (item.forecastOverCommitted) {
-    warnings.push("Forecasted committed plus actual spend is above the allocation.");
-    recommendedActions.push("Adjust the forecast or raise the allocation before the next lock review.");
+    warnings.push(
+      "Forecasted committed plus actual spend is above the allocation.",
+    );
+    recommendedActions.push(
+      "Adjust the forecast or raise the allocation before the next lock review.",
+    );
   }
 
   if (item.status === "LOCKED" && !item.reviewNote?.trim()) {
@@ -240,9 +266,14 @@ function buildBudgetReadiness(item: any): BudgetReadiness {
     blockers.push("Archive is blocked while active linked spend still exists.");
   }
 
-  if (!item.reviewNote?.trim() && (item.riskLevel === "HIGH" || item.status !== "ACTIVE")) {
+  if (
+    !item.reviewNote?.trim() &&
+    (item.riskLevel === "HIGH" || item.status !== "ACTIVE")
+  ) {
     warnings.push("Finance context is missing on a watched budget line.");
-    recommendedActions.push("Add a review note so the lock or archive decision is auditable.");
+    recommendedActions.push(
+      "Add a review note so the lock or archive decision is auditable.",
+    );
   }
 
   if (!item.approvedAt) {
@@ -250,8 +281,12 @@ function buildBudgetReadiness(item: any): BudgetReadiness {
   }
 
   if (!activeLinkedSpend.length && item.actual > 0) {
-    warnings.push("Actual spend exists without any active spend link for traceability.");
-    recommendedActions.push("Link the underlying spend requests or add a control note.");
+    warnings.push(
+      "Actual spend exists without any active spend link for traceability.",
+    );
+    recommendedActions.push(
+      "Link the underlying spend requests or add a control note.",
+    );
   }
 
   if (item.utilizationPercent >= 90 && item.status === "ACTIVE") {
@@ -261,7 +296,9 @@ function buildBudgetReadiness(item: any): BudgetReadiness {
 
   if ((item.versionNumber ?? 1) <= 1 && !item.approvedAt) {
     warnings.push("Budget line has no recorded revision history yet.");
-    recommendedActions.push("Update forecasts or review notes so the budget line has an auditable revision trail.");
+    recommendedActions.push(
+      "Update forecasts or review notes so the budget line has an auditable revision trail.",
+    );
   }
 
   return {
@@ -270,7 +307,7 @@ function buildBudgetReadiness(item: any): BudgetReadiness {
     warnings,
     recommendedActions: Array.from(new Set(recommendedActions)),
     canLock: blockers.length === 0 && Boolean(item.reviewNote?.trim()),
-    canArchive: blockers.length === 0 && activeLinkedSpend.length === 0
+    canArchive: blockers.length === 0 && activeLinkedSpend.length === 0,
   };
 }
 
@@ -299,11 +336,14 @@ function toCsv(rows: Array<Record<string, unknown>>) {
     rows.reduce((set, row) => {
       Object.keys(row).forEach((key) => set.add(key));
       return set;
-    }, new Set<string>())
+    }, new Set<string>()),
   );
 
-  const escape = (value: unknown) => `"${stringifyExportValue(value).replace(/"/g, "\"\"")}"`;
-  const body = rows.map((row) => headers.map((header) => escape(row[header])).join(","));
+  const escape = (value: unknown) =>
+    `"${stringifyExportValue(value).replace(/"/g, '""')}"`;
+  const body = rows.map((row) =>
+    headers.map((header) => escape(row[header])).join(","),
+  );
 
   return [headers.join(","), ...body].join("\n");
 }
@@ -317,29 +357,33 @@ async function hydrateSpendLinks(session: RequestSession, allocations: any[]) {
   const links = await db.budgetAllocationSpendLink.findMany({
     where: {
       tenantId: session.tenant.id,
-      budgetAllocationId: { in: allocationIds }
+      budgetAllocationId: { in: allocationIds },
     },
-    orderBy: { createdAt: "desc" }
+    orderBy: { createdAt: "desc" },
   });
 
-  const requestIds = [...new Set(links.map((link: any) => link.spendRequestId))];
+  const requestIds = [
+    ...new Set(links.map((link: any) => link.spendRequestId)),
+  ];
   const spendRequests = requestIds.length
     ? await db.spendRequest.findMany({
         where: {
           tenantId: session.tenant.id,
-          id: { in: requestIds }
+          id: { in: requestIds },
         },
         select: {
           id: true,
           employee: true,
           merchant: true,
           category: true,
-          status: true
-        }
+          status: true,
+        },
       })
     : [];
 
-  const requestMap = new Map<string, any>(spendRequests.map((item: any) => [item.id, item]));
+  const requestMap = new Map<string, any>(
+    spendRequests.map((item: any) => [item.id, item]),
+  );
   const linksByAllocationId = new Map<string, any[]>();
 
   for (const link of links) {
@@ -355,7 +399,7 @@ async function hydrateSpendLinks(session: RequestSession, allocations: any[]) {
       employee: request?.employee ?? null,
       merchant: request?.merchant ?? null,
       category: request?.category ?? null,
-      spendStatus: request?.status ?? null
+      spendStatus: request?.status ?? null,
     });
     linksByAllocationId.set(link.budgetAllocationId, bucket);
   }
@@ -368,13 +412,20 @@ async function hydrateSpendLinks(session: RequestSession, allocations: any[]) {
       ...allocation,
       linkedSpend,
       linkedSpendPreview: activeLinkedSpend.slice(0, 3),
-      committedSpendCount: activeLinkedSpend.filter((item) => item.appliedMode === "COMMITTED").length,
-      actualSpendCount: activeLinkedSpend.filter((item) => item.appliedMode === "ACTUAL").length
+      committedSpendCount: activeLinkedSpend.filter(
+        (item) => item.appliedMode === "COMMITTED",
+      ).length,
+      actualSpendCount: activeLinkedSpend.filter(
+        (item) => item.appliedMode === "ACTUAL",
+      ).length,
     };
   });
 }
 
-async function hydrateVersionPreview(session: RequestSession, allocations: any[]) {
+async function hydrateVersionPreview(
+  session: RequestSession,
+  allocations: any[],
+) {
   if (!allocations.length) {
     return allocations;
   }
@@ -383,9 +434,9 @@ async function hydrateVersionPreview(session: RequestSession, allocations: any[]
   const versions = await db.budgetAllocationVersion.findMany({
     where: {
       tenantId: session.tenant.id,
-      budgetAllocationId: { in: allocationIds }
+      budgetAllocationId: { in: allocationIds },
     },
-    orderBy: [{ budgetAllocationId: "asc" }, { versionNumber: "desc" }]
+    orderBy: [{ budgetAllocationId: "asc" }, { versionNumber: "desc" }],
   });
 
   const versionsByAllocationId = new Map<string, any[]>();
@@ -396,19 +447,25 @@ async function hydrateVersionPreview(session: RequestSession, allocations: any[]
       versionNumber: version.versionNumber,
       changeNote: version.changeNote ?? null,
       createdAt: version.createdAt,
-      snapshotJson: version.snapshotJson
+      snapshotJson: version.snapshotJson,
     });
     versionsByAllocationId.set(version.budgetAllocationId, bucket);
   }
 
   return allocations.map((allocation) => ({
     ...allocation,
-    versionPreview: (versionsByAllocationId.get(allocation.id) ?? []).slice(0, 3)
+    versionPreview: (versionsByAllocationId.get(allocation.id) ?? []).slice(
+      0,
+      3,
+    ),
   }));
 }
 
 export const budgetService = {
-  async listAllocations(session: RequestSession, query: ListBudgetAllocationsQueryInput) {
+  async listAllocations(
+    session: RequestSession,
+    query: ListBudgetAllocationsQueryInput,
+  ) {
     const page = query.page ?? 1;
     const pageSize = query.pageSize ?? 12;
     const where = buildBudgetWhere(session, query);
@@ -417,14 +474,14 @@ export const budgetService = {
         where,
         orderBy: [{ riskLevel: "desc" }, { updatedAt: "desc" }],
         skip: (page - 1) * pageSize,
-        take: pageSize
+        take: pageSize,
       }),
-      db.budgetAllocation.count({ where })
+      db.budgetAllocation.count({ where }),
     ]);
 
     const hydrated = await hydrateVersionPreview(
       session,
-      await hydrateSpendLinks(session, items.map(mapBudgetLine))
+      await hydrateSpendLinks(session, items.map(mapBudgetLine)),
     );
 
     return {
@@ -433,17 +490,19 @@ export const budgetService = {
         page,
         pageSize,
         total,
-        hasNextPage: page * pageSize < total
-      }
+        hasNextPage: page * pageSize < total,
+      },
     };
   },
 
   async getSummary(session: RequestSession) {
     const items = await hydrateSpendLinks(
       session,
-      (await db.budgetAllocation.findMany({
-      where: { tenantId: session.tenant.id }
-      })).map(mapBudgetLine)
+      (
+        await db.budgetAllocation.findMany({
+          where: { tenantId: session.tenant.id },
+        })
+      ).map(mapBudgetLine),
     );
     const locked = items.filter((item: any) => item.status === "LOCKED");
     const archived = items.filter((item: any) => item.status === "ARCHIVED");
@@ -452,22 +511,40 @@ export const budgetService = {
     const highRisk = items.filter((item: any) => item.riskLevel === "HIGH");
     const mediumRisk = items.filter((item: any) => item.riskLevel === "MEDIUM");
     const approved = items.filter((item: any) => item.approvedAt);
-    const totalVariance = items.reduce((sum: number, item: any) => sum + item.variance, 0);
+    const totalVariance = items.reduce(
+      (sum: number, item: any) => sum + item.variance,
+      0,
+    );
     const utilizationPercent = items.length
       ? Math.round(
           (items.reduce((sum: number, item: any) => sum + item.actual, 0) /
-            Math.max(items.reduce((sum: number, item: any) => sum + item.allocated, 0), 1)) *
-            100
+            Math.max(
+              items.reduce((sum: number, item: any) => sum + item.allocated, 0),
+              1,
+            )) *
+            100,
         )
       : 0;
 
     return {
       totalAllocations: items.length,
-      allocated: items.reduce((sum: number, item: any) => sum + item.allocated, 0),
-      committed: items.reduce((sum: number, item: any) => sum + item.committed, 0),
+      allocated: items.reduce(
+        (sum: number, item: any) => sum + item.allocated,
+        0,
+      ),
+      committed: items.reduce(
+        (sum: number, item: any) => sum + item.committed,
+        0,
+      ),
       actual: items.reduce((sum: number, item: any) => sum + item.actual, 0),
-      forecastCommitted: items.reduce((sum: number, item: any) => sum + (item.forecastCommitted ?? 0), 0),
-      forecastActual: items.reduce((sum: number, item: any) => sum + (item.forecastActual ?? 0), 0),
+      forecastCommitted: items.reduce(
+        (sum: number, item: any) => sum + (item.forecastCommitted ?? 0),
+        0,
+      ),
+      forecastActual: items.reduce(
+        (sum: number, item: any) => sum + (item.forecastActual ?? 0),
+        0,
+      ),
       locked: locked.length,
       active: active.length,
       archived: archived.length,
@@ -477,32 +554,41 @@ export const budgetService = {
       overAllocated: overAllocated.length,
       totalVariance,
       utilizationPercent,
-      reviewCoverage: items.length ? Math.round((approved.length / items.length) * 100) : 0
+      reviewCoverage: items.length
+        ? Math.round((approved.length / items.length) * 100)
+        : 0,
     };
   },
 
-  async listReviewQueue(session: RequestSession, input: ReviewBudgetSweepInput) {
+  async listReviewQueue(
+    session: RequestSession,
+    input: ReviewBudgetSweepInput,
+  ) {
     const where = buildBudgetWhere(session, {
       page: 1,
       pageSize: 50,
       period: input.period,
-      risk: input.risk ?? "ALL"
+      risk: input.risk ?? "ALL",
     });
 
     const items = await hydrateSpendLinks(
       session,
-      (await db.budgetAllocation.findMany({
-      where,
-      orderBy: [{ riskLevel: "desc" }, { updatedAt: "desc" }],
-      take: 50
-      }))
-      .map(mapBudgetLine)
-      .filter((item: any) => item.riskLevel !== "LOW" || item.status === "LOCKED")
+      (
+        await db.budgetAllocation.findMany({
+          where,
+          orderBy: [{ riskLevel: "desc" }, { updatedAt: "desc" }],
+          take: 50,
+        })
+      )
+        .map(mapBudgetLine)
+        .filter(
+          (item: any) => item.riskLevel !== "LOW" || item.status === "LOCKED",
+        ),
     );
 
     return {
       items,
-      total: items.length
+      total: items.length,
     };
   },
 
@@ -511,16 +597,18 @@ export const budgetService = {
       page: 1,
       pageSize: 100,
       period: query.period,
-      risk: query.risk
+      risk: query.risk,
     });
 
     const allocations = await hydrateSpendLinks(
       session,
-      (await db.budgetAllocation.findMany({
-        where,
-        orderBy: [{ riskLevel: "desc" }, { updatedAt: "desc" }],
-        take: 100
-      })).map(mapBudgetLine)
+      (
+        await db.budgetAllocation.findMany({
+          where,
+          orderBy: [{ riskLevel: "desc" }, { updatedAt: "desc" }],
+          take: 100,
+        })
+      ).map(mapBudgetLine),
     );
 
     const items = allocations
@@ -548,7 +636,7 @@ export const budgetService = {
           priority,
           reasons,
           utilizationPercent: item.utilizationPercent,
-          variance: item.variance
+          variance: item.variance,
         };
       })
       .filter((item): item is BudgetOpsItem => Boolean(item))
@@ -560,28 +648,37 @@ export const budgetService = {
     return {
       items,
       total: items.length,
-      critical: items.filter((item: BudgetOpsItem) => item.priority === "CRITICAL").length,
-      high: items.filter((item: BudgetOpsItem) => item.priority === "HIGH").length,
-      medium: items.filter((item: BudgetOpsItem) => item.priority === "MEDIUM").length
+      critical: items.filter(
+        (item: BudgetOpsItem) => item.priority === "CRITICAL",
+      ).length,
+      high: items.filter((item: BudgetOpsItem) => item.priority === "HIGH")
+        .length,
+      medium: items.filter((item: BudgetOpsItem) => item.priority === "MEDIUM")
+        .length,
     };
   },
 
   async getAllocationReadiness(session: RequestSession, allocationId: string) {
     const allocation = await db.budgetAllocation.findFirst({
-      where: { id: allocationId, tenantId: session.tenant.id }
+      where: { id: allocationId, tenantId: session.tenant.id },
     });
 
     if (!allocation) {
       throw new Error("Budget allocation not found.");
     }
 
-    const [hydrated] = await hydrateSpendLinks(session, [mapBudgetLine(allocation)]);
+    const [hydrated] = await hydrateSpendLinks(session, [
+      mapBudgetLine(allocation),
+    ]);
     return buildBudgetReadiness(hydrated);
   },
 
-  async getAllocationAccountingSummary(session: RequestSession, allocationId: string) {
+  async getAllocationAccountingSummary(
+    session: RequestSession,
+    allocationId: string,
+  ) {
     const allocation = await db.budgetAllocation.findFirst({
-      where: { id: allocationId, tenantId: session.tenant.id }
+      where: { id: allocationId, tenantId: session.tenant.id },
     });
 
     if (!allocation) {
@@ -591,28 +688,33 @@ export const budgetService = {
     const links = await db.budgetAllocationSpendLink.findMany({
       where: {
         tenantId: session.tenant.id,
-        budgetAllocationId: allocation.id
+        budgetAllocationId: allocation.id,
       },
-      orderBy: { createdAt: "desc" }
+      orderBy: { createdAt: "desc" },
     });
 
-    const requestIds: string[] = Array.from(new Set(links.map((link: any) => String(link.spendRequestId))));
+    const requestIds: string[] = Array.from(
+      new Set(links.map((link: any) => String(link.spendRequestId))),
+    );
     const references: string[] = Array.from(
       new Set(
-        requestIds.flatMap((requestId: string) => [`SPEND-APPROVAL-${requestId}`, `SPEND-REIMBURSE-${requestId}`])
-      )
+        requestIds.flatMap((requestId: string) => [
+          `SPEND-APPROVAL-${requestId}`,
+          `SPEND-REIMBURSE-${requestId}`,
+        ]),
+      ),
     );
 
     const entries = references.length
       ? await db.ledgerEntry.findMany({
           where: {
             tenantId: session.tenant.id,
-            reference: { in: references }
+            reference: { in: references },
           },
           include: {
-            account: true
+            account: true,
           },
-          orderBy: [{ entryDate: "desc" }, { createdAt: "desc" }]
+          orderBy: [{ entryDate: "desc" }, { createdAt: "desc" }],
         })
       : [];
 
@@ -620,14 +722,18 @@ export const budgetService = {
     const accountGroups = new Map<string, BudgetAccountingLine>();
 
     for (const entry of entries as any[]) {
-      const journalKey = [entry.reference ?? allocation.id, entry.description, new Date(entry.entryDate).toISOString()].join("|");
+      const journalKey = [
+        entry.reference ?? allocation.id,
+        entry.description,
+        new Date(entry.entryDate).toISOString(),
+      ].join("|");
       const journal = journalGroups.get(journalKey) ?? {
         reference: entry.reference ?? allocation.id,
         description: entry.description,
         entryDate: new Date(entry.entryDate).toISOString(),
         debit: 0,
         credit: 0,
-        lines: [] as BudgetAccountingLine[]
+        lines: [] as BudgetAccountingLine[],
       };
 
       const line: BudgetAccountingLine = {
@@ -637,7 +743,7 @@ export const budgetService = {
         category: entry.account.category,
         debit: entry.debit,
         credit: entry.credit,
-        balance: entry.account.balance
+        balance: entry.account.balance,
       };
 
       journal.debit += entry.debit;
@@ -652,7 +758,7 @@ export const budgetService = {
         category: entry.account.category,
         debit: 0,
         credit: 0,
-        balance: entry.account.balance
+        balance: entry.account.balance,
       };
       account.debit += entry.debit;
       account.credit += entry.credit;
@@ -667,23 +773,38 @@ export const budgetService = {
       period: allocation.period,
       status: allocation.status,
       linkedSpendCount: requestIds.length,
-      committedLinkCount: links.filter((link: any) => link.appliedMode === "COMMITTED" && !link.releasedAt).length,
-      actualLinkCount: links.filter((link: any) => link.appliedMode === "ACTUAL" && !link.releasedAt).length,
+      committedLinkCount: links.filter(
+        (link: any) => link.appliedMode === "COMMITTED" && !link.releasedAt,
+      ).length,
+      actualLinkCount: links.filter(
+        (link: any) => link.appliedMode === "ACTUAL" && !link.releasedAt,
+      ).length,
       references,
       journalCount: journalGroups.size,
-      totalDebit: entries.reduce((sum: number, entry: any) => sum + entry.debit, 0),
-      totalCredit: entries.reduce((sum: number, entry: any) => sum + entry.credit, 0),
-      accountLines: Array.from(accountGroups.values()).sort((left, right) => left.code.localeCompare(right.code)),
-      journals: Array.from(journalGroups.values())
+      totalDebit: entries.reduce(
+        (sum: number, entry: any) => sum + entry.debit,
+        0,
+      ),
+      totalCredit: entries.reduce(
+        (sum: number, entry: any) => sum + entry.credit,
+        0,
+      ),
+      accountLines: Array.from(accountGroups.values()).sort((left, right) =>
+        left.code.localeCompare(right.code),
+      ),
+      journals: Array.from(journalGroups.values()),
     } satisfies BudgetAllocationAccountingSummary;
   },
 
-  async exportAllocations(session: RequestSession, query: ExportBudgetQueryInput) {
+  async exportAllocations(
+    session: RequestSession,
+    query: ExportBudgetQueryInput,
+  ) {
     const allocations = await this.listAllocations(session, query);
     const summary = await this.getSummary(session);
     const reviewQueue = await this.listReviewQueue(session, {
       period: query.period,
-      risk: query.risk
+      risk: query.risk,
     });
 
     if (query.format === "json") {
@@ -695,12 +816,12 @@ export const budgetService = {
             q: query.q ?? null,
             status: query.status ?? "ALL",
             period: query.period,
-            risk: query.risk
+            risk: query.risk,
           },
           summary,
           reviewQueue,
-          allocations
-        }
+          allocations,
+        },
       };
     }
 
@@ -727,7 +848,7 @@ export const budgetService = {
       archivedAt: item.archivedAt,
       committedSpendCount: item.committedSpendCount ?? 0,
       actualSpendCount: item.actualSpendCount ?? 0,
-      reviewNote: item.reviewNote ?? ""
+      reviewNote: item.reviewNote ?? "",
     }));
 
     return {
@@ -735,16 +856,16 @@ export const budgetService = {
       generatedAt: new Date().toISOString(),
       summary,
       reviewQueue: {
-        total: reviewQueue.total
+        total: reviewQueue.total,
       },
-      data: toCsv(rows)
+      data: toCsv(rows),
     };
   },
 
   async runAlertSweep(session: RequestSession, input: BudgetAlertSweepInput) {
     const reviewQueue = await this.listReviewQueue(session, {
       period: input.period,
-      risk: input.risk
+      risk: input.risk,
     });
 
     const alertCandidates = selectBudgetAlertCandidates(reviewQueue.items);
@@ -753,7 +874,7 @@ export const budgetService = {
       return {
         alertsCreated: 0,
         recipientCount: 0,
-        linesReviewed: reviewQueue.total
+        linesReviewed: reviewQueue.total,
       };
     }
 
@@ -762,13 +883,17 @@ export const budgetService = {
           where: {
             tenantId: session.tenant.id,
             isActive: true,
-            role: { in: ["OWNER", "ADMIN"] }
+            role: { in: ["OWNER", "ADMIN"] },
           },
-          select: { id: true }
+          select: { id: true },
         })
       : [{ id: session.user.id }];
 
-    const userIds = Array.from(new Set<string>(recipients.map((user: any) => String(user.id)).filter(Boolean)));
+    const userIds = Array.from(
+      new Set<string>(
+        recipients.map((user: any) => String(user.id)).filter(Boolean),
+      ),
+    );
     const topRisk = alertCandidates.slice(0, 5).map((item: any) => ({
       id: item.id,
       team: item.team,
@@ -776,7 +901,7 @@ export const budgetService = {
       period: item.period,
       riskLevel: item.riskLevel,
       utilizationPercent: item.utilizationPercent,
-      linkedSpendCount: item.linkedSpendPreview?.length ?? 0
+      linkedSpendCount: item.linkedSpendPreview?.length ?? 0,
     }));
 
     if (userIds.length) {
@@ -795,9 +920,9 @@ export const budgetService = {
         sourceId: session.tenant.id,
         metadataJson: {
           linesReviewed: reviewQueue.total,
-          alertCandidates: topRisk
+          alertCandidates: topRisk,
         },
-        createdBy: session.user.id
+        createdBy: session.user.id,
       });
     }
 
@@ -812,24 +937,27 @@ export const budgetService = {
           period: input.period,
           risk: input.risk,
           alertsCreated: alertCandidates.length,
-          recipientCount: userIds.length
-        })
-      }
+          recipientCount: userIds.length,
+        }),
+      },
     });
 
     return {
       alertsCreated: alertCandidates.length,
       recipientCount: userIds.length,
       linesReviewed: reviewQueue.total,
-      topRisk
+      topRisk,
     };
   },
 
-  async createAllocation(session: RequestSession, input: CreateBudgetAllocationInput) {
+  async createAllocation(
+    session: RequestSession,
+    input: CreateBudgetAllocationInput,
+  ) {
     const riskLevel = deriveRiskLevel({
       allocated: input.allocated,
       committed: input.committed,
-      actual: input.actual
+      actual: input.actual,
     });
 
     const created = await db.budgetAllocation.create({
@@ -845,8 +973,8 @@ export const budgetService = {
         forecastCommitted: input.forecastCommitted,
         forecastActual: input.forecastActual,
         reviewNote: input.reviewNote,
-        riskLevel
-      }
+        riskLevel,
+      },
     });
 
     await createBudgetVersion(session, created, "Initial allocation created.");
@@ -857,16 +985,20 @@ export const budgetService = {
         actorId: session.user.id,
         action: "budget.allocation.create",
         entityType: "budget_allocation",
-        entityId: created.id
-      }
+        entityId: created.id,
+      },
     });
 
     return mapBudgetLine(created);
   },
 
-  async updateAllocation(session: RequestSession, allocationId: string, input: UpdateBudgetAllocationInput) {
+  async updateAllocation(
+    session: RequestSession,
+    allocationId: string,
+    input: UpdateBudgetAllocationInput,
+  ) {
     const existing = await db.budgetAllocation.findFirst({
-      where: { id: allocationId, tenantId: session.tenant.id }
+      where: { id: allocationId, tenantId: session.tenant.id },
     });
 
     if (!existing) {
@@ -881,26 +1013,34 @@ export const budgetService = {
       allocated: input.allocated ?? existing.allocated,
       committed: input.committed ?? existing.committed,
       actual: input.actual ?? existing.actual,
-      forecastCommitted: input.forecastCommitted ?? existing.forecastCommitted ?? existing.committed,
-      forecastActual: input.forecastActual ?? existing.forecastActual ?? existing.actual,
-      status: input.status ?? existing.status
+      forecastCommitted:
+        input.forecastCommitted ??
+        existing.forecastCommitted ??
+        existing.committed,
+      forecastActual:
+        input.forecastActual ?? existing.forecastActual ?? existing.actual,
+      status: input.status ?? existing.status,
     };
 
     const nextReviewNote = input.reviewNote ?? existing.reviewNote;
-    const activeLinks = await db.budgetAllocationSpendLink.findMany({
+    const activeLinksCount = await db.budgetAllocationSpendLink.count({
       where: {
         tenantId: session.tenant.id,
         budgetAllocationId: existing.id,
-        releasedAt: null
-      }
+        releasedAt: null,
+      },
     });
 
     if (nextValues.status === "LOCKED" && !nextReviewNote?.trim()) {
-      throw new Error("Locked budget allocations require a finance review note.");
+      throw new Error(
+        "Locked budget allocations require a finance review note.",
+      );
     }
 
-    if (nextValues.status === "ARCHIVED" && activeLinks.length) {
-      throw new Error("Release active linked spend before archiving this budget allocation.");
+    if (nextValues.status === "ARCHIVED" && activeLinksCount > 0) {
+      throw new Error(
+        "Release active linked spend before archiving this budget allocation.",
+      );
     }
 
     const updated = await db.budgetAllocation.update({
@@ -920,7 +1060,9 @@ export const budgetService = {
           nextValues.status === "ACTIVE" && existing.status !== "ACTIVE"
             ? new Date()
             : existing.approvedAt,
-        lastReviewedAt: input.reviewNote?.trim() ? new Date() : existing.lastReviewedAt,
+        lastReviewedAt: input.reviewNote?.trim()
+          ? new Date()
+          : existing.lastReviewedAt,
         lockedAt:
           nextValues.status === "LOCKED"
             ? new Date()
@@ -928,16 +1070,15 @@ export const budgetService = {
               ? null
               : existing.lockedAt,
         archivedAt:
-          nextValues.status === "ARCHIVED"
-            ? new Date()
-            : existing.archivedAt
-      }
+          nextValues.status === "ARCHIVED" ? new Date() : existing.archivedAt,
+      },
     });
 
     await createBudgetVersion(
       session,
       updated,
-      input.reviewNote?.trim() || `Budget allocation updated to ${updated.status}.`
+      input.reviewNote?.trim() ||
+        `Budget allocation updated to ${updated.status}.`,
     );
 
     await db.auditLog.create({
@@ -947,10 +1088,10 @@ export const budgetService = {
         action: "budget.allocation.update",
         entityType: "budget_allocation",
         entityId: updated.id,
-        payload: JSON.stringify(input)
-      }
+        payload: JSON.stringify(input),
+      },
     });
 
     return mapBudgetLine(updated);
-  }
+  },
 };
