@@ -17,13 +17,14 @@ import type {
   UpdateMembershipRoleInput,
   VoteOnPollInput,
   ReportPostInput,
-  ReviewReportInput
+  ReviewReportInput,
 } from "./space.schema";
 
 function stringifyExportValue(value: unknown) {
   if (value === null || value === undefined) return "";
   if (typeof value === "string") return value;
-  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  if (typeof value === "number" || typeof value === "boolean")
+    return String(value);
   return JSON.stringify(value);
 }
 
@@ -33,10 +34,16 @@ function toCsv(rows: Array<Record<string, unknown>>) {
     rows.reduce((set, row) => {
       Object.keys(row).forEach((key) => set.add(key));
       return set;
-    }, new Set<string>())
+    }, new Set<string>()),
   );
-  const escape = (value: unknown) => `"${stringifyExportValue(value).replace(/"/g, "\"\"")}"`;
-  return [headers.join(","), ...rows.map((row) => headers.map((header) => escape(row[header])).join(","))].join("\n");
+  const escape = (value: unknown) =>
+    `"${stringifyExportValue(value).replace(/"/g, '""')}"`;
+  return [
+    headers.join(","),
+    ...rows.map((row) =>
+      headers.map((header) => escape(row[header])).join(","),
+    ),
+  ].join("\n");
 }
 
 function asRecord(value: unknown): Record<string, string[]> {
@@ -47,8 +54,10 @@ function asRecord(value: unknown): Record<string, string[]> {
   return Object.fromEntries(
     Object.entries(value as Record<string, unknown>).map(([key, current]) => [
       key,
-      Array.isArray(current) ? current.filter((item): item is string => typeof item === "string") : []
-    ])
+      Array.isArray(current)
+        ? current.filter((item): item is string => typeof item === "string")
+        : [],
+    ]),
   );
 }
 
@@ -68,12 +77,13 @@ function asPollOptions(value: unknown) {
   return value
     .filter(
       (item): item is { id?: unknown; text?: unknown; votes?: unknown } =>
-        Boolean(item) && typeof item === "object"
+        Boolean(item) && typeof item === "object",
     )
     .map((item) => ({
       id: typeof item.id === "string" ? item.id : "",
       text: typeof item.text === "string" ? item.text : "",
-      votes: typeof item.votes === "number" ? item.votes : Number(item.votes ?? 0)
+      votes:
+        typeof item.votes === "number" ? item.votes : Number(item.votes ?? 0),
     }))
     .filter((item) => item.id.length > 0 && item.text.length > 0);
 }
@@ -84,7 +94,7 @@ function isWorkspaceModerator(role: string) {
 
 function mapMembershipStatus(
   space: { isPublic: boolean; requireApproval: boolean; mode: string },
-  membership?: { status: string; role: string } | null
+  membership?: { status: string; role: string } | null,
 ) {
   const membershipStatus = membership?.status ?? null;
 
@@ -95,17 +105,21 @@ function mapMembershipStatus(
     pendingApproval: membershipStatus === "PENDING",
     canPost:
       membershipStatus === "ACTIVE" ||
-      (space.mode === "INTERNAL" && !space.requireApproval)
+      (space.mode === "INTERNAL" && !space.requireApproval),
   };
 }
 
-async function ensureNotBanned(tenantId: string, spaceId: string, userId: string) {
+async function ensureNotBanned(
+  tenantId: string,
+  spaceId: string,
+  userId: string,
+) {
   const ban = await prisma.spaceBan.findFirst({
     where: {
       tenantId,
       spaceId,
-      userId
-    }
+      userId,
+    },
   });
 
   if (ban) {
@@ -117,8 +131,8 @@ async function ensureCanParticipate(session: RequestSession, spaceId: string) {
   const space = await prisma.communitySpace.findFirst({
     where: {
       id: spaceId,
-      tenantId: session.tenant.id
-    }
+      tenantId: session.tenant.id,
+    },
   });
 
   if (!space) {
@@ -139,9 +153,9 @@ async function ensureCanParticipate(session: RequestSession, spaceId: string) {
     where: {
       spaceId_userId: {
         spaceId: space.id,
-        userId: session.user.id
-      }
-    }
+        userId: session.user.id,
+      },
+    },
   });
 
   if (membership?.status === "ACTIVE") {
@@ -156,7 +170,9 @@ async function ensureCanParticipate(session: RequestSession, spaceId: string) {
 }
 
 function canModerateSpace(session: RequestSession) {
-  return session.user.role === UserRole.OWNER || session.user.role === UserRole.ADMIN;
+  return (
+    session.user.role === UserRole.OWNER || session.user.role === UserRole.ADMIN
+  );
 }
 
 function canViewPostVisibility(input: {
@@ -168,12 +184,19 @@ function canViewPostVisibility(input: {
     return true;
   }
 
-  if (!input.visibility || input.visibility === "ALL" || input.visibility === "INTERNAL") {
+  if (
+    !input.visibility ||
+    input.visibility === "ALL" ||
+    input.visibility === "INTERNAL"
+  ) {
     return true;
   }
 
   if (input.visibility === "SUPPORTERS") {
-    return input.membershipRole === "SUPPORTER" || input.membershipRole === "MODERATOR";
+    return (
+      input.membershipRole === "SUPPORTER" ||
+      input.membershipRole === "MODERATOR"
+    );
   }
 
   return true;
@@ -197,8 +220,8 @@ async function getSpaceOrThrow(session: RequestSession, spaceId: string) {
   const space = await prisma.communitySpace.findFirst({
     where: {
       id: spaceId,
-      tenantId: session.tenant.id
-    }
+      tenantId: session.tenant.id,
+    },
   });
 
   if (!space) {
@@ -213,9 +236,9 @@ async function getMembership(spaceId: string, userId: string) {
     where: {
       spaceId_userId: {
         spaceId,
-        userId
-      }
-    }
+        userId,
+      },
+    },
   });
 }
 
@@ -245,7 +268,10 @@ async function ensureCanContribute(session: RequestSession, spaceId: string) {
 }
 
 function differenceInDays(from: Date, to = new Date()) {
-  return Math.max(0, Math.floor((to.getTime() - from.getTime()) / (1000 * 60 * 60 * 24)));
+  return Math.max(
+    0,
+    Math.floor((to.getTime() - from.getTime()) / (1000 * 60 * 60 * 24)),
+  );
 }
 
 function asDate(value: Date | string | null | undefined) {
@@ -266,18 +292,21 @@ function rankPriority(priority: SpaceOpsPriority) {
 
 export const spaceService = {
   async exportData(session: RequestSession, query: ExportSpaceQueryInput) {
-    const [spaces, directory, kudos, moderation, onboarding, feed, members] = await Promise.all([
-      this.listSpaces(session),
-      this.listDirectory(session),
-      this.listKudos(session),
-      this.getModerationDashboard(session, query.spaceId),
-      this.getOnboardingSummary(session),
-      this.getFeed(session, {
-        spaceId: query.spaceId,
-        announcementsOnly: false
-      }).catch(() => []),
-      query.spaceId ? this.listMembers(session, query.spaceId).catch(() => null) : Promise.resolve(null)
-    ]);
+    const [spaces, directory, kudos, moderation, onboarding, feed, members] =
+      await Promise.all([
+        this.listSpaces(session),
+        this.listDirectory(session),
+        this.listKudos(session),
+        this.getModerationDashboard(session, query.spaceId),
+        this.getOnboardingSummary(session),
+        this.getFeed(session, {
+          spaceId: query.spaceId,
+          announcementsOnly: false,
+        }).catch(() => []),
+        query.spaceId
+          ? this.listMembers(session, query.spaceId).catch(() => null)
+          : Promise.resolve(null),
+      ]);
 
     if (query.format === "json") {
       return {
@@ -290,8 +319,8 @@ export const spaceService = {
           moderation,
           onboarding,
           feed,
-          members
-        }
+          members,
+        },
       };
     }
 
@@ -304,7 +333,7 @@ export const spaceService = {
         mode: space.mode,
         status: space.viewerMembershipStatus ?? "",
         count: space.memberCount,
-        detail: `${space.postCount} posts`
+        detail: `${space.postCount} posts`,
       })),
       ...feed.slice(0, 50).map((post: any) => ({
         section: "feed",
@@ -314,7 +343,7 @@ export const spaceService = {
         mode: post.type,
         status: post.visibility,
         count: post.comments?.length ?? 0,
-        detail: post.content.slice(0, 160)
+        detail: post.content.slice(0, 160),
       })),
       ...moderation.reports.slice(0, 50).map((report: any) => ({
         section: "report",
@@ -324,7 +353,7 @@ export const spaceService = {
         mode: report.reason,
         status: report.status,
         count: "",
-        detail: report.post?.content?.slice(0, 160) ?? ""
+        detail: report.post?.content?.slice(0, 160) ?? "",
       })),
       ...kudos.slice(0, 50).map((item: any) => ({
         section: "kudos",
@@ -334,14 +363,14 @@ export const spaceService = {
         mode: "PUBLIC",
         status: "",
         count: "",
-        detail: item.message
-      }))
+        detail: item.message,
+      })),
     ];
 
     return {
       format: "csv",
       generatedAt: new Date().toISOString(),
-      data: toCsv(rows)
+      data: toCsv(rows),
     };
   },
 
@@ -350,23 +379,23 @@ export const spaceService = {
       prisma.communitySpace.findMany({
         where: {
           tenantId: session.tenant.id,
-          ...(spaceId ? { id: spaceId } : {})
+          ...(spaceId ? { id: spaceId } : {}),
         },
-        orderBy: [{ name: "asc" }]
+        orderBy: [{ name: "asc" }],
       }),
       prisma.spaceMember.findMany({
         where: {
           tenantId: session.tenant.id,
-          ...(spaceId ? { spaceId } : {})
+          ...(spaceId ? { spaceId } : {}),
         },
-        orderBy: [{ createdAt: "asc" }]
+        orderBy: [{ createdAt: "asc" }],
       }),
       prisma.socialPost.findMany({
         where: {
           tenantId: session.tenant.id,
-          ...(spaceId ? { spaceId } : {})
+          ...(spaceId ? { spaceId } : {}),
         },
-        orderBy: [{ createdAt: "desc" }]
+        orderBy: [{ createdAt: "desc" }],
       }),
       prisma.socialPostReport.findMany({
         where: {
@@ -374,20 +403,20 @@ export const spaceService = {
           ...(spaceId
             ? {
                 post: {
-                  spaceId
-                }
+                  spaceId,
+                },
               }
-            : {})
+            : {}),
         },
         include: {
           post: {
             include: {
-              space: true
-            }
-          }
+              space: true,
+            },
+          },
         },
-        orderBy: [{ status: "asc" }, { createdAt: "desc" }]
-      })
+        orderBy: [{ status: "asc" }, { createdAt: "desc" }],
+      }),
     ]);
 
     const spaceMap = new Map(spaces.map((space) => [space.id, space]));
@@ -434,38 +463,59 @@ export const spaceService = {
         priority: "critical",
         title: "Moderation review needed",
         summary: `A reported post in ${report.post.space.name} needs moderator review.`,
-        reasons: [report.reason, report.details ?? "No extra details provided."].filter(Boolean),
+        reasons: [
+          report.reason,
+          report.details ?? "No extra details provided.",
+        ].filter(Boolean),
         actionLabel: "Review report",
         space: {
           id: report.post.space.id,
           name: report.post.space.name,
-          slug: report.post.space.slug
+          slug: report.post.space.slug,
         },
         entityId: report.id,
-        createdAt: report.createdAt
+        createdAt: report.createdAt,
       });
     }
 
     for (const space of spaces) {
       const spaceMemberships = membershipsBySpace.get(space.id) ?? [];
-      const activeMembers = spaceMemberships.filter((membership) => membership.status === "ACTIVE");
-      const pendingMembers = spaceMemberships.filter((membership) => membership.status === "PENDING");
-      const supporterCount = activeMembers.filter((membership) => membership.role === "SUPPORTER").length;
+      const activeMembers = spaceMemberships.filter(
+        (membership) => membership.status === "ACTIVE",
+      );
+      const pendingMembers = spaceMemberships.filter(
+        (membership) => membership.status === "PENDING",
+      );
+      const supporterCount = activeMembers.filter(
+        (membership) => membership.role === "SUPPORTER",
+      ).length;
       const spacePosts = postsBySpace.get(space.id) ?? [];
-      const pinnedAnnouncements = spacePosts.filter((post) => post.isPinned && post.isAnnouncement);
+      const pinnedAnnouncements = spacePosts.filter(
+        (post) => post.isPinned && post.isAnnouncement,
+      );
       const recentPosts = spacePosts
         .slice()
-        .sort((left, right) => asDate(right.createdAt)!.getTime() - asDate(left.createdAt)!.getTime());
-      const latestPostDate = recentPosts[0] ? asDate(recentPosts[0].createdAt) : null;
-      const staleDays = latestPostDate ? differenceInDays(latestPostDate) : null;
+        .sort(
+          (left, right) =>
+            asDate(right.createdAt)!.getTime() -
+            asDate(left.createdAt)!.getTime(),
+        );
+      const latestPostDate = recentPosts[0]
+        ? asDate(recentPosts[0].createdAt)
+        : null;
+      const staleDays = latestPostDate
+        ? differenceInDays(latestPostDate)
+        : null;
       const acknowledgementBacklog = spacePosts
         .filter((post) => post.requiresAck)
         .map((post) => {
           const acknowledged = new Set(asStringArray(post.acknowledgements));
-          const pending = activeMembers.filter((membership) => !acknowledged.has(membership.userId)).length;
+          const pending = activeMembers.filter(
+            (membership) => !acknowledged.has(membership.userId),
+          ).length;
           return {
             post,
-            pending
+            pending,
           };
         })
         .filter((item) => item.pending > 0)
@@ -480,16 +530,16 @@ export const spaceService = {
           summary: `${space.name} has a member request waiting for approval.`,
           reasons: [
             membership.note ?? "No join note provided.",
-            `Waiting ${differenceInDays(membership.createdAt)} day(s) for review.`
+            `Waiting ${differenceInDays(membership.createdAt)} day(s) for review.`,
           ],
           actionLabel: "Review member",
           space: {
             id: space.id,
             name: space.name,
-            slug: space.slug
+            slug: space.slug,
           },
           entityId: membership.id,
-          createdAt: membership.createdAt
+          createdAt: membership.createdAt,
         });
       }
 
@@ -500,15 +550,17 @@ export const spaceService = {
           priority: "high",
           title: "Pinned community guidance missing",
           summary: `${space.name} does not have a pinned announcement or welcome post.`,
-          reasons: ["Pin a welcome, rules, or onboarding post so new members know how to participate."],
+          reasons: [
+            "Pin a welcome, rules, or onboarding post so new members know how to participate.",
+          ],
           actionLabel: "Pin guidance",
           space: {
             id: space.id,
             name: space.name,
-            slug: space.slug
+            slug: space.slug,
           },
           entityId: space.id,
-          createdAt: space.createdAt
+          createdAt: space.createdAt,
         });
       }
 
@@ -519,15 +571,17 @@ export const spaceService = {
           priority: "medium",
           title: "Supporter tier is inactive",
           summary: `${space.name} has no supporter members yet.`,
-          reasons: ["Promote supporter offers or convert engaged members into supporters."],
+          reasons: [
+            "Promote supporter offers or convert engaged members into supporters.",
+          ],
           actionLabel: "Promote supporter plan",
           space: {
             id: space.id,
             name: space.name,
-            slug: space.slug
+            slug: space.slug,
           },
           entityId: space.id,
-          createdAt: latestPostDate ?? space.createdAt
+          createdAt: latestPostDate ?? space.createdAt,
         });
       }
 
@@ -543,10 +597,10 @@ export const spaceService = {
           space: {
             id: space.id,
             name: space.name,
-            slug: space.slug
+            slug: space.slug,
           },
           entityId: space.id,
-          createdAt: latestPostDate ?? space.createdAt
+          createdAt: latestPostDate ?? space.createdAt,
         });
       }
 
@@ -562,21 +616,25 @@ export const spaceService = {
           space: {
             id: space.id,
             name: space.name,
-            slug: space.slug
+            slug: space.slug,
           },
           entityId: backlog.post.id,
-          createdAt: backlog.post.createdAt
+          createdAt: backlog.post.createdAt,
         });
       }
     }
 
     items.sort((left, right) => {
-      const priorityDiff = rankPriority(left.priority) - rankPriority(right.priority);
+      const priorityDiff =
+        rankPriority(left.priority) - rankPriority(right.priority);
       if (priorityDiff !== 0) {
         return priorityDiff;
       }
 
-      return (asDate(right.createdAt)?.getTime() ?? 0) - (asDate(left.createdAt)?.getTime() ?? 0);
+      return (
+        (asDate(right.createdAt)?.getTime() ?? 0) -
+        (asDate(left.createdAt)?.getTime() ?? 0)
+      );
     });
 
     return {
@@ -584,9 +642,9 @@ export const spaceService = {
         total: items.length,
         critical: items.filter((item) => item.priority === "critical").length,
         high: items.filter((item) => item.priority === "high").length,
-        medium: items.filter((item) => item.priority === "medium").length
+        medium: items.filter((item) => item.priority === "medium").length,
       },
-      items: items.slice(0, 20)
+      items: items.slice(0, 20),
     };
   },
 
@@ -596,40 +654,52 @@ export const spaceService = {
       prisma.spaceMember.findMany({
         where: {
           tenantId: session.tenant.id,
-          spaceId: space.id
+          spaceId: space.id,
         },
-        orderBy: [{ createdAt: "asc" }]
+        orderBy: [{ createdAt: "asc" }],
       }),
       prisma.socialPost.findMany({
         where: {
           tenantId: session.tenant.id,
-          spaceId: space.id
+          spaceId: space.id,
         },
-        orderBy: [{ createdAt: "desc" }]
+        orderBy: [{ createdAt: "desc" }],
       }),
       prisma.socialPostReport.findMany({
         where: {
           tenantId: session.tenant.id,
           status: "OPEN",
           post: {
-            spaceId: space.id
-          }
-        }
-      })
+            spaceId: space.id,
+          },
+        },
+      }),
     ]);
 
-    const activeMembers = memberships.filter((membership) => membership.status === "ACTIVE");
-    const pendingMembers = memberships.filter((membership) => membership.status === "PENDING");
-    const supporters = activeMembers.filter((membership) => membership.role === "SUPPORTER").length;
-    const pinnedAnnouncements = posts.filter((post) => post.isPinned && post.isAnnouncement);
+    const activeMembers = memberships.filter(
+      (membership) => membership.status === "ACTIVE",
+    );
+    const pendingMembers = memberships.filter(
+      (membership) => membership.status === "PENDING",
+    );
+    const supporters = activeMembers.filter(
+      (membership) => membership.role === "SUPPORTER",
+    ).length;
+    const pinnedAnnouncements = posts.filter(
+      (post) => post.isPinned && post.isAnnouncement,
+    );
     const storyPosts = posts.filter((post) => post.type === "STORY").length;
     const recentPost = posts[0] ?? null;
-    const lastActivityDays = recentPost ? differenceInDays(recentPost.createdAt) : null;
+    const lastActivityDays = recentPost
+      ? differenceInDays(recentPost.createdAt)
+      : null;
     const ackBacklog = posts
       .filter((post) => post.requiresAck)
       .map((post) => {
         const acknowledgements = new Set(asStringArray(post.acknowledgements));
-        return activeMembers.filter((membership) => !acknowledgements.has(membership.userId)).length;
+        return activeMembers.filter(
+          (membership) => !acknowledgements.has(membership.userId),
+        ).length;
       })
       .reduce((total, current) => total + current, 0);
 
@@ -637,19 +707,27 @@ export const spaceService = {
     const warnings: string[] = [];
 
     if (!pinnedAnnouncements.length) {
-      blockers.push("Pin a welcome or rules announcement so members have clear participation guidance.");
+      blockers.push(
+        "Pin a welcome or rules announcement so members have clear participation guidance.",
+      );
     }
 
     if (reports.length > 0) {
-      blockers.push(`${reports.length} open moderation report(s) still need review.`);
+      blockers.push(
+        `${reports.length} open moderation report(s) still need review.`,
+      );
     }
 
     if (space.requireApproval && pendingMembers.length > 0) {
-      blockers.push(`${pendingMembers.length} membership request(s) are waiting for approval.`);
+      blockers.push(
+        `${pendingMembers.length} membership request(s) are waiting for approval.`,
+      );
     }
 
     if (ackBacklog > 0) {
-      warnings.push(`${ackBacklog} acknowledgement action(s) are still pending across required posts.`);
+      warnings.push(
+        `${ackBacklog} acknowledgement action(s) are still pending across required posts.`,
+      );
     }
 
     if (lastActivityDays === null) {
@@ -663,7 +741,9 @@ export const spaceService = {
     }
 
     if (!storyPosts) {
-      warnings.push("No story posts have been published yet to build community memory.");
+      warnings.push(
+        "No story posts have been published yet to build community memory.",
+      );
     }
 
     return {
@@ -675,7 +755,7 @@ export const spaceService = {
         isPublic: space.isPublic,
         requireApproval: space.requireApproval,
         memberCount: space.memberCount,
-        postCount: space.postCount
+        postCount: space.postCount,
       },
       blockers,
       warnings,
@@ -687,8 +767,8 @@ export const spaceService = {
         openReports: reports.length,
         requiredAckBacklog: ackBacklog,
         storyPosts,
-        lastActivityDays
-      }
+        lastActivityDays,
+      },
     };
   },
 
@@ -696,7 +776,7 @@ export const spaceService = {
     return prisma.user.findMany({
       where: {
         tenantId: session.tenant.id,
-        isActive: true
+        isActive: true,
       },
       orderBy: { fullName: "asc" },
       select: {
@@ -706,8 +786,8 @@ export const spaceService = {
         role: true,
         title: true,
         department: true,
-        managerId: true
-      }
+        managerId: true,
+      },
     });
   },
 
@@ -715,61 +795,70 @@ export const spaceService = {
     const [spaces, memberships, posts, currentUser] = await Promise.all([
       prisma.communitySpace.findMany({
         where: { tenantId: session.tenant.id },
-        orderBy: [{ mode: "asc" }, { name: "asc" }]
+        orderBy: [{ mode: "asc" }, { name: "asc" }],
       }),
       prisma.spaceMember.findMany({
         where: {
           tenantId: session.tenant.id,
-          userId: session.user.id
+          userId: session.user.id,
         },
         select: {
           id: true,
           spaceId: true,
           status: true,
-          role: true
-        }
+          role: true,
+        },
       }),
       prisma.socialPost.findMany({
         where: {
           tenantId: session.tenant.id,
-          requiresAck: true
+          requiresAck: true,
         },
         include: {
-          space: true
+          space: true,
         },
         orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }],
-        take: 40
+        take: 40,
       }),
       prisma.user.findFirst({
         where: {
           tenantId: session.tenant.id,
-          id: session.user.id
+          id: session.user.id,
         },
         select: {
           department: true,
           title: true,
-          fullName: true
-        }
-      })
+          fullName: true,
+        },
+      }),
     ]);
 
-    const membershipMap = new Map(memberships.map((membership) => [membership.spaceId, membership]));
-    const joinedSpaceIds = new Set(
-      memberships.filter((membership) => membership.status === "ACTIVE").map((membership) => membership.spaceId)
+    const membershipMap = new Map(
+      memberships.map((membership) => [membership.spaceId, membership]),
     );
-    const pendingMemberships = memberships.filter((membership) => membership.status === "PENDING").length;
+    const joinedSpaceIds = new Set(
+      memberships
+        .filter((membership) => membership.status === "ACTIVE")
+        .map((membership) => membership.spaceId),
+    );
+    const pendingMemberships = memberships.filter(
+      (membership) => membership.status === "PENDING",
+    ).length;
     const pendingApprovals = canModerateSpace(session)
       ? await prisma.spaceMember.count({
           where: {
             tenantId: session.tenant.id,
-            status: "PENDING"
-          }
+            status: "PENDING",
+          },
         })
       : 0;
 
     const acknowledgementItems = posts
       .filter((post) => {
-        if (!joinedSpaceIds.has(post.spaceId) && !(post.space.mode === "INTERNAL" && !post.space.requireApproval)) {
+        if (
+          !joinedSpaceIds.has(post.spaceId) &&
+          !(post.space.mode === "INTERNAL" && !post.space.requireApproval)
+        ) {
           return false;
         }
 
@@ -783,36 +872,43 @@ export const spaceService = {
         space: {
           id: post.space.id,
           name: post.space.name,
-          slug: post.space.slug
-        }
+          slug: post.space.slug,
+        },
       }));
 
-    const userProfile = currentUser as
-      | { department?: string | null; title?: string | null; fullName?: string | null }
-      | null;
+    const userProfile = currentUser as {
+      department?: string | null;
+      title?: string | null;
+      fullName?: string | null;
+    } | null;
 
     const profileTokens = Array.from(
       new Set([
         ...tokenizeSearchText(userProfile?.department),
         ...tokenizeSearchText(userProfile?.title),
-        ...tokenizeSearchText(userProfile?.fullName ?? session.user.fullName)
-      ])
+        ...tokenizeSearchText(userProfile?.fullName ?? session.user.fullName),
+      ]),
     );
 
     const recommendedSpaces = spaces
       .filter((space) => {
         const membership = membershipMap.get(space.id);
-        if (membership?.status === "ACTIVE" || membership?.status === "PENDING") {
+        if (
+          membership?.status === "ACTIVE" ||
+          membership?.status === "PENDING"
+        ) {
           return false;
         }
 
         return space.isPublic || space.mode === "INTERNAL";
       })
       .map((space) => {
-        const searchable = normalizeSearchText(`${space.name} ${space.description ?? ""} ${space.slug}`);
+        const searchable = normalizeSearchText(
+          `${space.name} ${space.description ?? ""} ${space.slug}`,
+        );
         const score = profileTokens.reduce(
           (total, token) => total + (searchable.includes(token) ? 1 : 0),
-          0
+          0,
         );
 
         return {
@@ -823,17 +919,20 @@ export const spaceService = {
           mode: space.mode,
           requireApproval: space.requireApproval,
           isPublic: space.isPublic,
-          score
+          score,
         };
       })
-      .sort((left, right) => right.score - left.score || left.name.localeCompare(right.name))
+      .sort(
+        (left, right) =>
+          right.score - left.score || left.name.localeCompare(right.name),
+      )
       .slice(0, 5);
 
     return {
       pendingMemberships,
       pendingApprovals,
       acknowledgements: acknowledgementItems,
-      recommendedSpaces
+      recommendedSpaces,
     };
   },
 
@@ -841,7 +940,7 @@ export const spaceService = {
     const users = await prisma.user.findMany({
       where: {
         tenantId: session.tenant.id,
-        isActive: true
+        isActive: true,
       },
       orderBy: [{ fullName: "asc" }],
       select: {
@@ -851,8 +950,8 @@ export const spaceService = {
         role: true,
         title: true,
         department: true,
-        managerId: true
-      }
+        managerId: true,
+      },
     });
 
     const userMap = new Map(users.map((user) => [user.id, user]));
@@ -874,20 +973,24 @@ export const spaceService = {
         ...leader,
         reports: (directReports.get(leader.id) ?? []).map((report) => ({
           ...report,
-          reportCount: (directReports.get(report.id) ?? []).length
-        }))
+          reportCount: (directReports.get(report.id) ?? []).length,
+        })),
       }));
   },
 
-  async shareEventToSpace(session: RequestSession, spaceId: string, input: ShareEventToSpaceInput) {
+  async shareEventToSpace(
+    session: RequestSession,
+    spaceId: string,
+    input: ShareEventToSpaceInput,
+  ) {
     const space = await getSpaceOrThrow(session, spaceId);
     await ensureCanContribute(session, space.id);
 
     const event = await prisma.event.findFirst({
       where: {
         id: input.eventId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!event) {
@@ -899,19 +1002,21 @@ export const spaceService = {
     const existingPosts = await prisma.socialPost.findMany({
       where: {
         tenantId: session.tenant.id,
-        spaceId: space.id
+        spaceId: space.id,
       },
       orderBy: { createdAt: "desc" },
-      take: 50
+      take: 50,
     });
     const existing =
-      existingPosts.find((post) => asStringArray(post.tags).includes(eventTag)) ?? null;
+      existingPosts.find((post) =>
+        asStringArray(post.tags).includes(eventTag),
+      ) ?? null;
 
     const content = [
       `Upcoming event: ${event.name}`,
       event.description ?? "Join the next workspace event.",
       `Location: ${event.location}`,
-      `Starts: ${startLabel}`
+      `Starts: ${startLabel}`,
     ].join("\n");
 
     const payload = {
@@ -929,29 +1034,29 @@ export const spaceService = {
         url: `/workspace/events`,
         title: event.name,
         description: event.description ?? `Event at ${event.location}`,
-        image: null
-      }
+        image: null,
+      },
     };
 
     const post = existing
       ? await prisma.socialPost.update({
           where: { id: existing.id },
-          data: payload
+          data: payload,
         })
       : await prisma.socialPost.create({
           data: {
             ...payload,
             reactions: {},
-            acknowledgements: []
-          }
+            acknowledgements: [],
+          },
         });
 
     if (!existing) {
       await prisma.communitySpace.update({
         where: { id: space.id },
         data: {
-          postCount: { increment: 1 }
-        }
+          postCount: { increment: 1 },
+        },
       });
     }
 
@@ -965,9 +1070,9 @@ export const spaceService = {
         payload: JSON.stringify({
           eventId: event.id,
           spaceId: space.id,
-          pinned: input.pin
-        })
-      }
+          pinned: input.pin,
+        }),
+      },
     });
 
     return post;
@@ -977,22 +1082,24 @@ export const spaceService = {
     const [spaces, memberships] = await Promise.all([
       prisma.communitySpace.findMany({
         where: { tenantId: session.tenant.id },
-        orderBy: [{ mode: "asc" }, { name: "asc" }]
+        orderBy: [{ mode: "asc" }, { name: "asc" }],
       }),
       prisma.spaceMember.findMany({
         where: {
           tenantId: session.tenant.id,
-          userId: session.user.id
+          userId: session.user.id,
         },
         select: {
           spaceId: true,
           status: true,
-          role: true
-        }
-      })
+          role: true,
+        },
+      }),
     ]);
 
-    const membershipMap = new Map(memberships.map((membership) => [membership.spaceId, membership]));
+    const membershipMap = new Map(
+      memberships.map((membership) => [membership.spaceId, membership]),
+    );
 
     return spaces.map((space) => {
       const membership = membershipMap.get(space.id);
@@ -1000,9 +1107,12 @@ export const spaceService = {
         ...space,
         viewerMembershipStatus: membership?.status ?? null,
         viewerMembershipRole: membership?.role ?? null,
-        viewerCanJoin: !membership || membership.status === "REJECTED" || membership.status === "LEFT",
+        viewerCanJoin:
+          !membership ||
+          membership.status === "REJECTED" ||
+          membership.status === "LEFT",
         viewerIsMember: membership?.status === "ACTIVE",
-        viewerPendingApproval: membership?.status === "PENDING"
+        viewerPendingApproval: membership?.status === "PENDING",
       };
     });
   },
@@ -1021,8 +1131,8 @@ export const spaceService = {
           isPublic: input.isPublic,
           requireApproval: input.requireApproval,
           memberCount: 1,
-          postCount: 2
-        }
+          postCount: 2,
+        },
       });
 
       await tx.spaceMember.create({
@@ -1034,8 +1144,8 @@ export const spaceService = {
           role: "OWNER",
           joinedAt: new Date(),
           reviewedBy: session.user.id,
-          reviewedAt: new Date()
-        }
+          reviewedAt: new Date(),
+        },
       });
 
       await tx.socialPost.createMany({
@@ -1052,23 +1162,24 @@ export const spaceService = {
             requiresAck: true,
             tags: ["onboarding", "welcome"],
             reactions: {},
-            acknowledgements: []
+            acknowledgements: [],
           },
           {
             tenantId: session.tenant.id,
             spaceId: space.id,
             authorId: session.user.id,
             type: "STORY",
-            content: "Story prompt: share a win, a lesson learned, or a customer moment that this community should remember.",
+            content:
+              "Story prompt: share a win, a lesson learned, or a customer moment that this community should remember.",
             visibility: "ALL",
             isPinned: false,
             isAnnouncement: false,
             requiresAck: false,
             tags: ["story", "onboarding"],
             reactions: {},
-            acknowledgements: []
-          }
-        ]
+            acknowledgements: [],
+          },
+        ],
       });
 
       return space;
@@ -1081,8 +1192,8 @@ export const spaceService = {
         action: "space.create",
         entityType: "community_space",
         entityId: created.id,
-        payload: JSON.stringify({ slug: created.slug, mode: created.mode })
-      }
+        payload: JSON.stringify({ slug: created.slug, mode: created.mode }),
+      },
     });
 
     return created;
@@ -1093,34 +1204,41 @@ export const spaceService = {
     const memberships = await prisma.spaceMember.findMany({
       where: {
         tenantId: session.tenant.id,
-        spaceId: space.id
+        spaceId: space.id,
       },
-      orderBy: [{ status: "asc" }, { createdAt: "asc" }]
+      orderBy: [{ status: "asc" }, { createdAt: "asc" }],
     });
 
     const userIds = Array.from(
       new Set(
-        memberships.flatMap((membership) => [membership.userId, membership.reviewedBy].filter(Boolean) as string[])
-      )
+        memberships.flatMap(
+          (membership) =>
+            [membership.userId, membership.reviewedBy].filter(
+              Boolean,
+            ) as string[],
+        ),
+      ),
     );
 
     const users = userIds.length
       ? await prisma.user.findMany({
           where: {
             tenantId: session.tenant.id,
-            id: { in: userIds }
+            id: { in: userIds },
           },
           select: {
             id: true,
             fullName: true,
             email: true,
-            role: true
-          }
+            role: true,
+          },
         })
       : [];
 
     const userMap = new Map(users.map((user) => [user.id, user]));
-    const viewerMembership = memberships.find((membership) => membership.userId === session.user.id) ?? null;
+    const viewerMembership =
+      memberships.find((membership) => membership.userId === session.user.id) ??
+      null;
     const canModerate = canModerateSpace(session);
     const mapped = memberships.map((membership) => ({
       id: membership.id,
@@ -1130,8 +1248,10 @@ export const spaceService = {
       joinedAt: membership.joinedAt,
       reviewedAt: membership.reviewedAt,
       user: userMap.get(membership.userId) ?? null,
-      reviewedBy: membership.reviewedBy ? userMap.get(membership.reviewedBy) ?? null : null,
-      note: membership.note ?? null
+      reviewedBy: membership.reviewedBy
+        ? (userMap.get(membership.reviewedBy) ?? null)
+        : null,
+      note: membership.note ?? null,
     }));
 
     return {
@@ -1140,17 +1260,23 @@ export const spaceService = {
         name: space.name,
         slug: space.slug,
         requireApproval: space.requireApproval,
-        memberCount: space.memberCount
+        memberCount: space.memberCount,
       },
       viewerMembershipStatus: viewerMembership?.status ?? null,
       viewerMembershipRole: viewerMembership?.role ?? null,
       canModerate,
       members: mapped.filter((membership) => membership.status === "ACTIVE"),
-      pending: canModerate ? mapped.filter((membership) => membership.status === "PENDING") : []
+      pending: canModerate
+        ? mapped.filter((membership) => membership.status === "PENDING")
+        : [],
     };
   },
 
-  async joinSpace(session: RequestSession, spaceId: string, input?: RequestMembershipInput) {
+  async joinSpace(
+    session: RequestSession,
+    spaceId: string,
+    input?: RequestMembershipInput,
+  ) {
     const space = await getSpaceOrThrow(session, spaceId);
     await ensureNotBanned(session.tenant.id, space.id, session.user.id);
 
@@ -1174,8 +1300,8 @@ export const spaceService = {
             reviewedAt: nextStatus === "ACTIVE" ? new Date() : null,
             reviewedBy: nextStatus === "ACTIVE" ? session.user.id : null,
             leftAt: null,
-            note: input?.note ?? existing.note
-          }
+            note: input?.note ?? existing.note,
+          },
         })
       : await prisma.spaceMember.create({
           data: {
@@ -1187,16 +1313,16 @@ export const spaceService = {
             joinedAt: nextStatus === "ACTIVE" ? new Date() : null,
             reviewedAt: nextStatus === "ACTIVE" ? new Date() : null,
             reviewedBy: nextStatus === "ACTIVE" ? session.user.id : null,
-            note: input?.note
-          }
+            note: input?.note,
+          },
         });
 
     if (nextStatus === "ACTIVE") {
       await prisma.communitySpace.update({
         where: { id: space.id },
         data: {
-          memberCount: { increment: 1 }
-        }
+          memberCount: { increment: 1 },
+        },
       });
     }
 
@@ -1207,14 +1333,18 @@ export const spaceService = {
         action: "space.member.join",
         entityType: "space_member",
         entityId: created.id,
-        payload: JSON.stringify({ spaceId: space.id, status: created.status })
-      }
+        payload: JSON.stringify({ spaceId: space.id, status: created.status }),
+      },
     });
 
     return { status: created.status, membershipId: created.id };
   },
 
-  async leaveSpace(session: RequestSession, spaceId: string, input?: LeaveMembershipInput) {
+  async leaveSpace(
+    session: RequestSession,
+    spaceId: string,
+    input?: LeaveMembershipInput,
+  ) {
     const space = await getSpaceOrThrow(session, spaceId);
     const existing = await getMembership(space.id, session.user.id);
 
@@ -1228,16 +1358,16 @@ export const spaceService = {
         data: {
           status: "LEFT",
           leftAt: new Date(),
-          note: input?.note ?? existing.note
-        }
+          note: input?.note ?? existing.note,
+        },
       });
 
       if (existing.status === "ACTIVE") {
         await tx.communitySpace.update({
           where: { id: space.id },
           data: {
-            memberCount: { decrement: 1 }
-          }
+            memberCount: { decrement: 1 },
+          },
         });
       }
 
@@ -1248,8 +1378,11 @@ export const spaceService = {
           action: "space.member.leave",
           entityType: "space_member",
           entityId: existing.id,
-          payload: JSON.stringify({ spaceId: space.id, previousStatus: existing.status })
-        }
+          payload: JSON.stringify({
+            spaceId: space.id,
+            previousStatus: existing.status,
+          }),
+        },
       });
     });
 
@@ -1259,13 +1392,13 @@ export const spaceService = {
   async updateMembershipRole(
     session: RequestSession,
     membershipId: string,
-    input: UpdateMembershipRoleInput
+    input: UpdateMembershipRoleInput,
   ) {
     const membership = await prisma.spaceMember.findFirst({
       where: {
         id: membershipId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!membership) {
@@ -1275,8 +1408,8 @@ export const spaceService = {
     const updated = await prisma.spaceMember.update({
       where: { id: membership.id },
       data: {
-        role: input.role
-      }
+        role: input.role,
+      },
     });
 
     await prisma.auditLog.create({
@@ -1288,9 +1421,9 @@ export const spaceService = {
         entityId: updated.id,
         payload: JSON.stringify({
           role: updated.role,
-          spaceId: updated.spaceId
-        })
-      }
+          spaceId: updated.spaceId,
+        }),
+      },
     });
 
     return updated;
@@ -1302,7 +1435,7 @@ export const spaceService = {
       spaceId?: string;
       query?: string;
       announcementsOnly?: boolean;
-    }
+    },
   ) {
     let viewerMembershipRole: string | null = null;
 
@@ -1323,7 +1456,8 @@ export const spaceService = {
         viewerMembershipRole = membership.role;
       } else {
         const membership = await getMembership(space.id, session.user.id);
-        viewerMembershipRole = membership?.status === "ACTIVE" ? membership.role : null;
+        viewerMembershipRole =
+          membership?.status === "ACTIVE" ? membership.role : null;
       }
     }
 
@@ -1334,40 +1468,41 @@ export const spaceService = {
         ...(filters.announcementsOnly ? { isAnnouncement: true } : {}),
         ...(filters.query
           ? {
-              OR: [
-                { content: { contains: filters.query } }
-              ]
+              OR: [{ content: { contains: filters.query } }],
             }
-          : {})
+          : {}),
       },
       include: {
         space: true,
         comments: {
-          orderBy: { createdAt: "asc" }
-        }
+          orderBy: { createdAt: "asc" },
+        },
       },
       orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }],
-      take: 40
+      take: 40,
     });
 
     const authorIds = Array.from(
       new Set(
-        posts.flatMap((post) => [post.authorId, ...post.comments.map((comment) => comment.authorId)])
-      )
+        posts.flatMap((post) => [
+          post.authorId,
+          ...post.comments.map((comment) => comment.authorId),
+        ]),
+      ),
     );
 
     const users = authorIds.length
       ? await prisma.user.findMany({
           where: {
             tenantId: session.tenant.id,
-            id: { in: authorIds }
+            id: { in: authorIds },
           },
           select: {
             id: true,
             fullName: true,
             email: true,
-            role: true
-          }
+            role: true,
+          },
         })
       : [];
 
@@ -1378,42 +1513,42 @@ export const spaceService = {
         canViewPostVisibility({
           visibility: post.visibility,
           membershipRole: viewerMembershipRole,
-          isModerator: canModerateSpace(session)
-        })
+          isModerator: canModerateSpace(session),
+        }),
       )
       .map((post) => ({
-      id: post.id,
-      type: post.type,
-      content: post.content,
-      mediaUrls: asStringArray(post.mediaUrls),
-      linkMeta: post.linkMeta,
-      pollOptions: post.pollOptions,
-      visibility: post.visibility,
-      isPinned: post.isPinned,
-      isAnnouncement: post.isAnnouncement,
-      requiresAck: post.requiresAck,
-      tags: asStringArray(post.tags),
-      reactions: asRecord(post.reactions),
-      acknowledgements: asStringArray(post.acknowledgements),
-      viewCount: post.viewCount,
-      createdAt: post.createdAt,
-      updatedAt: post.updatedAt,
-      space: {
-        id: post.space.id,
-        name: post.space.name,
-        slug: post.space.slug,
-        mode: post.space.mode
-      },
-      author: userMap.get(post.authorId) ?? null,
-      comments: post.comments.map((comment) => ({
-        id: comment.id,
-        content: comment.content,
-        parentId: comment.parentId,
-        createdAt: comment.createdAt,
-        reactions: asRecord(comment.reactions),
-        author: userMap.get(comment.authorId) ?? null
-      }))
-    }));
+        id: post.id,
+        type: post.type,
+        content: post.content,
+        mediaUrls: asStringArray(post.mediaUrls),
+        linkMeta: post.linkMeta,
+        pollOptions: post.pollOptions,
+        visibility: post.visibility,
+        isPinned: post.isPinned,
+        isAnnouncement: post.isAnnouncement,
+        requiresAck: post.requiresAck,
+        tags: asStringArray(post.tags),
+        reactions: asRecord(post.reactions),
+        acknowledgements: asStringArray(post.acknowledgements),
+        viewCount: post.viewCount,
+        createdAt: post.createdAt,
+        updatedAt: post.updatedAt,
+        space: {
+          id: post.space.id,
+          name: post.space.name,
+          slug: post.space.slug,
+          mode: post.space.mode,
+        },
+        author: userMap.get(post.authorId) ?? null,
+        comments: post.comments.map((comment) => ({
+          id: comment.id,
+          content: comment.content,
+          parentId: comment.parentId,
+          createdAt: comment.createdAt,
+          reactions: asRecord(comment.reactions),
+          author: userMap.get(comment.authorId) ?? null,
+        })),
+      }));
   },
 
   async createPost(session: RequestSession, input: CreatePostInput) {
@@ -1436,13 +1571,13 @@ export const spaceService = {
           requiresAck: input.requiresAck,
           tags: input.tags,
           reactions: {},
-          acknowledgements: []
-        }
+          acknowledgements: [],
+        },
       });
 
       await tx.communitySpace.update({
         where: { id: space.id },
-        data: { postCount: { increment: 1 } }
+        data: { postCount: { increment: 1 } },
       });
 
       await tx.auditLog.create({
@@ -1452,8 +1587,8 @@ export const spaceService = {
           action: "space.post.create",
           entityType: "social_post",
           entityId: post.id,
-          payload: JSON.stringify({ type: post.type, spaceId: post.spaceId })
-        }
+          payload: JSON.stringify({ type: post.type, spaceId: post.spaceId }),
+        },
       });
 
       return post;
@@ -1462,12 +1597,16 @@ export const spaceService = {
     return created;
   },
 
-  async addComment(session: RequestSession, postId: string, input: CreateCommentInput) {
+  async addComment(
+    session: RequestSession,
+    postId: string,
+    input: CreateCommentInput,
+  ) {
     const post = await prisma.socialPost.findFirst({
       where: {
         id: postId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!post) {
@@ -1482,8 +1621,8 @@ export const spaceService = {
         authorId: session.user.id,
         parentId: input.parentId,
         content: input.content,
-        reactions: {}
-      }
+        reactions: {},
+      },
     });
 
     await prisma.auditLog.create({
@@ -1493,19 +1632,23 @@ export const spaceService = {
         action: "space.comment.create",
         entityType: "social_comment",
         entityId: created.id,
-        payload: JSON.stringify({ postId: post.id })
-      }
+        payload: JSON.stringify({ postId: post.id }),
+      },
     });
 
     return created;
   },
 
-  async reactToPost(session: RequestSession, postId: string, input: ReactToPostInput) {
+  async reactToPost(
+    session: RequestSession,
+    postId: string,
+    input: ReactToPostInput,
+  ) {
     const post = await prisma.socialPost.findFirst({
       where: {
         id: postId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!post) {
@@ -1528,8 +1671,8 @@ export const spaceService = {
     const updated = await prisma.socialPost.update({
       where: { id: post.id },
       data: {
-        reactions
-      }
+        reactions,
+      },
     });
 
     await prisma.auditLog.create({
@@ -1539,13 +1682,13 @@ export const spaceService = {
         action: "space.post.react",
         entityType: "social_post",
         entityId: updated.id,
-        payload: JSON.stringify({ emoji: input.emoji })
-      }
+        payload: JSON.stringify({ emoji: input.emoji }),
+      },
     });
 
     return {
       id: updated.id,
-      reactions: asRecord(updated.reactions)
+      reactions: asRecord(updated.reactions),
     };
   },
 
@@ -1553,8 +1696,8 @@ export const spaceService = {
     const post = await prisma.socialPost.findFirst({
       where: {
         id: postId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!post) {
@@ -1569,8 +1712,8 @@ export const spaceService = {
     const updated = await prisma.socialPost.update({
       where: { id: post.id },
       data: {
-        acknowledgements: Array.from(acknowledgements)
-      }
+        acknowledgements: Array.from(acknowledgements),
+      },
     });
 
     await prisma.auditLog.create({
@@ -1579,13 +1722,13 @@ export const spaceService = {
         actorId: session.user.id,
         action: "space.post.acknowledge",
         entityType: "social_post",
-        entityId: updated.id
-      }
+        entityId: updated.id,
+      },
     });
 
     return {
       id: updated.id,
-      acknowledgements: asStringArray(updated.acknowledgements)
+      acknowledgements: asStringArray(updated.acknowledgements),
     };
   },
 
@@ -1593,24 +1736,26 @@ export const spaceService = {
     const items = await prisma.kudos.findMany({
       where: {
         tenantId: session.tenant.id,
-        isPublic: true
+        isPublic: true,
       },
       orderBy: { createdAt: "desc" },
-      take: 20
+      take: 20,
     });
 
-    const userIds = Array.from(new Set(items.flatMap((item) => [item.fromUserId, item.toUserId])));
+    const userIds = Array.from(
+      new Set(items.flatMap((item) => [item.fromUserId, item.toUserId])),
+    );
     const users = userIds.length
       ? await prisma.user.findMany({
           where: {
             tenantId: session.tenant.id,
-            id: { in: userIds }
+            id: { in: userIds },
           },
           select: {
             id: true,
             fullName: true,
-            email: true
-          }
+            email: true,
+          },
         })
       : [];
 
@@ -1619,7 +1764,7 @@ export const spaceService = {
     return items.map((item) => ({
       ...item,
       fromUser: userMap.get(item.fromUserId) ?? null,
-      toUser: userMap.get(item.toUserId) ?? null
+      toUser: userMap.get(item.toUserId) ?? null,
     }));
   },
 
@@ -1628,8 +1773,8 @@ export const spaceService = {
       where: {
         id: input.toUserId,
         tenantId: session.tenant.id,
-        isActive: true
-      }
+        isActive: true,
+      },
     });
 
     if (!target) {
@@ -1643,8 +1788,8 @@ export const spaceService = {
         toUserId: target.id,
         message: input.message,
         badge: input.badge,
-        isPublic: input.isPublic
-      }
+        isPublic: input.isPublic,
+      },
     });
 
     await prisma.auditLog.create({
@@ -1654,19 +1799,23 @@ export const spaceService = {
         action: "space.kudos.create",
         entityType: "kudos",
         entityId: created.id,
-        payload: JSON.stringify({ toUserId: target.id, badge: created.badge })
-      }
+        payload: JSON.stringify({ toUserId: target.id, badge: created.badge }),
+      },
     });
 
     return created;
   },
 
-  async reportPost(session: RequestSession, postId: string, input: ReportPostInput) {
+  async reportPost(
+    session: RequestSession,
+    postId: string,
+    input: ReportPostInput,
+  ) {
     const post = await prisma.socialPost.findFirst({
       where: {
         id: postId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!post) {
@@ -1679,8 +1828,8 @@ export const spaceService = {
         postId: post.id,
         reporterId: session.user.id,
         reason: input.reason,
-        details: input.details
-      }
+        details: input.details,
+      },
     });
 
     await prisma.auditLog.create({
@@ -1690,19 +1839,23 @@ export const spaceService = {
         action: "space.post.report",
         entityType: "social_post_report",
         entityId: created.id,
-        payload: JSON.stringify({ postId: post.id, reason: created.reason })
-      }
+        payload: JSON.stringify({ postId: post.id, reason: created.reason }),
+      },
     });
 
     return created;
   },
 
-  async moderatePost(session: RequestSession, postId: string, input: ModeratePostInput) {
+  async moderatePost(
+    session: RequestSession,
+    postId: string,
+    input: ModeratePostInput,
+  ) {
     const post = await prisma.socialPost.findFirst({
       where: {
         id: postId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!post) {
@@ -1712,14 +1865,14 @@ export const spaceService = {
     if (input.remove) {
       await prisma.$transaction(async (tx) => {
         await tx.socialPost.delete({
-          where: { id: post.id }
+          where: { id: post.id },
         });
 
         await tx.communitySpace.update({
           where: { id: post.spaceId },
           data: {
-            postCount: { decrement: 1 }
-          }
+            postCount: { decrement: 1 },
+          },
         });
 
         await tx.auditLog.create({
@@ -1729,8 +1882,8 @@ export const spaceService = {
             action: "space.post.delete",
             entityType: "social_post",
             entityId: post.id,
-            payload: JSON.stringify({ spaceId: post.spaceId })
-          }
+            payload: JSON.stringify({ spaceId: post.spaceId }),
+          },
         });
       });
 
@@ -1740,8 +1893,8 @@ export const spaceService = {
     const updated = await prisma.socialPost.update({
       where: { id: post.id },
       data: {
-        isPinned: input.isPinned ?? post.isPinned
-      }
+        isPinned: input.isPinned ?? post.isPinned,
+      },
     });
 
     await prisma.auditLog.create({
@@ -1751,19 +1904,23 @@ export const spaceService = {
         action: "space.post.moderate",
         entityType: "social_post",
         entityId: updated.id,
-        payload: JSON.stringify({ isPinned: updated.isPinned })
-      }
+        payload: JSON.stringify({ isPinned: updated.isPinned }),
+      },
     });
 
     return updated;
   },
 
-  async voteOnPoll(session: RequestSession, postId: string, input: VoteOnPollInput) {
+  async voteOnPoll(
+    session: RequestSession,
+    postId: string,
+    input: VoteOnPollInput,
+  ) {
     const post = await prisma.socialPost.findFirst({
       where: {
         id: postId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!post) {
@@ -1784,15 +1941,21 @@ export const spaceService = {
     const reactions = asRecord(post.reactions);
     const nextReactions: Record<string, string[]> = { ...reactions };
     const previousOptionId =
-      pollOptions.find((option) => (nextReactions[`poll:${option.id}`] ?? []).includes(session.user.id))?.id ?? null;
+      pollOptions.find((option) =>
+        (nextReactions[`poll:${option.id}`] ?? []).includes(session.user.id),
+      )?.id ?? null;
 
     let currentOptionId: string | null = input.optionId;
     const nextPollOptions = pollOptions.map((option) => ({ ...option }));
 
     if (previousOptionId) {
       const previousKey = `poll:${previousOptionId}`;
-      nextReactions[previousKey] = (nextReactions[previousKey] ?? []).filter((userId) => userId !== session.user.id);
-      const previousOption = nextPollOptions.find((option) => option.id === previousOptionId);
+      nextReactions[previousKey] = (nextReactions[previousKey] ?? []).filter(
+        (userId) => userId !== session.user.id,
+      );
+      const previousOption = nextPollOptions.find(
+        (option) => option.id === previousOptionId,
+      );
       if (previousOption) {
         previousOption.votes = Math.max(previousOption.votes - 1, 0);
       }
@@ -1802,8 +1965,12 @@ export const spaceService = {
       currentOptionId = null;
     } else {
       const nextKey = `poll:${input.optionId}`;
-      nextReactions[nextKey] = Array.from(new Set([...(nextReactions[nextKey] ?? []), session.user.id]));
-      const selectedOption = nextPollOptions.find((option) => option.id === input.optionId);
+      nextReactions[nextKey] = Array.from(
+        new Set([...(nextReactions[nextKey] ?? []), session.user.id]),
+      );
+      const selectedOption = nextPollOptions.find(
+        (option) => option.id === input.optionId,
+      );
       if (selectedOption) {
         selectedOption.votes += 1;
       }
@@ -1813,8 +1980,8 @@ export const spaceService = {
       where: { id: post.id },
       data: {
         reactions: nextReactions,
-        pollOptions: nextPollOptions
-      }
+        pollOptions: nextPollOptions,
+      },
     });
 
     await prisma.auditLog.create({
@@ -1826,25 +1993,29 @@ export const spaceService = {
         entityId: updated.id,
         payload: JSON.stringify({
           previousOptionId,
-          currentOptionId
-        })
-      }
+          currentOptionId,
+        }),
+      },
     });
 
     return {
       postId: updated.id,
       previousOptionId,
       currentOptionId,
-      pollOptions: asPollOptions(updated.pollOptions)
+      pollOptions: asPollOptions(updated.pollOptions),
     };
   },
 
-  async banMember(session: RequestSession, spaceId: string, input: BanMemberInput) {
+  async banMember(
+    session: RequestSession,
+    spaceId: string,
+    input: BanMemberInput,
+  ) {
     const space = await prisma.communitySpace.findFirst({
       where: {
         id: spaceId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!space) {
@@ -1854,8 +2025,8 @@ export const spaceService = {
     const target = await prisma.user.findFirst({
       where: {
         id: input.userId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!target) {
@@ -1868,20 +2039,20 @@ export const spaceService = {
         where: {
           spaceId_userId: {
             spaceId: space.id,
-            userId: target.id
-          }
+            userId: target.id,
+          },
         },
         update: {
           reason: input.reason,
-          bannedBy: session.user.id
+          bannedBy: session.user.id,
         },
         create: {
           tenantId: session.tenant.id,
           spaceId: space.id,
           userId: target.id,
           reason: input.reason,
-          bannedBy: session.user.id
-        }
+          bannedBy: session.user.id,
+        },
       });
 
       if (existingMembership) {
@@ -1892,16 +2063,16 @@ export const spaceService = {
             leftAt: new Date(),
             reviewedAt: new Date(),
             reviewedBy: session.user.id,
-            note: input.reason ?? existingMembership.note
-          }
+            note: input.reason ?? existingMembership.note,
+          },
         });
 
         if (existingMembership.status === "ACTIVE") {
           await tx.communitySpace.update({
             where: { id: space.id },
             data: {
-              memberCount: { decrement: 1 }
-            }
+              memberCount: { decrement: 1 },
+            },
           });
         }
       }
@@ -1916,8 +2087,12 @@ export const spaceService = {
         action: "space.member.ban",
         entityType: "space_ban",
         entityId: created.id,
-        payload: JSON.stringify({ spaceId: space.id, userId: target.id, reason: created.reason })
-      }
+        payload: JSON.stringify({
+          spaceId: space.id,
+          userId: target.id,
+          reason: created.reason,
+        }),
+      },
     });
 
     return created;
@@ -1927,8 +2102,8 @@ export const spaceService = {
     const existing = await prisma.spaceBan.findFirst({
       where: {
         id: banId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!existing) {
@@ -1936,7 +2111,7 @@ export const spaceService = {
     }
 
     await prisma.spaceBan.delete({
-      where: { id: existing.id }
+      where: { id: existing.id },
     });
 
     await prisma.auditLog.create({
@@ -1946,19 +2121,26 @@ export const spaceService = {
         action: "space.member.unban",
         entityType: "space_ban",
         entityId: existing.id,
-        payload: JSON.stringify({ spaceId: existing.spaceId, userId: existing.userId })
-      }
+        payload: JSON.stringify({
+          spaceId: existing.spaceId,
+          userId: existing.userId,
+        }),
+      },
     });
 
     return { removed: true };
   },
 
-  async reviewMembership(session: RequestSession, membershipId: string, input: ReviewMembershipInput) {
+  async reviewMembership(
+    session: RequestSession,
+    membershipId: string,
+    input: ReviewMembershipInput,
+  ) {
     const membership = await prisma.spaceMember.findFirst({
       where: {
         id: membershipId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!membership) {
@@ -1972,18 +2154,21 @@ export const spaceService = {
           status: input.status,
           reviewedBy: input.status === "ACTIVE" ? session.user.id : null,
           reviewedAt: new Date(),
-          joinedAt: input.status === "ACTIVE" ? (membership.joinedAt ?? new Date()) : membership.joinedAt,
+          joinedAt:
+            input.status === "ACTIVE"
+              ? (membership.joinedAt ?? new Date())
+              : membership.joinedAt,
           leftAt: input.status === "REJECTED" ? new Date() : null,
-          note: input.note ?? membership.note
-        }
+          note: input.note ?? membership.note,
+        },
       });
 
       if (membership.status !== "ACTIVE" && input.status === "ACTIVE") {
         await tx.communitySpace.update({
           where: { id: membership.spaceId },
           data: {
-            memberCount: { increment: 1 }
-          }
+            memberCount: { increment: 1 },
+          },
         });
       }
 
@@ -1991,8 +2176,8 @@ export const spaceService = {
         await tx.communitySpace.update({
           where: { id: membership.spaceId },
           data: {
-            memberCount: { decrement: 1 }
-          }
+            memberCount: { decrement: 1 },
+          },
         });
       }
 
@@ -2003,8 +2188,12 @@ export const spaceService = {
           action: "space.member.review",
           entityType: "space_member",
           entityId: membership.id,
-          payload: JSON.stringify({ status: input.status, spaceId: membership.spaceId, userId: membership.userId })
-        }
+          payload: JSON.stringify({
+            status: input.status,
+            spaceId: membership.spaceId,
+            userId: membership.userId,
+          }),
+        },
       });
 
       return next;
@@ -2021,32 +2210,32 @@ export const spaceService = {
           ...(spaceId
             ? {
                 post: {
-                  spaceId
-                }
+                  spaceId,
+                },
               }
-            : {})
+            : {}),
         },
         include: {
           post: {
             include: {
-              space: true
-            }
-          }
+              space: true,
+            },
+          },
         },
         orderBy: [{ status: "asc" }, { createdAt: "desc" }],
-        take: 50
+        take: 50,
       }),
       prisma.spaceBan.findMany({
         where: {
           tenantId: session.tenant.id,
-          ...(spaceId ? { spaceId } : {})
+          ...(spaceId ? { spaceId } : {}),
         },
         include: {
-          space: true
+          space: true,
         },
         orderBy: { createdAt: "desc" },
-        take: 50
-      })
+        take: 50,
+      }),
     ]);
 
     const userIds = Array.from(
@@ -2054,22 +2243,22 @@ export const spaceService = {
         ...reports.map((item: any) => item.reporterId),
         ...reports.map((item: any) => item.post.authorId),
         ...bans.map((item: any) => item.userId),
-        ...bans.map((item: any) => item.bannedBy)
-      ])
+        ...bans.map((item: any) => item.bannedBy),
+      ]),
     );
 
     const users = userIds.length
       ? await prisma.user.findMany({
           where: {
             tenantId: session.tenant.id,
-            id: { in: userIds }
+            id: { in: userIds },
           },
           select: {
             id: true,
             fullName: true,
             email: true,
-            role: true
-          }
+            role: true,
+          },
         })
       : [];
 
@@ -2093,9 +2282,9 @@ export const spaceService = {
           space: {
             id: item.post.space.id,
             name: item.post.space.name,
-            slug: item.post.space.slug
-          }
-        }
+            slug: item.post.space.slug,
+          },
+        },
       })),
       bans: bans.map((item: any) => ({
         id: item.id,
@@ -2106,18 +2295,22 @@ export const spaceService = {
         space: {
           id: item.space.id,
           name: item.space.name,
-          slug: item.space.slug
-        }
-      }))
+          slug: item.space.slug,
+        },
+      })),
     };
   },
 
-  async reviewReport(session: RequestSession, reportId: string, input: ReviewReportInput) {
+  async reviewReport(
+    session: RequestSession,
+    reportId: string,
+    input: ReviewReportInput,
+  ) {
     const existing = await prisma.socialPostReport.findFirst({
       where: {
         id: reportId,
-        tenantId: session.tenant.id
-      }
+        tenantId: session.tenant.id,
+      },
     });
 
     if (!existing) {
@@ -2134,8 +2327,8 @@ export const spaceService = {
         status: input.status,
         resolution: input.resolution,
         reviewedBy: session.user.id,
-        reviewedAt: new Date()
-      }
+        reviewedAt: new Date(),
+      },
     });
 
     await prisma.auditLog.create({
@@ -2145,56 +2338,68 @@ export const spaceService = {
         action: "space.report.review",
         entityType: "social_post_report",
         entityId: updated.id,
-        payload: JSON.stringify({ status: updated.status, removePost: input.removePost })
-      }
+        payload: JSON.stringify({
+          status: updated.status,
+          removePost: input.removePost,
+        }),
+      },
     });
 
     return updated;
   },
 
-  async getSpaceAnalytics(session: RequestSession, query?: { spaceId?: string; days?: number }) {
+  async getSpaceAnalytics(
+    session: RequestSession,
+    query?: { spaceId?: string; days?: number },
+  ) {
     const days = query?.days ?? 30;
     const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 
     const spaces = query?.spaceId
       ? await prisma.communitySpace.findMany({
-          where: { tenantId: session.tenant.id, id: query.spaceId }
+          where: { tenantId: session.tenant.id, id: query.spaceId },
         })
       : await prisma.communitySpace.findMany({
-          where: { tenantId: session.tenant.id }
+          where: { tenantId: session.tenant.id },
         });
 
     const memberships = await prisma.spaceMember.findMany({
       where: {
         tenantId: session.tenant.id,
-        ...(query?.spaceId ? { spaceId: query.spaceId } : {})
-      }
+        ...(query?.spaceId ? { spaceId: query.spaceId } : {}),
+      },
     });
 
     const posts = await prisma.socialPost.findMany({
       where: {
         tenantId: session.tenant.id,
         ...(query?.spaceId ? { spaceId: query.spaceId } : {}),
-        createdAt: { gte: since }
+        createdAt: { gte: since },
       },
-      orderBy: { createdAt: "desc" }
+      orderBy: { createdAt: "desc" },
     });
 
     const comments = await prisma.socialComment.findMany({
       where: {
         tenantId: session.tenant.id,
-        createdAt: { gte: since }
+        createdAt: { gte: since },
       },
-      include: { post: { select: { spaceId: true } } }
+      include: { post: { select: { spaceId: true } } },
     });
 
     const relevantComments = query?.spaceId
       ? comments.filter((c) => c.post?.spaceId === query.spaceId)
       : comments;
 
-    const activeMembers = memberships.filter((m) => m.status === "ACTIVE").length;
-    const pendingMembers = memberships.filter((m) => m.status === "PENDING").length;
-    const supporterMembers = memberships.filter((m) => m.status === "ACTIVE" && m.role === "SUPPORTER").length;
+    const activeMembers = memberships.filter(
+      (m) => m.status === "ACTIVE",
+    ).length;
+    const pendingMembers = memberships.filter(
+      (m) => m.status === "PENDING",
+    ).length;
+    const supporterMembers = memberships.filter(
+      (m) => m.status === "ACTIVE" && m.role === "SUPPORTER",
+    ).length;
     const newMembers = memberships.filter((m) => m.createdAt >= since).length;
 
     const postCount = posts.length;
@@ -2209,14 +2414,14 @@ export const spaceService = {
         sum +
         Object.values(reactions).reduce(
           (s, arr) => s + (Array.isArray(arr) ? arr.length : 0),
-          0
+          0,
         )
       );
     }, 0);
 
     const totalAcknowledgements = posts.reduce(
       (sum, post) => sum + asStringArray(post.acknowledgements).length,
-      0
+      0,
     );
 
     const totalPollVotes = posts.reduce((sum, post) => {
@@ -2226,7 +2431,10 @@ export const spaceService = {
 
     const authorPostCounts = new Map<string, number>();
     for (const post of posts) {
-      authorPostCounts.set(post.authorId, (authorPostCounts.get(post.authorId) ?? 0) + 1);
+      authorPostCounts.set(
+        post.authorId,
+        (authorPostCounts.get(post.authorId) ?? 0) + 1,
+      );
     }
 
     const topAuthors = Array.from(authorPostCounts.entries())
@@ -2235,16 +2443,24 @@ export const spaceService = {
       .map(([authorId, count]) => ({ authorId, postCount: count }));
 
     const spaceMetrics = spaces.map((space) => {
-      const spaceMemberships = memberships.filter((m) => m.spaceId === space.id);
+      const spaceMemberships = memberships.filter(
+        (m) => m.spaceId === space.id,
+      );
       const spacePosts = posts.filter((p) => p.spaceId === space.id);
-      const spaceComments = relevantComments.filter((c) => c.post?.spaceId === space.id);
+      const spaceComments = relevantComments.filter(
+        (c) => c.post?.spaceId === space.id,
+      );
       return {
         spaceId: space.id,
         name: space.name,
         mode: space.mode,
-        activeMembers: spaceMemberships.filter((m) => m.status === "ACTIVE").length,
-        pendingMembers: spaceMemberships.filter((m) => m.status === "PENDING").length,
-        supporters: spaceMemberships.filter((m) => m.status === "ACTIVE" && m.role === "SUPPORTER").length,
+        activeMembers: spaceMemberships.filter((m) => m.status === "ACTIVE")
+          .length,
+        pendingMembers: spaceMemberships.filter((m) => m.status === "PENDING")
+          .length,
+        supporters: spaceMemberships.filter(
+          (m) => m.status === "ACTIVE" && m.role === "SUPPORTER",
+        ).length,
         posts: spacePosts.length,
         comments: spaceComments.length,
         reactions: spacePosts.reduce((sum, post) => {
@@ -2253,10 +2469,10 @@ export const spaceService = {
             sum +
             Object.values(reactions).reduce(
               (s, arr) => s + (Array.isArray(arr) ? arr.length : 0),
-              0
+              0,
             )
           );
-        }, 0)
+        }, 0),
       };
     });
 
@@ -2277,52 +2493,72 @@ export const spaceService = {
         comments: relevantComments.length,
         reactions: totalReactions,
         acknowledgements: totalAcknowledgements,
-        pollVotes: totalPollVotes
+        pollVotes: totalPollVotes,
       },
       topAuthors,
-      spaceMetrics
+      spaceMetrics,
     };
   },
 
-  async getSpaceMonetization(session: RequestSession, query?: { spaceId?: string }) {
+  async getSpaceMonetization(
+    session: RequestSession,
+    query?: { spaceId?: string },
+  ) {
     const spaces = query?.spaceId
       ? await prisma.communitySpace.findMany({
-          where: { tenantId: session.tenant.id, id: query.spaceId }
+          where: { tenantId: session.tenant.id, id: query.spaceId },
         })
       : await prisma.communitySpace.findMany({
-          where: { tenantId: session.tenant.id }
+          where: { tenantId: session.tenant.id },
         });
 
     const memberships = await prisma.spaceMember.findMany({
       where: {
         tenantId: session.tenant.id,
         ...(query?.spaceId ? { spaceId: query.spaceId } : {}),
-        status: "ACTIVE"
-      }
+        status: "ACTIVE",
+      },
     });
 
     const plans = await prisma.billingPlan.findMany({
-      where: { tenantId: session.tenant.id, status: "ACTIVE" }
+      where: { tenantId: session.tenant.id, status: "ACTIVE" },
     });
 
-    const subscriptions = await prisma.billingSubscription.findMany({
+    const subscriptionsCount = await prisma.billingSubscription.count({
       where: {
         tenantId: session.tenant.id,
-        status: { in: ["ACTIVE", "TRIAL"] }
-      }
+        status: { in: ["ACTIVE", "TRIAL"] },
+      },
     });
 
-    const totalSupporters = memberships.filter((m) => m.role === "SUPPORTER").length;
+    const totalSupporters = memberships.filter(
+      (m) => m.role === "SUPPORTER",
+    ).length;
     const totalMembers = memberships.length;
-    const supporterRate = totalMembers > 0 ? Number(((totalSupporters / totalMembers) * 100).toFixed(1)) : 0;
+    const supporterRate =
+      totalMembers > 0
+        ? Number(((totalSupporters / totalMembers) * 100).toFixed(1))
+        : 0;
 
     const planMrr = plans.reduce((sum, plan) => sum + (plan.mrr ?? 0), 0);
-    const planSubscribers = plans.reduce((sum, plan) => sum + (plan.subscribers ?? 0), 0);
+    const planSubscribers = plans.reduce(
+      (sum, plan) => sum + (plan.subscribers ?? 0),
+      0,
+    );
 
     const spaceMonetization = spaces.map((space) => {
-      const spaceMemberships = memberships.filter((m) => m.spaceId === space.id);
-      const spaceSupporters = spaceMemberships.filter((m) => m.role === "SUPPORTER").length;
-      const conversion = spaceMemberships.length > 0 ? Number(((spaceSupporters / spaceMemberships.length) * 100).toFixed(1)) : 0;
+      const spaceMemberships = memberships.filter(
+        (m) => m.spaceId === space.id,
+      );
+      const spaceSupporters = spaceMemberships.filter(
+        (m) => m.role === "SUPPORTER",
+      ).length;
+      const conversion =
+        spaceMemberships.length > 0
+          ? Number(
+              ((spaceSupporters / spaceMemberships.length) * 100).toFixed(1),
+            )
+          : 0;
 
       return {
         spaceId: space.id,
@@ -2334,7 +2570,7 @@ export const spaceService = {
         activeMembers: spaceMemberships.length,
         supporters: spaceSupporters,
         conversionRate: conversion,
-        monetizationReady: space.mode === "COMMUNITY" && space.isPublic
+        monetizationReady: space.mode === "COMMUNITY" && space.isPublic,
       };
     });
 
@@ -2349,7 +2585,7 @@ export const spaceService = {
         billingPlans: plans.length,
         planSubscribers,
         planMrr: Number(planMrr.toFixed(2)),
-        activeSubscriptions: subscriptions.length
+        activeSubscriptions: subscriptionsCount,
       },
       plans: plans.map((plan) => ({
         id: plan.id,
@@ -2357,9 +2593,9 @@ export const spaceService = {
         interval: plan.interval,
         price: plan.price,
         subscribers: plan.subscribers,
-        mrr: plan.mrr
+        mrr: plan.mrr,
       })),
-      spaces: spaceMonetization
+      spaces: spaceMonetization,
     };
-  }
+  },
 };

@@ -1,0 +1,3 @@
+## 2024-06-17 - Optimize simple existence and length checks using Prisma `count`
+**Learning:** Found several instances where `findMany` was being used to fetch full entity payloads from the database into application memory just to check their length or existence (e.g. `const items = await db.model.findMany({ ... }); return items.length;`). This introduces an N+1 fetching problem and unnecessary memory usage when Prisma provides a `count` aggregation.
+**Action:** Use `db.model.count()` or offload counting/aggregation directly to the database via Prisma when we only need the total number of items, avoiding full memory-intensive record loads.
