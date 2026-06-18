@@ -254,6 +254,7 @@ export default function WorkspaceTodoPage() {
   }
 
   async function handleDeleteItem(item: TodoItem) {
+    if (!window.confirm("Are you sure you want to delete this task?")) return;
     const token = getAuthToken();
     if (!token) return;
     setMessage("Deleting task...");
