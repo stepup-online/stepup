@@ -1,0 +1,3 @@
+## YYYY-MM-DD - [Optimize memory consumption by replacing findMany with count]
+**Learning:** In the StepUp monorepo's API, fetching full records into application memory with `findMany` just to perform `.length` or `.filter().length` degrades performance and memory efficiency as dataset sizes grow.
+**Action:** Use Prisma's `count()` or `aggregate()` functions with appropriate `where` filters to offload these aggregations directly to the database.
