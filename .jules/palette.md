@@ -1,0 +1,3 @@
+## YYYY-MM-DD - Add Tooltips to Disabled Action Buttons
+**Learning:** Disabled action buttons without explanation lead to a confusing UX and poor accessibility, as users don't know why an action is restricted.
+**Action:** Always provide a `title` attribute or a tooltip for disabled buttons that dynamically explains the restriction (e.g., "Candidate must be in offer stage") to provide helpful context to users.
