@@ -1,0 +1,4 @@
+## YYYY-MM-DD - [Prevent Timing Attacks in Crypto Equality Checks]
+**Vulnerability:** Cryptographic signatures (like HMAC hashes from Razorpay webhooks) were being verified using standard string equality `===` or `!==`. This allows for timing attacks, where an attacker can determine the correct signature byte-by-byte by measuring the time it takes for the comparison to fail.
+**Learning:** Node's standard string equality short-circuits on the first mismatch, creating a measurable time difference based on how many characters matched.
+**Prevention:** Always use `timingSafeEqual` from `node:crypto` to compare sensitive hashes, HMACs, or tokens. Ensure that both items are converted to `Buffer` objects and that you first explicitly verify that `expected.length === actual.length` before invoking `timingSafeEqual` to prevent a Denial of Service via application crashes.
