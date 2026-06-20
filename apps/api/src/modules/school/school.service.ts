@@ -89,13 +89,21 @@ export const schoolService = {
     });
   },
   async getSummary(session: RequestSession) {
-    const students = await prisma.schoolStudent.findMany({ where: { tenantId: session.tenant.id } });
-    const classes = await prisma.schoolClass.count({ where: { tenantId: session.tenant.id } });
+    const [totalStudents, activeStudents, feeAggregation, classes] = await Promise.all([
+      prisma.schoolStudent.count({ where: { tenantId: session.tenant.id } }),
+      prisma.schoolStudent.count({ where: { tenantId: session.tenant.id, status: "ACTIVE" } }),
+      prisma.schoolStudent.aggregate({
+        where: { tenantId: session.tenant.id },
+        _sum: { feeBalance: true }
+      }),
+      prisma.schoolClass.count({ where: { tenantId: session.tenant.id } })
+    ]);
+
     return {
       totalClasses: classes,
-      totalStudents: students.length,
-      activeStudents: students.filter((student: any) => student.status === "ACTIVE").length,
-      feeDue: students.reduce((sum: number, student: any) => sum + student.feeBalance, 0)
+      totalStudents,
+      activeStudents,
+      feeDue: feeAggregation._sum.feeBalance || 0
     };
   },
   async getOpsQueue(session: RequestSession) {
