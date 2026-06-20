@@ -1,0 +1,4 @@
+## YYYY-MM-DD - [Timing Attack Vulnerability in Signature Verification]
+**Vulnerability:** Comparing HMAC signatures using standard equality operators (`===` or `!==`) creates a timing attack vulnerability, allowing attackers to guess the signature byte by byte based on the comparison time.
+**Learning:** Standard string comparison operators in JavaScript perform fail-fast comparisons, taking less time if the strings differ early on. When validating cryptographic signatures like Webhook HMACs or TOTPs, it exposes the application to timing side-channel attacks.
+**Prevention:** Always use `node:crypto`'s `timingSafeEqual` function when comparing cryptographic signatures, HMACs, or sensitive tokens. It performs constant-time comparisons. Additionally, `timingSafeEqual` requires the compared buffers to be of exact equal length, meaning a length check (`a.length === b.length`) must be performed *before* invoking the function to prevent DoS vulnerability via crashing.
