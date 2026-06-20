@@ -1,0 +1,4 @@
+## YYYY-MM-DD - [HIGH] Fix XSS in dangerouslySetInnerHTML
+**Vulnerability:** XSS (Cross-Site Scripting) vulnerability was present due to the use of `dangerouslySetInnerHTML` with unsanitized inputs (`initialValue`, `document.contentText`, `activeSlide.body`) in `rich-text-editor.tsx` and Next.js page components.
+**Learning:** Rendering dynamic, user-controlled HTML strings directly via `dangerouslySetInnerHTML` without sanitization allows attackers to execute malicious scripts in the user's browser.
+**Prevention:** Always sanitize dynamic HTML strings with a library like `DOMPurify` (or `isomorphic-dompurify` in Next.js SSR environments) before assigning them to `dangerouslySetInnerHTML`.
