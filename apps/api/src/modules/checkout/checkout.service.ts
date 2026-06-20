@@ -216,10 +216,11 @@ async function postCheckoutCollection(
 }
 
 async function getCollectedAmount(pageId: string) {
-  const receipts = await db.checkoutReceipt.findMany({
-    where: { checkoutPageId: pageId }
+  const result = await db.checkoutReceipt.aggregate({
+    where: { checkoutPageId: pageId },
+    _sum: { amount: true }
   });
-  return receipts.reduce((sum: number, receipt: any) => sum + receipt.amount, 0);
+  return result._sum.amount ?? 0;
 }
 
 async function buildPageMetrics(page: any) {
