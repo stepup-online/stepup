@@ -284,6 +284,7 @@ export default function WorkspaceRecruitPage() {
   }
 
   async function handleDeleteCandidate(candidateId: string) {
+    if (!window.confirm("Are you sure you want to delete this candidate? This action cannot be undone.")) return;
     const token = getAuthToken();
     if (!token) return;
     setMessage("Deleting candidate...");
@@ -314,6 +315,7 @@ export default function WorkspaceRecruitPage() {
   }
 
   async function handleDeleteJob(jobId: string) {
+    if (!window.confirm("Are you sure you want to delete this job? This action cannot be undone.")) return;
     const token = getAuthToken();
     if (!token) return;
     setMessage("Deleting job...");
