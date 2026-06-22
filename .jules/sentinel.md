@@ -1,0 +1,4 @@
+## YYYY-MM-DD - [Preventing Timing Attacks in TOTP Verification]
+**Vulnerability:** TOTP code verification used standard string equality (`===`), making the application susceptible to timing attacks. An attacker could measure the time taken to compare codes and potentially guess the correct code character by character.
+**Learning:** String equality operators in JavaScript "short-circuit" when characters don't match, causing comparisons of strings with more matching initial characters to take slightly longer. This applies to comparing any cryptographic secrets, signatures, or HMACs.
+**Prevention:** Always use `timingSafeEqual` from `node:crypto` with `Buffer` objects, ensuring to verify both buffers have the exact same length (`expected.length === actual.length`) *before* executing the function to avoid `TypeError` crashing the server.
