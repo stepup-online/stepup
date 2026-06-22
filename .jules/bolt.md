@@ -1,0 +1,3 @@
+## YYYY-MM-DD - [Refactor findMany to count in getSummary for calendar events]
+**Learning:** In the `getSummary` function of `calendar.service.ts`, `findMany` was being used to fetch all calendar events for a given tenant into memory just to calculate counts (total, confirmed, tentative, withMeet). Fetching full database records into memory to merely count them is an anti-pattern and can cause significant memory and performance bottlenecks, especially for tenants with many events.
+**Action:** Replace `findMany` with multiple `db.calendarEvent.count()` queries wrapped in a `Promise.all` to offload the aggregation to the database, ensuring only the necessary scalar values are returned and avoiding memory bloat.
