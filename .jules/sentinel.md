@@ -1,0 +1,4 @@
+## YYYY-MM-DD - Timing Attack Vulnerability in Hash Comparison
+**Vulnerability:** Comparing cryptographic hashes (such as the report share access code hash) using standard equality operators (`!==` or `===`) exposes the application to timing attacks.
+**Learning:** Node.js's standard equality operators short-circuit, which means the time it takes to return false can indicate how many characters matched. Attackers can use this slight timing difference to brute-force the expected hash character by character.
+**Prevention:** Always use `timingSafeEqual` from `node:crypto` when comparing sensitive tokens, hashes, or passwords. Ensure both inputs are converted to `Buffer` objects, and importantly, check that their lengths are strictly equal *before* executing `timingSafeEqual` to prevent Node.js from throwing a `TypeError` and causing a Denial-of-Service (DoS) vulnerability.
