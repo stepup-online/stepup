@@ -435,46 +435,44 @@ export const webinarService = {
   },
 
   async getSummary(session: RequestSession) {
-    const [webinars, registrations, sessions, reminders] = await Promise.all([
-      db.webinar.findMany({
-        where: { tenantId: session.tenant.id },
-        include: {
-          registrations: true,
-          reminders: true,
-          sessions: true
-        }
-      }),
-      db.webinarRegistration.findMany({
-        where: { tenantId: session.tenant.id }
-      }),
-      db.webinarReminder.findMany({
-        where: { tenantId: session.tenant.id }
-      }),
-      db.webinarSession.findMany({
-        where: { tenantId: session.tenant.id }
-      })
+    const tenantId = session.tenant.id;
+
+    const [
+      totalWebinars,
+      liveWebinars,
+      completedWebinars,
+      totalRegistrations,
+      attendedRegistrations,
+      totalSessions,
+      totalReminders,
+      scheduledReminders,
+      firstWebinar
+    ] = await Promise.all([
+      db.webinar.count({ where: { tenantId } }),
+      db.webinar.count({ where: { tenantId, status: "LIVE" } }),
+      db.webinar.count({ where: { tenantId, status: { in: ["ON_DEMAND", "COMPLETED"] } } }),
+      db.webinarRegistration.count({ where: { tenantId } }),
+      db.webinarRegistration.count({ where: { tenantId, status: { in: ["ATTENDED", "CHECKED_IN"] } } }),
+      db.webinarSession.count({ where: { tenantId } }),
+      db.webinarReminder.count({ where: { tenantId } }),
+      db.webinarReminder.count({ where: { tenantId, status: "SCHEDULED" } }),
+      db.webinar.findFirst({ where: { tenantId }, select: { aiSummary: true } })
     ]);
 
-    const liveWebinars = webinars.filter((item: any) => item.status === "LIVE");
-    const completedWebinars = webinars.filter((item: any) => item.status === "ON_DEMAND" || item.status === "COMPLETED");
-    const attendedRegistrations = registrations.filter(
-      (item: any) => item.status === "ATTENDED" || item.status === "CHECKED_IN"
-    );
-
     return {
-      totalWebinars: webinars.length,
-      liveWebinars: liveWebinars.length,
-      completedWebinars: completedWebinars.length,
-      totalRegistrations: registrations.length,
-      attendedRegistrations: attendedRegistrations.length,
-      totalSessions: sessions.length,
-      totalReminders: reminders.length,
-      scheduledReminders: reminders.filter((item: any) => item.status === "SCHEDULED").length,
-      attendanceRate: registrations.length
-        ? Math.round((attendedRegistrations.length / registrations.length) * 100)
+      totalWebinars,
+      liveWebinars,
+      completedWebinars,
+      totalRegistrations,
+      attendedRegistrations,
+      totalSessions,
+      totalReminders,
+      scheduledReminders,
+      attendanceRate: totalRegistrations
+        ? Math.round((attendedRegistrations / totalRegistrations) * 100)
         : 0,
       aiSummary:
-        webinars[0]?.aiSummary ??
+        firstWebinar?.aiSummary ??
         "StepUp Webinar is ready for registration funnels, live hosting, and attendee analytics."
     };
   },
