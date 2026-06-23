@@ -1,0 +1,4 @@
+## YYYY-MM-DD - XSS Vulnerability in dangerouslySetInnerHTML
+**Vulnerability:** Unsanitized user inputs rendered directly into the DOM using `dangerouslySetInnerHTML` in `apps/web/app/writer/[shareToken]/page.tsx`, `apps/web/app/workspace/show/page.tsx`, and `apps/web/components/rich-text-editor.tsx`.
+**Learning:** React requires explicit warning handling and explicit sanitization for dangerouslySetInnerHTML. Server-Side Rendering (SSR) requires packages that can handle DOM node checking server-side to prevent 'window is not defined' errors.
+**Prevention:** Always sanitize any user-provided string using `DOMPurify` (or `isomorphic-dompurify` in Next.js SSR apps) before passing it to `dangerouslySetInnerHTML`.
