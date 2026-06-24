@@ -574,42 +574,64 @@ export const spendService = {
   },
 
   async getSummary(session: RequestSession) {
-    const requests = await db.spendRequest.findMany({
-      where: { tenantId: session.tenant.id }
-    });
-    const approved = requests.filter((item: any) => item.status === "APPROVED");
-    const pending = requests.filter((item: any) => item.status === "PENDING");
-    const flagged = requests.filter((item: any) => item.status === "FLAGGED");
-    const reimbursed = requests.filter((item: any) => item.status === "REIMBURSED");
-    const receiptRequired = requests.filter((item: any) => item.policyStatus === "RECEIPT_REQUIRED");
-    const underReview = requests.filter((item: any) => item.policyStatus === "REVIEW");
-    const largestRequest = requests.reduce((winner: any, item: any) =>
-      !winner || item.amount > winner.amount ? item : winner, null);
-    const averageAmount = requests.length
-      ? requests.reduce((sum: number, item: any) => sum + item.amount, 0) / requests.length
-      : 0;
+    const where = { tenantId: session.tenant.id };
+
+    // Offload heavy calculation (sums, averages, counts) directly to the database
+    // instead of fetching all records into application memory to prevent O(N) memory allocations
+    const [aggregations, statusGroups, policyGroups, largestRequest] = await Promise.all([
+      db.spendRequest.aggregate({
+        where,
+        _sum: { amount: true },
+        _avg: { amount: true },
+        _count: { id: true }
+      }),
+      db.spendRequest.groupBy({
+        by: ["status"],
+        where,
+        _sum: { amount: true },
+        _count: { id: true }
+      }),
+      db.spendRequest.groupBy({
+        by: ["policyStatus"],
+        where,
+        _count: { id: true }
+      }),
+      db.spendRequest.findFirst({
+        where,
+        orderBy: { amount: "desc" },
+        select: { merchant: true, amount: true }
+      })
+    ]);
+
+    const totalRequests = aggregations._count.id;
+
+    const getStatusCount = (status: string) => statusGroups.find((g: any) => g.status === status)?._count.id ?? 0;
+    const getStatusAmount = (status: string) => statusGroups.find((g: any) => g.status === status)?._sum.amount ?? 0;
+    const getPolicyCount = (status: string) => policyGroups.find((g: any) => g.policyStatus === status)?._count.id ?? 0;
+
+    const approvedCount = getStatusCount("APPROVED");
+    const flaggedCount = getStatusCount("FLAGGED");
+    const clearPolicyCount = getPolicyCount("CLEAR");
 
     return {
-      totalAmount: requests.reduce((sum: number, item: any) => sum + item.amount, 0),
-      totalRequests: requests.length,
-      pending: pending.length,
-      approved: approved.length,
-      flagged: flagged.length,
-      reimbursed: reimbursed.length,
-      receiptRequired: receiptRequired.length,
-      underReview: underReview.length,
-      pendingAmount: pending.reduce((sum: number, item: any) => sum + item.amount, 0),
-      approvedAmount: approved.reduce((sum: number, item: any) => sum + item.amount, 0),
-      flaggedAmount: flagged.reduce((sum: number, item: any) => sum + item.amount, 0),
-      reimbursedAmount: reimbursed.reduce((sum: number, item: any) => sum + item.amount, 0),
-      averageAmount,
-      approvalRate: requests.length ? Math.round((approved.length / requests.length) * 100) : 0,
-      flaggedRate: requests.length ? Math.round((flagged.length / requests.length) * 100) : 0,
+      totalAmount: aggregations._sum.amount ?? 0,
+      totalRequests,
+      pending: getStatusCount("PENDING"),
+      approved: approvedCount,
+      flagged: flaggedCount,
+      reimbursed: getStatusCount("REIMBURSED"),
+      receiptRequired: getPolicyCount("RECEIPT_REQUIRED"),
+      underReview: getPolicyCount("REVIEW"),
+      pendingAmount: getStatusAmount("PENDING"),
+      approvedAmount: getStatusAmount("APPROVED"),
+      flaggedAmount: getStatusAmount("FLAGGED"),
+      reimbursedAmount: getStatusAmount("REIMBURSED"),
+      averageAmount: aggregations._avg.amount ?? 0,
+      approvalRate: totalRequests ? Math.round((approvedCount / totalRequests) * 100) : 0,
+      flaggedRate: totalRequests ? Math.round((flaggedCount / totalRequests) * 100) : 0,
       largestRequestMerchant: largestRequest?.merchant ?? null,
       largestRequestAmount: largestRequest?.amount ?? 0,
-      policyClearRate: requests.length
-        ? Math.round((requests.filter((item: any) => item.policyStatus === "CLEAR").length / requests.length) * 100)
-        : 0
+      policyClearRate: totalRequests ? Math.round((clearPolicyCount / totalRequests) * 100) : 0
     };
   },
 
