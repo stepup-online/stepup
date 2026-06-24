@@ -1,5 +1,6 @@
 "use client";
 
+import DOMPurify from "isomorphic-dompurify";
 import { useEffect, useRef, useState } from "react";
 
 type RichTextEditorProps = {
@@ -31,7 +32,8 @@ export function RichTextEditor({
   useEffect(() => {
     setValue(initialValue);
     if (editorRef.current && editorRef.current.innerHTML !== initialValue) {
-      editorRef.current.innerHTML = initialValue;
+      // SECURITY: Sanitize initial HTML content to prevent XSS attacks
+      editorRef.current.innerHTML = DOMPurify.sanitize(initialValue);
     }
   }, [initialValue]);
 
@@ -60,7 +62,8 @@ export function RichTextEditor({
         ref={editorRef}
         className="rich-editor-surface"
         contentEditable
-        dangerouslySetInnerHTML={{ __html: initialValue }}
+        /* SECURITY: Sanitize user input HTML to prevent XSS attacks */
+        dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(initialValue) }}
         data-placeholder={placeholder}
         onInput={(event) => setValue((event.target as HTMLDivElement).innerHTML)}
         style={{ minHeight }}
