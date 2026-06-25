@@ -1,4 +1,4 @@
-import { createHmac } from "node:crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 
 export function verifyRazorpayWebhookSignature(
   rawBody: string,
@@ -10,7 +10,16 @@ export function verifyRazorpayWebhookSignature(
   }
 
   const expectedSignature = createHmac("sha256", secret).update(rawBody).digest("hex");
-  return headerSignature.trim() === expectedSignature;
+  const providedSignature = headerSignature.trim();
+
+  if (expectedSignature.length !== providedSignature.length) {
+    return false;
+  }
+
+  return timingSafeEqual(
+    Buffer.from(providedSignature),
+    Buffer.from(expectedSignature)
+  );
 }
 
 export function extractRazorpaySettlementContext(payload: any) {
