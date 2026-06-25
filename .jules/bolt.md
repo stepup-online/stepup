@@ -1,0 +1,3 @@
+## YYYY-MM-DD - [Optimize memory via Database Aggregation]
+**Learning:** Pulling full database records into Node.js application memory just to count them or perform basic array filters (e.g., using `findMany` followed by `.filter().length`) is a major performance bottleneck causing high memory usage and slow response times, especially as the database scales.
+**Action:** Always utilize the ORM's built-in database aggregation and count functions (such as `prisma.count` or `prisma.aggregate` with appropriate `where` filters) to execute these operations directly within the database engine, returning only the calculated scalar values to the application.
