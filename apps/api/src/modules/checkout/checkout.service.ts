@@ -1,4 +1,4 @@
-import { createHmac } from "node:crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import Razorpay from "razorpay";
 import { env } from "../../config/env";
 import { prisma } from "../../lib/prisma";
@@ -1546,7 +1546,10 @@ export const checkoutService = {
 
       const payload = [paymentLinkId, paymentLinkReferenceId, normalizedStatus, paymentId].join("|");
       const expectedSignature = createHmac("sha256", keySecret).update(payload).digest("hex");
-      if (signature !== expectedSignature) {
+      const expectedBuffer = Buffer.from(expectedSignature, "utf-8");
+      const actualBuffer = Buffer.from(signature, "utf-8");
+
+      if (expectedBuffer.length !== actualBuffer.length || !timingSafeEqual(expectedBuffer, actualBuffer)) {
         throw new Error("Invalid Razorpay payment signature.");
       }
 
