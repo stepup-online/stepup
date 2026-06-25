@@ -1,0 +1,4 @@
+## YYYY-MM-DD - [Timing Attacks on Secret Comparisons]
+**Vulnerability:** Webhook signatures (Razorpay) and TOTP codes in the vault were compared using standard string equality (`===`), which is vulnerable to timing attacks. An attacker could measure response times to guess the signature or code character by character.
+**Learning:** Node.js V8 engine optimizations for standard string comparisons exit early on the first mismatched character. This predictable timing leak applies to all secret comparisons in JavaScript.
+**Prevention:** Always use `node:crypto`'s `timingSafeEqual` with `Buffer` objects for comparing cryptographic hashes, HMACs, or tokens. Ensure both buffers have the exact same length (`expected.length === actual.length`) *before* comparison to avoid DoS vulnerabilities via crashing.
