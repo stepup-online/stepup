@@ -43,7 +43,7 @@ export function RichTextEditor({
 
   return (
     <div className="rich-editor">
-      <div className="rich-editor-toolbar">
+      <div className="rich-editor-toolbar" role="toolbar" aria-label="Formatting controls">
         {toolbarActions.map((action) => (
           <button
             key={`${action.command}-${action.label}`}
@@ -60,6 +60,9 @@ export function RichTextEditor({
         ref={editorRef}
         className="rich-editor-surface"
         contentEditable
+        role="textbox"
+        aria-multiline="true"
+        aria-label={placeholder || "Rich text editor"}
         dangerouslySetInnerHTML={{ __html: initialValue }}
         data-placeholder={placeholder}
         onInput={(event) => setValue((event.target as HTMLDivElement).innerHTML)}
