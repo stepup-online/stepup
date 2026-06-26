@@ -293,21 +293,53 @@ async function getPeriodOrThrow(session: RequestSession, periodId: string) {
 }
 
 async function summarizePeriodEntries(tenantId: string, periodKey: string) {
-  const items = await db.timesheetEntry.findMany({
-    where: {
-      tenantId,
-      periodKey
-    }
-  });
+  const [items, groups] = await Promise.all([
+    db.timesheetEntry.findMany({
+      where: {
+        tenantId,
+        periodKey
+      }
+    }),
+    db.timesheetEntry.groupBy({
+      by: ["status", "billable"],
+      where: {
+        tenantId,
+        periodKey
+      },
+      _count: { _all: true },
+      _sum: { hours: true }
+    })
+  ]);
+
+  let entryCount = 0;
+  let blockedEntries = 0;
+  let submittedCount = 0;
+  let approvedCount = 0;
+  let totalHours = 0;
+  let billableHours = 0;
+
+  for (const group of groups) {
+    const count = group._count._all;
+    const hours = Number(group._sum.hours ?? 0);
+
+    entryCount += count;
+    totalHours += hours;
+
+    if (group.status !== "APPROVED") blockedEntries += count;
+    if (group.status === "SUBMITTED") submittedCount += count;
+    if (group.status === "APPROVED") approvedCount += count;
+
+    if (group.billable) billableHours += hours;
+  }
 
   return {
     items,
-    entryCount: items.length,
-    blockedEntries: items.filter((item: any) => item.status !== "APPROVED").length,
-    submittedCount: items.filter((item: any) => item.status === "SUBMITTED").length,
-    approvedCount: items.filter((item: any) => item.status === "APPROVED").length,
-    totalHours: items.reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0),
-    billableHours: items.filter((item: any) => item.billable).reduce((sum: number, item: any) => sum + Number(item.hours ?? 0), 0)
+    entryCount,
+    blockedEntries,
+    submittedCount,
+    approvedCount,
+    totalHours,
+    billableHours
   };
 }
 
