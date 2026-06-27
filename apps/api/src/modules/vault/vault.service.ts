@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { env } from "../../config/env";
 import { prisma } from "../../lib/prisma";
 import type { RequestSession } from "../../types/fastify";
@@ -510,7 +510,14 @@ export const vaultService = {
     });
     if (!item) throw new Error("TOTP not found.");
     const secret = decryptValue(item.encryptedSecret);
-    const valid = getTotpCode(secret) === input.code || getTotpCode(secret, Date.now() - 30000) === input.code;
+    const expectedCode1 = getTotpCode(secret);
+    const expectedCode2 = getTotpCode(secret, Date.now() - 30000);
+    const inputCodeBuffer = Buffer.from(input.code);
+    const expectedCode1Buffer = Buffer.from(expectedCode1);
+    const expectedCode2Buffer = Buffer.from(expectedCode2);
+    const valid =
+      (inputCodeBuffer.length === expectedCode1Buffer.length && timingSafeEqual(inputCodeBuffer, expectedCode1Buffer)) ||
+      (inputCodeBuffer.length === expectedCode2Buffer.length && timingSafeEqual(inputCodeBuffer, expectedCode2Buffer));
     return { valid };
   },
 

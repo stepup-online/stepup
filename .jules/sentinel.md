@@ -1,0 +1,4 @@
+## YYYY-MM-DD - [CRITICAL: Timing Attack in TOTP Verification]
+**Vulnerability:** Used strict equality operator (`===`) for comparing user-provided TOTP codes with generated codes, introducing a timing attack vulnerability.
+**Learning:** String equality (`===`) evaluates characters sequentially and returns early on mismatch, allowing an attacker to deduce the expected code by measuring response times. Node's `timingSafeEqual` prevents this by ensuring constant-time comparison, but it throws an error if buffer lengths don't match, creating a DoS risk if unchecked.
+**Prevention:** Always use `timingSafeEqual(Buffer.from(input), Buffer.from(expected))` when comparing sensitive tokens, signatures, or TOTP codes, and ensure lengths are checked (`input.length === expected.length`) before calling it.
