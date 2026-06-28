@@ -68,16 +68,43 @@ export const gstService = {
     return db.gstReturn.findMany({ where: { tenantId: session.tenant.id }, orderBy: { period: "desc" } });
   },
   async getSummary(session: RequestSession) {
-    const returns = await this.listReturns(session);
+    const db = prisma;
+
+    const [statusCounts, totals, latestReturn] = await Promise.all([
+      db.gstReturn.groupBy({
+        by: ['status'],
+        where: { tenantId: session.tenant.id },
+        _count: { _all: true },
+      }),
+      db.gstReturn.aggregate({
+        where: { tenantId: session.tenant.id },
+        _sum: {
+          outwardTax: true,
+          inwardTax: true,
+          netLiability: true,
+        },
+        _count: { _all: true },
+      }),
+      db.gstReturn.findFirst({
+        where: { tenantId: session.tenant.id },
+        orderBy: { period: "desc" },
+        select: { period: true }
+      })
+    ]);
+
+    const draftReturns = statusCounts.find(c => c.status === "DRAFT")?._count._all || 0;
+    const filedReturns = statusCounts.find(c => c.status === "FILED")?._count._all || 0;
+    const pendingReturns = totals._count._all - filedReturns;
+
     return {
-      totalReturns: returns.length,
-      draftReturns: returns.filter((item: any) => item.status === "DRAFT").length,
-      filedReturns: returns.filter((item: any) => item.status === "FILED").length,
-      pendingReturns: returns.filter((item: any) => item.status !== "FILED").length,
-      totalOutwardTax: returns.reduce((sum: number, item: any) => sum + item.outwardTax, 0),
-      totalInputCredit: returns.reduce((sum: number, item: any) => sum + item.inwardTax, 0),
-      totalNetLiability: returns.reduce((sum: number, item: any) => sum + item.netLiability, 0),
-      latestPeriod: returns[0]?.period ?? null
+      totalReturns: totals._count._all,
+      draftReturns,
+      filedReturns,
+      pendingReturns,
+      totalOutwardTax: totals._sum.outwardTax || 0,
+      totalInputCredit: totals._sum.inwardTax || 0,
+      totalNetLiability: totals._sum.netLiability || 0,
+      latestPeriod: latestReturn?.period ?? null
     };
   },
   async calculateGstr3b(session: RequestSession, period: string) {
