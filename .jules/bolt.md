@@ -1,0 +1,3 @@
+## 2024-06-28 - Optimizing Prisma Summaries with count()
+**Learning:** In the StepUp monorepo's backend service layer (e.g., `salon.service.ts`), using Prisma's `findMany()` simply to `.length` the results for a summary endpoint pulls full relational payload data into memory, causing severe O(N) memory allocation per request. This bottleneck scales terribly with large tenant database tables.
+**Action:** Always replace `findMany().length` or `.filter().length` with `count()` containing appropriate `where` conditions to push aggregation directly down to the database level, achieving O(1) memory overhead and minimizing data transfer.
