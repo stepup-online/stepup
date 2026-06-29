@@ -1,0 +1,3 @@
+## YYYY-MM-DD - Bolt: Prisma count() for Summaries
+**Learning:** In modules that provide a `getSummary()` dashboard function, the initial implementation often uses `findMany()` combined with JavaScript `.length` or `.filter().length`. This transfers the entire dataset into application memory to perform O(N) counts, which introduces memory bloat and equivalent N+1 database pressure as the number of entities scales up.
+**Action:** When optimizing dashboard summary data, offload data accumulation back to the database engine by replacing `findMany()` array iterations with Prisma's native `.count({ where: ... })` aggregations. This reduces response latency, payload size, and application memory complexity to O(1).
