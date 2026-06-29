@@ -46,12 +46,14 @@ export function SiteChatbot() {
       <button
         className="site-chatbot-toggle"
         type="button"
+        aria-expanded={open}
+        aria-controls="chatbot-panel"
         onClick={() => setOpen((current) => !current)}
       >
         ATMA Chat
       </button>
       {open ? (
-        <div className="site-chatbot-panel">
+        <div id="chatbot-panel" className="site-chatbot-panel">
           <div className="site-chatbot-head">
             <strong>ATMA Concierge</strong>
             <span>Website assistant</span>
