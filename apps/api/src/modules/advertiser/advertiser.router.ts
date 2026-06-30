@@ -13,6 +13,7 @@ import {
 } from "./advertiser.schema";
 import { advertiserService } from "./advertiser.service";
 import { env } from "../../config/env";
+import { timingSafeEqual } from "node:crypto";
 
 function invalidPayload(reply: FastifyReply, message: string, errors: Record<string, string[] | undefined>) {
   return reply.code(400).send({ message, errors });
@@ -30,7 +31,13 @@ async function requireAdvertiser(request: FastifyRequest, reply: FastifyReply) {
 }
 
 function requireAdminPassword(request: FastifyRequest, reply: FastifyReply) {
-  if (request.headers["x-admin-password"] !== env.AD_ADMIN_PASSWORD) {
+  const inputPassword = request.headers["x-admin-password"] as string || "";
+  const expectedPassword = env.AD_ADMIN_PASSWORD;
+
+  const inputBuffer = Buffer.from(inputPassword);
+  const expectedBuffer = Buffer.from(expectedPassword);
+
+  if (inputBuffer.length !== expectedBuffer.length || !timingSafeEqual(inputBuffer, expectedBuffer)) {
     reply.code(401).send({ message: "Invalid admin password." });
     return false;
   }
