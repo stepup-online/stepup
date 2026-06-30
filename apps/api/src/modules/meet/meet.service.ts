@@ -421,39 +421,34 @@ export const meetService = {
   },
 
   async getSummary(session: RequestSession) {
-    const [rooms, participants, sessions] = await Promise.all([
-      db.meetRoom.findMany({
-        where: { tenantId: session.tenant.id },
-        include: {
-          sessions: {
-            include: {
-              participants: true
-            }
-          }
-        }
-      }),
-      db.meetParticipant.findMany({
-        where: { tenantId: session.tenant.id }
-      }),
+    const tenantId = session.tenant.id;
+    const [totalRooms, liveRooms, totalParticipants, totalSessions, liveSessions, completedSessions, recentSessions, firstRoom] = await Promise.all([
+      db.meetRoom.count({ where: { tenantId } }),
+      db.meetRoom.count({ where: { tenantId, status: "LIVE" } }),
+      db.meetParticipant.count({ where: { tenantId } }),
+      db.meetSession.count({ where: { tenantId } }),
+      db.meetSession.count({ where: { tenantId, status: "LIVE" } }),
+      db.meetSession.count({ where: { tenantId, status: "ENDED" } }),
       db.meetSession.findMany({
-        where: { tenantId: session.tenant.id },
+        where: { tenantId },
         orderBy: { startedAt: "desc" },
-        take: 5
+        take: 1
+      }),
+      db.meetRoom.findFirst({
+        where: { tenantId },
+        select: { aiSummary: true }
       })
     ]);
 
-    const activeSessions = sessions.filter((item: any) => item.status === "LIVE");
-    const completedSessions = sessions.filter((item: any) => item.status === "ENDED");
-    const liveRooms = rooms.filter((room: any) => room.status === "LIVE");
-    const latestSession = sessions[0] ?? null;
+    const latestSession = recentSessions[0] ?? null;
 
     return {
-      totalRooms: rooms.length,
-      totalParticipants: participants.length,
-      totalSessions: sessions.length,
-      liveSessions: activeSessions.length,
-      completedSessions: completedSessions.length,
-      liveRooms: liveRooms.length,
+      totalRooms,
+      totalParticipants,
+      totalSessions,
+      liveSessions,
+      completedSessions,
+      liveRooms,
       latestSession: latestSession
         ? {
             id: latestSession.id,
@@ -468,7 +463,7 @@ export const meetService = {
         : null,
       aiSummary:
         latestSession?.summary ??
-        rooms[0]?.aiSummary ??
+        firstRoom?.aiSummary ??
         "StepUp Meet is ready for live sessions, participant tracking, and summary capture."
     };
   },
