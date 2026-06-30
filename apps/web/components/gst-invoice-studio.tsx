@@ -304,7 +304,7 @@ export function GstInvoiceStudio() {
                       ))}
                     </select>
                     <output>{currency(currentTotal)}</output>
-                    <button className="invoice-delete" type="button" onClick={() => removeItem(item.id)}>Remove</button>
+                    <button aria-label="Remove item" className="invoice-delete" type="button" onClick={() => removeItem(item.id)}>Remove</button>
                   </div>
                 );
               })}
