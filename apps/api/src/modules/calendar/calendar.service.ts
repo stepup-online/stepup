@@ -527,15 +527,28 @@ function toIcsDate(value: Date) {
 
 export const calendarService = {
   async getSummary(session: RequestSession) {
-    const events = await db.calendarEvent.findMany({
-      where: { tenantId: session.tenant.id }
-    });
+    const tenantId = session.tenant.id;
+    const [total, statusGroups, withMeet] = await Promise.all([
+      db.calendarEvent.count({ where: { tenantId } }),
+      db.calendarEvent.groupBy({
+        by: ["status"],
+        where: { tenantId },
+        _count: { _all: true }
+      }),
+      db.calendarEvent.count({
+        where: { tenantId, meetRoomId: { not: null } }
+      })
+    ]);
+
+    const statusCounts = Object.fromEntries(
+      statusGroups.map((group: any) => [group.status, group._count._all])
+    );
 
     return {
-      total: events.length,
-      confirmed: events.filter((event: any) => event.status === "CONFIRMED").length,
-      tentative: events.filter((event: any) => event.status === "TENTATIVE").length,
-      withMeet: events.filter((event: any) => Boolean(event.meetRoomId)).length
+      total,
+      confirmed: statusCounts["CONFIRMED"] || 0,
+      tentative: statusCounts["TENTATIVE"] || 0,
+      withMeet
     };
   },
 
