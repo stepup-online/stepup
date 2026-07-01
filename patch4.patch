@@ -1,0 +1,11 @@
+--- apps/api/src/modules/payments/razorpay-webhook.ts
++++ apps/api/src/modules/payments/razorpay-webhook.ts
+@@ -10,6 +10,8 @@
+   }
+
+   const expectedSignature = createHmac("sha256", secret).update(rawBody).digest("hex");
+-  return headerSignature.trim() === expectedSignature;
++  const signatureBuffer = Buffer.from(headerSignature.trim());
++  const expectedSignatureBuffer = Buffer.from(expectedSignature);
++  return signatureBuffer.length === expectedSignatureBuffer.length && timingSafeEqual(signatureBuffer, expectedSignatureBuffer);
+ }

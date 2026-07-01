@@ -1,0 +1,13 @@
+--- apps/api/src/modules/invoicing/invoicing.service.ts
++++ apps/api/src/modules/invoicing/invoicing.service.ts
+@@ -553,6 +553,8 @@
+         .update(payload)
+         .digest("hex");
+
+-      if (signature !== expectedSignature) {
++      const signatureBuffer = Buffer.from(signature);
++      const expectedSignatureBuffer = Buffer.from(expectedSignature);
++      if (signatureBuffer.length !== expectedSignatureBuffer.length || !timingSafeEqual(signatureBuffer, expectedSignatureBuffer)) {
+         throw new Error("Invalid Razorpay payment signature.");
+       }
+     }

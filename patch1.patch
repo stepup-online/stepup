@@ -1,0 +1,12 @@
+--- apps/api/src/modules/checkout/checkout.service.ts
++++ apps/api/src/modules/checkout/checkout.service.ts
+@@ -1546,6 +1546,8 @@
+
+       const payload = [paymentLinkId, paymentLinkReferenceId, normalizedStatus, paymentId].join("|");
+       const expectedSignature = createHmac("sha256", keySecret).update(payload).digest("hex");
+-      if (signature !== expectedSignature) {
++      const signatureBuffer = Buffer.from(signature);
++      const expectedSignatureBuffer = Buffer.from(expectedSignature);
++      if (signatureBuffer.length !== expectedSignatureBuffer.length || !timingSafeEqual(signatureBuffer, expectedSignatureBuffer)) {
+         throw new Error("Invalid Razorpay payment signature.");
+       }
