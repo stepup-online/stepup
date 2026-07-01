@@ -9,14 +9,14 @@ type RichTextEditorProps = {
   minHeight?: number;
 };
 
-const toolbarActions: Array<{ label: string; command: string; value?: string }> = [
-  { label: "B", command: "bold" },
-  { label: "I", command: "italic" },
-  { label: "H2", command: "formatBlock", value: "<h2>" },
-  { label: "H3", command: "formatBlock", value: "<h3>" },
-  { label: "• List", command: "insertUnorderedList" },
-  { label: "1. List", command: "insertOrderedList" },
-  { label: "Code", command: "formatBlock", value: "<pre>" }
+const toolbarActions: Array<{ label: string; command: string; value?: string; tooltip: string }> = [
+  { label: "B", command: "bold", tooltip: "Bold" },
+  { label: "I", command: "italic", tooltip: "Italic" },
+  { label: "H2", command: "formatBlock", value: "<h2>", tooltip: "Heading 2" },
+  { label: "H3", command: "formatBlock", value: "<h3>", tooltip: "Heading 3" },
+  { label: "• List", command: "insertUnorderedList", tooltip: "Bulleted List" },
+  { label: "1. List", command: "insertOrderedList", tooltip: "Numbered List" },
+  { label: "Code", command: "formatBlock", value: "<pre>", tooltip: "Code Block" }
 ];
 
 export function RichTextEditor({
@@ -49,6 +49,8 @@ export function RichTextEditor({
             key={`${action.command}-${action.label}`}
             className="button button-secondary rich-editor-button"
             type="button"
+            title={action.tooltip}
+            aria-label={action.tooltip}
             onClick={() => runCommand(action.command, action.value)}
           >
             {action.label}
@@ -59,6 +61,9 @@ export function RichTextEditor({
       <div
         ref={editorRef}
         className="rich-editor-surface"
+        role="textbox"
+        aria-multiline="true"
+        aria-label={placeholder}
         contentEditable
         dangerouslySetInnerHTML={{ __html: initialValue }}
         data-placeholder={placeholder}
