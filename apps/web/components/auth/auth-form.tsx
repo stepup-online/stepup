@@ -135,7 +135,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         <>
           <label className="field">
             <span>Company name</span>
-            <input name="companyName" placeholder="StepUp Online" required />
+            <input name="companyName" placeholder="StepUp Online" autoComplete="organization" required />
           </label>
           <label className="field">
             <span>Company slug</span>
@@ -143,7 +143,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           </label>
           <label className="field">
             <span>Your full name</span>
-            <input name="fullName" placeholder="Vidit Somvanshi" required />
+            <input name="fullName" placeholder="Vidit Somvanshi" autoComplete="name" required />
           </label>
         </>
       ) : view === "forgot" ? (
@@ -165,6 +165,7 @@ export function AuthForm({ mode }: AuthFormProps) {
             name="email"
             type="email"
             placeholder="hello@stepup-online.net"
+            autoComplete="email"
             required
           />
         </label>
@@ -177,6 +178,7 @@ export function AuthForm({ mode }: AuthFormProps) {
             name="password"
             type="password"
             placeholder="Minimum 10 characters"
+            autoComplete={view === "login" ? "current-password" : "new-password"}
             required
           />
         </label>
@@ -189,13 +191,14 @@ export function AuthForm({ mode }: AuthFormProps) {
             name="confirmPassword"
             type="password"
             placeholder="Repeat new password"
+            autoComplete="new-password"
             required
           />
         </label>
       ) : null}
 
-      {message ? <p className="form-note">{message}</p> : null}
-      {error ? <p className="form-error">{error}</p> : null}
+      {message ? <p className="form-note" role="status" aria-live="polite">{message}</p> : null}
+      {error ? <p className="form-error" role="alert" aria-live="assertive">{error}</p> : null}
 
       <button className="button button-primary" type="submit" disabled={loading}>
         {loading
