@@ -50,19 +50,7 @@ function countMatches(text: string, terms: string[]) {
       return sum;
     }
 
-    let cursor = 0;
-    let count = 0;
-
-    while (true) {
-      const index = haystack.indexOf(term, cursor);
-      if (index === -1) {
-        break;
-      }
-      count += 1;
-      cursor = index + term.length;
-    }
-
-    return sum + count;
+    return sum + (haystack.split(term).length - 1);
   }, 0);
 }
 
