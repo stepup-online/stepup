@@ -12,11 +12,33 @@ const zillaSlab = Zilla_Slab({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://stepup-online.net"),
-  title: "StepUp",
-  description: "StepUp Business OS foundation dashboard",
+  title: {
+    default: "StepUp",
+    template: "%s | StepUp Business OS",
+  },
+  description: "StepUp Business OS foundation dashboard. An all-in-one platform to manage your business operations efficiently.",
   alternates: {
-    canonical: "/"
-  }
+    canonical: "/",
+  },
+  openGraph: {
+    title: "StepUp",
+    description: "StepUp Business OS foundation dashboard. An all-in-one platform to manage your business operations efficiently.",
+    url: "https://stepup-online.net",
+    siteName: "StepUp",
+    locale: "en_US",
+    type: "website",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({
