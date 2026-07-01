@@ -1,0 +1,12 @@
+--- apps/api/src/modules/advertiser/advertiser.service.ts
++++ apps/api/src/modules/advertiser/advertiser.service.ts
+@@ -690,6 +690,8 @@
+         .update(\`\${input.razorpayOrderId}|\${input.razorpayPaymentId}\`)
+         .digest("hex");
+
+-      if (!input.razorpaySignature || input.razorpaySignature !== expectedSignature) {
++      const signatureBuffer = Buffer.from(input.razorpaySignature || "");
++      const expectedSignatureBuffer = Buffer.from(expectedSignature);
++      if (!input.razorpaySignature || signatureBuffer.length !== expectedSignatureBuffer.length || !timingSafeEqual(signatureBuffer, expectedSignatureBuffer)) {
+         await db.adPayment.update({
+           where: { id: payment.id },
