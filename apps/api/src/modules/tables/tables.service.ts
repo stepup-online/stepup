@@ -678,21 +678,23 @@ export function buildTableAutomation(table: any, rows: any[], now = new Date()) 
 
 export const tablesService = {
   async getSummary(session: RequestSession) {
-    const tables = await db.table.findMany({
-      where: { tenantId: session.tenant.id },
-      include: {
-        rows: true,
-        fields: true
-      }
-    });
+    // ⚡ Bolt: Use Prisma _count aggregations instead of fetching all records into memory
+    const [totalTables, totalFields, totalRows, largestTable] = await Promise.all([
+      db.table.count({ where: { tenantId: session.tenant.id } }),
+      db.tableField.count({ where: { tenantId: session.tenant.id } }),
+      db.tableRow.count({ where: { tenantId: session.tenant.id } }),
+      db.table.findFirst({
+        where: { tenantId: session.tenant.id },
+        include: { _count: { select: { rows: true } } },
+        orderBy: { rows: { _count: "desc" } }
+      })
+    ]);
 
     return {
-      totalTables: tables.length,
-      totalFields: tables.reduce((sum: number, table: any) => sum + table.fields.length, 0),
-      totalRows: tables.reduce((sum: number, table: any) => sum + table.rows.length, 0),
-      largestTable: tables
-        .map((table: any) => ({ name: table.name, rowCount: table.rows.length }))
-        .sort((left: any, right: any) => right.rowCount - left.rowCount)[0] ?? null
+      totalTables,
+      totalFields,
+      totalRows,
+      largestTable: largestTable ? { name: largestTable.name, rowCount: largestTable._count.rows } : null
     };
   },
 
