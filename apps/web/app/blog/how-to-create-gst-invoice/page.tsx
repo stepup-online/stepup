@@ -21,8 +21,17 @@ const steps = [
 ];
 
 export default function HowToCreateGstInvoicePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to create a GST invoice online in 6 simple steps",
+    "description": "Step-by-step guide to creating a GST invoice online, including seller details, buyer details, HSN codes, tax splits, and PDF download.",
+    "url": "https://stepup-online.net/blog/how-to-create-gst-invoice"
+  };
+
   return (
     <SiteFrame>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article className="panel legal-page seo-article">
         <div className="eyebrow">StepUp Blog</div>
         <h1>How to create a GST invoice online in 6 simple steps</h1>
