@@ -1290,25 +1290,29 @@ export const chatService = {
       where.roomId = { in: accessibleRoomIds };
     }
 
-    const allMessages = await db.chatMessageEntity.findMany({
-      where,
-      orderBy: { createdAt: "desc" }
-    });
-
-    const filtered = allMessages.filter((message: any) =>
-      message.content.toLowerCase().includes(input.q.toLowerCase())
-    );
+    if (input.q) {
+      where.content = { contains: input.q, mode: "insensitive" };
+    }
 
     const startIndex = (input.page - 1) * input.pageSize;
-    const items = filtered.slice(startIndex, startIndex + input.pageSize);
+
+    const [items, total] = await Promise.all([
+      db.chatMessageEntity.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        skip: startIndex,
+        take: input.pageSize
+      }),
+      db.chatMessageEntity.count({ where })
+    ]);
 
     return {
       items,
       meta: {
         page: input.page,
         pageSize: input.pageSize,
-        total: filtered.length,
-        hasNextPage: startIndex + items.length < filtered.length
+        total,
+        hasNextPage: startIndex + items.length < total
       }
     };
   },
