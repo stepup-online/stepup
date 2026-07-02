@@ -37,7 +37,7 @@ export async function storageRouter(server: FastifyInstance) {
     const resolved = getLocalStoragePath(storageKey);
     const root = getLocalStoragePath("");
 
-    if (path.relative(root, resolved).startsWith("..")) {
+    if (!resolved.startsWith(root + path.sep) && resolved !== root) {
       return reply.code(400).send({ message: "Invalid asset path." });
     }
 
