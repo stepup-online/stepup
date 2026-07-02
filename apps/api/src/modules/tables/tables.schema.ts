@@ -101,3 +101,4 @@ export type ImportTableRowsInput = z.infer<typeof importTableRowsSchema>;
 export type UpdateTableConfigInput = z.infer<typeof updateTableConfigSchema>;
 export type RotateTableAccessInput = z.infer<typeof rotateTableAccessSchema>;
 export type TableFieldTypeInput = z.infer<typeof tableFieldTypeSchema>;
+export type TablePresetInput = z.infer<typeof tablePresetSchema>;
