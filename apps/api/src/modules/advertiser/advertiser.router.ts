@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import {
   adAnalyticsQuerySchema,
@@ -30,7 +31,18 @@ async function requireAdvertiser(request: FastifyRequest, reply: FastifyReply) {
 }
 
 function requireAdminPassword(request: FastifyRequest, reply: FastifyReply) {
-  if (request.headers["x-admin-password"] !== env.AD_ADMIN_PASSWORD) {
+  const inputPassword = request.headers["x-admin-password"] as string || "";
+  const expectedPassword = env.AD_ADMIN_PASSWORD;
+
+  const inputBuffer = Buffer.from(inputPassword);
+  const expectedBuffer = Buffer.from(expectedPassword);
+
+  let isValid = false;
+  if (inputBuffer.length === expectedBuffer.length) {
+    isValid = crypto.timingSafeEqual(inputBuffer, expectedBuffer);
+  }
+
+  if (!isValid) {
     reply.code(401).send({ message: "Invalid admin password." });
     return false;
   }

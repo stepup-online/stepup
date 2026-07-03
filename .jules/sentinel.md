@@ -1,0 +1,4 @@
+## YYYY-MM-DD - Prevent Timing Attack in Admin Password Check
+**Vulnerability:** Simple string comparison (`!==`) was used to check the admin password, allowing timing attacks to guess the password byte-by-byte. Also, comparing string lengths instead of buffer byte lengths before `crypto.timingSafeEqual` allows attackers to guess the password character length via 500 errors and can crash the server with multibyte characters.
+**Learning:** Hardcoded passwords or secret comparisons must be executed in constant time. When using `crypto.timingSafeEqual`, you must compare the buffer byte lengths (`buffer.length`), NOT the string character lengths (`string.length`), to avoid `RangeError` exceptions and length leaking.
+**Prevention:** Use `crypto.timingSafeEqual` after comparing the byte lengths of the `Buffer` objects to avoid information leakage via processing time or unhandled exceptions.
