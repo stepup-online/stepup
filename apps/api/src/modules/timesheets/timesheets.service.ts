@@ -544,20 +544,53 @@ export const timesheetsService = {
       orderBy: [{ startDate: "desc" }, { updatedAt: "desc" }]
     });
 
-    const items = await Promise.all(
-      periods.map(async (period: any) => {
-        const summary = await summarizePeriodEntries(session.tenant.id, period.key);
-        return {
-          ...period,
-          entryCount: summary.entryCount,
-          submittedCount: summary.submittedCount,
-          approvedCount: summary.approvedCount,
-          totalHours: summary.totalHours,
-          billableHours: summary.billableHours,
-          workflow: buildPeriodWorkflow(period, summary.entryCount, summary.blockedEntries)
-        };
-      })
-    );
+    const periodKeys = periods.map((p: any) => p.key);
+
+    // ⚡ BOLT OPTIMIZATION: Fix N+1 queries.
+    // Instead of querying entries for each period individually inside a Promise.all,
+    // we bulk-query all entries grouped by period, status, and billable flags.
+    // Performance impact: Reduces queries from O(N) to O(1).
+    const aggregations = await db.timesheetEntry.groupBy({
+      by: ["periodKey", "status", "billable"],
+      where: {
+        tenantId: session.tenant.id,
+        periodKey: { in: periodKeys }
+      },
+      _count: {
+        id: true
+      },
+      _sum: {
+        hours: true
+      }
+    });
+
+    const summaryMap = new Map();
+    for (const agg of aggregations) {
+      if (!summaryMap.has(agg.periodKey)) {
+        summaryMap.set(agg.periodKey, { entryCount: 0, blockedEntries: 0, submittedCount: 0, approvedCount: 0, totalHours: 0, billableHours: 0 });
+      }
+      const summary = summaryMap.get(agg.periodKey);
+      summary.entryCount += agg._count.id;
+      if (agg.status !== "APPROVED") summary.blockedEntries += agg._count.id;
+      if (agg.status === "SUBMITTED") summary.submittedCount += agg._count.id;
+      if (agg.status === "APPROVED") summary.approvedCount += agg._count.id;
+      const hours = agg._sum.hours || 0;
+      summary.totalHours += hours;
+      if (agg.billable) summary.billableHours += hours;
+    }
+
+    const items = periods.map((period: any) => {
+      const summary = summaryMap.get(period.key) || { entryCount: 0, blockedEntries: 0, submittedCount: 0, approvedCount: 0, totalHours: 0, billableHours: 0 };
+      return {
+        ...period,
+        entryCount: summary.entryCount,
+        submittedCount: summary.submittedCount,
+        approvedCount: summary.approvedCount,
+        totalHours: summary.totalHours,
+        billableHours: summary.billableHours,
+        workflow: buildPeriodWorkflow(period, summary.entryCount, summary.blockedEntries)
+      };
+    });
 
     return {
       items,
