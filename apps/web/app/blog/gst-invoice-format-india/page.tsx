@@ -22,8 +22,27 @@ const sections = [
 ];
 
 export default function GstInvoiceFormatIndiaPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "GST Invoice Format in India (2026 Guide)",
+    "description": "Learn the GST invoice format used in India, the mandatory fields to include, and how to create a compliant invoice quickly.",
+    "author": {
+      "@type": "Organization",
+      "name": "StepUp"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "StepUp"
+    }
+  };
+
   return (
     <SiteFrame>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <article className="panel legal-page seo-article">
         <div className="eyebrow">StepUp Blog</div>
         <h1>GST invoice format in India: the fields every invoice must include</h1>
