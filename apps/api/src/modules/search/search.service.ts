@@ -24,13 +24,12 @@ function normalizeText(value: string | null | undefined) {
   return (value ?? "").replace(/\s+/g, " ").trim();
 }
 
-function buildSnippet(text: string, query: string) {
+function buildSnippet(text: string, pattern: RegExp) {
   const cleanText = normalizeText(text);
   if (!cleanText) {
     return "";
   }
 
-  const pattern = new RegExp(escapeRegExp(query), "i");
   const match = pattern.exec(cleanText);
 
   if (!match) {
@@ -43,8 +42,7 @@ function buildSnippet(text: string, query: string) {
   return `${start > 0 ? "..." : ""}${snippet}${end < cleanText.length ? "..." : ""}`;
 }
 
-function countMatches(text: string, terms: string[]) {
-  const haystack = normalizeText(text).toLowerCase();
+function countMatches(haystack: string, terms: string[]) {
   return terms.reduce((sum, term) => {
     if (!term) {
       return sum;
@@ -69,16 +67,15 @@ function countMatches(text: string, terms: string[]) {
 function computeScore(input: {
   title: string;
   body: string;
-  query: string;
+  queryLower: string;
   terms: string[];
   lane: "keyword" | "knowledge";
   boosts?: number;
 }) {
   const titleText = normalizeText(input.title).toLowerCase();
   const bodyText = normalizeText(input.body).toLowerCase();
-  const query = input.query.toLowerCase();
-  const exactInTitle = titleText.includes(query) ? 12 : 0;
-  const exactInBody = bodyText.includes(query) ? 6 : 0;
+  const exactInTitle = titleText.includes(input.queryLower) ? 12 : 0;
+  const exactInBody = bodyText.includes(input.queryLower) ? 6 : 0;
   const titleMatches = countMatches(titleText, input.terms) * 4;
   const bodyMatches = countMatches(bodyText, input.terms) * 2;
   const laneBoost = input.lane === "knowledge" ? 3 : 0;
@@ -89,7 +86,9 @@ export const searchService = {
   async search(session: RequestSession, input: SearchQueryInput) {
     const startedAt = Date.now();
     const query = input.q.trim();
-    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const queryLower = query.toLowerCase();
+    const terms = queryLower.split(/\s+/).filter(Boolean);
+    const queryPattern = new RegExp(escapeRegExp(query), "i");
     const take = Math.max(5, Math.min(input.limit, 50));
 
     const [
@@ -342,13 +341,13 @@ export const searchService = {
         module: "projects",
         entityType: "project",
         title: item.name,
-        snippet: buildSnippet(`${item.slug} ${item.description ?? ""}`, query),
+        snippet: buildSnippet(`${item.slug} ${item.description ?? ""}`, queryPattern),
         href: "/workspace/projects",
         lane: "keyword" as const,
         score: computeScore({
           title: item.name,
           body: `${item.slug} ${item.description ?? ""}`,
-          query,
+          queryLower,
           terms,
           lane: "keyword"
         })
@@ -358,13 +357,13 @@ export const searchService = {
         module: "documents",
         entityType: "document",
         title: item.title,
-        snippet: buildSnippet(item.content, query),
+        snippet: buildSnippet(item.content, queryPattern),
         href: "/workspace/documents",
         lane: "keyword" as const,
         score: computeScore({
           title: item.title,
           body: item.content,
-          query,
+          queryLower,
           terms,
           lane: "keyword"
         })
@@ -374,13 +373,13 @@ export const searchService = {
         module: "knowledge-base",
         entityType: "article",
         title: item.title,
-        snippet: buildSnippet(`${item.summary ?? ""} ${item.body}`, query),
+        snippet: buildSnippet(`${item.summary ?? ""} ${item.body}`, queryPattern),
         href: "/workspace/knowledge-base",
         lane: "knowledge" as const,
         score: computeScore({
           title: item.title,
           body: `${item.summary ?? ""} ${item.body} ${item.category}`,
-          query,
+          queryLower,
           terms,
           lane: input.mode === "blended" ? "knowledge" : "keyword",
           boosts: item.isPinned ? 4 : 0
@@ -391,13 +390,13 @@ export const searchService = {
         module: "desk",
         entityType: "ticket",
         title: item.title,
-        snippet: buildSnippet(`${item.requesterName ?? ""} ${item.requesterEmail ?? ""} ${item.description ?? ""}`, query),
+        snippet: buildSnippet(`${item.requesterName ?? ""} ${item.requesterEmail ?? ""} ${item.description ?? ""}`, queryPattern),
         href: "/workspace/desk",
         lane: "keyword" as const,
         score: computeScore({
           title: item.title,
           body: `${item.requesterName ?? ""} ${item.requesterEmail ?? ""} ${item.description ?? ""}`,
-          query,
+          queryLower,
           terms,
           lane: "keyword"
         })
@@ -407,13 +406,13 @@ export const searchService = {
         module: "invoicing",
         entityType: "invoice",
         title: `${item.invoiceNumber} - ${item.customerName}`,
-        snippet: buildSnippet(`${item.customerEmail ?? ""} ${item.notes ?? ""}`, query),
+        snippet: buildSnippet(`${item.customerEmail ?? ""} ${item.notes ?? ""}`, queryPattern),
         href: "/workspace/invoicing",
         lane: "keyword" as const,
         score: computeScore({
           title: `${item.invoiceNumber} ${item.customerName}`,
           body: `${item.customerEmail ?? ""} ${item.notes ?? ""}`,
-          query,
+          queryLower,
           terms,
           lane: "keyword"
         }),
@@ -427,13 +426,13 @@ export const searchService = {
         module: "books",
         entityType: "account",
         title: `${item.code} - ${item.name}`,
-        snippet: buildSnippet(`${item.type} ${item.category}`, query),
+        snippet: buildSnippet(`${item.type} ${item.category}`, queryPattern),
         href: "/workspace/books",
         lane: "keyword" as const,
         score: computeScore({
           title: `${item.code} ${item.name}`,
           body: `${item.type} ${item.category}`,
-          query,
+          queryLower,
           terms,
           lane: "keyword",
           boosts: 2
@@ -448,13 +447,13 @@ export const searchService = {
         module: "books",
         entityType: "journal",
         title: item.reference ? `${item.reference} - ${item.description}` : item.description,
-        snippet: buildSnippet(`${item.account?.code ?? ""} ${item.account?.name ?? ""} Dr ${item.debit} Cr ${item.credit}`, query),
+        snippet: buildSnippet(`${item.account?.code ?? ""} ${item.account?.name ?? ""} Dr ${item.debit} Cr ${item.credit}`, queryPattern),
         href: "/workspace/books",
         lane: "keyword" as const,
         score: computeScore({
           title: `${item.reference ?? ""} ${item.description}`,
           body: `${item.account?.code ?? ""} ${item.account?.name ?? ""} ${item.debit} ${item.credit}`,
-          query,
+          queryLower,
           terms,
           lane: "keyword",
           boosts: 1
@@ -471,14 +470,14 @@ export const searchService = {
         title: `Payroll ${item.period}`,
         snippet: buildSnippet(
           `${item.status} ${item.items.map((payrollItem: any) => `${payrollItem.employeeName} ${payrollItem.employeeEmail ?? ""}`).join(" ")}`,
-          query
+          queryPattern
         ),
         href: "/workspace/payroll",
         lane: "keyword" as const,
         score: computeScore({
           title: `Payroll ${item.period} ${item.status}`,
           body: item.items.map((payrollItem: any) => `${payrollItem.employeeName} ${payrollItem.employeeEmail ?? ""}`).join(" "),
-          query,
+          queryLower,
           terms,
           lane: "keyword",
           boosts: item.status === "PAID" ? 1 : 2
@@ -493,13 +492,13 @@ export const searchService = {
         module: "gst",
         entityType: "return",
         title: `${item.returnType} ${item.period}`,
-        snippet: buildSnippet(`${item.status} liability ${item.netLiability}`, query),
+        snippet: buildSnippet(`${item.status} liability ${item.netLiability}`, queryPattern),
         href: "/workspace/gst",
         lane: "keyword" as const,
         score: computeScore({
           title: `${item.returnType} ${item.period} ${item.status}`,
           body: `${item.netLiability} ${item.outwardTax} ${item.inwardTax}`,
-          query,
+          queryLower,
           terms,
           lane: "keyword",
           boosts: item.status === "DRAFT" ? 2 : 1
@@ -514,13 +513,13 @@ export const searchService = {
         module: "billing",
         entityType: "plan",
         title: item.name,
-        snippet: buildSnippet(`${item.interval} ${item.status} subscribers ${item.subscribers} mrr ${item.mrr}`, query),
+        snippet: buildSnippet(`${item.interval} ${item.status} subscribers ${item.subscribers} mrr ${item.mrr}`, queryPattern),
         href: "/workspace/billing",
         lane: "keyword" as const,
         score: computeScore({
           title: item.name,
           body: `${item.interval} ${item.status} ${item.subscribers} ${item.mrr}`,
-          query,
+          queryLower,
           terms,
           lane: "keyword",
           boosts: item.status === "ACTIVE" ? 2 : 1
@@ -539,14 +538,14 @@ export const searchService = {
         title: `${item.customerName} - ${item.billingPlan?.name ?? "Subscription"}`,
         snippet: buildSnippet(
           `${item.customerEmail} ${item.status} ${item.lastCollectionReference ?? ""}`,
-          query
+          queryPattern
         ),
         href: "/workspace/billing",
         lane: "keyword" as const,
         score: computeScore({
           title: `${item.customerName} ${item.billingPlan?.name ?? ""}`,
           body: `${item.customerEmail} ${item.status} ${item.lastCollectionReference ?? ""}`,
-          query,
+          queryLower,
           terms,
           lane: "keyword",
           boosts: item.status === "PAST_DUE" ? 3 : 1
@@ -563,14 +562,14 @@ export const searchService = {
         title: item.name,
         snippet: buildSnippet(
           `${item.category} ${item.schedule ?? "manual"} ${item.runs.map((run: any) => `${run.status} ${run.generatedSummary ?? ""}`).join(" ")}`,
-          query
+          queryPattern
         ),
         href: "/workspace/reports",
         lane: "keyword" as const,
         score: computeScore({
           title: `${item.name} ${item.category}`,
           body: `${item.schedule ?? ""} ${item.runs.map((run: any) => `${run.status} ${run.generatedSummary ?? ""}`).join(" ")}`,
-          query,
+          queryLower,
           terms,
           lane: "keyword"
         }),
@@ -586,14 +585,14 @@ export const searchService = {
         title: `${item.report?.name ?? "Report"} run`,
         snippet: buildSnippet(
           `${item.status} ${item.outputFormat} ${item.generatedSummary ?? ""} ${item.error ?? ""}`,
-          query
+          queryPattern
         ),
         href: "/workspace/reports",
         lane: "keyword" as const,
         score: computeScore({
           title: `${item.report?.name ?? "Report"} ${item.status} ${item.outputFormat}`,
           body: `${item.generatedSummary ?? ""} ${item.error ?? ""}`,
-          query,
+          queryLower,
           terms,
           lane: "keyword"
         }),
@@ -609,13 +608,13 @@ export const searchService = {
         module: "automate",
         entityType: "workflow",
         title: item.name,
-        snippet: buildSnippet(`${item.triggerType} ${JSON.stringify(item.definition ?? {})}`, query),
+        snippet: buildSnippet(`${item.triggerType} ${JSON.stringify(item.definition ?? {})}`, queryPattern),
         href: "/workspace/automate",
         lane: "keyword" as const,
         score: computeScore({
           title: item.name,
           body: `${item.triggerType} ${JSON.stringify(item.definition ?? {})}`,
-          query,
+          queryLower,
           terms,
           lane: "keyword"
         })
@@ -625,13 +624,13 @@ export const searchService = {
         module: "atma",
         entityType: "knowledge",
         title: item.title,
-        snippet: buildSnippet(item.content, query),
+        snippet: buildSnippet(item.content, queryPattern),
         href: "/workspace/atma",
         lane: "knowledge" as const,
         score: computeScore({
           title: item.title,
           body: `${item.content} ${(item.tags ?? []).join(" ")}`,
-          query,
+          queryLower,
           terms,
           lane: input.mode === "blended" ? "knowledge" : "keyword",
           boosts: item.isPinned ? 5 : 0
@@ -645,13 +644,13 @@ export const searchService = {
         module: "atma",
         entityType: "memory",
         title: item.title,
-        snippet: buildSnippet(item.content, query),
+        snippet: buildSnippet(item.content, queryPattern),
         href: "/workspace/atma",
         lane: "knowledge" as const,
         score: computeScore({
           title: item.title,
           body: `${item.content} ${(item.tags ?? []).join(" ")}`,
-          query,
+          queryLower,
           terms,
           lane: input.mode === "blended" ? "knowledge" : "keyword",
           boosts: item.scope === "PERSONAL" ? 2 : 0
