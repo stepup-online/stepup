@@ -206,10 +206,10 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ## Build/runtime remaining
 
-- [ ] Starter pack registry for core app bundles.
-- [ ] Template registry for website, portal, and admin surfaces.
-- [ ] Section registry for reusable page sections.
-- [ ] Module registry for reusable business modules and dependency graphs.
+- [x] Starter pack registry for core app bundles.
+- [x] Template registry for website, portal, and admin surfaces.
+- [x] Section registry for reusable page sections.
+- [x] Module registry for reusable business modules and dependency graphs.
 - [ ] Portal engine for portal auth, widgets, sessions, and record access.
 - [ ] Backoffice app engine for CRUD views, forms, search, navigation, and audit.
 - [ ] Shared forms engine.
