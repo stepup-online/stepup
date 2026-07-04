@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { createHmac, randomUUID } from "node:crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { SignJWT, jwtVerify } from "jose";
 import nodemailer from "nodemailer";
 import Razorpay from "razorpay";
@@ -690,7 +690,22 @@ export const advertiserService = {
         .update(`${input.razorpayOrderId}|${input.razorpayPaymentId}`)
         .digest("hex");
 
-      if (!input.razorpaySignature || input.razorpaySignature !== expectedSignature) {
+      if (!input.razorpaySignature) {
+        await db.adPayment.update({
+          where: { id: payment.id },
+          data: {
+            razorpayPaymentId: input.razorpayPaymentId,
+            status: "FAILED"
+          }
+        });
+
+        throw new Error("Missing Razorpay signature.");
+      }
+
+      const a = Buffer.from(input.razorpaySignature, "utf8");
+      const b = Buffer.from(expectedSignature, "utf8");
+
+      if (a.length !== b.length || !timingSafeEqual(a, b)) {
         await db.adPayment.update({
           where: { id: payment.id },
           data: {
