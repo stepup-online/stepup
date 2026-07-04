@@ -1,0 +1,176 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+		111111111111111111111111 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1300;
+				TargetAttributes = {
+					222222222222222222222222 = {
+						CreatedOnToolsVersion = 13.0;
+					};
+				};
+			};
+			buildConfigurationList = 333333333333333333333333 /* Build configuration list for PBXProject "StepUp" */;
+			compatibilityVersion = "Xcode 13.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 444444444444444444444444 /* StepUp */;
+			productRefGroup = 555555555555555555555555 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				222222222222222222222222 /* StepUp */,
+			);
+		};
+		222222222222222222222222 /* StepUp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 666666666666666666666666 /* Build configuration list for PBXNativeTarget "StepUp" */;
+			buildPhases = (
+				777777777777777777777777 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StepUp;
+			productName = StepUp;
+			productReference = 888888888888888888888888 /* StepUp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		333333333333333333333333 /* Build configuration list for PBXProject "StepUp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				999999999999999999999999 /* Debug */,
+				000000000000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		666666666666666666666666 /* Build configuration list for PBXNativeTarget "StepUp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AAAAAAAAAAAAAAAAAAAAAAAA /* Debug */,
+				BBBBBBBBBBBBBBBBBBBBBBBB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		444444444444444444444444 /* StepUp */ = {
+			isa = PBXGroup;
+			children = (
+				CCCCCCCCCCCCCCCCCCCCCCCC /* StepUpApp.swift */,
+				DDDDDDDDDDDDDDDDDDDDDDDD /* ContentView.swift */,
+                121212121212121212121212 /* PushManager.swift */,
+                343434343434343434343434 /* TelemetryManager.swift */,
+				555555555555555555555555 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		555555555555555555555555 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				888888888888888888888888 /* StepUp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		777777777777777777777777 /* Sources */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EEEEEEEEEEEEEEEEEEEEEEEE /* StepUpApp.swift in Sources */,
+				FFFFFFFFFFFFFFFFFFFFFFFF /* ContentView.swift in Sources */,
+                565656565656565656565656 /* PushManager.swift in Sources */,
+                787878787878787878787878 /* TelemetryManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		888888888888888888888888 /* StepUp.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = StepUp.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		CCCCCCCCCCCCCCCCCCCCCCCC /* StepUpApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = StepUpApp.swift;
+			sourceTree = "<group>";
+		};
+		DDDDDDDDDDDDDDDDDDDDDDDD /* ContentView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ContentView.swift;
+			sourceTree = "<group>";
+		};
+        121212121212121212121212 /* PushManager.swift */ = {
+            isa = PBXFileReference;
+            lastKnownFileType = sourcecode.swift;
+            path = PushManager.swift;
+            sourceTree = "<group>";
+        };
+        343434343434343434343434 /* TelemetryManager.swift */ = {
+            isa = PBXFileReference;
+            lastKnownFileType = sourcecode.swift;
+            path = TelemetryManager.swift;
+            sourceTree = "<group>";
+        };
+		EEEEEEEEEEEEEEEEEEEEEEEE /* StepUpApp.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CCCCCCCCCCCCCCCCCCCCCCCC /* StepUpApp.swift */;
+		};
+		FFFFFFFFFFFFFFFFFFFFFFFF /* ContentView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DDDDDDDDDDDDDDDDDDDDDDDD /* ContentView.swift */;
+		};
+        565656565656565656565656 /* PushManager.swift in Sources */ = {
+            isa = PBXBuildFile;
+            fileRef = 121212121212121212121212 /* PushManager.swift */;
+        };
+        787878787878787878787878 /* TelemetryManager.swift in Sources */ = {
+            isa = PBXBuildFile;
+            fileRef = 343434343434343434343434 /* TelemetryManager.swift */;
+        };
+		999999999999999999999999 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		000000000000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		AAAAAAAAAAAAAAAAAAAAAAAA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = net.stepup.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		BBBBBBBBBBBBBBBBBBBBBBBB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = net.stepup.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+	};
+	rootObject = 111111111111111111111111 /* Project object */;
+}
