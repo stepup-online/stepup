@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { createHmac, randomUUID } from "node:crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { SignJWT, jwtVerify } from "jose";
 import nodemailer from "nodemailer";
 import Razorpay from "razorpay";
@@ -690,7 +690,7 @@ export const advertiserService = {
         .update(`${input.razorpayOrderId}|${input.razorpayPaymentId}`)
         .digest("hex");
 
-      if (!input.razorpaySignature || input.razorpaySignature !== expectedSignature) {
+      if (!input.razorpaySignature) {
         await db.adPayment.update({
           where: { id: payment.id },
           data: {
@@ -698,7 +698,20 @@ export const advertiserService = {
             status: "FAILED"
           }
         });
+        throw new Error("Invalid Razorpay signature.");
+      }
 
+      const signatureBuf = Buffer.from(input.razorpaySignature);
+      const expectedBuf = Buffer.from(expectedSignature);
+
+      if (signatureBuf.length !== expectedBuf.length || !timingSafeEqual(signatureBuf, expectedBuf)) {
+        await db.adPayment.update({
+          where: { id: payment.id },
+          data: {
+            razorpayPaymentId: input.razorpayPaymentId,
+            status: "FAILED"
+          }
+        });
         throw new Error("Invalid Razorpay signature.");
       }
     }
