@@ -9,14 +9,14 @@ type RichTextEditorProps = {
   minHeight?: number;
 };
 
-const toolbarActions: Array<{ label: string; command: string; value?: string }> = [
-  { label: "B", command: "bold" },
-  { label: "I", command: "italic" },
-  { label: "H2", command: "formatBlock", value: "<h2>" },
-  { label: "H3", command: "formatBlock", value: "<h3>" },
-  { label: "• List", command: "insertUnorderedList" },
-  { label: "1. List", command: "insertOrderedList" },
-  { label: "Code", command: "formatBlock", value: "<pre>" }
+const toolbarActions: Array<{ label: string; ariaLabel: string; command: string; value?: string }> = [
+  { label: "B", ariaLabel: "Format text as bold", command: "bold" },
+  { label: "I", ariaLabel: "Format text as italic", command: "italic" },
+  { label: "H2", ariaLabel: "Format text as heading 2", command: "formatBlock", value: "<h2>" },
+  { label: "H3", ariaLabel: "Format text as heading 3", command: "formatBlock", value: "<h3>" },
+  { label: "• List", ariaLabel: "Insert bulleted list", command: "insertUnorderedList" },
+  { label: "1. List", ariaLabel: "Insert numbered list", command: "insertOrderedList" },
+  { label: "Code", ariaLabel: "Format text as code block", command: "formatBlock", value: "<pre>" }
 ];
 
 export function RichTextEditor({
@@ -49,6 +49,7 @@ export function RichTextEditor({
             key={`${action.command}-${action.label}`}
             className="button button-secondary rich-editor-button"
             type="button"
+            aria-label={action.ariaLabel}
             onClick={() => runCommand(action.command, action.value)}
           >
             {action.label}
@@ -60,6 +61,9 @@ export function RichTextEditor({
         ref={editorRef}
         className="rich-editor-surface"
         contentEditable
+        role="textbox"
+        aria-multiline="true"
+        aria-label={placeholder ?? "Rich text editor"}
         dangerouslySetInnerHTML={{ __html: initialValue }}
         data-placeholder={placeholder}
         onInput={(event) => setValue((event.target as HTMLDivElement).innerHTML)}
