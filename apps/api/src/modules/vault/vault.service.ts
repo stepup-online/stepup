@@ -347,17 +347,25 @@ export const vaultService = {
   },
 
   async getHealthCheck(session: RequestSession) {
-    const items = await db.vaultItem.findMany({
-      where: { tenantId: session.tenant.id }
-    });
+    // ⚡ Bolt Optimization: Use Prisma aggregations instead of O(N) in-memory counting
+    const [itemsCount, uniqueCategories] = await Promise.all([
+      db.vaultItem.count({
+        where: { tenantId: session.tenant.id }
+      }),
+      db.vaultItem.findMany({
+        where: { tenantId: session.tenant.id },
+        select: { category: true },
+        distinct: ["category"]
+      })
+    ]);
 
     return {
       status: "healthy" as const,
       tenantId: session.tenant.id,
       checkedAt: new Date().toISOString(),
       totals: {
-        items: items.length,
-        categories: new Set(items.map((i: { category: string }) => i.category)).size
+        items: itemsCount,
+        categories: uniqueCategories.length
       }
     };
   },
