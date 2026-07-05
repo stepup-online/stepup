@@ -49,3 +49,18 @@ export type MobileHeartbeatInput = z.infer<typeof mobileHeartbeatSchema>;
 export type MobileBatchInput = z.infer<typeof mobileBatchSchema>;
 export type MobileRuntimeConfigInput = z.infer<typeof mobileRuntimeConfigSchema>;
 export type MobileDeeplinkInput = z.infer<typeof mobileDeeplinkSchema>;
+
+export const mobileTelemetrySchema = z.object({
+  event: z.string().trim().min(1).max(120),
+  timestamp: z.string().datetime(),
+  properties: z.record(z.unknown()).optional()
+});
+
+export const mobileCrashReportSchema = z.object({
+  error: z.string().trim().min(1).max(500),
+  stack: z.string().trim().max(5000).optional(),
+  sessionState: z.record(z.unknown()).optional()
+});
+
+export type MobileTelemetryInput = z.infer<typeof mobileTelemetrySchema>;
+export type MobileCrashReportInput = z.infer<typeof mobileCrashReportSchema>;

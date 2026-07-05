@@ -8,7 +8,9 @@ import {
   mobileRuntimeConfigSchema,
   registerMobileDeviceSchema,
   updateMobileDeviceStatusSchema,
-  updateMobileNotificationStatusSchema
+  updateMobileNotificationStatusSchema,
+  mobileTelemetrySchema,
+  mobileCrashReportSchema
 } from "./mobile.schema";
 import { mobileService } from "./mobile.service";
 
@@ -236,5 +238,33 @@ export async function mobileRouter(server: FastifyInstance) {
       });
     }
     return reply.send(await mobileService.handleDeeplink(request.session!, parsed.data));
+  });
+
+  server.post("/api/v1/mobile/telemetry", async (request, reply) => {
+    if (!requireSession(request, reply)) {
+      return;
+    }
+    const parsed = mobileTelemetrySchema.safeParse(request.body);
+    if (!parsed.success) {
+      return reply.code(400).send({
+        message: "Invalid telemetry payload.",
+        errors: parsed.error.flatten().fieldErrors
+      });
+    }
+    return reply.send(await mobileService.recordTelemetry(request.session!, parsed.data));
+  });
+
+  server.post("/api/v1/mobile/crash-report", async (request, reply) => {
+    if (!requireSession(request, reply)) {
+      return;
+    }
+    const parsed = mobileCrashReportSchema.safeParse(request.body);
+    if (!parsed.success) {
+      return reply.code(400).send({
+        message: "Invalid crash report payload.",
+        errors: parsed.error.flatten().fieldErrors
+      });
+    }
+    return reply.send(await mobileService.recordCrashReport(request.session!, parsed.data));
   });
 }
