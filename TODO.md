@@ -196,6 +196,12 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 - [ ] StepUp Lens
 - [ ] StepUp Browser
 
+### Cross-Platform App Wrappers (Foundational Scaffolding)
+- [x] Android App (Wrapper framework implemented)
+- [x] iOS App (Wrapper framework implemented)
+- [x] macOS App (Wrapper framework implemented)
+- [x] Windows App (Wrapper framework implemented)
+
 ### Remaining verticals
 
 - [ ] Restaurant Management: tenant-scoped table setup, menu setup, order intake, line-item addition, KOT/served/closed/cancelled status flow, payment-aware closure, ops queue, and workspace control surface now exist; remaining work is POS billing depth, kitchen display routing, delivery channels, inventory recipe linkage, and customer loyalty flows.

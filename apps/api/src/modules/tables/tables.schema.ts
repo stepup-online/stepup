@@ -66,6 +66,8 @@ export const tablePresetSchema = z.object({
   visibleFieldKeys: z.array(z.string().trim().min(1).max(80)).max(30).default([])
 });
 
+export type TablePresetInput = z.infer<typeof tablePresetSchema>;
+
 export const updateTableConfigSchema = z.object({
   publicForm: z.object({
     enabled: z.boolean().default(false),
