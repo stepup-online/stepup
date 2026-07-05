@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import DOMPurify from "isomorphic-dompurify";
 import { SiteFrame } from "../../../components/site-frame";
 import { apiRequest } from "../../../lib/auth/api";
 
@@ -78,7 +79,8 @@ export default function PublicWriterDocumentPage() {
               </div>
               <div className="stack-item">
                 <strong>Content</strong>
-                <div dangerouslySetInnerHTML={{ __html: document.contentText }} />
+                {/* Security: Prevent XSS by sanitizing raw HTML content */}
+                <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(document.contentText) }} />
               </div>
             </div>
           ) : (
