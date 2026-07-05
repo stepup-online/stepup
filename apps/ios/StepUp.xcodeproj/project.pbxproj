@@ -1,0 +1,202 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+/* Begin PBXBuildFile section */
+		8E82F531B2544749AFAD9D0A /* StepUpApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5BB8B813C2447CEAE7F403C /* StepUpApp.swift */; };
+		038BAD959DC24617A32006AE /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F13A6BC578A044958573FFC1 /* ContentView.swift */; };
+/* End PBXBuildFile section */
+/* Begin PBXFileReference section */
+		213F43B6634C4EACBBCC7100 /* StepUp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StepUp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D5BB8B813C2447CEAE7F403C /* StepUpApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepUpApp.swift; sourceTree = "<group>"; };
+		F13A6BC578A044958573FFC1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		1FD5E802093041968DD4A73F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+/* Begin PBXFrameworksBuildPhase section */
+		FAE13F01285F4146BFF11B8C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+/* Begin PBXGroup section */
+		C29FC8D0C4C047E08E2F7E3F = {
+			isa = PBXGroup;
+			children = (
+				30B67A80CC3E4E0F8093C8C5 /* StepUp */,
+				EB5FD40A592B4295BE56306D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		30B67A80CC3E4E0F8093C8C5 /* StepUp */ = {
+			isa = PBXGroup;
+			children = (
+				D5BB8B813C2447CEAE7F403C /* StepUpApp.swift */,
+				F13A6BC578A044958573FFC1 /* ContentView.swift */,
+				1FD5E802093041968DD4A73F /* Info.plist */,
+			);
+			path = StepUp;
+			sourceTree = "<group>";
+		};
+		EB5FD40A592B4295BE56306D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				213F43B6634C4EACBBCC7100 /* StepUp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+/* Begin PBXNativeTarget section */
+		EB2079344B714259A75C0DB5 /* StepUp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 70FE832FF1F54429B347B932 /* Build configuration list for PBXNativeTarget "StepUp" */;
+			buildPhases = (
+				A676B5CD91F04CC8820985AE /* Sources */,
+				FAE13F01285F4146BFF11B8C /* Frameworks */,
+				7150921569FF459EACFE41DF /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = StepUp;
+			productName = StepUp;
+			productReference = 213F43B6634C4EACBBCC7100 /* StepUp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+/* Begin PBXProject section */
+		70937E04A89E4C73A30AE235 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1520;
+				TargetAttributes = {
+					EB2079344B714259A75C0DB5 = {
+						CreatedOnToolsVersion = 15.2;
+					};
+				};
+			};
+			buildConfigurationList = 30B073715D5A4D0CAB39B476 /* Build configuration list for PBXProject "StepUp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = C29FC8D0C4C047E08E2F7E3F;
+			productRefGroup = EB5FD40A592B4295BE56306D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (EB2079344B714259A75C0DB5 /* StepUp */);
+		};
+/* End PBXProject section */
+/* Begin PBXResourcesBuildPhase section */
+		7150921569FF459EACFE41DF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+/* Begin PBXSourcesBuildPhase section */
+		A676B5CD91F04CC8820985AE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E82F531B2544749AFAD9D0A /* StepUpApp.swift in Sources */,
+				038BAD959DC24617A32006AE /* ContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+/* Begin XCBuildConfiguration section */
+		B78E06B783444A30B87A7992 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+			};
+			name = Debug;
+		};
+		D41D6899A4B64D5AA03F6A76 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+			};
+			name = Release;
+		};
+		155840B83E7049E5926D2B3A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StepUp/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stepup.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0AC93C8979A2483A8C2D6FC5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StepUp/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stepup.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+		70FE832FF1F54429B347B932 /* Build configuration list for PBXNativeTarget "StepUp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				155840B83E7049E5926D2B3A /* Debug */,
+				0AC93C8979A2483A8C2D6FC5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		30B073715D5A4D0CAB39B476 /* Build configuration list for PBXProject "StepUp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B78E06B783444A30B87A7992 /* Debug */,
+				D41D6899A4B64D5AA03F6A76 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 70937E04A89E4C73A30AE235 /* Project object */;
+}
