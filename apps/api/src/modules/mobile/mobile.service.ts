@@ -8,7 +8,9 @@ import type {
   MobileRuntimeConfigInput,
   RegisterMobileDeviceInput,
   UpdateMobileDeviceStatusInput,
-  UpdateMobileNotificationStatusInput
+  UpdateMobileNotificationStatusInput,
+  MobileTelemetryInput,
+  MobileCrashReportInput
 } from "./mobile.schema";
 
 type MobileOverviewReport = {
@@ -624,5 +626,33 @@ export const mobileService = {
       route: input.url.replace(/^stepup:\/\//, "/"),
       params: input.context ?? {}
     };
+  },
+
+  async recordTelemetry(session: RequestSession, input: MobileTelemetryInput) {
+    await prisma.auditLog.create({
+      data: {
+        tenantId: session.tenant.id,
+        actorId: session.user.id,
+        action: "mobile.telemetry.record",
+        entityType: "mobile_telemetry",
+        entityId: session.user.id,
+        payload: JSON.stringify(input)
+      }
+    });
+    return { ok: true };
+  },
+
+  async recordCrashReport(session: RequestSession, input: MobileCrashReportInput) {
+    await prisma.auditLog.create({
+      data: {
+        tenantId: session.tenant.id,
+        actorId: session.user.id,
+        action: "mobile.crash.record",
+        entityType: "mobile_crash",
+        entityId: session.user.id,
+        payload: JSON.stringify(input)
+      }
+    });
+    return { ok: true };
   }
 };
