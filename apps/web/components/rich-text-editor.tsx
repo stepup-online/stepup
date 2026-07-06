@@ -9,14 +9,14 @@ type RichTextEditorProps = {
   minHeight?: number;
 };
 
-const toolbarActions: Array<{ label: string; command: string; value?: string }> = [
-  { label: "B", command: "bold" },
-  { label: "I", command: "italic" },
-  { label: "H2", command: "formatBlock", value: "<h2>" },
-  { label: "H3", command: "formatBlock", value: "<h3>" },
-  { label: "• List", command: "insertUnorderedList" },
-  { label: "1. List", command: "insertOrderedList" },
-  { label: "Code", command: "formatBlock", value: "<pre>" }
+const toolbarActions: Array<{ label: string; tooltip: string; command: string; value?: string }> = [
+  { label: "B", tooltip: "Bold", command: "bold" },
+  { label: "I", tooltip: "Italic", command: "italic" },
+  { label: "H2", tooltip: "Heading 2", command: "formatBlock", value: "<h2>" },
+  { label: "H3", tooltip: "Heading 3", command: "formatBlock", value: "<h3>" },
+  { label: "• List", tooltip: "Bulleted List", command: "insertUnorderedList" },
+  { label: "1. List", tooltip: "Numbered List", command: "insertOrderedList" },
+  { label: "Code", tooltip: "Code Block", command: "formatBlock", value: "<pre>" }
 ];
 
 export function RichTextEditor({
@@ -49,6 +49,8 @@ export function RichTextEditor({
             key={`${action.command}-${action.label}`}
             className="button button-secondary rich-editor-button"
             type="button"
+            title={action.tooltip}
+            aria-label={action.tooltip}
             onClick={() => runCommand(action.command, action.value)}
           >
             {action.label}
