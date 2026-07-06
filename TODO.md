@@ -204,6 +204,11 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 - [ ] Salon & Spa Management: tenant-scoped service setup, client intake, appointment booking, readiness checks, appointment-state transitions, ops queue, and workspace control surface now exist; remaining work is chair/stylist roster planning, billing, package/membership depth, inventory usage, and loyalty workflows.
 - [ ] Construction Project Management: tenant-scoped project setup, BOQ line setup, site-update reporting, readiness checks, site-update status transitions, ops queue, and workspace control surface now exist; remaining work is subcontractor workflows, material consumption, billing milestones, quality linkage, and site document depth.
 
+## Cross-Platform App Wrappers (Foundational Scaffolding)
+
+- [x] Apple (iOS) App wrapper architecture has been implemented.
+- [x] Android App Wrapper has been reviewed and remains functional for platform entry.
+
 ## Build/runtime remaining
 
 - [ ] Starter pack registry for core app bundles.
