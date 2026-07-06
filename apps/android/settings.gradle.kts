@@ -16,3 +16,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "StepUpAndroid"
 include(":app")
+
+include(":platform")
