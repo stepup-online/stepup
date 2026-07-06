@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { RichTextEditor } from "../../../components/rich-text-editor";
 import { SiteFrame } from "../../../components/site-frame";
+import DOMPurify from "isomorphic-dompurify";
 import { authorizedRequest } from "../../../lib/auth/api";
 import { getAuthToken } from "../../../lib/auth/storage";
 
@@ -466,7 +467,7 @@ export default function WorkspaceShowPage() {
                     <div className="show-stage">
                       <span className="chip">{activeSlide.layout}</span>
                       <h2>{activeSlide.title}</h2>
-                      <div dangerouslySetInnerHTML={{ __html: activeSlide.body || "<p>Add body content to this slide.</p>" }} />
+                      <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(activeSlide.body || "<p>Add body content to this slide.</p>") }} />
                     </div>
                     <div className="stack-item">
                       <strong>Presenter notes</strong>
