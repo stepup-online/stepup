@@ -243,3 +243,9 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 - [ ] StepUp Events: tenant-scoped events, registrations, and attendee records are now in place; remaining work is ticketing, reminders, check-in flows, calendar sync, and event analytics depth.
 - [ ] StepUp Landing Page: tenant-scoped landing pages now include summary metrics, publish actions, SEO metadata, block shells, and search/status filtering in the API and workspace; remaining work is visual editing, A/B testing, form capture, and production publishing flows.
 - [ ] StepUp Page Sense: tenant-scoped tracking projects now include summary metrics and session update flows; remaining work is script injection, heatmaps, replays, funnels, experiments, and insight automation.
+
+## Cross-Platform App Wrappers (Foundational Scaffolding)
+
+- [x] Android App: Core wrapper and manifest exist, ready for native feature expansion.
+- [x] Apple App: Basic Xcode project and SwiftUI WKWebView wrapper configured with ATS settings.
+- [x] Web App: Main monorepo handles Next.js web portal surfaces.
