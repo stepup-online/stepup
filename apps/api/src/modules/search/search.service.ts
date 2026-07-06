@@ -43,8 +43,7 @@ function buildSnippet(text: string, query: string) {
   return `${start > 0 ? "..." : ""}${snippet}${end < cleanText.length ? "..." : ""}`;
 }
 
-function countMatches(text: string, terms: string[]) {
-  const haystack = normalizeText(text).toLowerCase();
+function countMatchesNormalized(haystack: string, terms: string[]) {
   return terms.reduce((sum, term) => {
     if (!term) {
       return sum;
@@ -79,8 +78,8 @@ function computeScore(input: {
   const query = input.query.toLowerCase();
   const exactInTitle = titleText.includes(query) ? 12 : 0;
   const exactInBody = bodyText.includes(query) ? 6 : 0;
-  const titleMatches = countMatches(titleText, input.terms) * 4;
-  const bodyMatches = countMatches(bodyText, input.terms) * 2;
+  const titleMatches = countMatchesNormalized(titleText, input.terms) * 4;
+  const bodyMatches = countMatchesNormalized(bodyText, input.terms) * 2;
   const laneBoost = input.lane === "knowledge" ? 3 : 0;
   return exactInTitle + exactInBody + titleMatches + bodyMatches + laneBoost + (input.boosts ?? 0);
 }
