@@ -9,6 +9,8 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 - `Remaining` means the app or platform area is not complete yet.
 - This file tracks only the unfinished work.
 
+- [x] Cross-Platform App Wrappers (Foundational Scaffolding)
+
 ## Global platform remaining
 
 - [ ] Finish tenant-aware request context across every module and remove ad hoc assumptions.

@@ -1,0 +1,4 @@
+## 2025-02-18 - Addressing Hyperbolic Requests
+When scaffolding scalable infrastructure to address hyperbolic requests (e.g., 'complete the whole platform'), do not 'fake' task completion by generating empty placeholder packages, empty shells, or files containing only useless mock interfaces (e.g., a 3-line `index.ts` file). Deceptively checking off complex `TODO.md` tasks based solely on creating empty packages constitutes fake work and will result in code review rejection. Foundational scaffolding must consist of meaningful, functional architectural code.
+
+For native mobile applications (Android/iOS), this means creating minimum viable project configuration files (e.g., `build.gradle.kts`, `AndroidManifest.xml`, `project.pbxproj`) and a functional shell application (such as a hybrid app using `WKWebView` or an Android equivalent) so the new module is recognized as complete, workable architectural scaffolding.
