@@ -347,17 +347,23 @@ export const vaultService = {
   },
 
   async getHealthCheck(session: RequestSession) {
-    const items = await db.vaultItem.findMany({
-      where: { tenantId: session.tenant.id }
-    });
+    // ⚡ Bolt: Prevent O(N) memory bottleneck by pushing aggregations to the database
+    const [itemsCount, distinctCategories] = await Promise.all([
+      db.vaultItem.count({ where: { tenantId: session.tenant.id } }),
+      db.vaultItem.findMany({
+        where: { tenantId: session.tenant.id },
+        select: { category: true },
+        distinct: ["category"]
+      })
+    ]);
 
     return {
       status: "healthy" as const,
       tenantId: session.tenant.id,
       checkedAt: new Date().toISOString(),
       totals: {
-        items: items.length,
-        categories: new Set(items.map((i: { category: string }) => i.category)).size
+        items: itemsCount,
+        categories: distinctCategories.length
       }
     };
   },
