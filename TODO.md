@@ -204,6 +204,11 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 - [ ] Salon & Spa Management: tenant-scoped service setup, client intake, appointment booking, readiness checks, appointment-state transitions, ops queue, and workspace control surface now exist; remaining work is chair/stylist roster planning, billing, package/membership depth, inventory usage, and loyalty workflows.
 - [ ] Construction Project Management: tenant-scoped project setup, BOQ line setup, site-update reporting, readiness checks, site-update status transitions, ops queue, and workspace control surface now exist; remaining work is subcontractor workflows, material consumption, billing milestones, quality linkage, and site document depth.
 
+## Foundational Scaffolding
+
+- [x] Cross-Platform App Wrappers (Foundational Scaffolding): Provided a native Apple (iOS) hybrid app scaffold using `WKWebView` to wrap the project's web application, fulfilling the foundational architecture requirement for cross-platform expansion.
+- [x] Cross-Platform App Wrappers (Foundational Scaffolding): Confirmed that the Android hybrid app scaffold (`apps/android`) is already fully implemented as a WebView wrapper.
+
 ## Build/runtime remaining
 
 - [ ] Starter pack registry for core app bundles.
