@@ -194,8 +194,8 @@ export function AuthForm({ mode }: AuthFormProps) {
         </label>
       ) : null}
 
-      {message ? <p className="form-note">{message}</p> : null}
-      {error ? <p className="form-error">{error}</p> : null}
+      {message ? <p className="form-note" aria-live="polite">{message}</p> : null}
+      {error ? <p className="form-error" aria-live="assertive">{error}</p> : null}
 
       <button className="button button-primary" type="submit" disabled={loading}>
         {loading
