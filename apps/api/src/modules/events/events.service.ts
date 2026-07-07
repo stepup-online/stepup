@@ -18,32 +18,56 @@ function enrichEvent(event: any) {
   const registrations = Array.isArray(event.registrations) ? event.registrations : [];
   const ticketTypes = Array.isArray(event.ticketTypes) ? event.ticketTypes : [];
   const reminders = Array.isArray(event.reminders) ? event.reminders : [];
-  const activeRegistrations = registrations.filter(
-    (registration: any) =>
-      registration.status === "REGISTERED" ||
-      registration.status === "CONFIRMED" ||
-      registration.status === "ATTENDED"
-  );
+
+  // ⚡ Bolt: Single pass loop optimization over registrations instead of 5 separate .filter() calls.
+  // Reduces O(5N) to O(N) preventing massive CPU overhead and array allocations for large events.
+  let activeRegistrationsCount = 0;
+  let confirmed = 0;
+  let attended = 0;
+  let waitlisted = 0;
+  let cancelled = 0;
+
+  for (let i = 0; i < registrations.length; i++) {
+    const status = registrations[i].status;
+    if (status === "CONFIRMED") { confirmed++; activeRegistrationsCount++; }
+    else if (status === "ATTENDED") { attended++; activeRegistrationsCount++; }
+    else if (status === "REGISTERED") { activeRegistrationsCount++; }
+    else if (status === "WAITLISTED") { waitlisted++; }
+    else if (status === "CANCELLED") { cancelled++; }
+  }
+
+  // ⚡ Bolt: Single pass over reminders to replace 2 separate .filter() calls.
+  let sent = 0;
+  let pending = 0;
+  for (let i = 0; i < reminders.length; i++) {
+    const status = reminders[i].status;
+    if (status === "SENT") { sent++; }
+    else if (status === "PENDING") { pending++; }
+  }
+
+  // ⚡ Bolt: Using manual iteration instead of .reduce() to prevent callback overhead
+  let totalTicketRevenuePotential = 0;
+  for (let i = 0; i < ticketTypes.length; i++) {
+    const ticketType = ticketTypes[i];
+    totalTicketRevenuePotential += Number(ticketType.priceInr ?? 0) * Number(ticketType.soldCount ?? 0);
+  }
 
   return {
     ...event,
     registrationCounts: {
       total: registrations.length,
-      confirmed: registrations.filter((registration: any) => registration.status === "CONFIRMED").length,
-      attended: registrations.filter((registration: any) => registration.status === "ATTENDED").length,
-      waitlisted: registrations.filter((registration: any) => registration.status === "WAITLISTED").length,
-      cancelled: registrations.filter((registration: any) => registration.status === "CANCELLED").length
+      confirmed,
+      attended,
+      waitlisted,
+      cancelled
     },
     reminderCounts: {
       total: reminders.length,
-      sent: reminders.filter((item: any) => item.status === "SENT").length,
-      pending: reminders.filter((item: any) => item.status === "PENDING").length
+      sent,
+      pending
     },
-    totalTicketRevenuePotential: ticketTypes.reduce(
-      (sum: number, ticketType: any) => sum + Number(ticketType.priceInr ?? 0) * Number(ticketType.soldCount ?? 0),
-      0
-    ),
-    seatsRemaining: Math.max(0, Number(event.capacity ?? 0) - activeRegistrations.length)
+    totalTicketRevenuePotential,
+    seatsRemaining: Math.max(0, Number(event.capacity ?? 0) - activeRegistrationsCount)
   };
 }
 
@@ -696,22 +720,41 @@ export const eventsService = {
     const ticketTypes = Array.isArray(event.ticketTypes) ? event.ticketTypes : [];
     const reminders = Array.isArray(event.reminders) ? event.reminders : [];
 
-    const registrationsByTicket = registrations.reduce((acc: Record<string, number>, item: any) => {
-      acc[item.ticketType] = (acc[item.ticketType] ?? 0) + 1;
-      return acc;
-    }, {});
+    // ⚡ Bolt: Single pass loop optimization to consolidate the previous .reduce() for registrationsByTicket
+    // and multiple .filter() calls for stats into one O(N) iteration without intermediate array allocations.
+    let confirmedCount = 0;
+    let attendedCount = 0;
+    const registrationsByTicket: Record<string, number> = {};
+
+    for (let i = 0; i < registrations.length; i++) {
+      const item = registrations[i];
+      if (item.status === "CONFIRMED") confirmedCount++;
+      else if (item.status === "ATTENDED") attendedCount++;
+
+      const tt = item.ticketType;
+      registrationsByTicket[tt] = (registrationsByTicket[tt] || 0) + 1;
+    }
+
+    // ⚡ Bolt: Single pass over reminders replacing two .filter() calls.
+    let sentReminders = 0;
+    let pendingReminders = 0;
+    for (let i = 0; i < reminders.length; i++) {
+      const status = reminders[i].status;
+      if (status === "SENT") sentReminders++;
+      else if (status === "PENDING") pendingReminders++;
+    }
 
     return {
       eventId: event.id,
       totalRegistrations: registrations.length,
       confirmedRate: registrations.length
-        ? Number(((registrations.filter((item: any) => item.status === "CONFIRMED").length / registrations.length) * 100).toFixed(2))
+        ? Number(((confirmedCount / registrations.length) * 100).toFixed(2))
         : 0,
       attendanceRate: registrations.length
-        ? Number(((registrations.filter((item: any) => item.status === "ATTENDED").length / registrations.length) * 100).toFixed(2))
+        ? Number(((attendedCount / registrations.length) * 100).toFixed(2))
         : 0,
-      sentReminders: reminders.filter((item: any) => item.status === "SENT").length,
-      pendingReminders: reminders.filter((item: any) => item.status === "PENDING").length,
+      sentReminders,
+      pendingReminders,
       registrationsByTicket,
       ticketTypes,
       latestReminders: reminders.slice(0, 20)
