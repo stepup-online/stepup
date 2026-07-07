@@ -237,6 +237,8 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ## Newly strengthened Developer 2 slices
 
+- [x] Cross-Platform App Wrappers (Foundational Scaffolding): Apple app wrapper via WKWebView and Android wrapper are in place as a functional foundation.
+
 - [ ] StepUp Campaigns: tenant-scoped campaign drafts, message steps, and workspace editing are now in place; remaining work is audience sync, delivery jobs, tracking pixels, richer personalization, and deliverability reporting.
 - [ ] StepUp SMS & WhatsApp Marketing: search/status/channel filtering is now in place in the API and workspace; remaining work is true delivery execution, templates, compliance adapters, and audience sync.
 - [ ] StepUp Social Media Manager: enum-backed publish-state controls and quick schedule/publish/archive actions are now in place; remaining work is real publishing adapters, calendar views, approvals, and analytics depth.
