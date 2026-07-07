@@ -11,6 +11,7 @@ It is intentionally honest: many apps have a working foundation slice, but that 
 
 ## Global platform remaining
 
+- [x] Programmatic SEO Infrastructure (Foundational Scaffolding)
 - [ ] Finish tenant-aware request context across every module and remove ad hoc assumptions.
 - [x] Add a real roles and permissions API beyond the current basic user-role handling.
 - [ ] Add tenant-scoped notifications and notification center.
