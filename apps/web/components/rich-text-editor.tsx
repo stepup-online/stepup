@@ -9,14 +9,14 @@ type RichTextEditorProps = {
   minHeight?: number;
 };
 
-const toolbarActions: Array<{ label: string; command: string; value?: string }> = [
-  { label: "B", command: "bold" },
-  { label: "I", command: "italic" },
-  { label: "H2", command: "formatBlock", value: "<h2>" },
-  { label: "H3", command: "formatBlock", value: "<h3>" },
-  { label: "• List", command: "insertUnorderedList" },
-  { label: "1. List", command: "insertOrderedList" },
-  { label: "Code", command: "formatBlock", value: "<pre>" }
+const toolbarActions: Array<{ label: string; title: string; command: string; value?: string }> = [
+  { label: "B", title: "Bold", command: "bold" },
+  { label: "I", title: "Italic", command: "italic" },
+  { label: "H2", title: "Heading 2", command: "formatBlock", value: "<h2>" },
+  { label: "H3", title: "Heading 3", command: "formatBlock", value: "<h3>" },
+  { label: "• List", title: "Bulleted List", command: "insertUnorderedList" },
+  { label: "1. List", title: "Numbered List", command: "insertOrderedList" },
+  { label: "Code", title: "Code Block", command: "formatBlock", value: "<pre>" }
 ];
 
 export function RichTextEditor({
@@ -43,12 +43,14 @@ export function RichTextEditor({
 
   return (
     <div className="rich-editor">
-      <div className="rich-editor-toolbar">
+      <div className="rich-editor-toolbar" role="toolbar" aria-label="Text formatting">
         {toolbarActions.map((action) => (
           <button
             key={`${action.command}-${action.label}`}
             className="button button-secondary rich-editor-button"
             type="button"
+            title={action.title}
+            aria-label={action.title}
             onClick={() => runCommand(action.command, action.value)}
           >
             {action.label}
