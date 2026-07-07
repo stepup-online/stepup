@@ -1,0 +1,4 @@
+## YYYY-MM-DD - Prevent Timing Attacks in Credential Checks
+**Vulnerability:** Comparing user-provided secrets against expected secrets using strict string equality (e.g., `===`) is vulnerable to timing attacks. An attacker can guess the secret character by character based on how long the comparison takes.
+**Learning:** Node.js's `crypto.timingSafeEqual` ensures comparisons take the same amount of time regardless of whether they match. To prevent a `RangeError` if multibyte characters are involved, inputs must first be converted into `Buffer`s. Additionally, string lengths cannot be checked as length itself leaks information; buffer lengths must be checked, and dummy constant-time operations must be executed if lengths don't match.
+**Prevention:** Always use `crypto.timingSafeEqual` via `Buffer` objects when manually verifying sensitive strings, passwords, or tokens.
