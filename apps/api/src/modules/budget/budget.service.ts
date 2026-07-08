@@ -439,12 +439,21 @@ export const budgetService = {
   },
 
   async getSummary(session: RequestSession) {
-    const items = await hydrateSpendLinks(
-      session,
-      (await db.budgetAllocation.findMany({
-      where: { tenantId: session.tenant.id }
-      })).map(mapBudgetLine)
-    );
+    const items = (await db.budgetAllocation.findMany({
+      where: { tenantId: session.tenant.id },
+      select: {
+        status: true,
+        riskLevel: true,
+        overAllocated: true,
+        variance: true,
+        allocated: true,
+        actual: true,
+        committed: true,
+        forecastCommitted: true,
+        forecastActual: true,
+        approvedAt: true
+      }
+    })).map(mapBudgetLine);
     const locked = items.filter((item: any) => item.status === "LOCKED");
     const archived = items.filter((item: any) => item.status === "ARCHIVED");
     const active = items.filter((item: any) => item.status === "ACTIVE");
