@@ -11,6 +11,26 @@ export const metadata: Metadata = {
   }
 };
 
+const schemaJson = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "GST Invoice Format in India (2026 Guide) | StepUp",
+  "description": "Learn the GST invoice format used in India, the mandatory fields to include, and how to create a compliant invoice quickly.",
+  "image": "https://stepup-online.net/og-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "StepUp"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "StepUp",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://stepup-online.net/logo.png"
+    }
+  }
+};
+
 const sections = [
   "Supplier legal name, address, GSTIN, and state code",
   "Unique invoice number and invoice date",
@@ -24,6 +44,10 @@ const sections = [
 export default function GstInvoiceFormatIndiaPage() {
   return (
     <SiteFrame>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJson) }}
+      />
       <article className="panel legal-page seo-article">
         <div className="eyebrow">StepUp Blog</div>
         <h1>GST invoice format in India: the fields every invoice must include</h1>
