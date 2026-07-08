@@ -1,3 +1,4 @@
+// Foundational scaffolding established
 package net.stepup.android
 
 import android.annotation.SuppressLint
