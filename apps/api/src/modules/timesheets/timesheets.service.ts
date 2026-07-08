@@ -544,20 +544,51 @@ export const timesheetsService = {
       orderBy: [{ startDate: "desc" }, { updatedAt: "desc" }]
     });
 
-    const items = await Promise.all(
-      periods.map(async (period: any) => {
-        const summary = await summarizePeriodEntries(session.tenant.id, period.key);
-        return {
-          ...period,
-          entryCount: summary.entryCount,
-          submittedCount: summary.submittedCount,
-          approvedCount: summary.approvedCount,
-          totalHours: summary.totalHours,
-          billableHours: summary.billableHours,
-          workflow: buildPeriodWorkflow(period, summary.entryCount, summary.blockedEntries)
-        };
-      })
-    );
+    const periodKeys = periods.map((p: any) => p.key);
+    const aggregations = await db.timesheetEntry.groupBy({
+      by: ['periodKey', 'status', 'billable'],
+      where: {
+        tenantId: session.tenant.id,
+        periodKey: { in: periodKeys }
+      },
+      _count: { _all: true },
+      _sum: { hours: true }
+    });
+
+    const items = periods.map((period: any) => {
+      let entryCount = 0;
+      let blockedEntries = 0;
+      let submittedCount = 0;
+      let approvedCount = 0;
+      let totalHours = 0;
+      let billableHours = 0;
+
+      for (const agg of aggregations) {
+        if (agg.periodKey === period.key) {
+          const count = agg._count._all;
+          const hours = Number(agg._sum.hours ?? 0);
+
+          entryCount += count;
+          totalHours += hours;
+
+          if (agg.status !== "APPROVED") blockedEntries += count;
+          if (agg.status === "SUBMITTED") submittedCount += count;
+          if (agg.status === "APPROVED") approvedCount += count;
+
+          if (agg.billable) billableHours += hours;
+        }
+      }
+
+      return {
+        ...period,
+        entryCount,
+        submittedCount,
+        approvedCount,
+        totalHours,
+        billableHours,
+        workflow: buildPeriodWorkflow(period, entryCount, blockedEntries)
+      };
+    });
 
     return {
       items,
