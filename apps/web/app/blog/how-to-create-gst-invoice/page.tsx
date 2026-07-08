@@ -3,46 +3,103 @@ import Link from "next/link";
 import { SiteFrame } from "../../../components/site-frame";
 
 export const metadata: Metadata = {
-  title: "How to Create a GST Invoice Online | StepUp",
+  title: "How to create a GST invoice | StepUp",
   description:
-    "Step-by-step guide to creating a GST invoice online, including seller details, buyer details, HSN codes, tax splits, and PDF download.",
+    "A practical, step-by-step guide to generating a valid GST invoice, calculating taxes, and distributing it to clients.",
   alternates: {
     canonical: "/blog/how-to-create-gst-invoice"
   }
 };
 
+const schemaJson = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to create a GST invoice | StepUp",
+  "description": "A practical, step-by-step guide to generating a valid GST invoice, calculating taxes, and distributing it to clients.",
+  "image": "https://stepup-online.net/og-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "StepUp"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "StepUp",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://stepup-online.net/logo.png"
+    }
+  }
+};
+
 const steps = [
-  "Enter your seller details including legal business name, GSTIN, address, and state.",
-  "Add the buyer details and their GSTIN if they are registered.",
-  "Set invoice number, invoice date, and due date.",
-  "Add line items with description, HSN or SAC code, quantity, rate, discount, and GST rate.",
-  "Review the tax split to confirm whether the invoice uses CGST and SGST or IGST.",
-  "Download the final PDF and save the invoice draft for later reuse."
+  {
+    title: "Gather business and buyer details",
+    description:
+      "You need the legal name, billing address, and GSTIN for both your business and the buyer. If the buyer is unregistered, you only need their name and address."
+  },
+  {
+    title: "Determine the place of supply",
+    description:
+      "The place of supply determines whether the transaction is intra-state (CGST + SGST) or interstate (IGST). Usually, this is the buyer's shipping address."
+  },
+  {
+    title: "Add line items with HSN/SAC codes",
+    description:
+      "Every product needs an HSN code, and every service needs an SAC code. These codes dictate the correct GST rate (e.g., 5%, 12%, 18%, or 28%)."
+  },
+  {
+    title: "Calculate the taxable value and tax amounts",
+    description:
+      "Apply discounts first to get the taxable value. Then, apply the GST rate to that value. Never apply discounts after adding the tax."
+  },
+  {
+    title: "Issue within the time limit",
+    description:
+      "For goods, issue the invoice before or at the time of delivery. For services, issue it within 30 days of the service being rendered."
+  }
 ];
 
 export default function HowToCreateGstInvoicePage() {
   return (
     <SiteFrame>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJson) }}
+      />
       <article className="panel legal-page seo-article">
         <div className="eyebrow">StepUp Blog</div>
-        <h1>How to create a GST invoice online in 6 simple steps</h1>
+        <h1>How to create a GST invoice</h1>
         <p>
-          A fast invoice flow matters because most small teams do not have time to clean up broken templates later.
-          The best workflow is one that calculates tax in real time, previews the final invoice, and exports a PDF
-          immediately.
+          Creating a compliant GST invoice is straightforward once you understand the core mechanics of place of supply
+          and HSN codes. Whether you are using specialized software or creating invoices manually, follow these steps to
+          ensure tax compliance.
         </p>
-        <ol className="seo-steps">
-          {steps.map((step) => (
-            <li key={step}>{step}</li>
+
+        <div className="steps-container my-8 flex flex-col gap-6">
+          {steps.map((step, index) => (
+            <div key={step.title} className="step flex gap-4">
+              <div className="step-number flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 font-semibold text-slate-700">
+                {index + 1}
+              </div>
+              <div>
+                <h3 className="mt-1 text-lg font-medium">{step.title}</h3>
+                <p className="mt-1 text-slate-600">{step.description}</p>
+              </div>
+            </div>
           ))}
-        </ol>
-        <h2>Common mistakes to avoid</h2>
+        </div>
+
+        <h2>Automating the process</h2>
         <p>
-          Do not skip the buyer state, because that field drives the tax split. Do not forget the HSN or SAC
-          classification, and do not leave invoice numbering unmanaged if you issue many bills across teams.
+          While manual calculation is possible for a few invoices a month, scaling a business requires automation. Good
+          billing software will automatically maintain an item master with saved HSN codes, auto-detect whether to apply
+          IGST or CGST/SGST based on the selected customer, and convert the total into words.
         </p>
+
         <p>
-          <Link className="button button-primary" href="/gst-invoice">Open the free GST invoice generator</Link>
+          <Link className="button button-primary" href="/gst-invoice">
+            Create an invoice automatically
+          </Link>
         </p>
       </article>
     </SiteFrame>
