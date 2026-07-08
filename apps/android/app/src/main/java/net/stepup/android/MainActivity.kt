@@ -1,4 +1,5 @@
 package net.stepup.android
+// Foundational scaffolding: Android WebView Wrapper
 
 import android.annotation.SuppressLint
 import android.content.Intent
